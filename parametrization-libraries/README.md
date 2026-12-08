@@ -1,5 +1,7 @@
 # JSON Libraries
 
+The [CIVITA geometry libraries](https://github.com/civita-network/civita-schema/tree/main/libraries/geometry) are authoritative for geometry definitions, schemas, and figures. The filenames below illustrate how libraries relate to this manual and the data collection tools.
+
 This folder contains JSON library files used by the Concrete Grand Challenge Experimental Database.
 
 The library files define reusable, structured descriptions of common experimental entities, parametrizations, and configurations used across data submissions. They are intended to support consistency among the Excel data collection template, LaTeX documentation, JSON validation schemas, controlled vocabularies, and contributor-facing webform.
