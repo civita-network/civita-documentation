@@ -38,7 +38,16 @@ jobs:
         run: |
           shopt -s nullglob
           updated_pdfs=()
-          for source in ../schema/figures/geometries/generated/*.pdf; do
+          source_dir=../schema/libraries/geometry/figures/generated
+          if [[ ! -d "$source_dir" ]]; then
+            source_dir=../schema/figures/geometries/generated
+          fi
+          sources=("$source_dir"/*.pdf)
+          if ((${#sources[@]} == 0)); then
+            echo "No authoritative geometry PDFs found." >&2
+            exit 1
+          fi
+          for source in "${sources[@]}"; do
             [[ -f "$source" && ! -L "$source" ]] || continue
             destination="figs/geometries/${source##*/}"
             if [[ ! -L "$destination" ]] && cmp -s -- "$source" "$destination"; then
