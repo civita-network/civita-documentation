@@ -153,11 +153,64 @@ Geometry definitions are versioned to preserve the scientific interpretation of 
 
 The authoritative machine-readable definitions and reference figures are maintained together in the CIVITA common specifications repository. This arrangement ensures that geometry descriptions and their graphical representations can be associated with the same version of the scientific specification.
 
+\section{Reinforcement Parametrization Library}
+
+\subsection{Parametrization of Longitudinal Bar Layers}
+\label{subsec:longitudinal_bar_layer}
+
+The \href{https://github.com/civita-network/civita-schema/blob/ec11a36c510281cb35fc0890d0cdb6f420135f31/libraries/reinforcements/reinforcement_library.json}{CIVITA Reinforcement Library} defines
+\texttt{longitudinal\_bar\_layer}. The parametrization describes a single
+bar or a uniformly spaced layer of identical bars in the host geometry's
+coordinate system. The first bar is located by \texttt{start\_x},
+\texttt{start\_y}, and \texttt{start\_z}. Additional bars are placed along
+\texttt{spacing\_direction} at the center-to-center \texttt{bar\_spacing}.
+The clear cover is evaluated at layout level from the reinforcement surface
+to the relevant concrete surface.
+
+Figures~\ref{fig:longitudinal_reinf_single}, \ref{fig:longitudinal_reinf},
+\ref{fig:longitudinal_reinf_one_bend}, and \ref{fig:longitudinal_reinf_two_bends}
+show four configurations in the prism reference system. At a rounded bend,
+the reference end is the virtual intersection of the extended longitudinal
+and end-leg centerlines. At a straight end, the center of the terminal
+section is the reference end. The dimension \texttt{bar\_length} is the
+longitudinal distance between those reference ends. The orange annotation
+illustrates an optional unbonded interval measured from the reference start.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/reinforcements/longitudinal_bar_layer_single_straight.pdf}
+    \caption{Single straight longitudinal bar.}
+    \label{fig:longitudinal_reinf_single}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf}
+    \caption{Layer of uniformly spaced straight longitudinal bars.}
+    \label{fig:longitudinal_reinf}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf}
+    \caption{Layer with a rounded bend at the reference start of each bar and a straight opposite end.}
+    \label{fig:longitudinal_reinf_one_bend}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf}
+    \caption{Layer with rounded bends at both ends of each bar.}
+    \label{fig:longitudinal_reinf_two_bends}
+\end{figure}
+
+\clearpage
+
 \section{Other Shared Parametrization Libraries}
 
-In addition to the Geometry Library, CIVITA may adopt shared parametrization libraries for other scientific entities whose standardized representation is relevant across multiple components of the network.
+CIVITA may adopt additional shared parametrization libraries for scientific entities used across multiple components of the network.
 
-Potential applications include the parametrization of reinforcement configurations, experimental and computational boundary conditions, loading arrangements, and devices or supports. The extent to which these definitions should be shared across CIVITA modules will depend on their scientific applicability and the requirements of the corresponding data structures.
+Potential applications include experimental and computational boundary conditions, loading arrangements, and devices or supports. The extent to which these definitions should be shared across CIVITA modules will depend on their scientific applicability and the requirements of the corresponding data structures.
 
 The development of additional shared libraries will follow the same general principles established for geometry definitions, including explicit parameter definitions, consistent conventions, extensibility, and version management.
 

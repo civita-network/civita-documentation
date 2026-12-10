@@ -1,6 +1,6 @@
 # JSON Libraries
 
-The [CIVITA geometry libraries](https://github.com/civita-network/civita-schema/tree/main/libraries/geometry) are authoritative for geometry definitions, schemas, and figures. The filenames below illustrate how libraries relate to this manual and the data collection tools.
+The [CIVITA geometry libraries](https://github.com/civita-network/civita-schema/tree/main/libraries/geometry) are authoritative for geometry definitions, schemas, and figures. The [CIVITA Reinforcement Library](https://github.com/civita-network/civita-schema/tree/main/libraries/reinforcements) maintains the four longitudinal bar layer figures and their parametrization. The [manual figure copies](../figs/reinforcements/) use [schema revision ec11a36](https://github.com/civita-network/civita-schema/tree/ec11a36c510281cb35fc0890d0cdb6f420135f31/libraries/reinforcements/figures). The filenames below illustrate how libraries relate to this manual and the data collection tools.
 
 This folder contains JSON library files used by the Concrete Grand Challenge Experimental Database.
 
@@ -64,7 +64,7 @@ defines the expected parameters for supports, sensors, fixtures, actuators, and 
 reinforcement_library.json
 ```
 
-defines the expected structure for internal and external reinforcement components, reinforcement layouts, and associated parameters.
+defines the draft component parametrizations maintained in the global Reinforcement Library, beginning with the longitudinal bar layer. Reinforcement layouts are documented separately in the Experimental Database.
 
 ## Difference between vocabularies and libraries
 
