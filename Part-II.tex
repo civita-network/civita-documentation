@@ -158,7 +158,7 @@ The authoritative machine-readable definitions and reference figures are maintai
 \subsection{Parametrization of Longitudinal Bar Layers}
 \label{subsec:longitudinal_bar_layer}
 
-The \href{https://github.com/civita-network/civita-schema/blob/ec11a36c510281cb35fc0890d0cdb6f420135f31/libraries/reinforcements/reinforcement_library.json}{CIVITA Reinforcement Library} defines
+The \href{https://github.com/civita-network/civita-schema/blob/33f0303be7c7daddf4b93f986896f94ac13950d5/libraries/reinforcements/reinforcement_library.json}{CIVITA Reinforcement Library} defines
 \texttt{longitudinal\_bar\_layer}. The parametrization describes a single
 bar or a uniformly spaced layer of identical bars in the host geometry's
 coordinate system. The first bar is located by \texttt{start\_x},
@@ -173,8 +173,11 @@ show four configurations in the prism reference system. At a rounded bend,
 the reference end is the virtual intersection of the extended longitudinal
 and end-leg centerlines. At a straight end, the center of the terminal
 section is the reference end. The dimension \texttt{bar\_length} is the
-longitudinal distance between those reference ends. The orange annotation
-illustrates an optional unbonded interval measured from the reference start.
+longitudinal distance between those reference ends. The orange annotations illustrate an optional
+unbonded interval in each configuration. The dimension \texttt{start\_distance}
+is measured from the reference start to the start of the interval, and
+\texttt{unbonded\_length} gives the interval length. In a layer, the same
+interval applies to every bar.
 
 \begin{figure}[htbp]
     \centering
