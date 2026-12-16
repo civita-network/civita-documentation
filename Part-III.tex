@@ -467,19 +467,19 @@ Fig.~\ref{fig:database_hierarchy}.
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=0.80\linewidth]
-    {./figs/database_hierarchy.png}
+    {./figs/database_hierarchy.pdf}
     \caption{Hierarchical organization of the CIVITA
     Experimental Database, showing the relationships
     among scientific sources, material batches,
     geometries, specimens, reinforcement systems,
-    experimental tests, devices and supports,
-    loading histories, and experimental observations.}
+    experimental tests, boundary interfaces, measurement
+    devices, loading histories, and experimental observations.}
     \label{fig:database_hierarchy}
 \end{figure}
 
 % Distribute extra space between paragraphs on pages with fewer lines.
 \setlength{\parskip}{0.5pt plus 2pt}
-The current data model comprises thirteen entity
+The current data model comprises fourteen entity
 collections, organized around a common literature
 source and connected through explicitly defined
 relationships. Each collection contains records
@@ -500,9 +500,13 @@ experimental configurations, while tests describe
 the experimental procedures and conditions applied
 to those specimens.
 The third level contains information associated
-with individual tests, including devices and
-supports, loading histories, and experimental
-observations.
+with individual tests, including boundary interfaces,
+measurement devices, loading histories, and experimental
+observations. Boundary interfaces establish physical
+interactions with the specimen, whereas measurement devices
+measure physical quantities. Loading histories may reference
+boundary interfaces, and data may reference measurement
+devices; both remain associated with their test.
 This organization supports the representation of
 experimental programs involving multiple material
 mixtures, specimen configurations, testing conditions,
