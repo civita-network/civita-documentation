@@ -466,7 +466,7 @@ Fig.~\ref{fig:database_hierarchy}.
 
 \begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.80\linewidth]
+    \includegraphics[width=0.96\linewidth]
     {./figs/database_hierarchy.pdf}
     \caption{Hierarchical organization of the CIVITA
     Experimental Database, showing the relationships
@@ -504,9 +504,11 @@ with individual tests, including boundary interfaces,
 measurement devices, loading histories, and experimental
 observations. Boundary interfaces establish physical
 interactions with the specimen, whereas measurement devices
-measure physical quantities. Loading histories may reference
-boundary interfaces, and data may reference measurement
-devices; both remain associated with their test.
+measure physical quantities. Loading histories and data
+remain associated with their test. Data may reference
+measurement devices. Detailed control-loop and instrumentation
+associations for loading histories are reserved for the
+subsequent entity definitions.
 This organization supports the representation of
 experimental programs involving multiple material
 mixtures, specimen configurations, testing conditions,

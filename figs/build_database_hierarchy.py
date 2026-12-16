@@ -12,20 +12,20 @@ from pathlib import Path
 
 # Entity positions, in TeX points. Labels derive from the entity keys.
 POSITIONS = {
-    "literature_sources": (176, 502),
-    "keywords": (359, 502),
-    "material_batches": (65, 410),
-    "geometries": (190, 410),
-    "reinforcement_materials": (315, 410),
-    "printing_variables": (440, 410),
-    "reinforcement_components": (315, 342),
-    "reinforcement_layouts": (315, 274),
-    "specimens": (229, 201),
-    "tests": (229, 139),
-    "boundary_interfaces": (104, 81),
-    "measurement_devices": (354, 81),
-    "loading_histories": (104, 19),
-    "data": (354, 19),
+    "literature_sources": (285, 425),
+    "keywords": (475, 425),
+    "material_batches": (95, 345),
+    "geometries": (285, 345),
+    "reinforcement_materials": (475, 345),
+    "printing_variables": (665, 345),
+    "reinforcement_components": (475, 279),
+    "reinforcement_layouts": (475, 213),
+    "specimens": (340, 143),
+    "tests": (340, 82),
+    "loading_histories": (95, 14),
+    "boundary_interfaces": (285, 14),
+    "measurement_devices": (475, 14),
+    "data": (665, 14),
 }
 
 # Paths are directed from parent to child. Each entry also states the
@@ -40,7 +40,7 @@ ROUTES = {
     ("geometries", "reinforcement_layouts"): (
         "many_to_one", "(geometries.south) |- (reinforcement_layouts.west)"),
     ("geometries", "specimens"): (
-        "many_to_one", "(geometries.south) -- (190,237) -| (specimens.north)"),
+        "many_to_one", "(geometries.south) -- (285,178) -| (specimens.north)"),
     ("reinforcement_materials", "reinforcement_components"): (
         "many_to_one", "(reinforcement_materials.south) -- (reinforcement_components.north)"),
     ("reinforcement_components", "reinforcement_layouts"): (
@@ -52,17 +52,15 @@ ROUTES = {
     ("specimens", "tests"): (
         "many_to_one", "(specimens.south) -- (tests.north)"),
     ("tests", "boundary_interfaces"): (
-        "many_to_one", "(tests.west) -| (boundary_interfaces.north)"),
+        "many_to_one", "(tests.south) -- (340,48) -| (boundary_interfaces.north)"),
     ("tests", "measurement_devices"): (
-        "many_to_one", "(tests.east) -| (measurement_devices.north)"),
+        "many_to_one", "(tests.south) -- (340,48) -| (measurement_devices.north)"),
     ("tests", "loading_histories"): (
-        "many_to_one", "(tests.south) |- (loading_histories.east)"),
+        "many_to_one", "(tests.south) -- (340,48) -| (loading_histories.north)"),
     ("tests", "data"): (
-        "many_to_one", "(tests.south) |- (data.west)"),
-    ("boundary_interfaces", "loading_histories"): (
-        "many_to_one_optional", "(boundary_interfaces.south) -- (loading_histories.north)"),
+        "many_to_one", "(tests.south) -- (340,48) -| (data.north)"),
     ("measurement_devices", "data"): (
-        "many_to_one_optional", "(measurement_devices.south) -- (data.north)"),
+        "many_to_one_optional", "(measurement_devices.east) -- (data.west)"),
 }
 STYLES = {
     "many_to_one": "required",
@@ -75,41 +73,40 @@ HEADER = r"""\documentclass[border=3pt]{standalone}
 \usepackage{lmodern}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\input{database_hierarchy_icons.tex}
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\definecolor{CivitaText}{HTML}{1B1B1B}
-\definecolor{CivitaEdge}{HTML}{242424}
-\definecolor{CivitaBlue}{HTML}{245B83}
-\definecolor{CivitaSurface}{HTML}{ECEFF1}
+\newcommand{\EntityLabel}[3]{%
+  \raisebox{-.5\height}{\CivitaIcon{#1}}\hspace{4pt}%
+  \raisebox{-.5\height}{\makebox[128pt][c]{\shortstack[c]{#2\\[-1pt]%
+  {\mdseries\ttfamily\fontsize{10}{11}\selectfont #3}}}}%
+}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
-  entity/.style={draw=CivitaEdge,fill=CivitaSurface,rounded corners=2pt,
-    line width=.65pt,minimum width=108pt,minimum height=43pt,
-    text width=102pt,inner sep=2pt,align=center,
-    text=CivitaText,font=\sffamily\bfseries\fontsize{11}{12}\selectfont},
-  central/.style={entity,draw=CivitaBlue,fill=CivitaBlue!9!white},
-  relationship/.style={draw=CivitaEdge,line width=.65pt},
-  required/.style={relationship,-{Latex[length=4pt,width=3pt]}},
-  optional/.style={relationship,dash pattern=on 3pt off 2pt,-{Latex[length=4pt,width=3pt]}},
-  many/.style={relationship,{Latex[length=4pt,width=3pt]}-{Latex[length=4pt,width=3pt]}},
-  note/.style={text=CivitaText,font=\sffamily\fontsize{10}{12}\selectfont,align=center},
-  legend/.style={text=CivitaText,font=\sffamily\fontsize{9.5}{11}\selectfont,anchor=west}]
-\fill[white] (0,-68) rectangle (505,531);
-\draw[CivitaBlue!60!white,line width=.6pt,rounded corners=4pt]
-  (3,-12) rectangle (502,465);
-\draw[required] (176,480.5) -- (176,465);
-\node[note,anchor=north] at (252.5,460)
-  {All records share the literature source (\texttt{source\_id}).};
+  entity/.style={draw=black,fill=white,rounded corners=5pt,
+    line width=1.3pt,minimum width=174pt,minimum height=46pt,
+    inner sep=2pt,align=center,text=black,
+    font=\rmfamily\bfseries\fontsize{12.5}{14}\selectfont},
+  central/.style={entity,line width=1.7pt},
+  relationship/.style={draw=black,line width=.9pt},
+  required/.style={relationship,-{Latex[length=4.5pt,width=3.5pt]}},
+  optional/.style={relationship,dash pattern=on 3pt off 2pt,-{Latex[length=4.5pt,width=3.5pt]}},
+  many/.style={relationship,{Latex[length=4.5pt,width=3.5pt]}-{Latex[length=4.5pt,width=3.5pt]}},
+  note/.style={text=black,font=\sffamily\fontsize{11}{12}\selectfont,align=center},
+  legend/.style={text=black,font=\sffamily\fontsize{10.5}{12}\selectfont,anchor=west}]
+\fill[white] (0,-44) rectangle (760,455);
+\draw[gray,line width=.55pt,rounded corners=5pt] (3,-15) rectangle (757,391);
+\draw[required] (285,402) -- (285,391);
+\node[note,anchor=north] at (380,387)
+  {All records share the literature source (\texttt{source\_id}); one source per submission.};
 """
-FOOTER = r"""% Legend: the arrow points from referenced parent to referencing child.
-\draw[required] (12,-29) -- (38,-29);
-\node[legend] at (42,-29) {Required (one parent per child)};
-\draw[optional] (270,-29) -- (296,-29);
-\node[legend] at (300,-29) {Optional (zero or one parent)};
-\draw[many] (12,-49) -- (38,-49);
-\node[legend] at (42,-49) {Many-to-many};
-\node[note,anchor=east] at (493,-49)
-  {One literature source per submission};
+FOOTER = r"""% The arrow points from referenced parent to referencing child.
+\draw[required] (10,-30) -- (40,-30);
+\node[legend] at (44,-30) {Required (one parent per child)};
+\draw[optional] (270,-30) -- (300,-30);
+\node[legend] at (304,-30) {Optional (zero or one parent)};
+\draw[many] (530,-30) -- (560,-30);
+\node[legend] at (564,-30) {Many-to-many};
 \end{tikzpicture}
 \end{document}
 """
@@ -148,20 +145,17 @@ def generate(raw):
              "% JSON SHA-256: " + hashlib.sha256(raw).hexdigest(),
              HEADER]
     for key, (x, y) in POSITIONS.items():
-        label = key.replace("_", " ").title()
-        # Explicit two-line group names avoid dependence on font wrapping.
-        if key.startswith("reinforcement_"):
+        label = key.replace("_", " ").upper()
+        if key in {"literature_sources", "material_batches", "printing_variables",
+                   "reinforcement_materials", "reinforcement_components",
+                   "reinforcement_layouts", "boundary_interfaces",
+                   "measurement_devices", "loading_histories"}:
             label = label.replace(" ", r"\\", 1)
-        if key == "boundary_interfaces":
-            label = r"Boundary\\Interfaces"
-        if key == "measurement_devices":
-            label = r"Measurement\\Devices"
         identifier = hierarchy[key].get("format", hierarchy[key]["identifier"])
         identifier = identifier.replace("_", r"\_")
         style = "central" if key in {"literature_sources", "specimens", "tests"} else "entity"
         lines.append(rf"\node[{style}] ({key}) at ({x},{y}) "
-                     + "{" + label + r"\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont "
-                     + identifier + "}};")
+                     + r"{\EntityLabel{" + key + "}{" + label + "}{" + identifier + "}};")
     for relation, path in ROUTES.values():
         lines.append(rf"\draw[{STYLES[relation]}] {path};")
     lines.append(FOOTER)

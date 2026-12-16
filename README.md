@@ -7,8 +7,10 @@ This repository contains the [CIVITA manual](main.pdf), its [LaTeX source](main.
 The authoritative entity definitions and relationships are maintained in
 [`database_hierarchy.json`](https://github.com/civita-network/civita-experimental-database-schema/blob/main/database_hierarchy.json).
 The figure uses a standalone LaTeX/TikZ source generated from the JSON, in the
-same general workflow as the CIVITA scientific library figures. Its current
-schema baseline is [`20cc79f`](https://github.com/civita-network/civita-experimental-database-schema/blob/20cc79f8a1fa0b85b9114c1f125a3319c545f8f0/database_hierarchy.json).
+same general workflow as the CIVITA scientific library figures. The diagram
+retains the original illustrated style with scalable TikZ icons defined in
+`figs/database_hierarchy_icons.tex`. Its current
+schema baseline is [`4be59a0`](https://github.com/civita-network/civita-experimental-database-schema/blob/4be59a0d7f2aee960867d50a806676590eef8ea8/database_hierarchy.json).
 
 Regenerate from a local checkout of the current experimental schema repository:
 

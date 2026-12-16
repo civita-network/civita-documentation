@@ -1,74 +1,72 @@
 % Generated from database_hierarchy.json; do not edit directly.
-% JSON SHA-256: 73e73216673436885b73ee9b18b5ce6481285b0545894d63ab15d2294467d916
+% JSON SHA-256: 1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f
 \documentclass[border=3pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\input{database_hierarchy_icons.tex}
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\definecolor{CivitaText}{HTML}{1B1B1B}
-\definecolor{CivitaEdge}{HTML}{242424}
-\definecolor{CivitaBlue}{HTML}{245B83}
-\definecolor{CivitaSurface}{HTML}{ECEFF1}
+\newcommand{\EntityLabel}[3]{%
+  \raisebox{-.5\height}{\CivitaIcon{#1}}\hspace{4pt}%
+  \raisebox{-.5\height}{\makebox[128pt][c]{\shortstack[c]{#2\\[-1pt]%
+  {\mdseries\ttfamily\fontsize{10}{11}\selectfont #3}}}}%
+}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,line cap=round,line join=round,
-  entity/.style={draw=CivitaEdge,fill=CivitaSurface,rounded corners=2pt,
-    line width=.65pt,minimum width=108pt,minimum height=43pt,
-    text width=102pt,inner sep=2pt,align=center,
-    text=CivitaText,font=\sffamily\bfseries\fontsize{11}{12}\selectfont},
-  central/.style={entity,draw=CivitaBlue,fill=CivitaBlue!9!white},
-  relationship/.style={draw=CivitaEdge,line width=.65pt},
-  required/.style={relationship,-{Latex[length=4pt,width=3pt]}},
-  optional/.style={relationship,dash pattern=on 3pt off 2pt,-{Latex[length=4pt,width=3pt]}},
-  many/.style={relationship,{Latex[length=4pt,width=3pt]}-{Latex[length=4pt,width=3pt]}},
-  note/.style={text=CivitaText,font=\sffamily\fontsize{10}{12}\selectfont,align=center},
-  legend/.style={text=CivitaText,font=\sffamily\fontsize{9.5}{11}\selectfont,anchor=west}]
-\fill[white] (0,-68) rectangle (505,531);
-\draw[CivitaBlue!60!white,line width=.6pt,rounded corners=4pt]
-  (3,-12) rectangle (502,465);
-\draw[required] (176,480.5) -- (176,465);
-\node[note,anchor=north] at (252.5,460)
-  {All records share the literature source (\texttt{source\_id}).};
+  entity/.style={draw=black,fill=white,rounded corners=5pt,
+    line width=1.3pt,minimum width=174pt,minimum height=46pt,
+    inner sep=2pt,align=center,text=black,
+    font=\rmfamily\bfseries\fontsize{12.5}{14}\selectfont},
+  central/.style={entity,line width=1.7pt},
+  relationship/.style={draw=black,line width=.9pt},
+  required/.style={relationship,-{Latex[length=4.5pt,width=3.5pt]}},
+  optional/.style={relationship,dash pattern=on 3pt off 2pt,-{Latex[length=4.5pt,width=3.5pt]}},
+  many/.style={relationship,{Latex[length=4.5pt,width=3.5pt]}-{Latex[length=4.5pt,width=3.5pt]}},
+  note/.style={text=black,font=\sffamily\fontsize{11}{12}\selectfont,align=center},
+  legend/.style={text=black,font=\sffamily\fontsize{10.5}{12}\selectfont,anchor=west}]
+\fill[white] (0,-44) rectangle (760,455);
+\draw[gray,line width=.55pt,rounded corners=5pt] (3,-15) rectangle (757,391);
+\draw[required] (285,402) -- (285,391);
+\node[note,anchor=north] at (380,387)
+  {All records share the literature source (\texttt{source\_id}); one source per submission.};
 
-\node[central] (literature_sources) at (176,502) {Literature Sources\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont SRC0001}};
-\node[entity] (keywords) at (359,502) {Keywords\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont keyword}};
-\node[entity] (material_batches) at (65,410) {Material Batches\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont BAT0001}};
-\node[entity] (geometries) at (190,410) {Geometries\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont GEO0001}};
-\node[entity] (reinforcement_materials) at (315,410) {Reinforcement\\Materials\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont RMT0001}};
-\node[entity] (printing_variables) at (440,410) {Printing Variables\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont PRI0001}};
-\node[entity] (reinforcement_components) at (315,342) {Reinforcement\\Components\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont REF0001}};
-\node[entity] (reinforcement_layouts) at (315,274) {Reinforcement\\Layouts\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont RFL0001}};
-\node[central] (specimens) at (229,201) {Specimens\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont SPC0001}};
-\node[central] (tests) at (229,139) {Tests\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont TST0001}};
-\node[entity] (boundary_interfaces) at (104,81) {Boundary\\Interfaces\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont BIN0001}};
-\node[entity] (measurement_devices) at (354,81) {Measurement\\Devices\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont DEV0001}};
-\node[entity] (loading_histories) at (104,19) {Loading Histories\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont LDG0001}};
-\node[entity] (data) at (354,19) {Data\\[-1pt]{\mdseries\ttfamily\fontsize{9}{10}\selectfont DAT0001}};
+\node[central] (literature_sources) at (285,425) {\EntityLabel{literature_sources}{LITERATURE\\SOURCES}{SRC0001}};
+\node[entity] (keywords) at (475,425) {\EntityLabel{keywords}{KEYWORDS}{keyword}};
+\node[entity] (material_batches) at (95,345) {\EntityLabel{material_batches}{MATERIAL\\BATCHES}{BAT0001}};
+\node[entity] (geometries) at (285,345) {\EntityLabel{geometries}{GEOMETRIES}{GEO0001}};
+\node[entity] (reinforcement_materials) at (475,345) {\EntityLabel{reinforcement_materials}{REINFORCEMENT\\MATERIALS}{RMT0001}};
+\node[entity] (printing_variables) at (665,345) {\EntityLabel{printing_variables}{PRINTING\\VARIABLES}{PRI0001}};
+\node[entity] (reinforcement_components) at (475,279) {\EntityLabel{reinforcement_components}{REINFORCEMENT\\COMPONENTS}{REF0001}};
+\node[entity] (reinforcement_layouts) at (475,213) {\EntityLabel{reinforcement_layouts}{REINFORCEMENT\\LAYOUTS}{RFL0001}};
+\node[central] (specimens) at (340,143) {\EntityLabel{specimens}{SPECIMENS}{SPC0001}};
+\node[central] (tests) at (340,82) {\EntityLabel{tests}{TESTS}{TST0001}};
+\node[entity] (loading_histories) at (95,14) {\EntityLabel{loading_histories}{LOADING\\HISTORIES}{LDG0001}};
+\node[entity] (boundary_interfaces) at (285,14) {\EntityLabel{boundary_interfaces}{BOUNDARY\\INTERFACES}{BIN0001}};
+\node[entity] (measurement_devices) at (475,14) {\EntityLabel{measurement_devices}{MEASUREMENT\\DEVICES}{DEV0001}};
+\node[entity] (data) at (665,14) {\EntityLabel{data}{DATA}{DAT0001}};
 \draw[required] (literature_sources.east) -- (keywords.west);
 \draw[required] (material_batches.south) |- (specimens.west);
 \draw[required] (geometries.south) |- (reinforcement_components.west);
 \draw[required] (geometries.south) |- (reinforcement_layouts.west);
-\draw[required] (geometries.south) -- (190,237) -| (specimens.north);
+\draw[required] (geometries.south) -- (285,178) -| (specimens.north);
 \draw[required] (reinforcement_materials.south) -- (reinforcement_components.north);
 \draw[many] (reinforcement_components.south) -- (reinforcement_layouts.north);
 \draw[optional] (reinforcement_layouts.south) |- ([yshift=9pt]specimens.east);
 \draw[optional] (printing_variables.south) |- ([yshift=-9pt]specimens.east);
 \draw[required] (specimens.south) -- (tests.north);
-\draw[required] (tests.west) -| (boundary_interfaces.north);
-\draw[required] (tests.east) -| (measurement_devices.north);
-\draw[required] (tests.south) |- (loading_histories.east);
-\draw[required] (tests.south) |- (data.west);
-\draw[optional] (boundary_interfaces.south) -- (loading_histories.north);
-\draw[optional] (measurement_devices.south) -- (data.north);
-% Legend: the arrow points from referenced parent to referencing child.
-\draw[required] (12,-29) -- (38,-29);
-\node[legend] at (42,-29) {Required (one parent per child)};
-\draw[optional] (270,-29) -- (296,-29);
-\node[legend] at (300,-29) {Optional (zero or one parent)};
-\draw[many] (12,-49) -- (38,-49);
-\node[legend] at (42,-49) {Many-to-many};
-\node[note,anchor=east] at (493,-49)
-  {One literature source per submission};
+\draw[required] (tests.south) -- (340,48) -| (boundary_interfaces.north);
+\draw[required] (tests.south) -- (340,48) -| (measurement_devices.north);
+\draw[required] (tests.south) -- (340,48) -| (loading_histories.north);
+\draw[required] (tests.south) -- (340,48) -| (data.north);
+\draw[optional] (measurement_devices.east) -- (data.west);
+% The arrow points from referenced parent to referencing child.
+\draw[required] (10,-30) -- (40,-30);
+\node[legend] at (44,-30) {Required (one parent per child)};
+\draw[optional] (270,-30) -- (300,-30);
+\node[legend] at (304,-30) {Optional (zero or one parent)};
+\draw[many] (530,-30) -- (560,-30);
+\node[legend] at (564,-30) {Many-to-many};
 \end{tikzpicture}
 \end{document}

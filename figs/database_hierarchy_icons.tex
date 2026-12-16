@@ -1,0 +1,112 @@
+% Original vector line icons for the illustrated CIVITA hierarchy.
+% Each icon occupies the same 34 x 34 pt canvas.
+\newcommand{\CivitaIcon}[1]{%
+  \begin{tikzpicture}[x=1pt,y=1pt,draw=black,line width=1.05pt,
+      line cap=round,line join=round,rounded corners=0pt]
+    \path[use as bounding box] (0,0) rectangle (34,34);
+    \csname civitaicon@#1\endcsname
+  \end{tikzpicture}%
+}
+\expandafter\def\csname civitaicon@literature_sources\endcsname{%
+  \draw (17,5) .. controls (12,9) and (7,10) .. (2,9)
+   -- (2,29) .. controls (8,30) and (13,28) .. (17,25)
+   .. controls (21,28) and (26,30) .. (32,29) -- (32,9)
+   .. controls (27,10) and (22,9) .. (17,5) -- cycle;
+  \draw (17,5)--(17,25);
+  \draw (5,13) .. controls (10,13) .. (14,11)
+        (5,18) .. controls (10,18) .. (14,16)
+        (5,23) .. controls (10,23) .. (14,21)
+        (20,11) .. controls (24,13) .. (29,13)
+        (20,16) .. controls (24,18) .. (29,18)
+        (20,21) .. controls (24,23) .. (29,23);
+}
+\expandafter\def\csname civitaicon@keywords\endcsname{%
+  \draw (4,30)--(16,30)--(31,15)--(19,3)--(4,18)--cycle;
+  \draw (9,25) circle (2.1);
+}
+\expandafter\def\csname civitaicon@material_batches\endcsname{%
+  \draw (12,30)--(22,30) (14,30)--(14,20)--(4,5)
+    .. controls (3,3) and (4,2) .. (7,2)--(27,2)
+    .. controls (30,2) and (31,3) .. (30,5)--(20,20)--(20,30);
+  \draw (9,12)--(25,12);
+  \draw (13,7) circle (1.3) (21,8) circle (1.5)
+        (16,16) circle (1.0) (18,23) circle (.85);
+}
+\expandafter\def\csname civitaicon@geometries\endcsname{%
+  \draw (4,10)--(23,10)--(23,28)--(4,28)--cycle;
+  \draw (4,28)--(12,33)--(31,33)--(31,15)--(23,10)
+    (23,28)--(31,33);
+}
+\expandafter\def\csname civitaicon@printing_variables\endcsname{%
+  \draw (3,4) rectangle (31,7) (4,29) rectangle (30,32);
+  \draw (6,7)--(6,29) (28,7)--(28,29) (6,24)--(28,24);
+  \draw (13,24) rectangle (21,19) (15,19)--(17,16)--(19,19);
+  \draw (11,8)--(11,12)--(24,12)--(24,8)
+        (11,10)--(24,10) (13,14)--(22,14);
+}
+\expandafter\def\csname civitaicon@reinforcement_materials\endcsname{%
+  \draw[-{Latex[length=3pt,width=2.2pt]}] (5,5)--(5,31);
+  \draw[-{Latex[length=3pt,width=2.2pt]}] (5,5)--(32,5);
+  \draw[line width=1.4pt] (5,5)--(12,19)
+    .. controls (14,23) and (18,25) .. (23,25)--(31,25);
+  \node[font=\scriptsize,inner sep=0pt] at (9,30) {$\sigma$};
+  \node[font=\scriptsize,inner sep=0pt] at (30,9) {$\varepsilon$};
+}
+\expandafter\def\csname civitaicon@reinforcement_components\endcsname{%
+  \draw (10,5)--(10,28) arc[start angle=180,end angle=0,x radius=7,y radius=3]--(24,5);
+  \draw (10,28) arc[start angle=180,end angle=360,x radius=7,y radius=3];
+  \draw (10,5) arc[start angle=180,end angle=360,x radius=7,y radius=3];
+  \foreach \y in {8,13,18,23}{\draw (10,\y)--(24,{\y+3});}
+  \foreach \x in {13,17,21}{\draw (\x,29)--({\x+2},27);}
+}
+\expandafter\def\csname civitaicon@reinforcement_layouts\endcsname{%
+  \draw (8,5)--(8,29) (16,3)--(16,27) (26,6)--(26,30) (30,9)--(30,33);
+  \foreach \y in {5,12,19,26}{
+    \draw (5,\y)--(16,{\y-2})--(30,{\y+2})--(19,{\y+5})--cycle;
+  }
+}
+\expandafter\def\csname civitaicon@specimens\endcsname{%
+  \draw (3,8)--(24,8)--(24,27)--(3,27)--cycle;
+  \draw (3,27)--(10,32)--(31,32)--(31,13)--(24,8)
+        (24,27)--(31,32);
+  \draw[gray] (7,13)--(20,13) (7,21)--(20,21)
+        (9,10)--(9,25) (15,10)--(15,25) (20,10)--(20,25);
+}
+\expandafter\def\csname civitaicon@tests\endcsname{%
+  \draw (3,3) rectangle (31,7) (3,27) rectangle (31,31);
+  \draw (6,7)--(6,27) (28,7)--(28,27)
+        (9,7)--(9,27) (25,7)--(25,27);
+  \draw (15,27)--(15,20)--(19,20)--(19,27);
+  \draw (12,20) rectangle (22,17);
+  \draw (13,9) rectangle (21,17) (11,7)--(23,7);
+}
+\expandafter\def\csname civitaicon@boundary_interfaces\endcsname{%
+  \draw (3,20) rectangle (31,25);
+  \draw (10,13) circle (3.5) (24,13) circle (3.5);
+  \draw (5,8)--(29,8);
+  \foreach \x in {6,10,14,18,22,26}{\draw (\x,8)--({\x-2},5);}
+  \draw[-{Latex[length=3pt,width=2.2pt]}] (17,32)--(17,26);
+}
+\expandafter\def\csname civitaicon@measurement_devices\endcsname{%
+  \draw (17,21) circle (10);
+  \draw (17,21)--(22,26) (17,21) circle (1.2);
+  \foreach \a in {45,90,135,180,225,270,315}{
+    \draw ({17+8*cos(\a)},{21+8*sin(\a)})--({17+9.5*cos(\a)},{21+9.5*sin(\a)});
+  }
+  \draw (15,11)--(15,4)--(19,4)--(19,11)
+        (12,4)--(22,4) (27,19)--(32,19)--(32,10);
+}
+\expandafter\def\csname civitaicon@loading_histories\endcsname{%
+  \draw[-{Latex[length=3pt,width=2.2pt]}] (4,5)--(4,31);
+  \draw[-{Latex[length=3pt,width=2.2pt]}] (4,5)--(32,5);
+  \draw[line width=1.4pt] (5,10) .. controls (8,10) and (8,25) .. (12,25)
+      .. controls (16,25) and (15,12) .. (19,12)
+      .. controls (23,12) and (22,21) .. (25,21)
+      .. controls (29,21) and (28,15) .. (31,15);
+}
+\expandafter\def\csname civitaicon@data\endcsname{%
+  \draw (17,27) ellipse (12 and 4);
+  \draw (5,27)--(5,7) arc[start angle=180,end angle=360,x radius=12,y radius=4]--(29,27);
+  \draw (5,20) arc[start angle=180,end angle=360,x radius=12,y radius=4]
+        (5,13) arc[start angle=180,end angle=360,x radius=12,y radius=4];
+}
