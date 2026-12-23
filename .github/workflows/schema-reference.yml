@@ -1,0 +1,233 @@
+name: Schema reference
+
+# Appendix C is generated from the authoritative Experimental Database
+# specifications in civita-network/civita-experimental-database-schema by
+# scripts/generate_schema_reference.py.
+#
+# check: on pushes and pull requests that affect Appendix C, validates the
+#   pinned source revision recorded in schemas/catalog_manifest.json with the
+#   source repository's own tests, runs the documentation tests, and verifies
+#   that the committed files equal the regenerated ones.
+# sync: on a schedule or on demand, regenerates Appendix C from the latest
+#   source main and proposes any change as a pull request for review. It never
+#   pushes to main, so it cannot cause a commit loop, and a passing proposal
+#   does not imply scientific approval of the underlying schema change.
+#
+# The Geometry catalog workflow remains independent.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Appendix-C.tex
+      - schemas/**
+      - scripts/generate_schema_reference.py
+      - tests/test_schema_reference.py
+      - .github/workflows/schema-reference.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Appendix-C.tex
+      - schemas/**
+      - scripts/generate_schema_reference.py
+      - tests/test_schema_reference.py
+      - .github/workflows/schema-reference.yml
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AJV_VERSION: '8.20.0'
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          path: documentation
+          persist-credentials: false
+
+      - name: Read the pinned source revision
+        id: source
+        working-directory: documentation
+        run: |
+          commit=$(python3 -c "import json; print(json.load(open('schemas/catalog_manifest.json'))['source']['commit'])")
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid source commit: $commit" >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the Experimental Database schemas at the pinned revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: ${{ steps.source.outputs.commit }}
+          path: edb
+          persist-credentials: false
+
+      - name: Check out CIVITA Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: main
+          path: schema
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the source specifications with their own tests
+        working-directory: edb
+        env:
+          CIVITA_COMMON_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          (cd ../schema && npm ci)
+          npm install --no-save --no-package-lock "ajv@$AJV_VERSION"
+          node --test tests/*.test.mjs
+
+      - name: Run documentation tests
+        working-directory: documentation
+        env:
+          CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+        run: python3 -m unittest tests.test_schema_reference -v
+
+      - name: Verify the committed schema reference
+        working-directory: documentation
+        run: python3 scripts/generate_schema_reference.py --schema-dir ../edb --check
+
+      - name: Compile LaTeX document
+        if: github.event_name == 'pull_request'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: main.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+  sync:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: civita-schema-reference-sync
+      cancel-in-progress: false
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+
+      - name: Check out the Experimental Database schemas
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: main
+          path: edb
+          persist-credentials: false
+
+      - name: Check out CIVITA Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: main
+          path: schema
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the source specifications with their own tests
+        working-directory: edb
+        env:
+          CIVITA_COMMON_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          (cd ../schema && npm ci)
+          npm install --no-save --no-package-lock "ajv@$AJV_VERSION"
+          node --test tests/*.test.mjs
+
+      - name: Regenerate the schema reference
+        id: generate
+        working-directory: documentation
+        run: |
+          python3 scripts/generate_schema_reference.py --schema-dir ../edb --preserve-unchanged-provenance
+          if [[ -z "$(git status --porcelain -- schemas)" ]]; then
+            echo "Schema reference is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          fingerprint=$(python3 -c "import json; print(json.load(open('schemas/catalog_manifest.json'))['input_fingerprint'][:12])")
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/schema-reference-$fingerprint" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C ../edb rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing proposal
+        id: existing
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: documentation
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.generate.outputs.branch }}" > /dev/null; then
+            echo "A proposal for these inputs already exists on ${{ steps.generate.outputs.branch }}."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run documentation tests
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+        run: |
+          python3 -m unittest tests.test_schema_reference -v
+          python3 scripts/generate_schema_reference.py --schema-dir ../edb --check
+
+      # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
+      # so the document is compiled here before the proposal is opened.
+      - name: Compile LaTeX document
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: main.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+      - name: Propose the update as a pull request
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.generate.outputs.branch }}
+          SOURCE_COMMIT: ${{ steps.generate.outputs.commit }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add -- schemas
+          git commit -m "docs: synchronize schema reference with experimental database schemas ${SOURCE_COMMIT:0:12}"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Automated regeneration of Appendix C from civita-network/civita-experimental-database-schema@${SOURCE_COMMIT}."
+            echo
+            echo "The source repository's tests passed, the documentation tests passed, the committed files match the regenerated output, and \`main.tex\` compiled."
+            echo
+            echo '```'
+            git diff --stat HEAD~1 HEAD
+            echo '```'
+            echo
+            echo "This change is mechanical. It documents the source schemas as they are and does not establish scientific approval of any schema change. Review the rendered content before merging. Earlier proposals for older inputs can be closed."
+          } > "$RUNNER_TEMP/body.md"
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="docs: synchronize schema reference with experimental database schemas ${SOURCE_COMMIT:0:12}" \
+              -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md"; then
+            echo "::error::The branch $BRANCH was pushed, but the pull request could not be opened. Allow GitHub Actions to create pull requests in the repository settings, or open it manually: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+            exit 1
+          fi

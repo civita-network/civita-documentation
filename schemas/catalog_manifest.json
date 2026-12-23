@@ -1,0 +1,491 @@
+{
+  "generator": {
+    "script": "scripts/generate_schema_reference.py",
+    "version": "1"
+  },
+  "source": {
+    "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+    "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+    "hierarchy_path": "database_hierarchy.json",
+    "hierarchy_sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f",
+    "hierarchy_version": "1.0.0",
+    "hierarchy_status": "draft"
+  },
+  "input_fingerprint": "00b216e4a87f3348e048efdf5672b50b653d0237a9af4cd5c82300eddefe8a92",
+  "entity_count": 14,
+  "implemented_schema_count": 10,
+  "catalog": "schemas/catalog.tex",
+  "catalog_sha256": "75e91caee23db91a185879b4ceb6b3ac5511d0322259122276e4bebac39ee696",
+  "entities": [
+    {
+      "entity": "literature_sources",
+      "title": "Literature Sources",
+      "identifier": "source_id",
+      "format": "SRC0001",
+      "label": "sec:schema_literature_sources",
+      "latex": "schemas/literature_sources.tex",
+      "latex_sha256": "83ffc93067f71f243fb345ec92c363b313ace3045626b7a70e1a0da8718b0f54",
+      "implementation": "schema",
+      "schema_path": "literature_sources.schema.json",
+      "schema_sha256": "e48031d569ed4192005b54c3efb9a4abd55469e7700397cc6a08db708bf9df8f",
+      "schema_id": "https://civita.network/schemas/experimental/literature_sources.schema.json",
+      "metadata_id": "civita.experimental.literature_sources",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "source_id",
+        "authors",
+        "source_type",
+        "title",
+        "doi",
+        "institution",
+        "issue",
+        "journal_or_publisher",
+        "notes",
+        "pages",
+        "peer_reviewed",
+        "url",
+        "volume",
+        "year"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/source_types.json",
+          "sha256": "ae292e49a1f6f821795089c17e1886436efff76b0c27ee1acd0fe14d9ebd6114"
+        }
+      ],
+      "external_annotations": {},
+      "validators": [
+        "build_literature_sources_schema.mjs"
+      ]
+    },
+    {
+      "entity": "keywords",
+      "title": "Keywords",
+      "identifier": "keyword",
+      "format": null,
+      "label": "sec:schema_keywords",
+      "latex": "schemas/keywords.tex",
+      "latex_sha256": "3b38ff9f0ded9fecf3f7499537bf655419d6b2d07b090a78379ad13b6a8822fd",
+      "implementation": "schema",
+      "schema_path": "keywords.schema.json",
+      "schema_sha256": "e5baed999db8e47ba5f231d10f4b2208f142b000df1b68547eafdff55899ef4b",
+      "schema_id": "https://civita.network/schemas/experimental/keywords.schema.json",
+      "metadata_id": "civita.experimental.keywords",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "keyword",
+        "source_id"
+      ],
+      "vocabularies": [],
+      "external_annotations": {},
+      "validators": []
+    },
+    {
+      "entity": "material_batches",
+      "title": "Material Batches",
+      "identifier": "batch_id",
+      "format": "BAT0001",
+      "label": "sec:schema_material_batches",
+      "latex": "schemas/material_batches.tex",
+      "latex_sha256": "d92965ebe7c62cae1386cf81aace3d23cf3b583dc34cf2452ae3efdf761f2815",
+      "implementation": "schema",
+      "schema_path": "material_batches.schema.json",
+      "schema_sha256": "c344afcaa4e405f985ced4ce5120465a6d04c9c70eb844fc6cc7c8c7346b4b42",
+      "schema_id": "https://civita.network/schemas/experimental/material_batches.schema.json",
+      "metadata_id": "civita.experimental.material_batches",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "batch_id",
+        "source_id",
+        "material_class",
+        "aggregate_type",
+        "air_content_percent_volume_concrete",
+        "air_entrainment_content_ml_m3",
+        "air_entrainment_type",
+        "batch_label",
+        "cement_content_kg_m3",
+        "cement_type",
+        "coarse_aggregate_content_kg_m3",
+        "coarse_aggregate_dry_density_kg_m3",
+        "date_of_pouring_yyyy_mm_dd",
+        "fiber_diameter_mm",
+        "fiber_length_mm",
+        "fiber_product_name",
+        "fiber_type",
+        "fiber_volume_fraction",
+        "fine_aggregate_content_kg_m3",
+        "fine_aggregate_dry_density_kg_m3",
+        "fly_ash_class",
+        "fly_ash_content_kg_m3",
+        "hydration_accelerator_content_ml_m3",
+        "hydration_accelerator_type",
+        "max_aggregate_size_mm",
+        "mixing_protocol_file_name",
+        "notes",
+        "printable",
+        "rheology_modifier_content_kg_m3",
+        "rheology_modifier_type",
+        "self_consolidating",
+        "silica_fume_content_kg_m3",
+        "slag_content_kg_m3",
+        "superplasticizer_content_kg_m3",
+        "superplasticizer_type",
+        "water_binder_ratio",
+        "water_reducer_content_ml_m3",
+        "water_reducer_type"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/aggregate_types.json",
+          "sha256": "32af9688ccaf49645d41fcbb7111c999e4ca0dc953a7ceb77aa4f94fcd9768b5"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/air_entrainment_types.json",
+          "sha256": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/cement_types.json",
+          "sha256": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/fiber_types.json",
+          "sha256": "aa099330d4b69a2ea1b269a7dad866210de1ee3150d6a8ee31ba20e60472c5e9"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/fly_ash_classes.json",
+          "sha256": "5fd177929af13c1c8d5b34b71ebbb08c9c6440975460fb20b636f4e0372cb729"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/hydration_accelerator_types.json",
+          "sha256": "70ac33d18ca7b9566192745482856eca2c597774834faba9c6b078157c6c7d33"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/materials_class.json",
+          "sha256": "4d446830350b221d34caf18372a59656880051687220febc2adbd2be26ecf2bf"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/rheology_modifier_types.json",
+          "sha256": "632078e823eaf63ff9ef422213f4eae19ed6205a49118dd74dc277eedf6507da"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/superplasticizer_types.json",
+          "sha256": "6273b6bc72442b2d2d6d0f61186b2ac22e03f1e535fd3f228ea5670ef9606361"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/water_reducer_types.json",
+          "sha256": "1460d42f6bae0c57f9cc3b3e19e56c3b6878324797d01ab873797a4f4c045e25"
+        }
+      ],
+      "external_annotations": {},
+      "validators": []
+    },
+    {
+      "entity": "geometries",
+      "title": "Geometries",
+      "identifier": "geometry_id",
+      "format": "GEO0001",
+      "label": "sec:schema_geometries",
+      "latex": "schemas/geometries.tex",
+      "latex_sha256": "8efa982b873d8c5f1980971d89aa59efd79df9f67f871f56691b4c86b391efdf",
+      "implementation": "schema",
+      "schema_path": "geometries.schema.json",
+      "schema_sha256": "59b78b26e37c387cb9e36bf5ed4f90526234e124d1ab10844119b6b6fe70b765",
+      "schema_id": "https://civita.network/schemas/experimental/geometries.schema.json",
+      "metadata_id": "civita.experimental.geometries",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "geometry_id",
+        "source_id",
+        "geometry_type_id",
+        "geometry_type_version",
+        "parameters",
+        "notes",
+        "standard_geometry"
+      ],
+      "vocabularies": [],
+      "external_annotations": {
+        "x-civita-geometry-library": "https://raw.githubusercontent.com/civita-network/civita-schema/main/libraries/geometry/geometry_library.json",
+        "x-civita-geometry-standards": "https://raw.githubusercontent.com/civita-network/civita-schema/main/libraries/geometry/geometry_standards.json"
+      },
+      "validators": [
+        "tools/validation/geometries.mjs",
+        "tests/geometries.test.mjs"
+      ]
+    },
+    {
+      "entity": "reinforcement_materials",
+      "title": "Reinforcement Materials",
+      "identifier": "reinforcement_material_id",
+      "format": "RMT0001",
+      "label": "sec:schema_reinforcement_materials",
+      "latex": "schemas/reinforcement_materials.tex",
+      "latex_sha256": "1a88409dcf75a3d227d42ebf2dedf85358e0873e19536863c0ce00d855e1800d",
+      "implementation": "schema",
+      "schema_path": "reinforcement_materials.schema.json",
+      "schema_sha256": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
+      "schema_id": "https://civita.network/schemas/experimental/reinforcement_materials.schema.json",
+      "metadata_id": "civita.experimental.reinforcement_materials",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "reinforcement_material_id",
+        "source_id",
+        "reinforcement_material_type",
+        "rupture_strength_mpa",
+        "ultimate_strength_mpa",
+        "yield_strength_mpa",
+        "elastic_modulus_mpa",
+        "notes",
+        "rupture_strain",
+        "stress_strain_curve"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/reinforcement_material_types.json",
+          "sha256": "01dfd5c54f097580b142284d9dfe3491633a4ac6a9c9e282cc25fd0d9b363e1a"
+        }
+      ],
+      "external_annotations": {},
+      "validators": [
+        "tools/validation/reinforcement_materials.mjs",
+        "tests/reinforcement_materials.test.mjs"
+      ]
+    },
+    {
+      "entity": "reinforcement_components",
+      "title": "Reinforcement Components",
+      "identifier": "reinforcement_component_id",
+      "format": "REF0001",
+      "label": "sec:schema_reinforcement_components",
+      "latex": "schemas/reinforcement_components.tex",
+      "latex_sha256": "151c0092b9492a057c60aa20cd540428fefff637567e2e3ce2f731ca86a0cf9b",
+      "implementation": "schema",
+      "schema_path": "reinforcement_components.schema.json",
+      "schema_sha256": "e65205dba40c373bed7a00f7b0a0d4cd31b71a86ca78c4b403fb709d0294bf6b",
+      "schema_id": "https://civita.network/schemas/experimental/reinforcement_components.schema.json",
+      "metadata_id": "civita.experimental.reinforcement_components",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "reinforcement_component_id",
+        "source_id",
+        "geometry_id",
+        "reinforcement_material_id",
+        "parameters",
+        "reinforcement_type_id",
+        "reinforcement_type_version",
+        "notes"
+      ],
+      "vocabularies": [],
+      "external_annotations": {
+        "x-civita-reinforcement-library": "https://raw.githubusercontent.com/civita-network/civita-schema/main/libraries/reinforcements/reinforcement_library.json"
+      },
+      "validators": [
+        "tools/validation/reinforcement_components.mjs",
+        "tests/reinforcement_components.test.mjs"
+      ]
+    },
+    {
+      "entity": "reinforcement_layouts",
+      "title": "Reinforcement Layouts",
+      "identifier": "reinforcement_layout_id",
+      "format": "RFL0001",
+      "label": "sec:schema_reinforcement_layouts",
+      "latex": "schemas/reinforcement_layouts.tex",
+      "latex_sha256": "1c452d6475a094027ddfa7bdfc5424aacffbce9bd471702bb0129b8714a98011",
+      "implementation": "schema",
+      "schema_path": "reinforcement_layouts.schema.json",
+      "schema_sha256": "6f42a885e32bc723b49ca50386e99c851ae23d50bf08ae6e966177fdf1437d71",
+      "schema_id": "https://civita.network/schemas/experimental/reinforcement_layouts.schema.json",
+      "metadata_id": "civita.experimental.reinforcement_layouts",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "reinforcement_layout_id",
+        "source_id",
+        "geometry_id",
+        "reinforcement_component_ids",
+        "notes"
+      ],
+      "vocabularies": [],
+      "external_annotations": {},
+      "validators": [
+        "tests/reinforcement_layouts.test.mjs"
+      ]
+    },
+    {
+      "entity": "printing_variables",
+      "title": "Printing Variables",
+      "identifier": "printing_id",
+      "format": "PRI0001",
+      "label": "sec:schema_printing_variables",
+      "latex": "schemas/printing_variables.tex",
+      "latex_sha256": "108d1a9d2441e949f4e3db37e6af73323ab057f439a1c8e0264269bb292f680d",
+      "implementation": "schema",
+      "schema_path": "printing_variables.schema.json",
+      "schema_sha256": "0f2407dc71bc324adcec7c39645bf6ad2c273a3e28f2ef82e99c79de45e91d56",
+      "schema_id": "https://civita.network/schemas/experimental/printing_variables.schema.json",
+      "metadata_id": "civita.experimental.printing_variables",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "printing_id",
+        "source_id",
+        "arm_model",
+        "arm_type",
+        "deliver_method",
+        "extrusion_pressure_pa",
+        "hose_diameter_mm",
+        "hose_length_m",
+        "notes",
+        "nozzle_orientation_angle_deg",
+        "nozzle_shape",
+        "nozzle_size_mm",
+        "number_of_dofs",
+        "printing_speed_mm_sec",
+        "pump_model",
+        "pump_type",
+        "volumetric_flow_rate_m3_h"
+      ],
+      "vocabularies": [],
+      "external_annotations": {},
+      "validators": [
+        "tests/printing_variables.test.mjs"
+      ]
+    },
+    {
+      "entity": "specimens",
+      "title": "Specimens",
+      "identifier": "specimen_id",
+      "format": "SPC0001",
+      "label": "sec:schema_specimens",
+      "latex": "schemas/specimens.tex",
+      "latex_sha256": "abd32f4dad4d83f625b9fb6cb932fc210f00b97f9b8d584dbcdb2ce17b3aee4c",
+      "implementation": "schema",
+      "schema_path": "specimens.schema.json",
+      "schema_sha256": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
+      "schema_id": "https://civita.network/schemas/experimental/specimens.schema.json",
+      "metadata_id": "civita.experimental.specimens",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "specimen_id",
+        "source_id",
+        "batch_id",
+        "geometry_id",
+        "printing_id",
+        "reinforcement_layout_id",
+        "manufacturing_method",
+        "notes",
+        "structural_form_type"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/structural_form_types.json",
+          "sha256": "2a994f32af62be0de408bfa66ac72e46941c97a4a4fb8c07a65edd925261615c"
+        }
+      ],
+      "external_annotations": {},
+      "validators": [
+        "build_specimens_schema.mjs",
+        "tests/specimens.test.mjs"
+      ]
+    },
+    {
+      "entity": "tests",
+      "title": "Experimental Tests",
+      "identifier": "test_id",
+      "format": "TST0001",
+      "label": "sec:schema_tests",
+      "latex": "schemas/tests.tex",
+      "latex_sha256": "793678ac880ae4fce0a7096b02420aced755e12e35fe9145b39e0d68f79fab91",
+      "implementation": "schema",
+      "schema_path": "tests.schema.json",
+      "schema_sha256": "8935b44b698daf9e351b640b053b85493fd8d2fc64d6b1b18504d9f72e00389f",
+      "schema_id": "https://civita.network/schemas/experimental/tests.schema.json",
+      "metadata_id": "civita.experimental.tests",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "test_id",
+        "source_id",
+        "specimen_id",
+        "test_type",
+        "test_standard",
+        "test_standard_compliance",
+        "age_days",
+        "conditioning_history",
+        "notes",
+        "number_of_repeats",
+        "parameters",
+        "test_protocol_files",
+        "test_setup_files",
+        "test_standard_edition"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/conditioning_types.json",
+          "sha256": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/test_types.json",
+          "sha256": "08a81a058a1b620d2df5b556bfbc61c5b82b3d6c17f653278141ecc10f1f71b1"
+        }
+      ],
+      "external_annotations": {},
+      "validators": [
+        "tools/validation/tests.mjs",
+        "build_tests_schema.mjs",
+        "tests/tests.test.mjs"
+      ]
+    },
+    {
+      "entity": "boundary_interfaces",
+      "title": "Boundary Interfaces",
+      "identifier": "boundary_interface_id",
+      "format": "BIN0001",
+      "label": "sec:schema_boundary_interfaces",
+      "latex": "schemas/boundary_interfaces.tex",
+      "latex_sha256": "720b89b6e35689b2aa714bbea3172545050f3d58f679434099caaf2945ccdb38",
+      "implementation": "hierarchy_only",
+      "validators": []
+    },
+    {
+      "entity": "measurement_devices",
+      "title": "Measurement Devices",
+      "identifier": "measurement_device_id",
+      "format": "DEV0001",
+      "label": "sec:schema_measurement_devices",
+      "latex": "schemas/measurement_devices.tex",
+      "latex_sha256": "4464616f969d774c639cb36ac555b6768e1816a478f944087f4dedd49a6cffa8",
+      "implementation": "hierarchy_only",
+      "validators": []
+    },
+    {
+      "entity": "loading_histories",
+      "title": "Loading Histories",
+      "identifier": "loading_id",
+      "format": "LDG0001",
+      "label": "sec:schema_loading_histories",
+      "latex": "schemas/loading_histories.tex",
+      "latex_sha256": "40998a1b1d35d47c61f82649f94fafaad419cf22a7911c34b7c33abe22501357",
+      "implementation": "hierarchy_only",
+      "validators": []
+    },
+    {
+      "entity": "data",
+      "title": "Experimental Data",
+      "identifier": "data_id",
+      "format": "DAT0001",
+      "label": "sec:schema_data",
+      "latex": "schemas/data.tex",
+      "latex_sha256": "751abb262ad5217c679ee62c7e2e2d87735d622118ef7a2673ff3e36b0c80dd7",
+      "implementation": "hierarchy_only",
+      "validators": []
+    }
+  ]
+}

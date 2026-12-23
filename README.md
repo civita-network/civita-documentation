@@ -61,6 +61,44 @@ Generated catalog changes are therefore reviewed before they reach `main`. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-geometry-entries`](archive/manual-geometry-entries/README.md).
 
+## Experimental Database schema reference (Appendix C)
+
+Appendix C is generated from the authoritative
+[Experimental Database specifications](https://github.com/civita-network/civita-experimental-database-schema):
+`database_hierarchy.json` and the implemented `<entity>.schema.json` record
+schemas. Do not edit `schemas/*.tex` by hand: the
+[generator](scripts/generate_schema_reference.py) writes one entry per hierarchy
+entity, the ordered catalog `schemas/catalog.tex` with the hierarchy overview,
+and the provenance manifest `schemas/catalog_manifest.json`, which records the
+exact source commit, the hierarchy, schema, and vocabulary checksums, and the
+generated file checksums. `Appendix-C.tex` keeps the manually written
+introduction and conventions.
+
+The entities and their order come from the hierarchy (parents before children).
+An entity with an implemented schema receives a complete field reference,
+including nested structures, conditional requirements, external dependencies,
+and validation responsibilities. An entity without a schema receives a
+hierarchy-only entry and is upgraded automatically when its schema appears.
+Unsupported JSON Schema constructs, unknown annotations, legacy or inconsistent
+schema files, and missing cross-reference labels stop generation with an error.
+
+Regenerate and test from a clean checkout of the schema repository:
+
+```sh
+python3 scripts/generate_schema_reference.py --schema-dir ../civita-experimental-database-schema
+python3 scripts/generate_schema_reference.py --schema-dir ../civita-experimental-database-schema --check
+CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema python3 -m unittest tests.test_schema_reference -v
+```
+
+The [Schema reference workflow](.github/workflows/schema-reference.yml) checks
+every relevant push and pull request against the pinned source revision, after
+running the source repository's own tests. Every six hours, and on demand, it
+regenerates Appendix C from the latest source `main` and opens a pull request
+when the inputs have changed. A passing proposal does not imply scientific
+approval of a schema change. The former manual entries and their comparison
+with the JSON are kept in
+[`archive/manual-schema-entries`](archive/manual-schema-entries/README.md).
+
 ## License and Copyright
 
 Rights-holder-authorized CIVITA-authored scientific documentation is licensed under [CC BY 4.0](LICENSE). Original build automation uses [MIT](LICENSE-MIT). See [the local license scope](LICENSING.md) for figures, presentations, roster information, and third-party material. Copyright in original software contributions remains with the respective contributors or other applicable rights holders.
