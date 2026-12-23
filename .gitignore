@@ -17,3 +17,6 @@
 
 # Keep compiled PDF files
 !*.pdf
+
+# Python bytecode
+__pycache__/

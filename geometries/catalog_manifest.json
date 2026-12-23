@@ -1,0 +1,148 @@
+{
+  "generator": {
+    "script": "scripts/generate_geometry_catalog.py",
+    "version": "1"
+  },
+  "source": {
+    "repository": "https://github.com/civita-network/civita-schema",
+    "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+    "library_path": "libraries/geometry/geometry_library.json",
+    "library_sha256": "7ac370b86468583ea472d9a0423cf897e30c8428bd02bf97066f141ada549807",
+    "library_version": "1.0.0",
+    "library_status": "draft"
+  },
+  "input_fingerprint": "395138833ef7af53c1e29e8647db9bc58fffe3bab6472c25d338ca9ffbcca4e6",
+  "geometry_count": 8,
+  "catalog": "geometries/catalog.tex",
+  "catalog_sha256": "b69ac04a184521512ad16b96e848a96a549d80daf9c2d6e74bf98ed3d7d58d90",
+  "geometries": [
+    {
+      "geometry_type_id": "GLOB-GEO0001",
+      "name": "prism",
+      "version": "1.0.0",
+      "display_name": "Prism",
+      "figure_svg": "libraries/geometry/figures/generated/prism.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/prism.pdf",
+      "figure_pdf": "figs/geometries/prism.pdf",
+      "figure_pdf_sha256": "7e3acef3088f47a3679df4902e4fb9c36c516a47626e3b19f59416ef15265042",
+      "latex": "geometries/prism.tex",
+      "latex_sha256": "ef7599b030bc3c78ab13dd43123bd2461b926b1d398045e3a59d51bcea9c1511",
+      "labels": [
+        "subsec:geometry_prism",
+        "fig:prism"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0002",
+      "name": "cube",
+      "version": "1.0.0",
+      "display_name": "Cube",
+      "figure_svg": "libraries/geometry/figures/generated/cube.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/cube.pdf",
+      "figure_pdf": "figs/geometries/cube.pdf",
+      "figure_pdf_sha256": "e2b33c240277a5d26f13cff0d9a6a005790f800cb64e4b6cdfed27220b05f531",
+      "latex": "geometries/cube.tex",
+      "latex_sha256": "ef69290f3cb9b327e4fc6ca389e5c7705d3d7c7dc0fe5eeda00a638ff11a68b4",
+      "labels": [
+        "subsec:geometry_cube",
+        "fig:cube"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0003",
+      "name": "cylinder",
+      "version": "1.0.0",
+      "display_name": "Cylinder",
+      "figure_svg": "libraries/geometry/figures/generated/cylinder.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/cylinder.pdf",
+      "figure_pdf": "figs/geometries/cylinder.pdf",
+      "figure_pdf_sha256": "5fe3490620814b6a8ba907ac30978775917e776a1d31bb0b5960f6be01922156",
+      "latex": "geometries/cylinder.tex",
+      "latex_sha256": "972e3e2ed274f72200ce29acaff0ffa9c906319a89a3d3db7703c57b889c7b5a",
+      "labels": [
+        "subsec:geometry_cylinder",
+        "fig:cylinder"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0004",
+      "name": "notched_prism",
+      "version": "1.0.0",
+      "display_name": "Notched Prism",
+      "figure_svg": "libraries/geometry/figures/generated/notched_prism.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/notched_prism.pdf",
+      "figure_pdf": "figs/geometries/notched_prism.pdf",
+      "figure_pdf_sha256": "0439806e55d790550529dbf825f7acada4d7926a5de282a6f575b16e966a009b",
+      "latex": "geometries/notched_prism.tex",
+      "latex_sha256": "9d86b35e79eb6135172687365e0ab6e958d2aeb3a71df4fdff25d40406395747",
+      "labels": [
+        "subsec:geometry_notched_prism",
+        "fig:notched_prism"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0005",
+      "name": "dogbone",
+      "version": "1.0.0",
+      "display_name": "Dogbone",
+      "figure_svg": "libraries/geometry/figures/generated/dogbone.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/dogbone.pdf",
+      "figure_pdf": "figs/geometries/dogbone.pdf",
+      "figure_pdf_sha256": "62623f46f99a85eaba3462491784f31865f88c145a48d55c0a182c55886a265d",
+      "latex": "geometries/dogbone.tex",
+      "latex_sha256": "d66da2d5b7226bf49aed7d863e9f8d9bcadd40e34b81dee5861218cd480381d2",
+      "labels": [
+        "subsec:geometry_dogbone",
+        "fig:dogbone"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0006",
+      "name": "ell_shape",
+      "version": "1.0.0",
+      "display_name": "Ell Shape",
+      "figure_svg": "libraries/geometry/figures/generated/ell_shape.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/ell_shape.pdf",
+      "figure_pdf": "figs/geometries/ell_shape.pdf",
+      "figure_pdf_sha256": "6b93324b2831dd4f959a77e23761ef4c71f472a58f5e0883423166428d32d215",
+      "latex": "geometries/ell_shape.tex",
+      "latex_sha256": "d249bd8c2366b625da8f739dbbe8eca573ee9114b6c3cf6ebf114e8908b5995a",
+      "labels": [
+        "subsec:geometry_ell_shape",
+        "fig:ell_shape"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0007",
+      "name": "notched_cylinder",
+      "version": "1.0.0",
+      "display_name": "Notched Cylinder",
+      "figure_svg": "libraries/geometry/figures/generated/notched_cylinder.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/notched_cylinder.pdf",
+      "figure_pdf": "figs/geometries/notched_cylinder.pdf",
+      "figure_pdf_sha256": "6b6ba766381ef6415084f7826cc9faf2f02dab52bfa33770cdb0dc1aecb5539d",
+      "latex": "geometries/notched_cylinder.tex",
+      "latex_sha256": "91b2cf3bc278f28470fa4608b607feefbded8bc0a0b786c19b4fd8bd2f0f4303",
+      "labels": [
+        "subsec:geometry_notched_cylinder",
+        "fig:notched_cylinder"
+      ]
+    },
+    {
+      "geometry_type_id": "GLOB-GEO0008",
+      "name": "i_section_prism",
+      "version": "1.0.0",
+      "display_name": "I-Section Prism",
+      "figure_svg": "libraries/geometry/figures/generated/i_section_prism.svg",
+      "figure_pdf_source": "libraries/geometry/figures/generated/i_section_prism.pdf",
+      "figure_pdf": "figs/geometries/i_section_prism.pdf",
+      "figure_pdf_sha256": "c18dd6bc7eb8549e5c5a32babf8ac4a493ab4151af4c2f787fb96b34a5e7d62f",
+      "latex": "geometries/i_section_prism.tex",
+      "latex_sha256": "91ceedcaf7d6cb5ff40f0675ff8963227506374208aa568925d88cbcd8b71fca",
+      "labels": [
+        "subsec:geometry_i_section_prism",
+        "fig:i_section_prism"
+      ]
+    }
+  ]
+}

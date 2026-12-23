@@ -30,6 +30,37 @@ manual includes the vector PDF, while the Browser continues to load the PNG at
 its existing path. The earlier `database_hierarchy.pptx` is retained as a
 historical artifact; it is no longer the figure source.
 
+## Geometry Library catalog (Appendix A)
+
+Appendix A is generated from the authoritative
+[`geometry_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/geometry/geometry_library.json)
+in `civita-schema`. Do not edit `geometries/*.tex` by hand: the
+[generator](scripts/generate_geometry_catalog.py) writes one entry per geometry
+type, ordered by `geometry_type_id`, the ordered catalog
+`geometries/catalog.tex` with its geometry count, and the provenance manifest
+`geometries/catalog_manifest.json`, which records the exact source commit and
+file hashes. `Appendix-A.tex` keeps the manually written introduction. Each
+entry uses the companion PDF of the figure declared in
+`reference_system.figure.path`, which must be identical to
+`figs/geometries/<name>.pdf`.
+
+Regenerate and test from a clean checkout of the schema repository:
+
+```sh
+python3 scripts/generate_geometry_catalog.py --schema-dir ../civita-schema
+python3 scripts/generate_geometry_catalog.py --schema-dir ../civita-schema --check
+CIVITA_SCHEMA_DIR=../civita-schema python3 -m unittest discover -s tests -v
+```
+
+The [Geometry catalog workflow](.github/workflows/geometry-catalog.yml) checks
+every relevant push and pull request against the pinned source commit. Every six
+hours, and on demand, it regenerates the catalog from the latest `civita-schema`
+`main`, validates the library with `npm run validate:geometry`, runs the tests,
+compiles the manual, and opens a pull request when the inputs have changed.
+Generated catalog changes are therefore reviewed before they reach `main`. The
+former manual entries and their comparison with the JSON are kept in
+[`archive/manual-geometry-entries`](archive/manual-geometry-entries/README.md).
+
 ## License and Copyright
 
 Rights-holder-authorized CIVITA-authored scientific documentation is licensed under [CC BY 4.0](LICENSE). Original build automation uses [MIT](LICENSE-MIT). See [the local license scope](LICENSING.md) for figures, presentations, roster information, and third-party material. Copyright in original software contributions remains with the respective contributors or other applicable rights holders.
