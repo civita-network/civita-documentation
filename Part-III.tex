@@ -568,9 +568,10 @@ These relationships are essential for preserving
 the scientific interpretation of experimental
 information. A measured displacement, for example,
 may require identification of the specimen,
-the experimental test, the loading configuration,
-and the device or measurement procedure
-associated with the observation.
+the experimental test, the boundary interfaces
+through which the specimen interacts with the
+loading apparatus, and the measurement device
+or procedure associated with the observation.
 
 The database also distinguishes the definition
 of an experimental configuration from the
@@ -909,14 +910,28 @@ configuration and the experimental
 procedure used to investigate its
 behavior.
 
-Depending on the experimental program,
-the test description may include the
-testing method, loading configuration,
-environmental conditions, observed
-physical mechanisms, and other
-information required for interpreting
-the experimental response.
-Examples include uniaxial compression,
+A test defines a nominal experimental
+configuration associated with exactly
+one specimen configuration. Its
+description identifies the canonical
+test type, which expresses the general
+scientific purpose of the test, together
+with the applicable test parameters and
+prescribed conditions, such as the
+specimen age at testing and the pretest
+conditioning history.
+Information that belongs to other
+entities is not duplicated in the test
+record. Physical interactions between
+the specimen and its environment are
+described by boundary interfaces,
+instrumentation by measurement devices,
+prescribed mechanical and environmental
+actions by loading histories, and
+measured values and observed physical
+mechanisms by experimental data.
+Examples of experimental tests include
+uniaxial compression,
 direct tension, bending, shear,
 torsion, multiaxial loading, and
 tests involving coupled mechanical,
@@ -925,10 +940,10 @@ thermal, hygral, or chemical processes.
 The test entity occupies a central
 position in the database hierarchy
 because it connects the specimen
-configuration to the devices and
-supports, loading histories, and
-experimental observations associated
-with the test.
+configuration to the boundary
+interfaces, measurement devices,
+loading histories, and experimental
+observations associated with the test.
 A single specimen configuration
 may be associated with multiple
 test records representing different
@@ -943,6 +958,15 @@ as well as aggregate quantities
 obtained from multiple repetitions,
 may be represented through
 associated data records.
+Repetitions share the nominal
+configuration of the test, including
+its boundary interfaces, measurement
+devices, and loading histories.
+Intentional differences that change
+the structured configuration require
+separate test records, whereas
+incidental variability, measured
+values, and observed outcomes do not.
 This organization distinguishes
 the definition of the experimental
 procedure from the observations
@@ -966,78 +990,125 @@ problems corresponding to the
 experimental investigations.
 
 
-\section{Devices and Supports}
+\section{Boundary Interfaces}
 
-The \texttt{devices\_and\_supports}
-collection represents physical
-components associated with
-experimental test configurations.
-These components may include
-supports, loading platens,
-actuators, fixtures, sensors,
-instrumentation systems, and
-other devices relevant to
-the application or measurement
-of experimental conditions.
-Each device or support record
-is associated with an experimental
-test.
-The corresponding description
-may include device classification,
-geometry, location, orientation,
-mechanical characteristics,
-or other information relevant
-to the experimental procedure.
+The \texttt{boundary\_interfaces} collection
+represents the physical components of an
+experimental configuration through which
+mechanical, thermal, hygral, hydraulic,
+electrical, chemical, or other physical
+interactions between the specimen and its
+external environment are established or
+controlled.
+Representative examples include loading
+platens, grips, bearing pads, rollers,
+and thermal contact plates.
+Each boundary interface record belongs
+to exactly one experimental test, which
+constitutes its scientific parent, and
+to the literature source of that test.
+A test may be associated with several
+boundary interfaces, for example the
+supports and loading rollers of a
+bending configuration or the upper and
+lower platens of a compression test.
 
-The explicit representation
-of devices and supports is
-particularly important when
-their characteristics influence
-the observed mechanical response.
-For example, the dimensions
-and mechanical properties of
-loading platens, the configuration
-of roller supports, and the
-arrangement of displacement
-measurement devices may affect
-the interpretation of an
-experimental load--displacement
+The defining characteristic of a boundary
+interface is its function of transmitting
+or constraining physical actions at the
+specimen boundary. This interface function
+does not provide measurements.
+Boundary interfaces therefore describe how
+the specimen is supported, restrained,
+loaded, or exposed to its environment,
+including the physical means through which
+thermal and hygral interactions are
+established, whereas the prescribed actions
+themselves are described by loading
+histories and the measured responses by
+experimental data.
+The explicit representation of boundary
+interfaces is particularly important when
+their characteristics influence the
+observed response. The dimensions and
+frictional characteristics of loading
+platens, the configuration of supports
+and rollers, or the compliance of bearing
+pads may affect the interpretation of an
+experimental load--displacement response
+and determine the boundary conditions of
+the corresponding computational
+boundary-value problem.
+
+Boundary interfaces are classified by
+their scientific function rather than
+by the physical object alone. An apparatus
+that both establishes a boundary interaction
+and measures a physical quantity may
+therefore be represented through separate
+boundary interface and measurement device
+records. The admissible boundary interface
+types are to be defined in a
+component-specific controlled vocabulary,
+and the corresponding common and
+type-specific parameters in the entity
+schema. These detailed definitions remain
+under development.
+
+
+\section{Measurement Devices}
+
+The \texttt{measurement\_devices} collection
+represents the instrumentation components
+of an experimental configuration used to
+measure physical quantities associated
+with the specimen, the experimental
+apparatus, or the external environment.
+Representative examples include load cells,
+displacement transducers, extensometers,
+thermocouples, and balances.
+Each measurement device record belongs
+to exactly one experimental test, which
+constitutes its scientific parent, and
+to the literature source of that test.
+A test may be associated with several
+measurement devices, reflecting the
+instrumentation used to monitor
+different quantities or locations.
+
+Measurement devices are distinguished
+from boundary interfaces by their
+function. A measurement device
+characterizes the instrumentation through
+which a quantity is observed, whereas a
+boundary interface characterizes the
+physical interaction between the specimen
+and its environment. The measured values
+themselves are not stored in measurement
+device records; they are represented by
+experimental data records, which may
+optionally reference the measurement
+device associated with the observed
+quantity. This relationship preserves
+information that may be essential for
+interpreting an observation, such as
+the type, location, or gauge length of
+the instrument, while maintaining a clear
+separation between the description of
+the instrumentation and the measured
 response.
 
-Device records also establish
-references that can be used
-by loading histories and
-experimental data.
-A loading history may identify
-the actuator or other device
-through which a prescribed
-load or displacement is applied.
-Similarly, a measurement
-record may reference the
-instrumentation device
-associated with the observed
-quantity.
-These relationships allow
-the database to distinguish
-between quantities prescribed
-during an experiment and
-quantities measured at
-specific locations or
-through particular devices.
-
-The parametrization of devices
-and supports may involve
-geometric, mechanical,
-and functional descriptors.
-When available, standardized
-definitions promote consistent
-interpretation across
-different experimental programs.
-Detailed scientific specifications
-and supported device types are
-addressed through the
-corresponding schema and
-controlled vocabulary references.
+As for boundary interfaces, a
+multifunctional apparatus may require
+separate records describing its
+boundary-interaction and measurement
+functions. The admissible measurement
+device types are to be defined in a
+component-specific controlled vocabulary,
+and the corresponding common and
+type-specific parameters in the entity
+schema. These detailed definitions remain
+under development.
 
 
 \section{Loading Histories}
@@ -1048,14 +1119,35 @@ prescribed loading protocols
 or loading time histories
 associated with experimental
 tests.
-A loading history record
-is linked to a test and
-may additionally reference
-a specific device or support
-when the prescribed action
-is applied through an
-identifiable component
-of the experimental setup.
+At the current level of
+the hierarchy, each loading
+history record is associated
+with a test, which constitutes
+its sole scientific parent,
+in addition to its literature
+source. No direct relationship
+between loading histories and
+boundary interfaces or
+measurement devices is defined.
+Feedback-controlled experiments
+illustrate why such an
+association cannot be reduced
+to a simple reference: a
+prescribed history may specify
+a measured control variable,
+such as the crack mouth
+opening displacement, while
+an actuator applies the
+corresponding physical action
+through a boundary interface.
+The distinction between control
+and measurement quantities,
+the roles of actuators and
+interfaces, and the associated
+feedback relationships are
+reserved for the subsequent
+development of the relevant
+entities.
 
 Loading histories may
 describe force-controlled,
@@ -1068,7 +1160,12 @@ the prescribed history
 may involve monotonic,
 cyclic, sustained,
 transient, or otherwise
-time-dependent actions.
+time-dependent actions,
+including prescribed
+environmental actions
+such as temperature,
+humidity, or chemical
+exposure.
 The loading history
 representation may include
 the controlled quantity,
@@ -1111,8 +1208,11 @@ the corresponding measured
 information may also
 be preserved as
 experimental data.
-This separation facilitates
-the reconstruction of
+This separation, together
+with the description of
+boundary interfaces,
+facilitates the
+reconstruction of
 experimental boundary
 conditions and the
 comparison of computational
@@ -1134,11 +1234,9 @@ preserved in the database.
 Each data record is
 associated with a test
 and may optionally
-reference a device
-or support when the
-observation is related
-to a specific measurement
-component.
+reference the measurement
+device associated with
+the observed quantity.
 
 Experimental data
 may be represented
@@ -1211,6 +1309,16 @@ mean values, dispersion
 measures, and other
 aggregate quantities
 should remain explicit.
+Observed physical
+mechanisms, such as
+failure modes, are
+likewise assigned to
+data records, associated
+with individual
+repetitions or aggregate
+observations as
+appropriate, rather than
+to the test definition.
 
 Experimental data
 must be interpreted
@@ -1269,18 +1377,26 @@ for geometry records,
 \texttt{SPC0001}
 for specimens,
 \texttt{TST0001}
-for tests, and
+for tests,
+\texttt{BIN0001}
+for boundary interfaces,
+\texttt{DEV0001}
+for measurement devices,
+\texttt{LDG0001}
+for loading histories, and
 \texttt{DAT0001}
 for experimental
 data records.
 Additional prefixes
 identify printing
-variables, reinforcement
-materials, reinforcement
-components, reinforcement
-layouts, devices and
-supports, and loading
-histories.
+variables
+(\texttt{PRI0001}),
+reinforcement materials
+(\texttt{RMT0001}),
+reinforcement components
+(\texttt{REF0001}), and
+reinforcement layouts
+(\texttt{RFL0001}).
 These identifiers
 establish references
 within the corresponding
@@ -1323,7 +1439,13 @@ record references
 both its source
 and the specimen
 configuration to
-which it applies.
+which it applies,
+and boundary interface
+and measurement device
+records reference both
+their source and the
+test to which they
+belong.
 This distinction
 supports the explicit
 representation of
