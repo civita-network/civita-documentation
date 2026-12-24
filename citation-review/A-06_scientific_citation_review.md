@@ -233,6 +233,8 @@ defined by standards bodies (BIPM, ECMA/IETF, The HDF Group), not peer-reviewed
 literature. They were not cited. Decide whether standards may be cited in the
 bibliography or in a separate list of normative references.
 
+**Project-leader decision: R-12 Option C approved.** Postpone formal citation of technical standards and data-format specifications until the relevant CIVITA components are developed. Retain current descriptions of SI units, JSON, CSV, HDF5, and other conventions; verify authoritative designations, versions, and documentation and introduce appropriate normative references during component development. No general policy change and no immediate manuscript or bibliography edits. Implementation deferred to component-specific development.
+
 ### R-13. Further optional citations
 
 Optional locations without citations: AI-assisted data extraction (Part III,
