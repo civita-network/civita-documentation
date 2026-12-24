@@ -181,3 +181,11 @@ The archived LaTeX (SHA-256 `d8537753…6824982a`), `main.tex` (SHA-256 `a67b5b7
 Final repository inventory (implementation report, Section 20): no further legacy figures remain outside the archive. Two groups are reported for decision and were not moved: LaTeX build intermediates tracked since the Overleaf period (`main.aux`, `main.log`, `main.out`, `main.toc`, `main.synctex.gz`, `main.synctex(busy)`), and the historical `database_hierarchy.pptx`, which the README already documents as retained.
 
 A-10 is **not closed**: closure awaits independent review and explicit project-leader approval. D-4 (A-09) remains deferred.
+
+## Subsequent project-leader decisions: D-7 and D-8 (2026-12-24)
+
+**D-7: Option A approved.** Remove the six tracked LaTeX build intermediates (`main.aux`, `main.log`, `main.out`, `main.toc`, `main.synctex.gz`, `main.synctex(busy)`) from Git tracking, preserving working copies and existing ignore rules, and add `*.synctex(busy)` to `.gitignore`. First verify compatibility with the Overleaf synchronization workflow; if compatibility cannot be established, defer D-7 and report the blocker. Do not change Overleaf configuration without approval.
+
+**D-8: Option A approved.** Archive `database_hierarchy.pptx` with the historical figure-source assets, preserving exact bytes, original filename, source revision and checksum. Verify absence of active dependencies, update archival metadata, README references and regression tests, and leave the active programmatically generated hierarchy figure and its inputs unchanged.
+
+Both decisions are approved, implementation pending. D-3 remains assigned to Workstream 01; D-4 remains deferred. A-09 and A-10 remain formally open until explicit project-leader closure approval.
