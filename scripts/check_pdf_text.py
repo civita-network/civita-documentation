@@ -12,7 +12,11 @@ extracts the text of the compiled PDF with pdftotext (Poppler) and requires:
   in place of underscores (the forms listed are not used in the prose);
 * no Computer Modern typewriter font (CMTT, OT1 encoding) to be embedded.
 
-Usage: python3 scripts/check_pdf_text.py [main.pdf]
+The required identifiers depend on the document: REQUIRED_IDENTIFIERS for the
+manual (main.pdf) and CATALOG_IDENTIFIERS for the separately compiled
+Reinforcement Library Catalog (reinforcement_catalog.pdf).
+
+Usage: python3 scripts/check_pdf_text.py [main.pdf | reinforcement_catalog.pdf]
 """
 from __future__ import annotations
 
@@ -31,7 +35,7 @@ REQUIRED_IDENTIFIERS = (
     "source_id",
     "literature_sources",
     "longitudinal_bar_layer",
-    "start_x",
+    "GLOB-REINF0001",
     "database_hierarchy.json",
     "geometry_library.json",
     "bs_4449_2005_a2_2009",
@@ -43,6 +47,31 @@ REQUIRED_IDENTIFIERS = (
     "GLOB-GEO0001",
     "^SRC[0-9]{4}$",
 )
+
+# Identifiers that the Reinforcement Library Catalog prints in typewriter type.
+CATALOG_IDENTIFIERS = (
+    "longitudinal_bar_layer",
+    "stirrup_set",
+    "crosstie_set",
+    "GLOB-REINF0001",
+    "GLOB-REINF0003",
+    "start_x",
+    "bar_nominal_diameter",
+    "unbonded_segments",
+    "hook_tail_length",
+    "closed_rectangular",
+    "reinforcement_nominal_volume",
+    "reinforcement_library.schema.json",
+    "libraries/reinforcements/bar_designations.json",
+    "validateReinforcementInstance",
+)
+
+IDENTIFIERS_BY_DOCUMENT = {"reinforcement_catalog.pdf": CATALOG_IDENTIFIERS}
+
+
+def identifiers_for(pdf: Path) -> tuple[str, ...]:
+    return IDENTIFIERS_BY_DOCUMENT.get(Path(pdf).name, REQUIRED_IDENTIFIERS)
+
 
 # Broken forms that occur only when underscores are not extracted.
 FORBIDDEN_FORMS = (
@@ -74,10 +103,10 @@ def embedded_fonts(pdf: Path) -> list[str]:
     return [line.split()[0] for line in lines if line.strip()]
 
 
-def check_text(text: str) -> list[str]:
+def check_text(text: str, identifiers: tuple[str, ...] = REQUIRED_IDENTIFIERS) -> list[str]:
     """Return the problems found in the extracted text."""
     problems = []
-    for identifier in REQUIRED_IDENTIFIERS:
+    for identifier in identifiers:
         if identifier not in text:
             problems.append(f"identifier not extractable intact: {identifier}")
     for broken in FORBIDDEN_FORMS:
@@ -101,7 +130,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {pdf} not found", file=sys.stderr)
         return 2
     try:
-        problems = check_text(extract_text(pdf)) + check_fonts(embedded_fonts(pdf))
+        identifiers = identifiers_for(pdf)
+        problems = check_text(extract_text(pdf), identifiers) + check_fonts(embedded_fonts(pdf))
     except (RuntimeError, subprocess.CalledProcessError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
@@ -110,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         for problem in problems:
             print(f"  {problem}", file=sys.stderr)
         return 1
-    print(f"PDF text check passed for {pdf}: {len(REQUIRED_IDENTIFIERS)} identifiers extract intact, "
+    print(f"PDF text check passed for {pdf}: {len(identifiers)} identifiers extract intact, "
           f"no broken forms, no OT1 typewriter fonts.")
     return 0
 

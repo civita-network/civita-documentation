@@ -118,12 +118,12 @@
       },
       "generator": {
         "script": "scripts/generate_schema_reference.py",
-        "version": "2"
+        "version": "3"
       },
       "id": "appendix-c",
       "label": "app:experimental-schema",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "74ad15e53e3afaefb3a623008f4c5e120842bb3a2aa44ee0d6a9f3d3f4193764",
+      "manifest_canonical_sha256": "dbd83daa70be21ee9ba7fb350572996163f16f9ebd1f0a5f67b778dfbb1f6efa",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -161,6 +161,61 @@
         "reproduction": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check",
         "workflow": ".github/workflows/schema-reference.yml"
       }
+    },
+    {
+      "catalog_source": "Reinforcement-Library-Catalog.tex",
+      "category": "A",
+      "counts": {
+        "figure_count": 7,
+        "reinforcement_count": 3
+      },
+      "document": "reinforcement_catalog.tex",
+      "generator": {
+        "script": "scripts/generate_reinforcement_catalog.py",
+        "version": "1"
+      },
+      "id": "reinforcement-catalog",
+      "label": "sec:reinforcement-definitions",
+      "manifest": "reinforcements/catalog_manifest.json",
+      "manifest_canonical_sha256": "1f3e4da31a2ec6f6392756a5bae19bdae24ae6d9d91c9c5d136cf42a70bf579c",
+      "outputs": [
+        "figs/reinforcements/crosstie_set.pdf",
+        "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+        "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+        "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+        "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+        "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
+        "figs/reinforcements/stirrup_set_open_u.pdf",
+        "reinforcements/catalog.tex",
+        "reinforcements/crosstie_set.tex",
+        "reinforcements/longitudinal_bar_layer.tex",
+        "reinforcements/stirrup_set.tex"
+      ],
+      "short_title": "Reinforcement Library",
+      "source_versions": [
+        {
+          "path": "libraries/reinforcements/reinforcement_library.json",
+          "status": "draft",
+          "version": "1.0.0"
+        },
+        {
+          "path": "libraries/reinforcements/reinforcement_figure_design_standard.json",
+          "status": "draft",
+          "version": "1.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+          "repository": "https://github.com/civita-network/civita-schema"
+        }
+      ],
+      "title": "Reinforcement Library Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_reinforcement_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check",
+        "workflow": ".github/workflows/reinforcement-catalog.yml"
+      }
     }
   ],
   "consistency": {
@@ -191,7 +246,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "8fba69c9951789d2054d80d34d195877134ddb4274cc0d3ee9885bec71265251",
+    "canonical_sha256": "26ef633c65af6e189aabac6a370992c95be2da1e9089da985daa6728decbde00",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -207,18 +262,26 @@
       {
         "build_record": "main.pdf.build.json",
         "checksum": "recorded in the build record, not in the source tree, to avoid a self-referential dependency",
+        "entry_point": "main.tex",
         "path": "main.pdf"
+      },
+      {
+        "build_record": "reinforcement_catalog.pdf.build.json",
+        "checksum": "recorded in the build record, not in the source tree, to avoid a self-referential dependency",
+        "entry_point": "reinforcement_catalog.tex",
+        "path": "reinforcement_catalog.pdf"
       }
     ],
     "provenance_text": "provenance/scientific_provenance.tex",
+    "provenance_text_printed_in": [],
     "repository": "https://github.com/civita-network/civita-documentation",
     "source_revision": {
-      "identification": "The source revision is not stored in this manifest, because a file cannot name the commit that contains it. At build time it is written to the untracked provenance/build_identity.tex, printed in the Scientific Provenance section, and recorded in the build record with the PDF checksum.",
+      "identification": "The source revision is not stored in this manifest, because a file cannot name the commit that contains it. At build time it is written to the untracked provenance/build_identity.tex, recorded in the metadata (Keywords) of each compiled PDF, printed in the Scientific Provenance section where a document includes it, and recorded in the build record with the PDF checksum.",
       "source_tree_digest": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb)."
     },
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation"
   },
-  "figure_inventory_size": 15,
+  "figure_inventory_size": 18,
   "figures": [
     {
       "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification.",
@@ -244,94 +307,6 @@
       "title": "CIVITA scientific architecture",
       "used_in": [
         "Part-I.tex"
-      ]
-    },
-    {
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison.",
-      "category": "synchronized",
-      "id": "reinforcement-longitudinal-single-straight",
-      "label": "fig:longitudinal_reinf_single",
-      "path": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
-      "provenance_record": "provenance/declarations.json",
-      "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92",
-      "source": {
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_key": "longitudinal_bar_layer_single_straight",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
-        "repository": "https://github.com/civita-network/civita-schema",
-        "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92"
-      },
-      "title": "Longitudinal bar layer, single straight bar",
-      "used_in": [
-        "Part-II.tex"
-      ]
-    },
-    {
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison.",
-      "category": "synchronized",
-      "id": "reinforcement-longitudinal-straight-layer",
-      "label": "fig:longitudinal_reinf",
-      "path": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
-      "provenance_record": "provenance/declarations.json",
-      "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9",
-      "source": {
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_key": "longitudinal_bar_layer_straight_layer",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
-        "repository": "https://github.com/civita-network/civita-schema",
-        "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9"
-      },
-      "title": "Longitudinal bar layer, straight layer",
-      "used_in": [
-        "Part-II.tex"
-      ]
-    },
-    {
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison.",
-      "category": "synchronized",
-      "id": "reinforcement-longitudinal-single-bend-layer",
-      "label": "fig:longitudinal_reinf_one_bend",
-      "path": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
-      "provenance_record": "provenance/declarations.json",
-      "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414",
-      "source": {
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_key": "longitudinal_bar_layer_single_bend_layer",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
-        "repository": "https://github.com/civita-network/civita-schema",
-        "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414"
-      },
-      "title": "Longitudinal bar layer bent at the start",
-      "used_in": [
-        "Part-II.tex"
-      ]
-    },
-    {
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison.",
-      "category": "synchronized",
-      "id": "reinforcement-longitudinal-bent-layer",
-      "label": "fig:longitudinal_reinf_two_bends",
-      "path": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
-      "provenance_record": "provenance/declarations.json",
-      "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18",
-      "source": {
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_key": "longitudinal_bar_layer_bent_layer",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
-        "repository": "https://github.com/civita-network/civita-schema",
-        "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18"
-      },
-      "title": "Longitudinal bar layer bent at both ends",
-      "used_in": [
-        "Part-II.tex"
       ]
     },
     {
@@ -458,11 +433,81 @@
       "used_in": [
         "geometries/i_section_prism.tex"
       ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92",
+      "used_in": [
+        "reinforcements/longitudinal_bar_layer.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9",
+      "used_in": [
+        "reinforcements/longitudinal_bar_layer.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18",
+      "used_in": [
+        "reinforcements/longitudinal_bar_layer.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414",
+      "used_in": [
+        "reinforcements/longitudinal_bar_layer.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "64dccf9fedefe6e6bf2425f7da48154cff701d2c1285a770393a2c692d4bee42",
+      "used_in": [
+        "reinforcements/stirrup_set.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/stirrup_set_open_u.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "857413b6fd27968728b73c4d158c84188e452a7d32662175f51089d882201bc4",
+      "used_in": [
+        "reinforcements/stirrup_set.tex"
+      ]
+    },
+    {
+      "category": "synchronized",
+      "component": "reinforcement-catalog",
+      "path": "figs/reinforcements/crosstie_set.pdf",
+      "provenance_record": "reinforcements/catalog_manifest.json",
+      "sha256": "48e0bb4b1c548d5566fae5a9dd96a4bf1e0f84f4134ad81236640ef0cc4baf22",
+      "used_in": [
+        "reinforcements/crosstie_set.tex"
+      ]
     }
   ],
   "generator": {
     "script": "scripts/documentation_provenance.py",
-    "version": "2"
+    "version": "3"
   },
   "limitations": [
     "Complete provenance identifies the sources used; it does not establish scientific correctness, scientific approval, or formal release.",
@@ -487,7 +532,9 @@
       "Part-III.tex",
       "Appendix-A.tex",
       "Appendix-B.tex",
-      "Appendix-C.tex"
+      "Appendix-C.tex",
+      "reinforcement_catalog.tex",
+      "Reinforcement-Library-Catalog.tex"
     ],
     "tracking": "Manually authored. Tracked only through the documentation source revision; not generated from, or automatically verified against, machine-readable specifications."
   },
@@ -884,10 +931,7 @@
           "consumers": [
             "appendix-a",
             "appendix-b",
-            "figure:reinforcement-longitudinal-bent-layer",
-            "figure:reinforcement-longitudinal-single-bend-layer",
-            "figure:reinforcement-longitudinal-single-straight",
-            "figure:reinforcement-longitudinal-straight-layer"
+            "reinforcement-catalog"
           ],
           "resources": [
             {
@@ -976,38 +1020,78 @@
             },
             {
               "consumers": [
-                "figure:reinforcement-longitudinal-bent-layer"
+                "reinforcement-catalog"
+              ],
+              "path": "libraries/reinforcements/figures/generated/crosstie_set.pdf",
+              "sha256": "48e0bb4b1c548d5566fae5a9dd96a4bf1e0f84f4134ad81236640ef0cc4baf22"
+            },
+            {
+              "consumers": [
+                "reinforcement-catalog"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
               "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18"
             },
             {
               "consumers": [
-                "figure:reinforcement-longitudinal-single-bend-layer"
+                "reinforcement-catalog"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
               "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414"
             },
             {
               "consumers": [
-                "figure:reinforcement-longitudinal-single-straight"
+                "reinforcement-catalog"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
               "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92"
             },
             {
               "consumers": [
-                "figure:reinforcement-longitudinal-straight-layer"
+                "reinforcement-catalog"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
               "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9"
             },
             {
               "consumers": [
-                "appendix-b"
+                "reinforcement-catalog"
+              ],
+              "path": "libraries/reinforcements/figures/generated/stirrup_set_closed_rectangular.pdf",
+              "sha256": "64dccf9fedefe6e6bf2425f7da48154cff701d2c1285a770393a2c692d4bee42"
+            },
+            {
+              "consumers": [
+                "reinforcement-catalog"
+              ],
+              "path": "libraries/reinforcements/figures/generated/stirrup_set_open_u.pdf",
+              "sha256": "857413b6fd27968728b73c4d158c84188e452a7d32662175f51089d882201bc4"
+            },
+            {
+              "consumers": [
+                "reinforcement-catalog"
+              ],
+              "path": "libraries/reinforcements/figures/integrity.json",
+              "sha256": "739f272b8643a40d10e4b47bd331fa32db37f5af5cfd6e50befebd70565ff5ae"
+            },
+            {
+              "consumers": [
+                "reinforcement-catalog"
+              ],
+              "path": "libraries/reinforcements/reinforcement_figure_design_standard.json",
+              "sha256": "bf41e674f40d13b1ebf3f0c2016e6aed274ef5140627fad3a755d06e62525c33",
+              "status": "draft",
+              "version": "1.0.0"
+            },
+            {
+              "consumers": [
+                "appendix-b",
+                "reinforcement-catalog"
               ],
               "path": "libraries/reinforcements/reinforcement_library.json",
-              "sha256": "721c483a55036dc797ef34ba1c7a77814f19e98f3c5d96b1848f6e3f4e458722"
+              "sha256": "721c483a55036dc797ef34ba1c7a77814f19e98f3c5d96b1848f6e3f4e458722",
+              "status": "draft",
+              "version": "1.0.0"
             }
           ]
         }

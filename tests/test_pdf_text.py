@@ -35,6 +35,13 @@ class SyntheticTests(unittest.TestCase):
     def test_prose_with_hyphens_is_accepted(self):
         self.assertEqual(cpt.check_text(self.full_text() + "\nmany-to-one, mandatory\n"), [])
 
+    def test_identifiers_depend_on_the_document(self):
+        self.assertEqual(cpt.identifiers_for(Path("main.pdf")), cpt.REQUIRED_IDENTIFIERS)
+        self.assertEqual(cpt.identifiers_for(Path("reinforcement_catalog.pdf")), cpt.CATALOG_IDENTIFIERS)
+        text = "\n".join(cpt.CATALOG_IDENTIFIERS)
+        self.assertEqual(cpt.check_text(text, cpt.CATALOG_IDENTIFIERS), [])
+        self.assertTrue(cpt.check_text(text.replace("start_x", "start x"), cpt.CATALOG_IDENTIFIERS))
+
     def test_ot1_typewriter_fonts_are_reported(self):
         self.assertEqual(cpt.check_fonts(["ABCDEF+LMMono10-Regular", "LMRoman10-Regular"]), [])
         self.assertEqual(len(cpt.check_fonts(["ABCDEF+CMTT10", "CMITT10", "CMTT12"])), 3)
@@ -62,7 +69,8 @@ class CompiledPdfTests(unittest.TestCase):
         pdf = compiled_pdf()
         if pdf is None:
             self.skipTest("no compiled PDF with the T1 font configuration")
-        problems = cpt.check_text(cpt.extract_text(pdf)) + cpt.check_fonts(cpt.embedded_fonts(pdf))
+        problems = (cpt.check_text(cpt.extract_text(pdf), cpt.identifiers_for(pdf))
+                    + cpt.check_fonts(cpt.embedded_fonts(pdf)))
         self.assertEqual(problems, [], f"{pdf}: {problems}")
 
 

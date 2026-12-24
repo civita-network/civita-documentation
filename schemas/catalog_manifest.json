@@ -1,7 +1,7 @@
 {
   "generator": {
     "script": "scripts/generate_schema_reference.py",
-    "version": "2"
+    "version": "3"
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
@@ -11,7 +11,7 @@
     "hierarchy_version": "1.0.0",
     "hierarchy_status": "draft"
   },
-  "input_fingerprint": "30d7bf02d864705cb5d361d0705415b4d9024593894ffa81de0d846b554a7174",
+  "input_fingerprint": "9bcadb23ebfc75ed688b2825a153e0850aa6fbaebadf65e28e29dc5dc0c7aaf6",
   "entity_count": 14,
   "implemented_schema_count": 10,
   "catalog": "schemas/catalog.tex",
@@ -262,7 +262,7 @@
       "format": "REF0001",
       "label": "sec:schema_reinforcement_components",
       "latex": "schemas/reinforcement_components.tex",
-      "latex_sha256": "0b92e983cdbe60ea08539c2ac36629c82ed8e72b9c1dc1659ce53d7c11aa7154",
+      "latex_sha256": "fc2ccae61257d967bf340c9b5976c3fcfa52c6a4e85e26f8778ec050e2c12280",
       "implementation": "schema",
       "schema_path": "reinforcement_components.schema.json",
       "schema_sha256": "e65205dba40c373bed7a00f7b0a0d4cd31b71a86ca78c4b403fb709d0294bf6b",

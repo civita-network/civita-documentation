@@ -1,0 +1,27 @@
+{
+  "description": "Explanatory notes written for the CIVITA manual only. They are not part of the authoritative Reinforcement Library (civita-network/civita-schema, libraries/reinforcements/reinforcement_library.json), establish no scientific definition, and must not contradict it. scripts/generate_reinforcement_catalog.py renders each note as a marked documentation note next to the stored definition it explains; notes may refer only to entries and figure keys declared by the library. In case of discrepancy, the authoritative JSON definition governs.",
+  "entries": {
+    "longitudinal_bar_layer": {
+      "overview": "Each bar is located by its reference start and reference end. At a straight end, the reference point is the end of the bar centerline, at the center of the terminal section; at a rounded bend, it is the virtual intersection of the extended longitudinal and end-leg centerlines. The dimension bar_length is the longitudinal distance between the two reference points. The clear cover is not a parameter of the component: it is evaluated for the assembled layout, from the reinforcement surface to the relevant concrete surface of the host geometry.",
+      "figures": {
+        "single_straight": "A single straight bar (bar_count = 1), for which spacing_direction and bar_spacing are omitted. The orange annotations illustrate an optional unbonded interval: start_distance is measured along bar_direction from the reference start to the start of the interval, and unbonded_length gives the length of the interval.",
+        "straight_layer": "A layer of identical straight bars repeated along spacing_direction at the center-to-center pitch bar_spacing. The orange annotations illustrate an optional unbonded interval; in a layer, the same interval applies to every bar.",
+        "bent_layer": "Rounded bends at both ends of each bar (bend_location = both), with the common bend_length, bend_radius, and bend_direction. Both reference points are virtual intersections of the extended centerlines, and bar_length is measured between them. The orange annotations illustrate an optional unbonded interval on the straight longitudinal portion.",
+        "single_bend_layer": "A rounded bend at the reference start of each bar and a straight opposite end (bend_location = start). The reference start is the virtual intersection of the extended longitudinal and end-leg centerlines, and start_distance of the illustrated unbonded interval is measured from that point."
+      }
+    },
+    "stirrup_set": {
+      "overview": "A stirrup set describes the transverse pieces only. The longitudinal bars around which the bends and hooks are formed belong to the reinforcement layout: they serve as nominal reference cylinders for the intrinsic checks and do not contribute to the volume of the component.",
+      "figures": {
+        "closed_rectangular": "A set of three closed rectangular pieces (piece_count = 3) repeated along spacing_direction at piece_spacing. The shaded circles in the end view mark the four nominal longitudinal bars of diameter longitudinal_bar_nominal_diameter; the hooked closure lies at the corner identified by closure_corner.",
+        "open_u": "A set of planar open U pieces. Both legs extend from the base along opening_direction, and leg_length is measured from the base centerline to the crown of each hook centerline."
+      }
+    },
+    "crosstie_set": {
+      "overview": "A crosstie set describes the cross-ties only. The two engaged longitudinal bars belong to the reinforcement layout and do not contribute to the volume of the component.",
+      "figures": {
+        "crosstie": "A set of three identical cross-ties (piece_count = 3). The end view, seen from the positive spacing axis, shows the two independently specified hooks (end_1 and end_2), the shaded nominal longitudinal bars of diameter longitudinal_bar_nominal_diameter, and the overall projected length measured between the outermost bend centerline points."
+      }
+    }
+  }
+}

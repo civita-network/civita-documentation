@@ -3,8 +3,8 @@
 
 The bibliography (references.bib) is an authored source of the manual. It lists
 external peer-reviewed literature cited in the narrative chapters; CIVITA
-specifications are referenced through the Scientific Provenance section and the
-generated appendices instead. This script checks bibliographic consistency only.
+specifications are referenced through the consolidated provenance record and the
+generated appendices and catalogs instead. This script checks bibliographic consistency only.
 It cannot establish that a cited publication supports the statement where it is
 cited: scientific relevance remains a matter of scientific review.
 

@@ -1,0 +1,224 @@
+name: Reinforcement catalog
+
+# The CIVITA Reinforcement Library Catalog (reinforcement_catalog.pdf, a
+# companion document of the manual) is generated from the authoritative
+# Reinforcement Library in civita-network/civita-schema by
+# scripts/generate_reinforcement_catalog.py.
+#
+# check: on pushes and pull requests that affect the catalog, validates the
+#   pinned source revision recorded in reinforcements/catalog_manifest.json,
+#   runs the tests, and verifies that the committed files equal the
+#   regenerated ones.
+# sync: on a schedule or on demand, regenerates the catalog from the latest
+#   civita-schema main and proposes any change as a pull request for review.
+#   It never pushes to main, so it cannot cause a commit loop.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Reinforcement-Library-Catalog.tex
+      - reinforcement_catalog.tex
+      - reinforcements/**
+      - figs/reinforcements/**
+      - catalog-notes/**
+      - scripts/generate_reinforcement_catalog.py
+      - tests/**
+      - .github/workflows/reinforcement-catalog.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Reinforcement-Library-Catalog.tex
+      - reinforcement_catalog.tex
+      - reinforcements/**
+      - figs/reinforcements/**
+      - catalog-notes/**
+      - scripts/generate_reinforcement_catalog.py
+      - tests/**
+      - .github/workflows/reinforcement-catalog.yml
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          path: documentation
+          persist-credentials: false
+
+      - name: Read the pinned source revision
+        id: source
+        working-directory: documentation
+        run: |
+          commit=$(python3 -c "import json; print(json.load(open('reinforcements/catalog_manifest.json'))['source']['commit'])")
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid source commit: $commit" >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check out CIVITA Schema at the pinned revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: ${{ steps.source.outputs.commit }}
+          path: schema
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the Reinforcement Library at the pinned revision
+        working-directory: schema
+        run: |
+          npm ci
+          npm run validate:reinforcement
+          npm run test:reinforcement
+
+      - name: Run catalog tests
+        working-directory: documentation
+        env:
+          CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify the committed catalog
+        working-directory: documentation
+        run: |
+          python3 scripts/generate_reinforcement_catalog.py --schema-dir ../schema \
+            --source-commit "${{ steps.source.outputs.commit }}" --check
+
+      - name: Compile the catalog
+        if: github.event_name == 'pull_request'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: reinforcement_catalog.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+  sync:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: civita-reinforcement-catalog-sync
+      cancel-in-progress: false
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+
+      - name: Check out CIVITA Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: main
+          path: schema
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the Reinforcement Library
+        working-directory: schema
+        run: |
+          npm ci
+          npm run validate:reinforcement
+          npm run test:reinforcement
+
+      - name: Regenerate the catalog
+        id: generate
+        working-directory: documentation
+        run: |
+          python3 scripts/generate_reinforcement_catalog.py --schema-dir ../schema \
+            --sync-figures --preserve-unchanged-provenance
+          if [[ -z "$(git status --porcelain -- reinforcements figs/reinforcements)" ]]; then
+            echo "Reinforcement catalog is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          fingerprint=$(python3 -c "import json; print(json.load(open('reinforcements/catalog_manifest.json'))['input_fingerprint'][:12])")
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/reinforcement-catalog-$fingerprint" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git -C ../schema rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing proposal
+        id: existing
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: documentation
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.generate.outputs.branch }}" > /dev/null; then
+            echo "A proposal for these inputs already exists on ${{ steps.generate.outputs.branch }}."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run catalog tests
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/generate_reinforcement_catalog.py --schema-dir ../schema --check
+
+      - name: Update the consolidated provenance
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        run: |
+          python3 scripts/documentation_provenance.py generate
+          python3 scripts/documentation_provenance.py check
+
+      # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
+      # so the catalog is compiled here before the proposal is opened.
+      - name: Compile the catalog
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: reinforcement_catalog.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+      - name: Propose the update as a pull request
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.generate.outputs.branch }}
+          SOURCE_COMMIT: ${{ steps.generate.outputs.commit }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add -- reinforcements figs/reinforcements documentation_provenance.json provenance
+          git commit -m "docs: synchronize reinforcement catalog with civita-schema ${SOURCE_COMMIT:0:12}"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Automated regeneration of the CIVITA Reinforcement Library Catalog from \`libraries/reinforcements/reinforcement_library.json\` at civita-network/civita-schema@${SOURCE_COMMIT}."
+            echo
+            echo "The Reinforcement Library was validated with \`npm run validate:reinforcement\` and \`npm run test:reinforcement\`, the catalog tests passed, the committed files match the regenerated output, the consolidated provenance was updated and checked, and \`reinforcement_catalog.tex\` compiled."
+            echo
+            echo '```'
+            git diff --stat HEAD~1 HEAD
+            echo '```'
+            echo
+            echo "This change is mechanical. Review the rendered scientific content, and the manually written documentation notes in catalog-notes/reinforcement_catalog_notes.json, before merging. Earlier proposals for older inputs can be closed."
+          } > "$RUNNER_TEMP/body.md"
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="docs: synchronize reinforcement catalog with civita-schema ${SOURCE_COMMIT:0:12}" \
+              -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md"; then
+            echo "::error::The branch $BRANCH was pushed, but the pull request could not be opened. Allow GitHub Actions to create pull requests in the repository settings, or open it manually: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+            exit 1
+          fi

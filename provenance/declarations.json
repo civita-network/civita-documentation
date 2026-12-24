@@ -1,6 +1,6 @@
 {
   "format_version": "1",
-  "description": "Reviewed provenance declarations for the CIVITA documentation. Consumed by scripts/documentation_provenance.py to generate documentation_provenance.json. Generated components keep their own catalog manifests; this file only registers them and declares the provenance of figures that have no component manifest.",
+  "description": "Reviewed provenance declarations for the CIVITA documentation. Consumed by scripts/documentation_provenance.py to generate documentation_provenance.json. Generated components, appendices of main.tex or separately compiled companion documents, keep their own catalog manifests; this file only registers them and declares the provenance of figures that have no component manifest.",
   "documentation": {
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation",
     "repository": "https://github.com/civita-network/civita-documentation",
@@ -16,6 +16,11 @@
       {
         "path": "main.pdf",
         "build_record": "main.pdf.build.json"
+      },
+      {
+        "path": "reinforcement_catalog.pdf",
+        "entry_point": "reinforcement_catalog.tex",
+        "build_record": "reinforcement_catalog.pdf.build.json"
       }
     ]
   },
@@ -53,6 +58,17 @@
       "manifest": "schemas/catalog_manifest.json",
       "workflow": ".github/workflows/schema-reference.yml",
       "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
+    },
+    {
+      "id": "reinforcement-catalog",
+      "title": "Reinforcement Library Catalog",
+      "short_title": "Reinforcement Library",
+      "document": "reinforcement_catalog.tex",
+      "catalog_source": "Reinforcement-Library-Catalog.tex",
+      "label": "sec:reinforcement-definitions",
+      "manifest": "reinforcements/catalog_manifest.json",
+      "workflow": ".github/workflows/reinforcement-catalog.yml",
+      "check_command": "python3 scripts/generate_reinforcement_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check"
     }
   ],
   "figures": [
@@ -77,70 +93,6 @@
         "path": "database_hierarchy.json"
       },
       "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision."
-    },
-    {
-      "id": "reinforcement-longitudinal-single-straight",
-      "title": "Longitudinal bar layer, single straight bar",
-      "path": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
-      "label": "fig:longitudinal_reinf_single",
-      "category": "synchronized",
-      "source": {
-        "repository": "https://github.com/civita-network/civita-schema",
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "integrity_key": "longitudinal_bar_layer_single_straight"
-      },
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
-    },
-    {
-      "id": "reinforcement-longitudinal-straight-layer",
-      "title": "Longitudinal bar layer, straight layer",
-      "path": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
-      "label": "fig:longitudinal_reinf",
-      "category": "synchronized",
-      "source": {
-        "repository": "https://github.com/civita-network/civita-schema",
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "integrity_key": "longitudinal_bar_layer_straight_layer"
-      },
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
-    },
-    {
-      "id": "reinforcement-longitudinal-single-bend-layer",
-      "title": "Longitudinal bar layer bent at the start",
-      "path": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
-      "label": "fig:longitudinal_reinf_one_bend",
-      "category": "synchronized",
-      "source": {
-        "repository": "https://github.com/civita-network/civita-schema",
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "integrity_key": "longitudinal_bar_layer_single_bend_layer"
-      },
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
-    },
-    {
-      "id": "reinforcement-longitudinal-bent-layer",
-      "title": "Longitudinal bar layer bent at both ends",
-      "path": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
-      "label": "fig:longitudinal_reinf_two_bends",
-      "category": "synchronized",
-      "source": {
-        "repository": "https://github.com/civita-network/civita-schema",
-        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
-        "declared_by": "libraries/reinforcements/reinforcement_library.json",
-        "integrity_record": "libraries/reinforcements/figures/integrity.json",
-        "integrity_key": "longitudinal_bar_layer_bent_layer"
-      },
-      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
     },
     {
       "id": "openalex-publications",

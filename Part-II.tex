@@ -110,6 +110,7 @@ Each library consists of a collection of reusable definitions, referred to as \e
 The parametrization libraries are designed to be extensible and versioned. Their authoritative machine-readable definitions are maintained in the CIVITA common specifications repository, allowing individual modules to reference shared definitions while retaining responsibility for their application-specific data structures.
 
 \section{Geometry Parametrization Library}
+\label{sec:geometry-library}
 
 \subsection{Scope and Applications}
 
@@ -154,58 +155,45 @@ Geometry definitions are versioned to preserve the scientific interpretation of 
 The authoritative machine-readable definitions and reference figures are maintained together in the CIVITA common specifications repository. This arrangement ensures that geometry descriptions and their graphical representations can be associated with the same version of the scientific specification.
 
 \section{Reinforcement Parametrization Library}
+\label{sec:reinforcement-library}
 
-\subsection{Parametrization of Longitudinal Bar Layers}
-\label{subsec:longitudinal_bar_layer}
+\subsection{Scope and Applications}
 
-The \href{https://github.com/civita-network/civita-schema/blob/33f0303be7c7daddf4b93f986896f94ac13950d5/libraries/reinforcements/reinforcement_library.json}{CIVITA Reinforcement Library} defines
-\texttt{longitudinal\_bar\_layer}. The parametrization describes a single
-bar or a uniformly spaced layer of identical bars in the host geometry's
-coordinate system. The first bar is located by \texttt{start\_x},
-\texttt{start\_y}, and \texttt{start\_z}. Additional bars are placed along
-\texttt{spacing\_direction} at the center-to-center \texttt{bar\_spacing}.
-The clear cover is evaluated at layout level from the reinforcement surface
-to the relevant concrete surface.
+The CIVITA Reinforcement Library provides standardized parametric definitions of reinforcement used in experimental investigations and computational simulations of reinforced concrete specimens and structural members. It establishes a common geometric description of the reinforcement embedded in a host geometry, so that the same reinforcement can be interpreted consistently in experimental records, computational models, and benchmarking problems.
 
-Figures~\ref{fig:longitudinal_reinf_single}, \ref{fig:longitudinal_reinf},
-\ref{fig:longitudinal_reinf_one_bend}, and \ref{fig:longitudinal_reinf_two_bends}
-show four configurations in the prism reference system. At a rounded bend,
-the reference end is the virtual intersection of the extended longitudinal
-and end-leg centerlines. At a straight end, the center of the terminal
-section is the reference end. The dimension \texttt{bar\_length} is the
-longitudinal distance between those reference ends. The orange annotations illustrate an optional
-unbonded interval in each configuration. The dimension \texttt{start\_distance}
-is measured from the reference start to the start of the interval, and
-\texttt{unbonded\_length} gives the interval length. In a layer, the same
-interval applies to every bar.
+The library currently defines three types of internal reinforcement: the longitudinal bar layer, which represents a single bar or a uniformly spaced layer of identical parallel bars with optional bent ends and unbonded intervals; the stirrup set, with closed rectangular and open U profiles; and the crosstie set. Its extensible structure allows additional reinforcement systems to be introduced as the corresponding experimental configurations and computational applications are considered.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.79\textwidth]{figs/reinforcements/longitudinal_bar_layer_single_straight.pdf}
-    \caption{Single straight longitudinal bar.}
-    \label{fig:longitudinal_reinf_single}
-\end{figure}
+The library is purely geometric. Four related concepts are kept distinct. A \emph{reinforcement material} describes the mechanical behavior of the reinforcing material and is recorded separately by the database or application that uses the library. A \emph{reinforcement type} is a global, versioned parametrization defined in the library. A \emph{reinforcement component} is a record of the consuming database that references a reinforcement type and version, a reinforcement material, and a host geometry, and that assigns values to the independent parameters. A \emph{reinforcement layout} assembles components that share the same host geometry into the reinforcement of a specimen or structural member. The library defines the reinforcement types and the intrinsic validity of a single component; the consuming database defines the records of materials, components, and layouts and the field names of their references.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.79\textwidth]{figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf}
-    \caption{Layer of uniformly spaced straight longitudinal bars.}
-    \label{fig:longitudinal_reinf}
-\end{figure}
+\subsection{Reinforcement Definition Structure}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.79\textwidth]{figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf}
-    \caption{Layer with a rounded bend at the reference start of each bar and a straight opposite end.}
-    \label{fig:longitudinal_reinf_one_bend}
-\end{figure}
+Each reinforcement type is represented by a structured library entry that specifies its scientific identity, parametrization, and interpretation. The definition includes a unique global reinforcement type identifier, a version designation, a status, a descriptive name, and the independent parameters with their data types, units, admissible values, and ranges.
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.79\textwidth]{figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf}
-    \caption{Layer with rounded bends at both ends of each bar.}
-    \label{fig:longitudinal_reinf_two_bends}
-\end{figure}
+Additional rules establish which parameter combinations are valid, for example the parameters required only for multiple bars or pieces, or for a particular profile. The cross section of a bar is defined by exactly one of a standard bar designation, taken from a controlled vocabulary of bar designations, a nominal diameter, or a nominal area; validation resolves the complete nominal section from this single input. The definition further specifies the nominal geometric reconstruction of the reinforcement from its parameters, the derived quantities computed during validation, such as developed lengths and volumes, and the geometric constraints that an admissible component must satisfy.
+
+Validation is divided according to the information it requires. Intrinsic validation of a component, including the self-consistency and non-interference of its bars or pieces, depends only on the library definition and the submitted parameters. Cross-record validation, performed when components are assembled into a layout and assigned to a host geometry, verifies the references to the host geometry and material, containment within the host solid including its voids, clear cover, and the interaction of the component with the other components of the layout.
+
+A component stores only the submitted parameter values. Resolved sections and derived quantities are computed from the referenced definition and are kept separate from the submission, so that the interpretation of each component remains traceable to a specific scientific definition, even as the library evolves.
+
+The complete definitions of the supported reinforcement types, including their parameters, constraints, reconstruction rules, derived quantities, and reference figures, are documented in the \href{https://github.com/civita-network/civita-documentation/blob/main/reinforcement_catalog.pdf}{CIVITA Reinforcement Library Catalog}, a companion document generated automatically from the authoritative library and published with this manual.
+
+\subsection{Coordinate Systems and Geometric Conventions}
+
+The Reinforcement Library introduces no independent coordinate system. Every reinforcement component is defined in the right-handed Cartesian reference system of its host geometry, whose origin, coordinate axes, and positive directions are established by the corresponding geometry type of the Geometry Library (Section~\ref{sec:geometry-library}). All coordinates, orientations, and signed directions of a component are expressed in this reference system, with millimeters adopted as the default length unit.
+
+Coordinates locate bar centerlines. Each reinforcement type defines a reference point from which its bars or pieces are positioned and a direction along which identical bars or pieces are repeated. Bends, hooks, and the engaged longitudinal bars of stirrups and crossties are described by explicit centerline conventions, so that a given set of parameter values corresponds to an unambiguously defined nominal reinforcement geometry, independently of the software used for its visualization or computational representation.
+
+Reference figures illustrate the parametrization of each reinforcement type in four views: an axonometric view and three orthographic views. They are drawn in a prism as an example host geometry, while the definitions apply equally to other compatible host geometries. Each figure illustrates one reinforcement type, or one configuration of it, and does not represent a general property of all reinforcement types. The figures are qualitative and unsuitable for measurement; the parameter values of a component govern its dimensions.
+
+\subsection{Extensibility and Versioning}
+
+The CIVITA Reinforcement Library is designed to evolve progressively as additional reinforcement systems and computational applications are introduced. New reinforcement types may be proposed when existing parametrizations are insufficient to represent a particular configuration adequately. Reinforcement layouts remain independent of specific parametrizations, so that new reinforcement types extend the library without changes to the layout records.
+
+Each proposed definition should establish a scientifically meaningful parametrization, specify its reference conventions, validation rules, and nominal reconstruction, and provide corresponding reference illustrations. Whenever possible, new definitions should follow existing naming and parametrization conventions to promote consistency across the library.
+
+Reinforcement types are versioned to preserve the scientific interpretation of previously registered components. Draft definitions may be corrected before release, and records that depend on a draft definition identify the exact library revision used. Once a definition is formally released, changes that affect the interpretation of its parameters require publication of a new reinforcement type version.
+
+The authoritative machine-readable definitions, the controlled vocabulary of bar designations, and the reference figures are maintained together in the CIVITA common specifications repository, together with the validation software of the library. This arrangement ensures that reinforcement definitions and their graphical representations can be associated with the same version of the scientific specification.
 
 \section{Other Shared Parametrization Libraries}
 

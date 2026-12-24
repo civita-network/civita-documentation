@@ -150,6 +150,62 @@ proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
+## Reinforcement Library Catalog (separate document)
+
+The complete definitions of the reinforcement types (`longitudinal_bar_layer`,
+`stirrup_set`, `crosstie_set`) are published in a companion document, the CIVITA
+Reinforcement Library Catalog
+([`reinforcement_catalog.pdf`](reinforcement_catalog.pdf)), generated from the
+authoritative
+[`reinforcement_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/reinforcements/reinforcement_library.json)
+in `civita-schema`. Section 6.3 of the manual (Reinforcement Parametrization
+Library, `sec:reinforcement-library`) introduces the library and links to it.
+
+- `reinforcement_catalog.tex` is the standalone driver (title page, contents);
+- `Reinforcement-Library-Catalog.tex` is the manually written body: the
+  introduction and the `\input` of the generated catalog. It uses sections
+  only, so it can later be included in `main.tex` as an appendix;
+- `reinforcements/*.tex` and `reinforcements/catalog_manifest.json` are written
+  by the [generator](scripts/generate_reinforcement_catalog.py). Do not edit
+  them by hand. The manifest records the source commit and the checksums of the
+  library, of the figure design standard, of the figure integrity record, of
+  every figure and of every generated file;
+- `figs/reinforcements/*.pdf` are the reviewed figure PDFs of `civita-schema`,
+  each declared in `reference_system.figures` of its entry and checked against
+  `libraries/reinforcements/figures/integrity.json`;
+- [`catalog-notes/reinforcement_catalog_notes.json`](catalog-notes/reinforcement_catalog_notes.json)
+  holds manually written explanations that are not stored in the library (for
+  example, how to read the annotations of a figure). The generator prints each
+  one in a shaded box headed "Documentation note (not part of the authoritative
+  definition)", and refuses notes for unknown entries or figures. Every other
+  statement of an entry is reproduced from the library.
+
+Regenerate and test from a clean checkout of the schema repository:
+
+```sh
+python3 scripts/generate_reinforcement_catalog.py --schema-dir ../civita-schema
+python3 scripts/generate_reinforcement_catalog.py --schema-dir ../civita-schema --check
+CIVITA_SCHEMA_DIR=../civita-schema python3 -m unittest tests.test_reinforcement_catalog -v
+latexmk -pdf reinforcement_catalog.tex
+```
+
+The [Reinforcement catalog workflow](.github/workflows/reinforcement-catalog.yml)
+checks every relevant push and pull request against the pinned source commit
+(`npm run validate:reinforcement`, `npm run test:reinforcement`, the tests, and
+`--check`). Every six hours, and on demand, it regenerates the catalog from the
+latest `civita-schema` `main` and opens a pull request when the inputs have
+changed. The compile workflow publishes `reinforcement_catalog.pdf` with its
+build record together with `main.pdf`.
+
+Appendix organization: Appendices A (Geometry Library), B (Controlled
+Vocabulary) and C (Experimental Database Schema Reference) are in `main.tex`;
+Appendix D is reserved for the Benchmark Catalog. The reinforcement catalog is
+not an appendix. If it is later included, it becomes Appendix E: add
+`\chapter{Reinforcement Library Catalog}\label{app:reinforcement-library}` and
+`\input{Reinforcement-Library-Catalog}` after Appendix D, and replace the
+`document`/`catalog_source` declaration of the `reinforcement-catalog` component
+in `provenance/declarations.json` by `appendix_source`.
+
 ## Bibliography
 
 The narrative chapters of Parts I to III cite external peer-reviewed literature
@@ -160,8 +216,8 @@ appendices, before the first `\end{document}` of `main.tex`. DOIs are printed
 as links. The generated appendices never cite the bibliography.
 
 The bibliography is not a CIVITA scientific specification. CIVITA schemas,
-libraries, vocabularies, and decisions are referenced through the Scientific
-Provenance section and the generated appendices; a peer-reviewed publication is
+libraries, vocabularies, and decisions are referenced through the consolidated
+provenance record, the generated appendices and the generated catalogs; a peer-reviewed publication is
 never cited as evidence for an internal CIVITA architectural decision.
 
 Entries follow these conventions:
@@ -228,15 +284,16 @@ their generated components. It registers each of them (path, canonical
 checksum, generator and version, pinned source revisions, generated outputs,
 and the reproduction command), lists every scientific source repository with
 each pinned revision, its consumers, and the checksums of the resources used,
-and accounts for every figure included in the compiled document:
+and accounts for every figure included in the compiled documents (`main.pdf`
+and the companion `reinforcement_catalog.pdf`):
 
 | Category | Content | Provenance record |
 | --- | --- | --- |
-| A, generated | Appendices A, B and C | their `*/catalog_manifest.json` |
+| A, generated | Appendices A, B and C; the Reinforcement Library Catalog | their `*/catalog_manifest.json` |
 | B, synchronized | Geometry reference figures | `geometries/catalog_manifest.json` |
-| B, synchronized | Reinforcement figures of Part II | `provenance/declarations.json` |
+| B, synchronized | Reinforcement reference figures | `reinforcements/catalog_manifest.json` |
 | B, generated here | Experimental Database hierarchy figure | `provenance/declarations.json` |
-| C, manual | Narrative chapters, appendix introductions, manual figures, bibliography | documentation Git revision only |
+| C, manual | Narrative chapters, appendix and catalog introductions, catalog documentation notes, manual figures, bibliography | documentation Git revision only |
 
 [`provenance/declarations.json`](provenance/declarations.json) is the reviewed
 input: it registers the components and declares the source repository, commit,
@@ -248,8 +305,14 @@ and by Appendix C) is compared by checksum, and a difference fails validation as
 a scientific/documentation consistency issue unless it is recorded under
 `acknowledged_divergences`.
 
-The [Scientific Provenance section](provenance/scientific_provenance.tex) of the
-PDF is generated from the manifest. Never edit it, or Git SHAs in LaTeX, by hand:
+The Scientific Provenance text
+([`provenance/scientific_provenance.tex`](provenance/scientific_provenance.tex))
+is generated from the manifest and checked on every push. Following the
+project-leader editorial decision of 2026-12-24, it is no longer printed in the
+manual: its `\input` in `main.tex` is commented out, and the manifest records
+the documents that print it (`provenance_text_printed_in`, currently none). The
+provenance infrastructure is unchanged. Never edit the text, or Git SHAs in
+LaTeX, by hand:
 
 ```sh
 python3 scripts/documentation_provenance.py generate
@@ -265,7 +328,7 @@ recorded source checksum matches, that the hierarchy TikZ source is the
 generator output for its pinned JSON, and that synchronized figures are declared
 by their library and match its integrity record; it runs each appendix
 generator's `--check` at its pinned revisions and verifies the build record of
-`main.pdf`. The [provenance workflow](.github/workflows/documentation-provenance.yml)
+each published PDF. The [provenance workflow](.github/workflows/documentation-provenance.yml)
 runs it on every relevant push and pull request, the appendix sync jobs
 regenerate the consolidated record in their proposals, and the compile workflow
 refuses to publish a PDF whose provenance is stale. The former direct push of
@@ -281,26 +344,28 @@ The manifest cannot contain the documentation commit that contains it. The
 2. runs `build-identity`, which verifies that the checkout is clean and writes
    the untracked `provenance/build_identity.tex` with the source commit
    (`$GITHUB_SHA`) and the source tree digest;
-3. compiles `main.tex`, whose Scientific Provenance section prints both values;
-4. runs `build-record`, which writes `main.pdf.build.json`: source commit,
+3. compiles `main.tex` and `reinforcement_catalog.tex`, which record both
+   values in their PDF metadata (Keywords);
+4. runs `build-record --output <pdf>` for each PDF, which writes
+   `main.pdf.build.json` and `reinforcement_catalog.pdf.build.json`: source commit,
    source tree digest, canonical checksum of the provenance manifest,
    scientific revisions, requested TeX Live version, engine banner, PDF
    producer, the LaTeX inputs actually read (from the latexmk recorder file,
    compared with the static inventory), and the PDF checksum;
-5. publishes `main.pdf` and `main.pdf.build.json` in one `[skip ci]`
+5. publishes the PDFs and their build records in one `[skip ci]`
    publication commit whose parent is the source commit.
 
-The source commit is named inside the PDF, the PDF checksum is only in the
+The source commit is named in the PDF metadata, the PDF checksum is only in the
 build record, and the publication commit is the commit that adds the build
 record. No file contains its own checksum, and the publication commit triggers
 no workflow. The source tree digest is the SHA-256 of the `sha256sum`-style
-list of every tracked file except `main.pdf`, `main.pdf.build.json`,
+list of every tracked file except the declared PDFs and build records,
 `provenance/build_identity.tex`, and LaTeX by-products, so it is the same for
 the source commit and its publication commit. It can be recomputed without
 Python from a checkout of the source commit:
 
 ```sh
-git ls-files -z | grep -zvE '(^main\.pdf$|^main\.pdf\.build\.json$|^provenance/build_identity\.tex$|\.(aux|log|out|toc|lof|lot|fls|fdb_latexmk|synctex\.gz|bbl|blg|bcf|run\.xml|nav|snm|vrb)$|\.synctex\(busy\)$)' \
+git ls-files -z | grep -zvE '(^(main|reinforcement_catalog)\.pdf$|^(main|reinforcement_catalog)\.pdf\.build\.json$|^provenance/build_identity\.tex$|\.(aux|log|out|toc|lof|lot|fls|fdb_latexmk|synctex\.gz|bbl|blg|bcf|run\.xml|nav|snm|vrb)$|\.synctex\(busy\)$)' \
   | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum
 ```
 

@@ -7,16 +7,25 @@ registers and validates them, declares the provenance of the figures that have
 no component manifest, and writes one document-level record:
 
   documentation_provenance.json        consolidated, deterministic manifest
-  provenance/scientific_provenance.tex Scientific Provenance text of the PDF
+  provenance/scientific_provenance.tex Scientific Provenance text; generated and
+                                       checked, printed only where an entry
+                                       point inputs it (currently none)
 
 Neither file contains the documentation Git commit, which would be
 self-referential. The commit is identified at build time instead:
 
   build-identity  writes the untracked provenance/build_identity.tex with the
-                  source commit and source tree digest that the PDF prints.
-  build-record    writes main.pdf.build.json after compilation: source commit,
+                  source commit and source tree digest, which each compiled
+                  document records in its PDF metadata.
+  build-record    writes the build record of one compiled output (for example
+                  main.pdf.build.json) after compilation: source commit,
                   scientific revisions, toolchain, LaTeX inputs and the PDF
-                  checksum. The publication commit adds it next to main.pdf.
+                  checksum. The publication commit adds it next to the PDF.
+
+The documentation has one main entry point (main.tex) and may have separately
+compiled companion documents, declared as further outputs with their own entry
+points. A generated component is either an appendix of the main document or
+the content of a companion document.
 
 Commands:
   generate   regenerate the manifest and the LaTeX text (writes only changes)
@@ -42,7 +51,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 FORMAT_VERSION = "1"
-GENERATOR_VERSION = "2"
+GENERATOR_VERSION = "3"
 GENERATOR_SCRIPT = "scripts/documentation_provenance.py"
 MANIFEST_FILE = "documentation_provenance.json"
 DECLARATIONS_FILE = "provenance/declarations.json"
@@ -382,6 +391,51 @@ def hierarchy_json_sha(tex: str, path: str) -> str:
     return match.group(1)
 
 
+def output_entry_point(output: dict, doc: dict) -> str:
+    return output.get("entry_point", doc["entry_point"])
+
+
+def document_inventories(docs_dir: Path, declarations: dict) -> dict[str, dict]:
+    """LaTeX inventories of the main entry point and every companion document."""
+    doc = declarations["documentation"]
+    entries = [doc["entry_point"]] + [output_entry_point(o, doc) for o in doc["outputs"]]
+    inventories = {}
+    for entry in entries:
+        if entry not in inventories:
+            inventories[entry] = latex_inventory(docs_dir, entry)
+    return inventories
+
+
+def component_document(entry: dict, doc: dict) -> tuple[str, str]:
+    """(entry point, manually written source file) of a generated component."""
+    if "appendix_source" in entry and "document" not in entry:
+        return doc["entry_point"], entry["appendix_source"]
+    if "document" in entry and "catalog_source" in entry and "appendix_source" not in entry:
+        return entry["document"], entry["catalog_source"]
+    raise ProvenanceError(f"{DECLARATIONS_FILE}: component {entry.get('id')} must declare either appendix_source, "
+                          "or document and catalog_source")
+
+
+def merged_graphics(inventories: dict[str, dict], main_entry: str) -> tuple[dict, dict]:
+    """Graphics (with the files that include them) and labels of all documents, main document first."""
+    graphics: dict[str, list[str]] = {}
+    labels: dict[str, str] = {}
+    for entry in [main_entry] + [e for e in inventories if e != main_entry]:
+        for path, users in inventories[entry]["graphics"].items():
+            merged = graphics.setdefault(path, [])
+            merged += [u for u in users if u not in merged]
+        for label, path in inventories[entry]["labels"].items():
+            labels.setdefault(label, path)
+    return graphics, labels
+
+
+def component_reference(comp: dict) -> str:
+    """How the Scientific Provenance text refers to a generated component."""
+    if "document" in comp:
+        return "the separately published " + tex_escape(comp["title"])
+    return rf"Appendix~\ref{{{comp['label']}}}"
+
+
 def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
     """Validate every local provenance input and return the consolidated manifest."""
     declarations = load_json(docs_dir / DECLARATIONS_FILE, "provenance declarations")
@@ -391,9 +445,11 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
     doc = declarations["documentation"]
     check_repository(doc.get("repository"), DECLARATIONS_FILE)
     known_repositories = set(declarations.get("repositories", {}).values())
-    inventory = latex_inventory(docs_dir, doc["entry_point"])
-    if TEX_FILE not in inventory["tex"]:
-        raise ProvenanceError(f"{doc['entry_point']} does not \\input the generated {TEX_FILE}")
+    inventories = document_inventories(docs_dir, declarations)
+    inventory = inventories[doc["entry_point"]]
+    # The Scientific Provenance text is always generated and checked; whether a
+    # compiled document prints it is recorded, not required.
+    printed_in = [entry for entry, inv in inventories.items() if TEX_FILE in inv["tex"]]
 
     resources: list[dict] = []          # one entry per (consumer, resource)
     components, generated_tex, governed_figures = [], set(), {}
@@ -423,10 +479,14 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             if known_repositories and source["repository"] not in known_repositories:
                 raise ProvenanceError(f"{context}: repository {source['repository']} is not declared "
                                       f"in {DECLARATIONS_FILE}")
-        if entry["appendix_source"] not in inventory["tex"]:
-            raise ProvenanceError(f"{context}: {entry['appendix_source']} is not part of the compiled document")
-        if inventory["labels"].get(entry["label"]) != entry["appendix_source"]:
-            raise ProvenanceError(f"{context}: label {entry['label']} is not defined in {entry['appendix_source']}")
+        document, source_file = component_document(entry, doc)
+        if document not in inventories:
+            raise ProvenanceError(f"{context}: document {document} is not a declared output entry point")
+        component_inventory = inventories[document]
+        if source_file not in component_inventory["tex"]:
+            raise ProvenanceError(f"{context}: {source_file} is not part of the compiled document {document}")
+        if component_inventory["labels"].get(entry["label"]) != source_file:
+            raise ProvenanceError(f"{context}: label {entry['label']} is not defined in {source_file}")
 
         outputs = manifest_outputs(manifest, context)
         if not outputs:
@@ -438,7 +498,7 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
                                       "the generated catalog output is stale or was edited by hand")
             if output["path"].endswith(".tex"):
                 generated_tex.add(output["path"])
-            if output["path"] in inventory["graphics"]:
+            if output["path"] in component_inventory["graphics"]:
                 governed_figures[output["path"]] = (cid, entry["manifest"], output)
         output_paths = {o["path"] for o in outputs}
         catalog_dir = docs_dir / PurePosixPath(entry["manifest"]).parent
@@ -447,9 +507,10 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             if file.is_file() and path != entry["manifest"] and path not in output_paths:
                 raise ProvenanceError(f"{context}: {path} is not recorded in the component manifest")
         tex_outputs = sorted(p for p in output_paths if p.endswith(".tex"))
-        missing = [p for p in tex_outputs if p not in inventory["tex"]]
+        missing = [p for p in tex_outputs if p not in component_inventory["tex"]]
         if missing:
-            raise ProvenanceError(f"{context}: generated {', '.join(missing)} not included in the compiled document")
+            raise ProvenanceError(f"{context}: generated {', '.join(missing)} not included in the compiled "
+                                  f"document {document}")
 
         consumer = cid
         for resource in manifest_resources(manifest, context):
@@ -461,12 +522,19 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
                     versions.append({"path": source[path_key], "version": source.get(version_key),
                                      "status": source.get(status_key)})
         counts = {k: v for k, v in sorted(manifest.items()) if k.endswith("_count") and isinstance(v, int)}
-        components.append({
+        record = {
             "id": cid,
             "title": entry["title"],
             "short_title": entry["short_title"],
             "category": "A",
-            "appendix_source": entry["appendix_source"],
+        }
+        if document == doc["entry_point"]:
+            record["appendix_source"] = source_file
+        else:
+            record["document"] = document
+            record["catalog_source"] = source_file
+        components.append({
+            **record,
             "label": entry["label"],
             "manifest": entry["manifest"],
             "manifest_canonical_sha256": canonical_sha256(manifest),
@@ -501,9 +569,10 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             raise ProvenanceError(f"{DECLARATIONS_FILE}: figure {path} is already governed by "
                                   f"{governed_figures[path][1]}; do not declare it twice")
         declared[path] = fig
-    figures = []  # in document order, which is deterministic
-    for path in list(inventory["graphics"]) + sorted(set(declared) - set(inventory["graphics"])):
-        used_in = inventory["graphics"].get(path)
+    graphics, labels = merged_graphics(inventories, doc["entry_point"])
+    figures = []  # in document order, main document first, which is deterministic
+    for path in list(graphics) + sorted(set(declared) - set(graphics)):
+        used_in = graphics.get(path)
         if path in declared and not used_in:
             raise ProvenanceError(f"{DECLARATIONS_FILE}: declared figure {path} is not included in the "
                                   "compiled document; remove the stale declaration")
@@ -521,7 +590,7 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
                  "sha256": file_sha(docs_dir, path, f"scientific figure {fig['id']}"),
                  "label": fig["label"], "used_in": used_in, "basis": fig["basis"],
                  "provenance_record": DECLARATIONS_FILE}
-        if inventory["labels"].get(fig["label"]) not in used_in:
+        if labels.get(fig["label"]) not in used_in:
             raise ProvenanceError(f"figure {path}: label {fig['label']} is not defined where the figure is included")
         if fig["category"] in ("generated", "synchronized"):
             source = fig.get("source") or {}
@@ -609,9 +678,12 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             })
         repositories.append({"repository": repository, "revisions": revisions})
 
-    figure_paths = set(inventory["graphics"])
-    manual_tex = [p for p in inventory["tex"] if p not in generated_tex and p != TEX_FILE]
-    outputs = [{"path": o["path"], "build_record": o["build_record"],
+    figure_paths = set(graphics)
+    manual_tex = []
+    for inv in inventories.values():
+        manual_tex += [p for p in inv["tex"] if p not in generated_tex and p != TEX_FILE and p not in manual_tex]
+    outputs = [{"path": o["path"], "entry_point": o.get("entry_point", doc["entry_point"]),
+                "build_record": o["build_record"],
                 "checksum": "recorded in the build record, not in the source tree, to avoid a "
                             "self-referential dependency"} for o in doc["outputs"]]
     return {
@@ -627,11 +699,13 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             "source_revision": {
                 "identification": "The source revision is not stored in this manifest, because a file cannot "
                                   "name the commit that contains it. At build time it is written to the "
-                                  f"untracked {IDENTITY_FILE}, printed in the Scientific Provenance section, "
-                                  "and recorded in the build record with the PDF checksum.",
+                                  f"untracked {IDENTITY_FILE}, recorded in the metadata (Keywords) of each "
+                                  "compiled PDF, printed in the Scientific Provenance section where a document "
+                                  "includes it, and recorded in the build record with the PDF checksum.",
                 "source_tree_digest": TREE_DIGEST_DEFINITION,
             },
             "provenance_text": TEX_FILE,
+            "provenance_text_printed_in": printed_in,
         },
         "source_repositories": repositories,
         "components": components,
@@ -701,9 +775,11 @@ def render_tex(manifest: dict) -> str:
         versions = "; ".join(f"{tex_escape(PurePosixPath(v['path']).stem.replace('_', ' '))} "
                              f"{tex_escape(str(v['version']))}" + (f" ({tex_escape(v['status'])})" if v.get("status") else "")
                              for v in comp["source_versions"])
-        appendix = rf"Appendix~\ref{{{comp['label']}}}"
+        reference = component_reference(comp)
+        content = (reference[len("the separately published "):] if "document" in comp
+                   else f"{reference}, {tex_escape(comp['short_title'])}")
         for source in comp["sources"]:
-            rows.append((f"{appendix}, {tex_escape(comp['short_title'])}", repo_name(source["repository"]),
+            rows.append((content, repo_name(source["repository"]),
                          short(source["commit"]), versions or r"per resource, in the appendix"))
     groups: dict[tuple, list[dict]] = {}
     for fig in figures:
@@ -766,7 +842,7 @@ def render_tex(manifest: dict) -> str:
             statements.append(f"Content derived from {name} uses {number_word(len(commits))} independently "
                               f"pinned revisions ({shown}).")
     order = [c["id"] for c in components] + [f"figure:{f.get('id')}" for f in figures]
-    references = {c["id"]: r"Appendix~\ref{" + c["label"] + "}" for c in components}
+    references = {c["id"]: component_reference(c) for c in components}
     references.update({f"figure:{f['id']}": r"Figure~\ref{" + f["label"] + "}" for f in figures if f.get("id")})
     for item in manifest["consistency"]["cross_revision_resources"]:
         users = []
@@ -791,8 +867,8 @@ def render_tex(manifest: dict) -> str:
     mechanism, copies = [], []
     if by_category.get("component"):
         comps = sorted({f["component"] for f in by_category["component"]})
-        labels = [next(c["label"] for c in components if c["id"] == cid) for cid in comps]
-        copies.append("the reference figures of " + human_join([r"Appendix~\ref{" + l + "}" for l in labels]))
+        copies.append("the reference figures of " + human_join(
+            [component_reference(next(c for c in components if c["id"] == cid)) for cid in comps]))
     if by_category.get("synchronized"):
         copies.append(figure_refs([f["label"] for f in by_category["synchronized"]]))
     if copies:
@@ -965,9 +1041,22 @@ def bibtex_databases(docs_dir: Path, blg: Path) -> list[str]:
     return found
 
 
-def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allow_dirty: bool) -> dict:
+def select_output(declarations: dict, path: str | None) -> dict:
+    outputs = declarations["documentation"]["outputs"]
+    if path is None:
+        return outputs[0]
+    for output in outputs:
+        if output["path"] == path:
+            return output
+    raise ProvenanceError(f"{path} is not a declared output in {DECLARATIONS_FILE}")
+
+
+def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allow_dirty: bool,
+                 output_path: str | None = None) -> dict:
     declarations = load_json(docs_dir / DECLARATIONS_FILE, "provenance declarations")
     doc = declarations["documentation"]
+    selected = select_output(declarations, output_path)
+    entry_point = output_entry_point(selected, doc)
     identity = read_identity(docs_dir)
     current = worktree_identity(docs_dir)
     if (identity["commit"], identity["tree_digest"]) != (current["commit"], current["tree_digest"]):
@@ -978,7 +1067,7 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
         raise ProvenanceError("the PDF was built from uncommitted modifications; it cannot be attributed to a commit")
 
     manifest = load_json(docs_dir / MANIFEST_FILE, "consolidated provenance manifest")
-    inventory = latex_inventory(docs_dir, doc["entry_point"])
+    inventory = latex_inventory(docs_dir, entry_point)
     reads = latex_reads(docs_dir, fls)
     publication = publication_paths(docs_dir)
     tracked = set(git(docs_dir, "ls-files", "-z", binary=True).decode().split("\0")) - {""}
@@ -987,7 +1076,7 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
     if untracked:
         raise ProvenanceError("the LaTeX build read files that are not tracked in Git: " + ", ".join(untracked))
     if IDENTITY_FILE not in reads:
-        raise ProvenanceError(f"the LaTeX build did not read {IDENTITY_FILE}; the PDF does not state its source revision")
+        raise ProvenanceError(f"the LaTeX build did not read {IDENTITY_FILE}; the PDF does not record its source revision")
     expected = set(inventory["tex"]) | set(inventory["graphics"])
     unread = sorted(expected - reads)
     if unread:
@@ -1009,7 +1098,7 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
     if banner:  # drop the time of the run, which the log appends to the engine banner
         banner = re.sub(r"\s+\d{1,2} [A-Z]{3} \d{4} \d{2}:\d{2}$", "", banner)
     outputs = []
-    for output in doc["outputs"]:
+    for output in [selected]:
         pdf = docs_dir / output["path"]
         if not pdf.is_file() or pdf.stat().st_size == 0:
             raise ProvenanceError(f"compiled output {output['path']} is missing or empty")
@@ -1030,7 +1119,7 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
         "scientific_sources": [{"repository": repo["repository"], "commit": rev["commit"],
                                 "consumers": rev["consumers"]}
                                for repo in manifest["source_repositories"] for rev in repo["revisions"]],
-        "build": {**doc["build"], "entry_point": doc["entry_point"], "tex_engine_banner": banner,
+        "build": {**doc["build"], "entry_point": entry_point, "tex_engine_banner": banner,
                   "latex_inputs": sources_read, "bibtex_databases": databases},
         "outputs": outputs,
         "publication": {
@@ -1098,12 +1187,13 @@ def verify_build_record(docs_dir: Path, report: Report, manifest: dict):
             continue
         parent = git(docs_dir, "rev-parse", f"{published}^1")
         changed = set(git(docs_dir, "diff", "--name-only", parent, published).split())
+        publication = publication_paths(docs_dir)
         if parent != source:
             report.error(f"publication commit {short(published)} of {output['path']} has parent {short(parent)}, "
                          f"not the recorded source commit {short(source)}")
-        if not changed <= {output["path"], output["build_record"]}:
+        if not changed <= publication:
             report.error(f"publication commit {short(published)} also changes "
-                         + ", ".join(sorted(changed - {output['path'], output['build_record']})))
+                         + ", ".join(sorted(changed - publication)))
 
 
 # --------------------------------------------------------------------------
@@ -1283,6 +1373,7 @@ def main(argv=None) -> int:
     identity.add_argument("--source-commit", help="expected source commit (for example $GITHUB_SHA)")
     identity.add_argument("--allow-dirty", action="store_true", help="permit uncommitted changes (local builds)")
     record = commands.add_parser("build-record", help="write the build record after compiling")
+    record.add_argument("--output", help="declared output to record (default: the first, main.pdf)")
     record.add_argument("--fls", type=Path, help="latexmk recorder file (default: <entry>.fls)")
     record.add_argument("--log", type=Path, help="LaTeX log (default: <entry>.log)")
     record.add_argument("--run-url", help="URL of the CI run (non-reproducible metadata)")
@@ -1326,10 +1417,12 @@ def main(argv=None) -> int:
                   f"{result['tree_digest']} ({result['files']} files{'' if result['clean'] else ', modified'})")
         elif args.command == "build-record":
             declarations = load_json(docs_dir / DECLARATIONS_FILE, "provenance declarations")
-            stem = PurePosixPath(declarations["documentation"]["entry_point"]).stem
+            selected = select_output(declarations, args.output)
+            stem = PurePosixPath(output_entry_point(selected, declarations["documentation"])).stem
             result = build_record(docs_dir, (args.fls or docs_dir / f"{stem}.fls").resolve(),
-                                  (args.log or docs_dir / f"{stem}.log").resolve(), args.run_url, args.allow_dirty)
-            path = declarations["documentation"]["outputs"][0]["build_record"]
+                                  (args.log or docs_dir / f"{stem}.log").resolve(), args.run_url, args.allow_dirty,
+                                  selected["path"])
+            path = selected["build_record"]
             (docs_dir / path).write_bytes(dump_json(result))
             print(f"wrote {path}: {result['outputs'][0]['path']} {result['outputs'][0]['sha256']} from "
                   f"{result['documentation']['source_commit']}")

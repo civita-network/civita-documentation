@@ -1,15 +1,19 @@
 
 name: Compile CIVITA documentation
 
-# Compiles main.tex and publishes main.pdf with its build record.
+# Compiles main.tex and the companion reinforcement_catalog.tex, and publishes
+# main.pdf and reinforcement_catalog.pdf with their build records.
 #
-# Source commit and publication commit are distinct. The PDF is compiled from
-# the pushed source commit ($GITHUB_SHA), which it names in its Scientific
-# Provenance section (provenance/build_identity.tex, written at build time and
-# never committed). The publication commit, whose parent is the source commit,
-# adds only main.pdf and main.pdf.build.json, the build record holding the PDF
-# checksum, so neither file contains its own checksum. The publication commit
-# is marked [skip ci] and touches no trigger path, so it cannot cause a loop.
+# Source commit and publication commit are distinct. Each PDF is compiled from
+# the pushed source commit ($GITHUB_SHA), which it names in its PDF metadata
+# (Keywords: source commit and source tree digest, read from
+# provenance/build_identity.tex, written at build time and never committed).
+# The Scientific Provenance section is generated and checked but not printed
+# (project-leader editorial decision of 2026-12-24). The publication commit,
+# whose parent is the source commit, adds only the PDFs and their build
+# records, which hold the PDF checksums, so no file contains its own checksum.
+# The publication commit is marked [skip ci] and touches no trigger path, so it
+# cannot cause a loop.
 
 on:
   push:
@@ -21,6 +25,8 @@ on:
       - '**/*.sty'
       - '**/*.cls'
       - 'figs/**'
+      - 'reinforcements/**'
+      - 'catalog-notes/**'
       - 'provenance/**'
       - 'documentation_provenance.json'
       - 'scripts/validate_bibliography.py'
@@ -44,7 +50,7 @@ jobs:
       - name: Check out documentation
         uses: actions/checkout@v4
 
-      # A PDF is published only when its provenance section is current.
+      # A PDF is published only when the consolidated provenance is current.
       - name: Check the consolidated scientific provenance
         run: python3 scripts/documentation_provenance.py check
 
@@ -55,15 +61,17 @@ jobs:
       - name: Record the documentation source revision
         run: python3 scripts/documentation_provenance.py build-identity --source-commit "$GITHUB_SHA"
 
-      - name: Compile LaTeX document
+      - name: Compile LaTeX documents
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: main.tex
+          root_file: |
+            main.tex
+            reinforcement_catalog.tex
           texlive_version: '2025'
           args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
 
-      - name: Verify PDF exists
-        run: test -s main.pdf
+      - name: Verify PDFs exist
+        run: test -s main.pdf && test -s reinforcement_catalog.pdf
 
       # Identifiers printed in the PDF can be extracted intact (A-07.01).
       - name: Check the extractable text of the compiled PDF
@@ -73,26 +81,30 @@ jobs:
             sudo apt-get install -y -qq poppler-utils
           fi
           python3 scripts/check_pdf_text.py main.pdf
+          python3 scripts/check_pdf_text.py reinforcement_catalog.pdf
 
       # Every citation resolves and BibTeX processed references.bib cleanly.
       - name: Verify citations and bibliography of the compiled document
         run: python3 scripts/validate_bibliography.py --log main.log --blg main.blg --bbl main.bbl
 
-      - name: Write the build record
+      - name: Write the build records
         run: |
-          python3 scripts/documentation_provenance.py build-record \
-            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for output in main.pdf reinforcement_catalog.pdf; do
+            python3 scripts/documentation_provenance.py build-record --output "$output" \
+              --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          done
 
-      - name: Commit updated PDF
+      - name: Commit updated PDFs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -f main.pdf main.pdf.build.json
+          git add -f main.pdf main.pdf.build.json reinforcement_catalog.pdf reinforcement_catalog.pdf.build.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "docs: regenerate main.pdf [skip ci]" -m "Built from source commit $GITHUB_SHA."
+            git commit -m "docs: regenerate main.pdf and reinforcement_catalog.pdf [skip ci]" \
+              -m "Built from source commit $GITHUB_SHA."
             git push origin HEAD:main
           else
-            echo "PDF unchanged. Nothing to commit."
+            echo "PDFs unchanged. Nothing to commit."
           fi

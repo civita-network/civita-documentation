@@ -1,0 +1,250 @@
+{
+  "generator": {
+    "script": "scripts/generate_reinforcement_catalog.py",
+    "version": "1"
+  },
+  "source": {
+    "repository": "https://github.com/civita-network/civita-schema",
+    "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+    "library_path": "libraries/reinforcements/reinforcement_library.json",
+    "library_sha256": "721c483a55036dc797ef34ba1c7a77814f19e98f3c5d96b1848f6e3f4e458722",
+    "library_version": "1.0.0",
+    "library_status": "draft",
+    "figure_standard_path": "libraries/reinforcements/reinforcement_figure_design_standard.json",
+    "figure_standard_sha256": "bf41e674f40d13b1ebf3f0c2016e6aed274ef5140627fad3a755d06e62525c33",
+    "figure_standard_version": "1.0.0",
+    "figure_standard_status": "draft",
+    "integrity_path": "libraries/reinforcements/figures/integrity.json",
+    "integrity_sha256": "739f272b8643a40d10e4b47bd331fa32db37f5af5cfd6e50befebd70565ff5ae"
+  },
+  "documentation_notes": {
+    "file": "catalog-notes/reinforcement_catalog_notes.json",
+    "checksum": "8c2414ff99f7db20e90183681065d9216e46414a8a8bd580a27b3d7c18d6f8b0",
+    "status": "Explanations written for the manual only; not part of the authoritative library."
+  },
+  "input_fingerprint": "4bd65501ff9a07afe678105dcd6e6aff1c4f086408ebf16a66836c9880a2fa42",
+  "reinforcement_count": 3,
+  "figure_count": 7,
+  "catalog": "reinforcements/catalog.tex",
+  "catalog_sha256": "a66daf4177012d8df749d7026d7c90cda5e8b3f4f756e707a5eb8227ca9f2f9a",
+  "reinforcements": [
+    {
+      "reinforcement_type_id": "GLOB-REINF0001",
+      "name": "longitudinal_bar_layer",
+      "version": "1.0.0",
+      "status": "draft",
+      "display_name": "Longitudinal Bar Layer",
+      "parameter_names": [
+        "bar_count",
+        "bar_direction",
+        "start_x",
+        "start_y",
+        "start_z",
+        "bar_length",
+        "spacing_direction",
+        "bar_spacing",
+        "bar_designation",
+        "bar_nominal_diameter",
+        "bar_nominal_area",
+        "rebar_bent",
+        "bend_location",
+        "bend_direction",
+        "bend_length",
+        "bend_radius",
+        "unbonded_segments"
+      ],
+      "derived_quantity_names": [
+        "number_of_bent_ends",
+        "total_nominal_area",
+        "layer_width",
+        "clear_spacing",
+        "developed_bar_length",
+        "reinforcement_nominal_volume",
+        "reinforcement_geometric_volume"
+      ],
+      "figures": [
+        {
+          "key": "single_straight",
+          "figure_svg": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
+          "figure_pdf": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+          "figure_pdf_sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92",
+          "integrity_key": "longitudinal_bar_layer_single_straight",
+          "label": "fig:reinforcement_longitudinal_bar_layer_single_straight"
+        },
+        {
+          "key": "straight_layer",
+          "figure_svg": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
+          "figure_pdf": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+          "figure_pdf_sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9",
+          "integrity_key": "longitudinal_bar_layer_straight_layer",
+          "label": "fig:reinforcement_longitudinal_bar_layer_straight_layer"
+        },
+        {
+          "key": "bent_layer",
+          "figure_svg": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
+          "figure_pdf": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+          "figure_pdf_sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18",
+          "integrity_key": "longitudinal_bar_layer_bent_layer",
+          "label": "fig:reinforcement_longitudinal_bar_layer_bent_layer"
+        },
+        {
+          "key": "single_bend_layer",
+          "figure_svg": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
+          "figure_pdf": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+          "figure_pdf_sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414",
+          "integrity_key": "longitudinal_bar_layer_single_bend_layer",
+          "label": "fig:reinforcement_longitudinal_bar_layer_single_bend_layer"
+        }
+      ],
+      "documentation_notes": [
+        "figures.bent_layer",
+        "figures.single_bend_layer",
+        "figures.single_straight",
+        "figures.straight_layer",
+        "overview"
+      ],
+      "latex": "reinforcements/longitudinal_bar_layer.tex",
+      "latex_sha256": "31738c21b37ac1e5ee76df7755e57909f92fe102c507ac749e7a5f905616afc6",
+      "labels": [
+        "subsec:reinforcement_longitudinal_bar_layer",
+        "fig:reinforcement_longitudinal_bar_layer_single_straight",
+        "fig:reinforcement_longitudinal_bar_layer_straight_layer",
+        "fig:reinforcement_longitudinal_bar_layer_bent_layer",
+        "fig:reinforcement_longitudinal_bar_layer_single_bend_layer"
+      ]
+    },
+    {
+      "reinforcement_type_id": "GLOB-REINF0002",
+      "name": "stirrup_set",
+      "version": "1.0.0",
+      "status": "draft",
+      "display_name": "Stirrup Set",
+      "parameter_names": [
+        "profile",
+        "start_x",
+        "start_y",
+        "start_z",
+        "spacing_direction",
+        "piece_count",
+        "piece_spacing",
+        "bar_designation",
+        "bar_nominal_diameter",
+        "bar_nominal_area",
+        "in_plane_angle",
+        "width",
+        "height",
+        "longitudinal_bar_nominal_diameter",
+        "closure_corner",
+        "hook_tail_length",
+        "base_width",
+        "leg_length",
+        "opening_direction"
+      ],
+      "derived_quantity_names": [
+        "corner_radius",
+        "hook_radius",
+        "overall_width",
+        "overall_height",
+        "overall_thickness",
+        "developed_piece_length",
+        "total_developed_length",
+        "set_extent",
+        "reinforcement_nominal_volume",
+        "reinforcement_geometric_volume"
+      ],
+      "figures": [
+        {
+          "key": "closed_rectangular",
+          "figure_svg": "libraries/reinforcements/figures/generated/stirrup_set_closed_rectangular.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/stirrup_set_closed_rectangular.pdf",
+          "figure_pdf": "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
+          "figure_pdf_sha256": "64dccf9fedefe6e6bf2425f7da48154cff701d2c1285a770393a2c692d4bee42",
+          "integrity_key": "stirrup_set_closed_rectangular",
+          "label": "fig:reinforcement_stirrup_set_closed_rectangular"
+        },
+        {
+          "key": "open_u",
+          "figure_svg": "libraries/reinforcements/figures/generated/stirrup_set_open_u.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/stirrup_set_open_u.pdf",
+          "figure_pdf": "figs/reinforcements/stirrup_set_open_u.pdf",
+          "figure_pdf_sha256": "857413b6fd27968728b73c4d158c84188e452a7d32662175f51089d882201bc4",
+          "integrity_key": "stirrup_set_open_u",
+          "label": "fig:reinforcement_stirrup_set_open_u"
+        }
+      ],
+      "documentation_notes": [
+        "figures.closed_rectangular",
+        "figures.open_u",
+        "overview"
+      ],
+      "latex": "reinforcements/stirrup_set.tex",
+      "latex_sha256": "c31d103974e9d175de40460381a4204addd619c441f4f4f58ef18d6fb273a8fb",
+      "labels": [
+        "subsec:reinforcement_stirrup_set",
+        "fig:reinforcement_stirrup_set_closed_rectangular",
+        "fig:reinforcement_stirrup_set_open_u"
+      ]
+    },
+    {
+      "reinforcement_type_id": "GLOB-REINF0003",
+      "name": "crosstie_set",
+      "version": "1.0.0",
+      "status": "draft",
+      "display_name": "Crosstie Set",
+      "parameter_names": [
+        "start_x",
+        "start_y",
+        "start_z",
+        "spacing_direction",
+        "piece_count",
+        "piece_spacing",
+        "bar_designation",
+        "bar_nominal_diameter",
+        "bar_nominal_area",
+        "length",
+        "length_direction",
+        "in_plane_angle",
+        "longitudinal_bar_nominal_diameter",
+        "end_1",
+        "end_2"
+      ],
+      "derived_quantity_names": [
+        "hook_radius",
+        "straight_length",
+        "overall_width",
+        "overall_height",
+        "overall_thickness",
+        "developed_piece_length",
+        "total_developed_length",
+        "set_extent",
+        "reinforcement_nominal_volume",
+        "reinforcement_geometric_volume"
+      ],
+      "figures": [
+        {
+          "key": "crosstie",
+          "figure_svg": "libraries/reinforcements/figures/generated/crosstie_set.svg",
+          "figure_pdf_source": "libraries/reinforcements/figures/generated/crosstie_set.pdf",
+          "figure_pdf": "figs/reinforcements/crosstie_set.pdf",
+          "figure_pdf_sha256": "48e0bb4b1c548d5566fae5a9dd96a4bf1e0f84f4134ad81236640ef0cc4baf22",
+          "integrity_key": "crosstie_set",
+          "label": "fig:reinforcement_crosstie_set_crosstie"
+        }
+      ],
+      "documentation_notes": [
+        "figures.crosstie",
+        "overview"
+      ],
+      "latex": "reinforcements/crosstie_set.tex",
+      "latex_sha256": "f34e6e50f5ca124b6b38067b2e8073e38ddbb94443c393cec75ec2e5418847d1",
+      "labels": [
+        "subsec:reinforcement_crosstie_set",
+        "fig:reinforcement_crosstie_set_crosstie"
+      ]
+    }
+  ]
+}

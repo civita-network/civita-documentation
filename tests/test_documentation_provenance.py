@@ -303,10 +303,58 @@ class SourceCompletenessTests(ProvenanceTestCase):
                               lambda m: m["source"].update(repository="https://example.org/civita-schema"))
         self.assertFails(["generate"], "is not a https://github.com/civita-network/ URL")
 
-    def test_missing_provenance_text_input(self):
+    def test_provenance_text_is_generated_whether_or_not_it_is_printed(self):
+        self.assertEqual(self.fx.generate()["documentation"]["provenance_text_printed_in"], ["main.tex"])
         main = self.fx.docs / "main.tex"
-        main.write_text(main.read_text().replace("\\input{provenance/scientific_provenance}\n", ""))
-        self.assertFails(["generate"], "does not \\input the generated provenance/scientific_provenance.tex")
+        main.write_text(main.read_text().replace("\\input{provenance/scientific_provenance}\n",
+                                                 "% \\input{provenance/scientific_provenance}\n"))
+        manifest = self.fx.generate()
+        self.assertEqual(manifest["documentation"]["provenance_text_printed_in"], [])
+        self.assertTrue((self.fx.docs / dp.TEX_FILE).is_file())
+        self.assertNotIn(dp.TEX_FILE, manifest["documentation"].get("manual_tex", []))
+        self.assertEqual(run(self.fx.docs, "check")[0], 0)
+
+    def make_companion(self):
+        """Move Appendix A into a separately compiled companion document."""
+        d = self.fx.docs
+        main = d / "main.tex"
+        main.write_text(main.read_text().replace("\\input{Appendix-A}\n", ""))
+        write(d, "companion.tex", "\\documentclass{article}\n\\begin{document}\n\\input{Appendix-A}\n"
+              "\\end{document}\n")
+
+        def change(declarations):
+            comp = declarations["components"][0]
+            del comp["appendix_source"]
+            comp.update(document="companion.tex", catalog_source="Appendix-A.tex")
+            declarations["documentation"]["outputs"].append(
+                {"path": "companion.pdf", "entry_point": "companion.tex", "build_record": "companion.pdf.build.json"})
+        self.fx.edit_declarations(change)
+
+    def test_companion_document_component(self):
+        self.make_companion()
+        manifest = self.fx.generate()
+        comp = next(c for c in manifest["components"] if c["id"] == "appendix-a")
+        self.assertEqual((comp["document"], comp["catalog_source"]), ("companion.tex", "Appendix-A.tex"))
+        self.assertNotIn("appendix_source", comp)
+        self.assertEqual([o["entry_point"] for o in manifest["documentation"]["outputs"]],
+                         ["main.tex", "companion.tex"])
+        text = (self.fx.docs / dp.TEX_FILE).read_text()
+        self.assertIn("the separately published Appendix A", text)
+        code, output = self.fx.verify("--run-component-checks")
+        self.assertEqual(code, 0, output)
+        self.assertIn("appendix-a: component is up to date", output)
+
+    def test_companion_component_must_be_in_its_document(self):
+        self.make_companion()
+        write(self.fx.docs, "companion.tex", "\\documentclass{article}\n\\begin{document}\nEmpty.\n"
+              "\\end{document}\n")
+        code, output = run(self.fx.docs, "generate")
+        self.assertEqual(code, 1, output)
+        self.assertIn("Appendix-A.tex", output)
+
+    def test_component_needs_a_document_declaration(self):
+        self.fx.edit_declarations(lambda d: d["components"][0].pop("appendix_source"))
+        self.assertFails(["generate"], "must declare either appendix_source, or document and catalog_source")
 
     def test_sources_and_references_resolve(self):
         self.fx.generate()
@@ -590,6 +638,27 @@ class BuildIntegrityTests(ProvenanceTestCase):
         self.assertEqual(record["build"]["bibtex_databases"], ["references.bib"])
         self.assertNotIn("references.bib", record["build"]["latex_inputs"])
 
+    def test_record_for_a_companion_output(self):
+        docs = self.fx.docs
+        write(docs, "companion.tex", "\\documentclass{article}\n\\begin{document}\nCompanion.\n\\end{document}\n")
+        self.fx.edit_declarations(lambda d: d["documentation"]["outputs"].append(
+            {"path": "companion.pdf", "entry_point": "companion.tex", "build_record": "companion.pdf.build.json"}))
+        self.fx.generate()
+        commit(docs, {}, "add companion")
+        run(docs, "build-identity")
+        write(docs, "companion.fls", f"PWD {docs}\nINPUT {docs}/companion.tex\nINPUT {docs}/{dp.IDENTITY_FILE}\n"
+              "OUTPUT companion.pdf\n")
+        write(docs, "companion.log", "This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025)\n")
+        write(docs, "companion.pdf", b"%PDF-1.5 companion /Producer (pdfTeX-1.40.27)")
+        self.assertEqual(run(docs, "build-record", "--output", "nothing.pdf")[0], 1)
+        code, output = run(docs, "build-record", "--output", "companion.pdf")
+        self.assertEqual(code, 0, output)
+        record = json.loads((docs / "companion.pdf.build.json").read_text())
+        self.assertEqual(record["build"]["entry_point"], "companion.tex")
+        self.assertEqual(record["outputs"][0]["path"], "companion.pdf")
+        self.assertEqual(record["outputs"][0]["sha256"], sha((docs / "companion.pdf").read_bytes()))
+        self.assertFalse((docs / "main.pdf.build.json").exists())
+
     def test_missing_build_record_is_a_warning_not_an_assertion(self):
         code, output = run(self.fx.docs, "verify")
         self.assertEqual(code, 0, output)
@@ -608,7 +677,12 @@ class RepositoryTests(unittest.TestCase):
         manifest = json.loads((ROOT / dp.MANIFEST_FILE).read_text())
         self.assertEqual({c["manifest"] for c in manifest["components"]},
                          {"geometries/catalog_manifest.json", "vocabularies/catalog_manifest.json",
-                          "schemas/catalog_manifest.json"})
+                          "schemas/catalog_manifest.json", "reinforcements/catalog_manifest.json"})
+        reinforcement = next(c for c in manifest["components"] if c["id"] == "reinforcement-catalog")
+        self.assertEqual(reinforcement["document"], "reinforcement_catalog.tex")
+        self.assertEqual(manifest["documentation"]["provenance_text_printed_in"], [])
+        self.assertEqual([o["path"] for o in manifest["documentation"]["outputs"]],
+                         ["main.pdf", "reinforcement_catalog.pdf"])
         self.assertIn("figs/database_hierarchy.pdf", {f["path"] for f in manifest["figures"]})
 
     @unittest.skipUnless(os.environ.get("CIVITA_SCHEMA_DIR") and os.environ.get("CIVITA_EDB_SCHEMA_DIR"),

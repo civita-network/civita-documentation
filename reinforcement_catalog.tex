@@ -1,0 +1,60 @@
+% CIVITA Reinforcement Library Catalog: separately compiled companion document
+% of the CIVITA manual (main.tex), published as reinforcement_catalog.pdf.
+%
+% The content is in Reinforcement-Library-Catalog.tex and the generated
+% reinforcements/ directory (scripts/generate_reinforcement_catalog.py). The
+% typography follows main.tex (A-07): US Letter, 11 pt, 1 in margins, T1
+% Latin Modern fonts with extractable identifiers.
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={CIVITA Reinforcement Library Catalog},
+  pdfauthor={Grand Challenge Working Group},
+  pdfsubject={Concrete Grand Challenge},
+}
+
+% Documentation source revision, written at build time by
+% scripts/documentation_provenance.py build-identity (untracked). It is
+% recorded in the PDF metadata; copies compiled elsewhere carry none.
+\InputIfFileExists{provenance/build_identity}{}{}
+\ifdefined\CivitaDocSourceCommit
+  \hypersetup{pdfkeywords={civita-documentation source commit \CivitaDocSourceCommit;
+    source tree digest \CivitaDocSourceTreeDigest}}
+\fi
+
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\@clubpenalty=\clubpenalty
+\makeatother
+\setcounter{tocdepth}{2}
+
+\title{\textbf{CIVITA Reinforcement Library Catalog}\\[2mm]
+  \large Companion to the CIVITA Documentation}
+\author{Grand Challenge Working Group}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\noindent This document is published separately from the CIVITA manual, whose section \emph{Reinforcement Parametrization Library}, in Part~II, introduces the scope and structure of the library. It is generated from the authoritative Reinforcement Library and is regenerated whenever the library changes.
+
+\tableofcontents
+
+\input{Reinforcement-Library-Catalog}
+
+\end{document}
