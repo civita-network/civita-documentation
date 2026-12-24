@@ -12,6 +12,7 @@
       "Part-I.tex",
       "Part-II.tex",
       "Part-III.tex",
+      "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
       "figs/civita_scientific_architecture.png",
       "figs/database_hierarchy.pdf",
       "figs/geometries/cube.pdf",
@@ -26,7 +27,6 @@
       "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
       "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
       "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
-      "figs/scopus.png",
       "geometries/catalog.tex",
       "geometries/cube.tex",
       "geometries/cylinder.tex",
@@ -81,12 +81,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "8d03f941b8ff3f750c57fbed034eb7a5121e13e8fa9c29e5193adeed0af337a8",
+      "canonical_sha256": "b6df49f7728b06c29afc9e8335920e8f7cc684320bff229d6085e75c71232632",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "ca925b532b2672eae57c50f98026a9d6f44d707e",
-    "source_tree_digest": "2d3e613b4986fa04834cdb0f55681ba686bad8ba274206c221e92cb15dc01261",
+    "source_commit": "592a549127749878f53cf740acd73c564f719a7b",
+    "source_tree_digest": "6170a09f49ae9f3a3eeb71128e4bbc165c88350227c43cf183084c4a0138ea43",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -95,14 +95,14 @@
     "version": "2"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51558862954"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51562051785"
   },
   "outputs": [
     {
-      "bytes": 2078766,
+      "bytes": 2220409,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "ee9cdb4c2c34a5e2b4ab744cd33ce9d34c31af32ff23d6295a2210dadad5d803"
+      "sha256": "62f3a43458a1b61089721fd10f7f0b1e55c6ed52f2d83199462a3754334f10d1"
     }
   ],
   "publication": {
