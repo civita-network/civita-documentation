@@ -455,3 +455,7 @@ project leader: the three additional legacy-only figures (Section 8).
 
 A-09 and A-10 are **not closed**. Formal closure requires independent review
 and explicit project-leader approval.
+
+## 17. Subsequent project-leader decision
+
+**D-5.1: Option A approved (2026-12-24).** Extend the approved D-5 archival procedure to `figs/reinforcements/longitudinal.png`, `figs/reinforcements/stirrups.png`, and `figs/supports/roller_support.png`. Verify absence of active dependencies across CIVITA before moving each figure; preserve exact bytes and relative paths in the existing legacy archive, extend the archive manifest and regression tests, and preserve archived LaTeX unchanged. Implementation pending. D-4 remains deferred; A-09 and A-10 remain open pending explicit closure approval.
