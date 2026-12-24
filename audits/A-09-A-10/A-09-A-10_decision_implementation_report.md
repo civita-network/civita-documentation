@@ -712,3 +712,11 @@ No other unreferenced or obsolete file was found. The two plots of the search re
 D-5.2 is submitted for independent review together with Sections 16 and 18. Suggested scope: the 18 renames in `366c9e8` are content-preserving (checksums above; `tests/test_legacy_archive.py`); the dependency audit is complete; `archive_record.json` changes are pure additions; the eight D-5 and D-5.1 entries and the archived LaTeX are unchanged; `b00e2de` was produced by the compile workflow from `366c9e8` with unchanged typeset content.
 
 Recommendation: with D-1, D-2, D-5, D-5.1, D-5.2 and D-6 implemented and verified and D-3 transferred to Workstream 01, the evidence supports formal closure of A-09 and A-10 once independent review confirms it, with D-4 tracked as a deferred follow-up. A-09 and A-10 are **not closed**; formal closure requires explicit project-leader approval.
+
+## Subsequent project-leader decisions: D-7 and D-8 (2026-12-24)
+
+**D-7: Option A approved.** Remove the six tracked LaTeX build intermediates (`main.aux`, `main.log`, `main.out`, `main.toc`, `main.synctex.gz`, `main.synctex(busy)`) from Git tracking, preserving working copies and existing ignore rules, and add `*.synctex(busy)` to `.gitignore`. First verify compatibility with the Overleaf synchronization workflow; if compatibility cannot be established, defer D-7 and report the blocker. Do not change Overleaf configuration without approval.
+
+**D-8: Option A approved.** Archive `database_hierarchy.pptx` with the historical figure-source assets, preserving exact bytes, original filename, source revision and checksum. Verify absence of active dependencies, update archival metadata, README references and regression tests, and leave the active programmatically generated hierarchy figure and its inputs unchanged.
+
+Both decisions are approved, implementation pending. D-3 remains assigned to Workstream 01; D-4 remains deferred. A-09 and A-10 remain formally open until explicit project-leader closure approval.
