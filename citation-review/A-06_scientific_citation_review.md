@@ -35,6 +35,13 @@ Grand Challenge Working Group, computational models for concrete have not yet
 achieved an adoption in engineering practice commensurate with several decades
 of research." The argument keeps its force while its status becomes explicit.
 
+**Project-leader decision: Approved (Option A).** Adopt both revisions below, retaining the existing five citations after the research-history clause, not as evidence of adoption rates.
+
+- Opening sentence: Despite several decades of research, advanced computational models capable of describing the nonlinear behavior, progressive damage, and failure of concrete have achieved only limited adoption in routine engineering practice.
+- Second paragraph: However, this growth in scientific activity has not been accompanied by a comparable increase in the routine engineering application of advanced computational models for predicting concrete damage and failure.
+
+Implementation pending consolidated editorial revision.
+
 ### R-2. Incremental model development without rigorous validation
 
 *Location.* Part I, Ch. 1, Sec. 1.1, para. 2, sentences 2 and 3.
