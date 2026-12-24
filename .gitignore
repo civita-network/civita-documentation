@@ -5,6 +5,7 @@
 *.out
 *.toc
 *.synctex.gz
+*.synctex(busy)
 *.fls
 *.fdb_latexmk
 *.bbl
