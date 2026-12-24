@@ -171,6 +171,12 @@ concerns code-type design models rather than computational models.
 qualify the quantitative wording, for example "Much of the experimental
 knowledge ... is available only through ...".
 
+**Project-leader decision: R-7 Option A approved.** Retain the existing Section 7.1 statement. Replace the statement in Section 7.5 concerning a substantial fraction of experimental knowledge with:
+
+> Experimental information relevant to concrete mechanics is often accessible through published figures, tables, and descriptive information rather than through directly reusable, structured datasets. This creates additional challenges for systematic data extraction, scientific interpretation, and integration into curated experimental databases.
+
+The prevalence assessment remains qualitative; no quantitative survey is asserted. Implementation pending consolidated editorial revision.
+
 ### R-8. Selection of the representative modeling references [1–5]
 
 *Location.* Part I, Ch. 1, Sec. 1.1, para. 1.
