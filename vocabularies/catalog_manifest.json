@@ -1,0 +1,899 @@
+{
+  "generator": {
+    "script": "scripts/generate_vocabulary_catalog.py",
+    "version": "1"
+  },
+  "sources": {
+    "experimental_database": {
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "inputs": {
+        "concrete-experimental-database-vocab/OLD/devices_and_supports_parametrization_library-OLD.json": "9d24d8f8043cad782cbaeaa7e04dd3b5718edd2efd4e9a803cb5d49f25b1cfe8",
+        "concrete-experimental-database-vocab/OLD/devices_and_supports_types-OLD.json": "e611062415e793b92d437c23b8811e1594f84f04b0dc34d91fd29c75ac159cc2",
+        "concrete-experimental-database-vocab/OLD/tests_types-OLD.json": "f3f4d414c9a4489ad85197fb614f9fa5db0acf481541431c976cda784dacd76b",
+        "concrete-experimental-database-vocab/aggregate_types.json": "32af9688ccaf49645d41fcbb7111c999e4ca0dc953a7ceb77aa4f94fcd9768b5",
+        "concrete-experimental-database-vocab/air_entrainment_types.json": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
+        "concrete-experimental-database-vocab/cement_types.json": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee",
+        "concrete-experimental-database-vocab/conditioning_types.json": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
+        "concrete-experimental-database-vocab/curing_conditions.json": "b2c86d7ca1b390e2cc22ed01f1f3627ba89aaf39d415973fe6fa2a3fe6265f2b",
+        "concrete-experimental-database-vocab/data_types.json": "73ac59110c4938569f7adfd9d6abe05a12007be2f4a233f133305c624f728d16",
+        "concrete-experimental-database-vocab/devices_and_supports_library.json": "cd4990d20aa4d29382103eb5e0d0f62a063af631e60bbe49d156b298adefeea1",
+        "concrete-experimental-database-vocab/extraction_method_types.json": "9dad11f29867f1bea7a87d7763e4e6b2bbd8be2f26d743ab5202364ce932a021",
+        "concrete-experimental-database-vocab/fiber_types.json": "aa099330d4b69a2ea1b269a7dad866210de1ee3150d6a8ee31ba20e60472c5e9",
+        "concrete-experimental-database-vocab/fly_ash_classes.json": "5fd177929af13c1c8d5b34b71ebbb08c9c6440975460fb20b636f4e0372cb729",
+        "concrete-experimental-database-vocab/hydration_accelerator_types.json": "70ac33d18ca7b9566192745482856eca2c597774834faba9c6b078157c6c7d33",
+        "concrete-experimental-database-vocab/hygral_boundary_conditions.json": "da6e01e66c1782362b5a8b9579df320cfdf779d6cbb03633108ca73a9e5b9b12",
+        "concrete-experimental-database-vocab/loading_mode_types.json": "751128c9e26d5b8392636d8d1005be8a9637dba8b8c1f4f8a6823a6566e883f5",
+        "concrete-experimental-database-vocab/materials_class.json": "4d446830350b221d34caf18372a59656880051687220febc2adbd2be26ecf2bf",
+        "concrete-experimental-database-vocab/observed_mechanisms.json": "bc3bc6e4d9b9df354b2a09469c179cbd202dc929f7a57e236a514fae4143d41a",
+        "concrete-experimental-database-vocab/quantity_reported.json": "5498fe1984b72336cbd5855724e56a594f0721313158e8e95a58b0401ff259a4",
+        "concrete-experimental-database-vocab/quantity_reported_types.json": "031698bf23ffaf6634667a2af574fe9f299504b13a057c4c882c9e3656817d4c",
+        "concrete-experimental-database-vocab/reinforcement_material_types.json": "01dfd5c54f097580b142284d9dfe3491633a4ac6a9c9e282cc25fd0d9b363e1a",
+        "concrete-experimental-database-vocab/rheology_modifier_types.json": "632078e823eaf63ff9ef422213f4eae19ed6205a49118dd74dc277eedf6507da",
+        "concrete-experimental-database-vocab/source_types.json": "ae292e49a1f6f821795089c17e1886436efff76b0c27ee1acd0fe14d9ebd6114",
+        "concrete-experimental-database-vocab/structural_form_types.json": "2a994f32af62be0de408bfa66ac72e46941c97a4a4fb8c07a65edd925261615c",
+        "concrete-experimental-database-vocab/superplasticizer_types.json": "6273b6bc72442b2d2d6d0f61186b2ac22e03f1e535fd3f228ea5670ef9606361",
+        "concrete-experimental-database-vocab/test_types.json": "08a81a058a1b620d2df5b556bfbc61c5b82b3d6c17f653278141ecc10f1f71b1",
+        "concrete-experimental-database-vocab/test_types_library.json": "03d51c689f0f83e4e138104eb17246d190608332ec710a0189a9c976d4474b40",
+        "concrete-experimental-database-vocab/thermal_boundary_conditions.json": "43e37a72db7c393d2d81c8b76af44fb95124c6ae9f394a13c80bfa4f0716adac",
+        "concrete-experimental-database-vocab/units_types.json": "a132c6d71fac98cb696b85910e5931967ee12824b820ce2c97e8a27c555a1a90",
+        "concrete-experimental-database-vocab/water_reducer_types.json": "1460d42f6bae0c57f9cc3b3e19e56c3b6878324797d01ab873797a4f4c045e25",
+        "database_hierarchy.json": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f",
+        "geometries.schema.json": "59b78b26e37c387cb9e36bf5ed4f90526234e124d1ab10844119b6b6fe70b765",
+        "keywords.schema.json": "e5baed999db8e47ba5f231d10f4b2208f142b000df1b68547eafdff55899ef4b",
+        "literature_sources.schema.json": "e48031d569ed4192005b54c3efb9a4abd55469e7700397cc6a08db708bf9df8f",
+        "material_batches.schema.json": "c344afcaa4e405f985ced4ce5120465a6d04c9c70eb844fc6cc7c8c7346b4b42",
+        "printing_variables.schema.json": "0f2407dc71bc324adcec7c39645bf6ad2c273a3e28f2ef82e99c79de45e91d56",
+        "reinforcement_components.schema.json": "e65205dba40c373bed7a00f7b0a0d4cd31b71a86ca78c4b403fb709d0294bf6b",
+        "reinforcement_layouts.schema.json": "6f42a885e32bc723b49ca50386e99c851ae23d50bf08ae6e966177fdf1437d71",
+        "reinforcement_materials.schema.json": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
+        "specimens.schema.json": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
+        "tests.schema.json": "8935b44b698daf9e351b640b053b85493fd8d2fc64d6b1b18504d9f72e00389f"
+      }
+    },
+    "global": {
+      "repository": "https://github.com/civita-network/civita-schema",
+      "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+      "inputs": {
+        "libraries/geometry/geometry_library.json": "7ac370b86468583ea472d9a0423cf897e30c8428bd02bf97066f141ada549807",
+        "libraries/geometry/geometry_standards.json": "29ec0d3250b137b7f00e3c854406bc3a7d731b86fa9ea94cce3ebe6bade480db",
+        "libraries/reinforcements/bar_designations.json": "69b7db3f0455ab32a4e4629f0975b1d9fec5c0e4e544d2894a17059634557f0f",
+        "libraries/reinforcements/reinforcement_library.json": "721c483a55036dc797ef34ba1c7a77814f19e98f3c5d96b1848f6e3f4e458722"
+      }
+    }
+  },
+  "input_fingerprint": "a6ee53248c4bcd08ce86f5df54347f5cafaf22b0ded4a5dd04037fa31302d20c",
+  "vocabulary_count": 17,
+  "empty_vocabulary_count": 2,
+  "term_count": 255,
+  "catalog": "vocabularies/catalog.tex",
+  "catalog_sha256": "4f55bb7ec00a07ead6846ddf09b93ae131df248c07a037fcf6756028c1368989",
+  "vocabularies": [
+    {
+      "key": "source_types",
+      "label": "vocab:source_types",
+      "scope": "experimental",
+      "area": "literature-sources",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/source_types.json",
+      "sha256": "ae292e49a1f6f821795089c17e1886436efff76b0c27ee1acd0fe14d9ebd6114",
+      "metadata_id": "civita.experimental.source_types",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 7,
+      "terms": [
+        "book_chapter",
+        "conference_paper",
+        "dataset",
+        "journal_article",
+        "phd_thesis",
+        "report",
+        "other"
+      ],
+      "referenced_by": [
+        {
+          "entity": "literature_sources",
+          "schema": "literature_sources.schema.json",
+          "location": "source_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/source_types.tex",
+      "latex_sha256": "bd0d6a3173810369265d257c808df9b5a38a110becf4cab760a2da21be73a0a0"
+    },
+    {
+      "key": "materials_class",
+      "label": "vocab:materials_class",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/materials_class.json",
+      "sha256": "4d446830350b221d34caf18372a59656880051687220febc2adbd2be26ecf2bf",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 10,
+      "terms": [
+        "cement_paste",
+        "engineered_cementitious_composites",
+        "fiber_reinforced_concrete",
+        "heavyweight_concrete",
+        "high_performance_concrete",
+        "lightweight_concrete",
+        "mortar",
+        "normal_weight_concrete",
+        "ultra_high_performance_concrete",
+        "other"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "material_class",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/materials_class.tex",
+      "latex_sha256": "e40229287e1b9100b34529131f5bd32bf772b65f76f5d9455fc482b21af88036"
+    },
+    {
+      "key": "cement_types",
+      "label": "vocab:cement_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/cement_types.json",
+      "sha256": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 40,
+      "terms": [
+        "ASTM_C1157_Type_GU",
+        "ASTM_C1157_Type_HE",
+        "ASTM_C1157_Type_HS",
+        "ASTM_C1157_Type_LH",
+        "ASTM_C1157_Type_MH",
+        "ASTM_C1157_Type_MS",
+        "ASTM_C150_Type_I",
+        "ASTM_C150_Type_II",
+        "ASTM_C150_Type_III",
+        "ASTM_C150_Type_IV",
+        "ASTM_C150_Type_V",
+        "ASTM_C595_Type_IL",
+        "ASTM_C595_Type_IL_HE",
+        "ASTM_C595_Type_IL_HS",
+        "ASTM_C595_Type_IL_MS",
+        "ASTM_C595_Type_IP",
+        "ASTM_C595_Type_IP_HE",
+        "ASTM_C595_Type_IP_HS",
+        "ASTM_C595_Type_IP_MS",
+        "ASTM_C595_Type_IS_LS70_HS",
+        "ASTM_C595_Type_IS_LT70",
+        "ASTM_C595_Type_IS_LT70_HE",
+        "ASTM_C595_Type_IS_LT70_MS",
+        "ASTM_C595_Type_IT_S_LT70",
+        "ASTM_C595_Type_IT_S_LT70_HE",
+        "ASTM_C595_Type_IT_S_LT70_HS",
+        "ASTM_C595_Type_IT_S_LT70_MS",
+        "EN197_CEM_I",
+        "EN197_CEM_II",
+        "EN197_CEM_III",
+        "EN197_CEM_IV",
+        "EN197_CEM_V",
+        "GB175_PC",
+        "GB175_PF",
+        "GB175_PI",
+        "GB175_PII",
+        "GB175_PO",
+        "GB175_PS",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "cement_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/cement_types.tex",
+      "latex_sha256": "a3f04d889a75d9b80addb721897138af7deed034038992a43663f8a36e4ec22f"
+    },
+    {
+      "key": "fly_ash_classes",
+      "label": "vocab:fly_ash_classes",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/fly_ash_classes.json",
+      "sha256": "5fd177929af13c1c8d5b34b71ebbb08c9c6440975460fb20b636f4e0372cb729",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 6,
+      "terms": [
+        "ASTM_C618_Class_F",
+        "ASTM_C618_Class_C",
+        "EN450_Siliceous_Fly_Ash",
+        "EN450_Calcareous_Fly_Ash",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "fly_ash_class",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/fly_ash_classes.tex",
+      "latex_sha256": "6c23f23c5f59d28197d43f7a1b92cdbc79b38f4b19e732ffbbccf7d61eab3fa2"
+    },
+    {
+      "key": "aggregate_types",
+      "label": "vocab:aggregate_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/aggregate_types.json",
+      "sha256": "32af9688ccaf49645d41fcbb7111c999e4ca0dc953a7ceb77aa4f94fcd9768b5",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 22,
+      "terms": [
+        "basalt",
+        "calcareous",
+        "dolomite",
+        "granite",
+        "gravel_crushed",
+        "gravel_natural",
+        "limestone",
+        "lightweight_expanded_clay",
+        "lightweight_pumice",
+        "lightweight_shale",
+        "lightweight_slate",
+        "manufactured_sand",
+        "natural_sand",
+        "quartzite",
+        "recycled_concrete",
+        "recycled_masonry",
+        "river_gravel",
+        "sandstone",
+        "siliceous",
+        "slag",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "aggregate_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/aggregate_types.tex",
+      "latex_sha256": "6854f5263a2f88df186b91542ab23964f5d0c426423f26e2491931cefc31464d"
+    },
+    {
+      "key": "superplasticizer_types",
+      "label": "vocab:superplasticizer_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/superplasticizer_types.json",
+      "sha256": "6273b6bc72442b2d2d6d0f61186b2ac22e03f1e535fd3f228ea5670ef9606361",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 7,
+      "terms": [
+        "superplasticizer_unspecified",
+        "melamine_sulfonate",
+        "naphthalene_sulfonate",
+        "polycarboxylate_ether",
+        "polycarboxylate_modified",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "superplasticizer_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/superplasticizer_types.tex",
+      "latex_sha256": "d27d2bd4cf3a3f9a95c75626544b201894f85f77628c2eed73aa29a757ca607c"
+    },
+    {
+      "key": "water_reducer_types",
+      "label": "vocab:water_reducer_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/water_reducer_types.json",
+      "sha256": "1460d42f6bae0c57f9cc3b3e19e56c3b6878324797d01ab873797a4f4c045e25",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 7,
+      "terms": [
+        "set_retarding_water_reducer",
+        "set_accelerating_water_reducer",
+        "lignosulfonate",
+        "hydroxycarboxylic_acid",
+        "carbohydrate_based",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "water_reducer_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/water_reducer_types.tex",
+      "latex_sha256": "3304ae3816e685df2e41ee0e0d46d3d9d07c99426524353629bce7e084e39e5e"
+    },
+    {
+      "key": "air_entrainment_types",
+      "label": "vocab:air_entrainment_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/air_entrainment_types.json",
+      "sha256": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 8,
+      "terms": [
+        "wood_resin",
+        "fatty_acid_based",
+        "sulfated_hydrocarbon",
+        "protein_based",
+        "natural_resin",
+        "surfactant_based",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "air_entrainment_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/air_entrainment_types.tex",
+      "latex_sha256": "33c787189d3b5c9fcc915ebef42ee1243a40b2bc8e39f7209265bdcb7ee92134"
+    },
+    {
+      "key": "rheology_modifier_types",
+      "label": "vocab:rheology_modifier_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/rheology_modifier_types.json",
+      "sha256": "632078e823eaf63ff9ef422213f4eae19ed6205a49118dd74dc277eedf6507da",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 13,
+      "terms": [
+        "welan_gum",
+        "xanthan_gum",
+        "starch_based",
+        "silica_based",
+        "nanoclay_based",
+        "attapulgite_clay",
+        "bentonite_based",
+        "biopolymer_based",
+        "synthetic_polymer_based",
+        "polyacrylamide_based",
+        "diutan_gum",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "rheology_modifier_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/rheology_modifier_types.tex",
+      "latex_sha256": "4b07486aa6c6992f7b802f5229fb2263080ecfea6a142d735efef2dc37f243ee"
+    },
+    {
+      "key": "hydration_accelerator_types",
+      "label": "vocab:hydration_accelerator_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/hydration_accelerator_types.json",
+      "sha256": "70ac33d18ca7b9566192745482856eca2c597774834faba9c6b078157c6c7d33",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 14,
+      "terms": [
+        "calcium_nitrate",
+        "calcium_formate",
+        "triethanolamine",
+        "sodium_thiocyanate",
+        "sodium_nitrate",
+        "aluminate_based",
+        "silicate_based",
+        "carbonate_based",
+        "alkali_based",
+        "shotcrete_accelerator",
+        "set_accelerating_admixture",
+        "hardening_accelerating_admixture",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "hydration_accelerator_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/hydration_accelerator_types.tex",
+      "latex_sha256": "6f941f1c1f4758185ab85453534e9f9eaa4e383a0da4b5f1db8e3282bbc5381c"
+    },
+    {
+      "key": "fiber_types",
+      "label": "vocab:fiber_types",
+      "scope": "experimental",
+      "area": "materials",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/fiber_types.json",
+      "sha256": "aa099330d4b69a2ea1b269a7dad866210de1ee3150d6a8ee31ba20e60472c5e9",
+      "metadata_id": null,
+      "version": "1.0",
+      "status": null,
+      "term_count": 14,
+      "terms": [
+        "glass",
+        "natural",
+        "polyethylene",
+        "polypropylene_macro",
+        "polypropylene_micro",
+        "polyvinyl_alcohol",
+        "recycled_polymer",
+        "steel_crimped",
+        "steel_hooked",
+        "steel_hybrid",
+        "steel_straight",
+        "steel_twisted",
+        "other",
+        "unknown"
+      ],
+      "referenced_by": [
+        {
+          "entity": "material_batches",
+          "schema": "material_batches.schema.json",
+          "location": "fiber_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/fiber_types.tex",
+      "latex_sha256": "1bc3b7582a0653b97da8df98fe5f968395b6ebac00e91e252d9aec57436dde7a"
+    },
+    {
+      "key": "reinforcement_material_types",
+      "label": "vocab:reinforcement_material_types",
+      "scope": "experimental",
+      "area": "reinforcement",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/reinforcement_material_types.json",
+      "sha256": "01dfd5c54f097580b142284d9dfe3491633a4ac6a9c9e282cc25fd0d9b363e1a",
+      "metadata_id": "civita.experimental.reinforcement_material_types",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 6,
+      "terms": [
+        "basalt_fiber_reinforced_polymer",
+        "black_steel",
+        "carbon_fiber_reinforced_polymer",
+        "galvanized_steel",
+        "glass_fiber_reinforced_polymer",
+        "stainless_steel"
+      ],
+      "referenced_by": [
+        {
+          "entity": "reinforcement_materials",
+          "schema": "reinforcement_materials.schema.json",
+          "location": "reinforcement_material_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/reinforcement_material_types.tex",
+      "latex_sha256": "79d41d80cdbe63b704f85c3d7b29bc08b38d2acdc0d33caf9364203d98879551"
+    },
+    {
+      "key": "bar_designations",
+      "label": "vocab:bar_designations",
+      "scope": "global",
+      "area": "reinforcement",
+      "repository": "https://github.com/civita-network/civita-schema",
+      "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+      "path": "libraries/reinforcements/bar_designations.json",
+      "sha256": "69b7db3f0455ab32a4e4629f0975b1d9fec5c0e4e544d2894a17059634557f0f",
+      "metadata_id": "civita.common.bar_designations",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 83,
+      "terms": [
+        "astm_a615_a615m_2016_3",
+        "astm_a615_a615m_2016_4",
+        "astm_a615_a615m_2016_5",
+        "astm_a615_a615m_2016_6",
+        "astm_a615_a615m_2016_7",
+        "astm_a615_a615m_2016_8",
+        "astm_a615_a615m_2016_9",
+        "astm_a615_a615m_2016_10",
+        "astm_a615_a615m_2016_11",
+        "astm_a615_a615m_2016_14",
+        "astm_a615_a615m_2016_18",
+        "astm_a615_a615m_2016_20",
+        "bs_4449_2005_a2_2009_6",
+        "bs_4449_2005_a2_2009_7",
+        "bs_4449_2005_a2_2009_8",
+        "bs_4449_2005_a2_2009_9",
+        "bs_4449_2005_a2_2009_10",
+        "bs_4449_2005_a2_2009_12",
+        "bs_4449_2005_a2_2009_16",
+        "bs_4449_2005_a2_2009_20",
+        "bs_4449_2005_a2_2009_25",
+        "bs_4449_2005_a2_2009_32",
+        "bs_4449_2005_a2_2009_40",
+        "bs_4449_2005_a2_2009_50",
+        "gb_1499_2_2024_6",
+        "gb_1499_2_2024_8",
+        "gb_1499_2_2024_10",
+        "gb_1499_2_2024_12",
+        "gb_1499_2_2024_14",
+        "gb_1499_2_2024_16",
+        "gb_1499_2_2024_18",
+        "gb_1499_2_2024_20",
+        "gb_1499_2_2024_22",
+        "gb_1499_2_2024_25",
+        "gb_1499_2_2024_28",
+        "gb_1499_2_2024_32",
+        "gb_1499_2_2024_36",
+        "gb_1499_2_2024_40",
+        "gb_1499_2_2024_50",
+        "jis_g_3112_2020_d4",
+        "jis_g_3112_2020_d5",
+        "jis_g_3112_2020_d6",
+        "jis_g_3112_2020_d8",
+        "jis_g_3112_2020_d10",
+        "jis_g_3112_2020_d13",
+        "jis_g_3112_2020_d16",
+        "jis_g_3112_2020_d19",
+        "jis_g_3112_2020_d22",
+        "jis_g_3112_2020_d25",
+        "jis_g_3112_2020_d29",
+        "jis_g_3112_2020_d32",
+        "jis_g_3112_2020_d35",
+        "jis_g_3112_2020_d38",
+        "jis_g_3112_2020_d41",
+        "jis_g_3112_2020_d51",
+        "csa_g30_18_2021_10m",
+        "csa_g30_18_2021_15m",
+        "csa_g30_18_2021_20m",
+        "csa_g30_18_2021_25m",
+        "csa_g30_18_2021_30m",
+        "csa_g30_18_2021_35m",
+        "csa_g30_18_2021_45m",
+        "csa_g30_18_2021_55m",
+        "as_nzs_4671_2019_au_10",
+        "as_nzs_4671_2019_au_12",
+        "as_nzs_4671_2019_au_16",
+        "as_nzs_4671_2019_au_20",
+        "as_nzs_4671_2019_au_24",
+        "as_nzs_4671_2019_au_28",
+        "as_nzs_4671_2019_au_32",
+        "as_nzs_4671_2019_au_36",
+        "as_nzs_4671_2019_au_40",
+        "as_nzs_4671_2019_au_50",
+        "as_nzs_4671_2019_nz_6",
+        "as_nzs_4671_2019_nz_8",
+        "as_nzs_4671_2019_nz_10",
+        "as_nzs_4671_2019_nz_12",
+        "as_nzs_4671_2019_nz_16",
+        "as_nzs_4671_2019_nz_20",
+        "as_nzs_4671_2019_nz_25",
+        "as_nzs_4671_2019_nz_32",
+        "as_nzs_4671_2019_nz_40",
+        "as_nzs_4671_2019_nz_50"
+      ],
+      "referenced_by": [
+        {
+          "entity": "reinforcement_components",
+          "schema": "reinforcement_components.schema.json",
+          "location": "/",
+          "kind": "library",
+          "annotation": "x-civita-reinforcement-library",
+          "library": "libraries/reinforcements/reinforcement_library.json",
+          "library_entries": [
+            "longitudinal_bar_layer",
+            "stirrup_set",
+            "crosstie_set"
+          ]
+        }
+      ],
+      "latex": "vocabularies/bar_designations.tex",
+      "latex_sha256": "13d459a998421076ab8080568c0e771ed76789972163ddd6e5e14caf2d6b7a66"
+    },
+    {
+      "key": "geometry_standards",
+      "label": "vocab:geometry_standards",
+      "scope": "global",
+      "area": "geometries-specimens",
+      "repository": "https://github.com/civita-network/civita-schema",
+      "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+      "path": "libraries/geometry/geometry_standards.json",
+      "sha256": "29ec0d3250b137b7f00e3c854406bc3a7d731b86fa9ea94cce3ebe6bade480db",
+      "metadata_id": "civita.common.geometry_standards",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 9,
+      "terms": [
+        "aashto_pci_type_i",
+        "aashto_pci_type_ii",
+        "aashto_pci_type_iii",
+        "aashto_pci_type_iv",
+        "aashto_pci_type_v",
+        "aashto_pci_type_vi",
+        "aashto_pci_bt_54",
+        "aashto_pci_bt_63",
+        "aashto_pci_bt_72"
+      ],
+      "referenced_by": [
+        {
+          "entity": "geometries",
+          "schema": "geometries.schema.json",
+          "location": "/",
+          "kind": "annotation",
+          "annotation": "x-civita-geometry-standards"
+        }
+      ],
+      "latex": "vocabularies/geometry_standards.tex",
+      "latex_sha256": "e171742fa9646e37f590a0d8ab49d82b8a5e8697fabf2b8181117b6157337543"
+    },
+    {
+      "key": "structural_form_types",
+      "label": "vocab:structural_form_types",
+      "scope": "experimental",
+      "area": "geometries-specimens",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/structural_form_types.json",
+      "sha256": "2a994f32af62be0de408bfa66ac72e46941c97a4a4fb8c07a65edd925261615c",
+      "metadata_id": "civita.experimental.structural_form_types",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 9,
+      "terms": [
+        "arch",
+        "beam",
+        "column",
+        "foundation",
+        "joint",
+        "shell",
+        "slab",
+        "tie",
+        "wall"
+      ],
+      "referenced_by": [
+        {
+          "entity": "specimens",
+          "schema": "specimens.schema.json",
+          "location": "structural_form_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/structural_form_types.tex",
+      "latex_sha256": "be453f6d50baafe69a5b3f46dce3bf6b37bf8b8d72945295c844168ee89293d9"
+    },
+    {
+      "key": "test_types",
+      "label": "vocab:test_types",
+      "scope": "experimental",
+      "area": "tests-conditioning",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/test_types.json",
+      "sha256": "08a81a058a1b620d2df5b556bfbc61c5b82b3d6c17f653278141ecc10f1f71b1",
+      "metadata_id": "civita.experimental.test_types",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 0,
+      "terms": [],
+      "referenced_by": [
+        {
+          "entity": "tests",
+          "schema": "tests.schema.json",
+          "location": "test_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/test_types.tex",
+      "latex_sha256": "aaaa934abe9b8e5e2c55e9582ce50d2a20ecabeb8dfb27504d4cd815c99b1e75"
+    },
+    {
+      "key": "conditioning_types",
+      "label": "vocab:conditioning_types",
+      "scope": "experimental",
+      "area": "tests-conditioning",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "path": "concrete-experimental-database-vocab/conditioning_types.json",
+      "sha256": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
+      "metadata_id": "civita.experimental.conditioning_types",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 0,
+      "terms": [],
+      "referenced_by": [
+        {
+          "entity": "tests",
+          "schema": "tests.schema.json",
+          "location": "conditioning_history[].conditioning_type",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/conditioning_types.tex",
+      "latex_sha256": "fa10de24a65ac448023ca5e7c4ef43e274d17caa878d57284b4d631ad51725d3"
+    }
+  ],
+  "planned": [
+    {
+      "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
+      "entity": "boundary_interfaces",
+      "property": "boundary_interface_type",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-04",
+      "exists": false
+    },
+    {
+      "path": "concrete-experimental-database-vocab/measurement_device_types.json",
+      "entity": "measurement_devices",
+      "property": "measurement_device_type",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-04",
+      "exists": false
+    }
+  ],
+  "other_resources": [
+    {
+      "path": "concrete-experimental-database-vocab/OLD/devices_and_supports_parametrization_library-OLD.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "archived",
+      "entity": null,
+      "basis": "archive directory OLD/"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/OLD/devices_and_supports_types-OLD.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "archived",
+      "entity": null,
+      "basis": "archive directory OLD/"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/OLD/tests_types-OLD.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "archived",
+      "entity": null,
+      "basis": "archive directory OLD/"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/curing_conditions.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "superseded",
+      "entity": "tests",
+      "basis": "CIVITA-ADR-EDB-0012, TST-08 and TST-16"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/data_types.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/devices_and_supports_library.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "legacy",
+      "entity": "boundary_interfaces",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-04"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/extraction_method_types.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/hygral_boundary_conditions.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "retained_for_review",
+      "entity": "boundary_interfaces",
+      "basis": "CIVITA-ADR-EDB-0012, TST-16"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/loading_mode_types.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "loading_histories",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Loading Histories schema"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/observed_mechanisms.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "retained_for_review",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0012, TST-07 and TST-16"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/quantity_reported.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/quantity_reported_types.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/test_types_library.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "superseded",
+      "entity": "tests",
+      "basis": "CIVITA-ADR-EDB-0011; CIVITA-ADR-EDB-0012, TST-16"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/thermal_boundary_conditions.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "retained_for_review",
+      "entity": "boundary_interfaces",
+      "basis": "CIVITA-ADR-EDB-0012, TST-16"
+    },
+    {
+      "path": "concrete-experimental-database-vocab/units_types.json",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "class": "preliminary",
+      "entity": "data",
+      "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema"
+    }
+  ]
+}

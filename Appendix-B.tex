@@ -1,79 +1,31 @@
-
 %============================================================
 \chapter{Experimental Database Controlled Vocabulary Catalog}
 \label{app:experimental-vocabularies}
 %============================================================
 
 \section{Introduction and Conventions}
+\label{sec:vocab-conventions}
 
-\section{Literature Source Vocabularies}
-\input{vocabularies/literature_source_vocabularies}
+A controlled vocabulary is a collection of standardized admissible scientific terms. Where an Experimental Database property is restricted to such terms, contributors, laboratories, and publications that describe the same concept with different wording are represented by one canonical term. Controlled vocabularies therefore support consistent data acquisition, automated validation, search, and long-term interoperability.
 
-\section{Material and Constituent Vocabularies}
+\paragraph{Vocabularies and parametrization libraries.} A controlled vocabulary defines which terms are admissible and what they mean. A parametrization library defines reusable scientific parametrizations, such as the parameters, units, constraints, and derived quantities of a geometry type or of a reinforcement component. The global Geometry Library (Appendix~\ref{app:geometry-library}) and the global Reinforcement Library are libraries and are not reproduced here. Some vocabularies carry structured attributes of their terms, for example the nominal dimensions of a standard bar designation or the standard-defined parameters of a standard geometry; these attributes are documented with the term.
 
-\subsection{Material Classes}
-\input{vocabularies/material_classes}
-\subsection{Cement Types}
-\input{vocabularies/cement_types}
-\subsection{Supplementary Cementitious Materials}
-\input{vocabularies/supplementary_cementitious_materials}
-\subsection{Aggregate Types}
-\input{vocabularies/aggregate_types}
-\subsection{Fiber Types}
-\input{vocabularies/fiber_types}
-\subsection{Chemical Admixture Types}
-\input{vocabularies/chemical_admixture_types}
+\paragraph{Scope and ownership.} Scientific resources are defined within each CIVITA component by default; global classification requires established global applicability (CIVITA-ADR-0006). Component-specific vocabularies of the Experimental Database are maintained in the CIVITA Experimental Database Schema repository (\texttt{civita-experimental-database-schema}, directory \texttt{concrete-experimental-database-vocab}). Global controlled vocabularies, such as the Geometry Standards and the standard bar designations, are maintained once in the CIVITA common specifications repository (\texttt{civita-schema}) and are referenced by the Experimental Database without duplication. Each vocabulary entry states its scope and source repository.
 
-\section{Reinforcement Vocabularies}
+\paragraph{Authoritative vocabularies.} A vocabulary is documented with its terms only when an implemented entity schema of the Experimental Database references it: through the \texttt{x-civita-vocabulary} annotation of a property or, for a global vocabulary, through a schema-level annotation or a global library identified by one. Appendix~\ref{app:experimental-schema} identifies the referencing properties, and each vocabulary entry links back to the corresponding entity section. The existence of a JSON file does not by itself establish an authoritative vocabulary. Superseded, legacy, preliminary, and archived resources, and vocabularies of the approved architecture whose files do not exist yet, are identified in the inventory of Section~\ref{sec:vocab-inventory} and in notes at the end of each section. Their terms are not admissible and are not reproduced. These notes are historical and compatibility information, not scientific definitions.
 
-\subsection{Reinforcement Material Types}
-\input{vocabularies/reinforcement_material_types}
-\subsection{Reinforcement Types}
-\input{vocabularies/reinforcement_types}
-\subsection{Bar Designations}
-\input{vocabularies/bar_designations}
-\subsection{Adhesive Types}
-\input{vocabularies/adhesive_types}
-\subsection{Anchorage Types}
-\input{vocabularies/anchorage_types}
+\paragraph{Canonical terms and definitions.} The canonical term, set in typewriter type, is the exact value admitted by validation. Terms are reproduced exactly, including letter case, and are listed in the order defined by the vocabulary. Definitions, display names, categories, aliases, units, numerical attributes, and source provenance are reproduced from the vocabulary files without reinterpretation. The attributes shown depend on the structure of each vocabulary.
 
-\section{Specimen and Geometry Vocabularies}
+\paragraph{Aliases and ambiguity.} Aliases are alternative designations recorded by a vocabulary; they are not canonical terms. In the Test Types vocabulary, each alias carries a mandatory Boolean \texttt{ambiguous} flag determined by the Working Group from the scientific literature and standards, and an ambiguous alias requires disambiguation before record submission (CIVITA-ADR-EDB-0012, TST-05 and TST-05a). Ambiguity is a scientific judgment recorded in the vocabulary; it is never inferred from spelling or overlapping terminology.
 
-\subsection{Specimen Geometry Types}
-\input{vocabularies/specimen_geometry_types}
-\subsection{Structural Form Types}
-\input{vocabularies/structural_form_types}
+\paragraph{Empty vocabularies.} A vocabulary whose infrastructure exists but whose scientific terms have not yet been approved is documented explicitly. No canonical term is admissible through it until terms are approved and added to the authoritative file. An empty implemented vocabulary is distinguished from a planned vocabulary whose JSON resource does not yet exist.
 
-\section{Experimental Test Vocabularies}
+\paragraph{Versioning and lifecycle status.} Each entry reports the version and lifecycle status declared by the vocabulary file, such as \texttt{draft}. Where a file declares no metadata, this is stated. Publication in this manual is not a formal release; formal releases follow CIVITA-ADR-0004.
 
-\subsection{Test Types}
-\input{vocabularies/test_types}
-\subsection{Observed Mechanisms}
-\input{vocabularies/observed_mechanisms}
-\subsection{Curing Conditions}
-\input{vocabularies/curing_conditions}
-\subsection{Hygral and Thermal Boundary Conditions}
-\input{vocabularies/hygral_and_thermal_boundary_conditions}
+\paragraph{Scientific approval and technical implementation.} New terms require scientific justification, review, and approval. This appendix documents the vocabularies as implemented at the identified source revisions. Their generation, the automated tests, and the inclusion of a term here do not constitute scientific approval of that term.
 
-\section{Devices and Supports Vocabularies}
+\paragraph{Generation and provenance.} The sections that follow are generated automatically from the authoritative JSON files, without manual transcription, by the generator \texttt{scripts/\allowbreak generate\_vocabulary\_catalog.py} of the documentation repository. Each entry identifies the exact source commit of its file, and the manifest \texttt{vocabularies/catalog\_manifest.json} records the input and output checksums. In case of discrepancies, the identified revision of the authoritative JSON file governs.
 
-\subsection{Device and Support Types}
-\input{vocabularies/device_and_support_types}
-
-\section{Loading History Vocabularies}
-
-\subsection{Loading Modes}
-\input{vocabularies/loading_modes}
-\subsection{Loading Control Variables}
-\input{vocabularies/loading_control_variables}
-
-\section{Experimental Data Vocabularies}
-
-\subsection{Extraction Methods}
-\input{vocabularies/extraction_methods}
-\subsection{Data Types}
-\input{vocabularies/data_types}
-\subsection{Reported Quantities}
-\input{vocabularies/reported_quantities}
-\subsection{Reported Quantity Types}
-\input{vocabularies/reported_quantity_types}
+% The inventory and the vocabulary sections are generated by
+% scripts/generate_vocabulary_catalog.py.
+\input{vocabularies/catalog}

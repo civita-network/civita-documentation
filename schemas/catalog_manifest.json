@@ -1,7 +1,7 @@
 {
   "generator": {
     "script": "scripts/generate_schema_reference.py",
-    "version": "1"
+    "version": "2"
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
@@ -11,7 +11,7 @@
     "hierarchy_version": "1.0.0",
     "hierarchy_status": "draft"
   },
-  "input_fingerprint": "00b216e4a87f3348e048efdf5672b50b653d0237a9af4cd5c82300eddefe8a92",
+  "input_fingerprint": "30d7bf02d864705cb5d361d0705415b4d9024593894ffa81de0d846b554a7174",
   "entity_count": 14,
   "implemented_schema_count": 10,
   "catalog": "schemas/catalog.tex",
@@ -24,7 +24,7 @@
       "format": "SRC0001",
       "label": "sec:schema_literature_sources",
       "latex": "schemas/literature_sources.tex",
-      "latex_sha256": "83ffc93067f71f243fb345ec92c363b313ace3045626b7a70e1a0da8718b0f54",
+      "latex_sha256": "7991b39668568c9cda68a16d5511464c23f892b580941339dea6ce11c71c98d6",
       "implementation": "schema",
       "schema_path": "literature_sources.schema.json",
       "schema_sha256": "e48031d569ed4192005b54c3efb9a4abd55469e7700397cc6a08db708bf9df8f",
@@ -89,7 +89,7 @@
       "format": "BAT0001",
       "label": "sec:schema_material_batches",
       "latex": "schemas/material_batches.tex",
-      "latex_sha256": "d92965ebe7c62cae1386cf81aace3d23cf3b583dc34cf2452ae3efdf761f2815",
+      "latex_sha256": "5b0895d66816848cef3b5f7c3886f891743821322aa99d8c99e91b189c60df92",
       "implementation": "schema",
       "schema_path": "material_batches.schema.json",
       "schema_sha256": "c344afcaa4e405f985ced4ce5120465a6d04c9c70eb844fc6cc7c8c7346b4b42",
@@ -189,7 +189,7 @@
       "format": "GEO0001",
       "label": "sec:schema_geometries",
       "latex": "schemas/geometries.tex",
-      "latex_sha256": "8efa982b873d8c5f1980971d89aa59efd79df9f67f871f56691b4c86b391efdf",
+      "latex_sha256": "8dd6bc40db3d538cf8176e50d919faa2aac4cdb0738cf6c5ae77f1c755158524",
       "implementation": "schema",
       "schema_path": "geometries.schema.json",
       "schema_sha256": "59b78b26e37c387cb9e36bf5ed4f90526234e124d1ab10844119b6b6fe70b765",
@@ -223,7 +223,7 @@
       "format": "RMT0001",
       "label": "sec:schema_reinforcement_materials",
       "latex": "schemas/reinforcement_materials.tex",
-      "latex_sha256": "1a88409dcf75a3d227d42ebf2dedf85358e0873e19536863c0ce00d855e1800d",
+      "latex_sha256": "4e81ec10443dd2a13d1886fdbfa4198781fe5f7ff13c8c1e75da2de518cb3522",
       "implementation": "schema",
       "schema_path": "reinforcement_materials.schema.json",
       "schema_sha256": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
@@ -364,7 +364,7 @@
       "format": "SPC0001",
       "label": "sec:schema_specimens",
       "latex": "schemas/specimens.tex",
-      "latex_sha256": "abd32f4dad4d83f625b9fb6cb932fc210f00b97f9b8d584dbcdb2ce17b3aee4c",
+      "latex_sha256": "e3752f94fe2562f3c6e3298af1f2fef677b20ee9a3d4d8d139e01dd60ed2a251",
       "implementation": "schema",
       "schema_path": "specimens.schema.json",
       "schema_sha256": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
@@ -402,7 +402,7 @@
       "format": "TST0001",
       "label": "sec:schema_tests",
       "latex": "schemas/tests.tex",
-      "latex_sha256": "793678ac880ae4fce0a7096b02420aced755e12e35fe9145b39e0d68f79fab91",
+      "latex_sha256": "4d98475629ab17ad1a455d7cfe2feb9cc4b174e82e1669840212485e1d8b5e38",
       "implementation": "schema",
       "schema_path": "tests.schema.json",
       "schema_sha256": "8935b44b698daf9e351b640b053b85493fd8d2fc64d6b1b18504d9f72e00389f",

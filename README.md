@@ -99,6 +99,53 @@ approval of a schema change. The former manual entries and their comparison
 with the JSON are kept in
 [`archive/manual-schema-entries`](archive/manual-schema-entries/README.md).
 
+## Experimental Database controlled vocabulary catalog (Appendix B)
+
+Appendix B is generated from the authoritative controlled vocabularies:
+the component-specific vocabularies in
+[`concrete-experimental-database-vocab/`](https://github.com/civita-network/civita-experimental-database-schema/tree/main/concrete-experimental-database-vocab)
+of `civita-experimental-database-schema` and the global vocabularies under
+`libraries/` of `civita-schema`. Do not edit `vocabularies/*.tex` by hand: the
+[generator](scripts/generate_vocabulary_catalog.py) writes one entry per
+authoritative vocabulary, the catalog `vocabularies/catalog.tex` with the
+resource inventory, and the provenance manifest
+`vocabularies/catalog_manifest.json`, which records both source commits, the
+input checksums, every documented term, and the generated file checksums.
+`Appendix-B.tex` keeps the manually written introduction and conventions.
+
+A vocabulary is documented with its terms only when an implemented entity
+schema references it (`x-civita-vocabulary`, or for a global vocabulary a
+schema-level annotation or a global library identified by one). The existence
+of a JSON file is not sufficient. Every other resource of the vocabulary
+directory must be classified in `RESOURCE_CLASSIFICATION` with the decision on
+which its status rests (superseded, legacy, retained for review, preliminary);
+an unclassified file stops generation for scientific review. Planned
+vocabularies of the approved architecture whose files do not exist yet are
+listed in `PLANNED_VOCABULARIES` and are never presented as implemented. Empty
+authoritative vocabularies are documented without terms. Each vocabulary has
+the stable label `vocab:<file stem>`, which Appendix C cites.
+
+Regenerate and test from clean checkouts of both source repositories. Appendix
+C cites the vocabulary labels, so regenerate it afterwards at its pinned
+revision:
+
+```sh
+python3 scripts/generate_vocabulary_catalog.py --edb-dir ../civita-experimental-database-schema --schema-dir ../civita-schema
+python3 scripts/generate_vocabulary_catalog.py --edb-dir ../civita-experimental-database-schema --schema-dir ../civita-schema --check
+python3 scripts/generate_schema_reference.py --schema-dir ../civita-experimental-database-schema
+CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema CIVITA_SCHEMA_DIR=../civita-schema python3 -m unittest tests.test_vocabulary_catalog -v
+```
+
+The [Vocabulary catalog workflow](.github/workflows/vocabulary-catalog.yml)
+checks every relevant push and pull request against the pinned source
+revisions, after running the source repositories' own validators and tests,
+and verifies that Appendix C agrees with the vocabulary labels. Every six
+hours, and on demand, it regenerates Appendix B from the latest source `main`
+branches and opens a pull request when the inputs have changed. A passing
+proposal does not imply scientific approval of any term or classification. The
+former manual entries and their comparison with the JSON are kept in
+[`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
+
 ## License and Copyright
 
 Rights-holder-authorized CIVITA-authored scientific documentation is licensed under [CC BY 4.0](LICENSE). Original build automation uses [MIT](LICENSE-MIT). See [the local license scope](LICENSING.md) for figures, presentations, roster information, and third-party material. Copyright in original software contributions remains with the respective contributors or other applicable rights holders.

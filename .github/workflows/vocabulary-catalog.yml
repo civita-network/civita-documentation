@@ -1,0 +1,298 @@
+name: Vocabulary catalog
+
+# Appendix B is generated from the authoritative controlled vocabularies by
+# scripts/generate_vocabulary_catalog.py. Its inputs are two repositories:
+# civita-network/civita-experimental-database-schema (entity schemas and
+# component-specific vocabularies) and civita-network/civita-schema (global
+# vocabularies and libraries). Both source commits are pinned in
+# vocabularies/catalog_manifest.json.
+#
+# Appendix C (scripts/generate_schema_reference.py) cites the vocabulary labels
+# of Appendix B, so its committed output depends on vocabularies/. This
+# workflow therefore also verifies Appendix C at its own pinned revision and,
+# when proposing an update, regenerates Appendix C at that same revision.
+#
+# check: on pushes and pull requests that affect Appendix B, validates the
+#   pinned source revisions with the source repositories' own validators and
+#   tests, runs the documentation tests, and verifies that the committed files
+#   of Appendices B and C equal the regenerated ones.
+# sync: on a schedule or on demand, regenerates Appendix B from the latest
+#   source main branches and proposes any change as a pull request for review.
+#   It never pushes to main, so it cannot cause a commit loop, and a passing
+#   proposal does not imply scientific approval of any vocabulary term.
+#
+# The Geometry catalog and Schema reference workflows remain independent.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Appendix-B.tex
+      - vocabularies/**
+      - schemas/**
+      - scripts/generate_vocabulary_catalog.py
+      - scripts/generate_schema_reference.py
+      - tests/test_vocabulary_catalog.py
+      - .github/workflows/vocabulary-catalog.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Appendix-B.tex
+      - vocabularies/**
+      - schemas/**
+      - scripts/generate_vocabulary_catalog.py
+      - scripts/generate_schema_reference.py
+      - tests/test_vocabulary_catalog.py
+      - .github/workflows/vocabulary-catalog.yml
+  schedule:
+    - cron: '29 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AJV_VERSION: '8.20.0'
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          path: documentation
+          persist-credentials: false
+
+      - name: Read the pinned source revisions
+        id: source
+        working-directory: documentation
+        run: |
+          read -r edb common <<< "$(python3 -c "import json; m=json.load(open('vocabularies/catalog_manifest.json'))['sources']; print(m['experimental_database']['commit'], m['global']['commit'])")"
+          appendix_c=$(python3 -c "import json; print(json.load(open('schemas/catalog_manifest.json'))['source']['commit'])")
+          for commit in "$edb" "$common" "$appendix_c"; do
+            [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid source commit: $commit" >&2; exit 1; }
+          done
+          echo "edb=$edb" >> "$GITHUB_OUTPUT"
+          echo "common=$common" >> "$GITHUB_OUTPUT"
+          echo "appendix_c=$appendix_c" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the Experimental Database schemas at the pinned revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: ${{ steps.source.outputs.edb }}
+          path: edb
+          persist-credentials: false
+
+      - name: Check out CIVITA Schema at the pinned revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: ${{ steps.source.outputs.common }}
+          path: schema
+          persist-credentials: false
+
+      - name: Check out the Experimental Database schemas at the Appendix C revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: ${{ steps.source.outputs.appendix_c }}
+          path: edb-appendix-c
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the global vocabularies with their own validators
+        working-directory: schema
+        run: |
+          npm ci
+          npm run validate:geometry
+          npm run validate:reinforcement
+
+      - name: Validate the Experimental Database vocabularies with their own tests
+        working-directory: edb
+        env:
+          CIVITA_COMMON_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          npm install --no-save --no-package-lock "ajv@$AJV_VERSION"
+          node --test tests/*.test.mjs
+
+      - name: Run documentation tests
+        working-directory: documentation
+        env:
+          CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+          CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: python3 -m unittest tests.test_vocabulary_catalog -v
+
+      - name: Verify the committed vocabulary catalog
+        working-directory: documentation
+        run: python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --check
+
+      - name: Verify that Appendix C agrees with the vocabulary labels
+        working-directory: documentation
+        run: python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --check
+
+      - name: Compile LaTeX document
+        if: github.event_name == 'pull_request'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: main.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+  sync:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: civita-vocabulary-catalog-sync
+      cancel-in-progress: false
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+
+      - name: Read the Appendix C revision
+        id: appendix_c
+        working-directory: documentation
+        run: |
+          commit=$(python3 -c "import json; print(json.load(open('schemas/catalog_manifest.json'))['source']['commit'])")
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid source commit: $commit" >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the Experimental Database schemas
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: main
+          path: edb
+          persist-credentials: false
+
+      - name: Check out CIVITA Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: main
+          path: schema
+          persist-credentials: false
+
+      - name: Check out the Experimental Database schemas at the Appendix C revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: ${{ steps.appendix_c.outputs.commit }}
+          path: edb-appendix-c
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the global vocabularies with their own validators
+        working-directory: schema
+        run: |
+          npm ci
+          npm run validate:geometry
+          npm run validate:reinforcement
+
+      - name: Validate the Experimental Database vocabularies with their own tests
+        working-directory: edb
+        env:
+          CIVITA_COMMON_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          npm install --no-save --no-package-lock "ajv@$AJV_VERSION"
+          node --test tests/*.test.mjs
+
+      - name: Regenerate the vocabulary catalog
+        id: generate
+        working-directory: documentation
+        run: |
+          python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --preserve-unchanged-provenance
+          # Appendix C cites the vocabulary labels; keep it consistent at its own pinned revision.
+          python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --preserve-unchanged-provenance
+          if [[ -z "$(git status --porcelain -- vocabularies schemas)" ]]; then
+            echo "Vocabulary catalog is already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          fingerprint=$(python3 -c "import json; print(json.load(open('vocabularies/catalog_manifest.json'))['input_fingerprint'][:12])")
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/vocabulary-catalog-$fingerprint" >> "$GITHUB_OUTPUT"
+          echo "edb=$(git -C ../edb rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "common=$(git -C ../schema rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing proposal
+        id: existing
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: documentation
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.generate.outputs.branch }}" > /dev/null; then
+            echo "A proposal for these inputs already exists on ${{ steps.generate.outputs.branch }}."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run documentation tests
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+          CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
+        run: |
+          python3 -m unittest tests.test_vocabulary_catalog -v
+          python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --check
+          python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --check
+
+      # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
+      # so the document is compiled here before the proposal is opened.
+      - name: Compile LaTeX document
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: documentation
+          root_file: main.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+      - name: Propose the update as a pull request
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.generate.outputs.branch }}
+          EDB_COMMIT: ${{ steps.generate.outputs.edb }}
+          COMMON_COMMIT: ${{ steps.generate.outputs.common }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add -- vocabularies schemas
+          title="docs: synchronize vocabulary catalog with ${EDB_COMMIT:0:12} and ${COMMON_COMMIT:0:12}"
+          git commit -m "$title"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Automated regeneration of Appendix B from civita-network/civita-experimental-database-schema@${EDB_COMMIT} and civita-network/civita-schema@${COMMON_COMMIT}."
+            echo
+            echo "The source validators and tests passed, the documentation tests passed, the committed files of Appendices B and C match the regenerated output, and \`main.tex\` compiled."
+            echo
+            echo '```'
+            git diff --stat HEAD~1 HEAD
+            echo '```'
+            echo
+            echo "This change is mechanical. It documents the vocabularies as they are and does not establish scientific approval of any term or classification. Review the rendered content before merging. Earlier proposals for older inputs can be closed."
+          } > "$RUNNER_TEMP/body.md"
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$title" \
+              -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md"; then
+            echo "::error::The branch $BRANCH was pushed, but the pull request could not be opened. Allow GitHub Actions to create pull requests in the repository settings, or open it manually: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+            exit 1
+          fi

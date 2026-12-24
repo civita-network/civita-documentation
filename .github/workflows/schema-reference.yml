@@ -13,7 +13,9 @@ name: Schema reference
 #   pushes to main, so it cannot cause a commit loop, and a passing proposal
 #   does not imply scientific approval of the underlying schema change.
 #
-# The Geometry catalog workflow remains independent.
+# Appendix C cites the vocabulary labels of Appendix B, so changes to
+# vocabularies/ also trigger the check. The Geometry catalog workflow and the
+# Vocabulary catalog workflow remain independent.
 
 on:
   push:
@@ -21,6 +23,7 @@ on:
     paths:
       - Appendix-C.tex
       - schemas/**
+      - vocabularies/**
       - scripts/generate_schema_reference.py
       - tests/test_schema_reference.py
       - .github/workflows/schema-reference.yml
@@ -29,6 +32,7 @@ on:
     paths:
       - Appendix-C.tex
       - schemas/**
+      - vocabularies/**
       - scripts/generate_schema_reference.py
       - tests/test_schema_reference.py
       - .github/workflows/schema-reference.yml
