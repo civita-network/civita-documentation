@@ -6,7 +6,7 @@
 | Date | 2026-12-24 |
 | Prepared for | CIVITA project leader |
 | Basis | [Citation audit](A-06_citation_audit.md) of the active Parts I to III |
-| Status | Project-leader decision review of R-1 to R-13 completed (commit `ab7a85c`). Approved editorial decisions implemented in the consolidated editorial revision (2026-12-24); see [Implementation status](#implementation-status). OT-A06-1 implemented (2026-12-24): the archived OpenAlex search record is integrated and Figure 1.1 replaced; see [OT-A06-1](#outstanding-task-ot-a06-1-openalex-figure-replacement-and-archived-source-integration). A-06 awaits project-leader closure review; A-07 and A-10 remain separate. |
+| Status | Project-leader decision review of R-1 to R-13 completed (commit `ab7a85c`). Approved editorial decisions implemented in the consolidated editorial revision (2026-12-24); see [Implementation status](#implementation-status). OT-A06-1 implemented (2026-12-24): the archived OpenAlex search record is integrated and Figure 1.1 replaced; see [OT-A06-1](#outstanding-task-ot-a06-1-openalex-figure-replacement-and-archived-source-integration). A-06 formally closed by project-leader approval on 2026-12-24; see final closure record. |
 
 The initial implementation added 18 verified references at 11 locations
 without changing the scientific meaning of any sentence; only `\cite` commands
@@ -386,3 +386,9 @@ other manual figures.
 - The open-access screen was applied at journal level: all journals are
   subscription or hybrid. Individual articles in hybrid journals may be openly
   licensed; confirm that the policy concerns the journal model.
+
+## Formal closure of A-06 and conclusion of the audit cycle (2026-12-24)
+
+The project leader explicitly approved formal closure of A-06 on 2026-12-24. All approved R-1 to R-13 editorial decisions and OT-A06-1 are accepted as implemented. The OpenAlex integration source is `592a549127749878f53cf740acd73c564f719a7b`, published at `10bdcda42d93c8e4ede93eb82f29756e7741fcac`. The superseding R-5 decision remains controlling: search precision and recall were not assessed and are not closure requirements. Existing citation verification limits, rights confirmations and the optional R-7 editorial observation remain disclosed; closure does not resolve those limitations. D-4 remains deferred under Workstream 06; D-3 remains assigned to Workstream 01.
+
+The current documentation audit cycle is concluded. The accepted PDF baseline is documentation commit `5bde4ee65c429927bf57c480fa50544347553be2` (147-page manual, 22-page reinforcement catalog; 250 tests reported passing). A-07, A-09 and A-10 are formally closed; prior implemented audit corrections are retained. Deferred A-07.19 figure-label improvements, D-4, next normal Overleaf pull observation, and rights confirmations remain follow-ups. Future work proceeds under Workstream 06, including formal assessment, remaining chapters, Parts IV–VII, Appendix D benchmark catalog and release preparation, subject to current approved architecture. This is neither a formal workstream assessment nor a scientific resource release. No scientific source, PDF, tag or branch changes are authorized by this closure.
