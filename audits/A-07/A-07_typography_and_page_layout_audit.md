@@ -272,6 +272,8 @@ Type: **D** = objectively identifiable defect; **F** = fragile implementation li
 - **Pagination.** Page breaks unchanged; all body page numbers decrease by 8.
 - **Priority.** Low; subjective.
 
+**Project-leader decision (2026-12-24): Option B approved.** Use lowercase Roman page numbering for front matter, including the table of contents and Scientific Provenance, and restart Arabic numbering at page 1 at Part I. Retain continuous Arabic numbering through the remaining parts, appendices and bibliography. Use `\frontmatter` and `\mainmatter` consistently with the approved `openany` convention. Implementation pending consolidated A-07 corrections.
+
 ## 6. LaTeX implementation review and experiments
 
 ### Layout mechanisms in the active sources
