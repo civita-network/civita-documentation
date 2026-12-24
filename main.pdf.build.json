@@ -23,10 +23,6 @@
       "figs/geometries/notched_cylinder.pdf",
       "figs/geometries/notched_prism.pdf",
       "figs/geometries/prism.pdf",
-      "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
-      "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
-      "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
-      "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
       "geometries/catalog.tex",
       "geometries/cube.tex",
       "geometries/cylinder.tex",
@@ -37,7 +33,6 @@
       "geometries/notched_prism.tex",
       "geometries/prism.tex",
       "main.tex",
-      "provenance/scientific_provenance.tex",
       "schemas/boundary_interfaces.tex",
       "schemas/catalog.tex",
       "schemas/data.tex",
@@ -81,28 +76,28 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "e7c497f099b707704494877a3dc350625442aa1a79e8981508ed70cb4edb3987",
+      "canonical_sha256": "4e1335c2617479b17c8253dde26d97b669499c02ec11ba7a569790d6b48a7011",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "be2dd546a38ebff7d78bcfd38047e89c64d868c8",
-    "source_tree_digest": "c091e094e864d06d6d4077167c320926447df5ecd8ee5f17e9854774c954d014",
+    "source_commit": "1d96d2e9c137782f22928ef5d73f261fce237ca8",
+    "source_tree_digest": "3dfd0d95d908504006ba7c278a0e855f765c8211e188355a875f2f52953476e3",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
   "generator": {
     "script": "scripts/documentation_provenance.py",
-    "version": "2"
+    "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51572935233"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51581335682"
   },
   "outputs": [
     {
-      "bytes": 2259238,
+      "bytes": 2210448,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "cdcc6ea074a8a6a33a3d49c597d8cf518a8fcecf8ef4bdf8a1c7024397af8c25"
+      "sha256": "d51d8e73d7e190de2f7b6d810ddcb14e1716542ebae3ed5a52fa56a3e94c5db9"
     }
   ],
   "publication": {
@@ -135,10 +130,7 @@
       "consumers": [
         "appendix-a",
         "appendix-b",
-        "figure:reinforcement-longitudinal-bent-layer",
-        "figure:reinforcement-longitudinal-single-bend-layer",
-        "figure:reinforcement-longitudinal-single-straight",
-        "figure:reinforcement-longitudinal-straight-layer"
+        "reinforcement-catalog"
       ],
       "repository": "https://github.com/civita-network/civita-schema"
     }

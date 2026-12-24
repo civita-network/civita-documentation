@@ -1,0 +1,88 @@
+{
+  "build": {
+    "bibtex_databases": [],
+    "engine": "pdflatex",
+    "entry_point": "reinforcement_catalog.tex",
+    "latex_inputs": [
+      "Reinforcement-Library-Catalog.tex",
+      "figs/reinforcements/crosstie_set.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+      "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
+      "figs/reinforcements/stirrup_set_open_u.pdf",
+      "reinforcement_catalog.tex",
+      "reinforcements/catalog.tex",
+      "reinforcements/crosstie_set.tex",
+      "reinforcements/longitudinal_bar_layer.tex",
+      "reinforcements/stirrup_set.tex"
+    ],
+    "latexmk_arguments": "-pdf -file-line-error -halt-on-error -interaction=nonstopmode",
+    "tex_engine_banner": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.3.4)",
+    "texlive_version": "2025",
+    "tool": "latexmk",
+    "workflow": ".github/workflows/compile-documentation.yml"
+  },
+  "documentation": {
+    "provenance_manifest": {
+      "canonical_sha256": "4e1335c2617479b17c8253dde26d97b669499c02ec11ba7a569790d6b48a7011",
+      "path": "documentation_provenance.json"
+    },
+    "repository": "https://github.com/civita-network/civita-documentation",
+    "source_commit": "1d96d2e9c137782f22928ef5d73f261fce237ca8",
+    "source_tree_digest": "3dfd0d95d908504006ba7c278a0e855f765c8211e188355a875f2f52953476e3",
+    "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
+    "worktree_clean": true
+  },
+  "generator": {
+    "script": "scripts/documentation_provenance.py",
+    "version": "3"
+  },
+  "non_reproducible_build_metadata": {
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51581335682"
+  },
+  "outputs": [
+    {
+      "bytes": 550911,
+      "path": "reinforcement_catalog.pdf",
+      "pdf_producer": "pdfTeX-1.40.28",
+      "sha256": "cc267b01de5c8d2f69668ddde44f0a4119ac8212a5592fab5148709023407a28"
+    }
+  ],
+  "publication": {
+    "commit": null,
+    "identification": "The publication commit is the commit that adds this record next to the PDF. It cannot be stored here without a self-reference; its first parent is the source commit and it changes only the publication outputs."
+  },
+  "record_format_version": "1",
+  "reproducibility": {
+    "byte_for_byte": "Not guaranteed. The PDF embeds the build date (\\today) and PDF metadata, and its bytes depend on the TeX Live version.",
+    "scientific": "The scientific content is reproducible from the source commit and the pinned scientific revisions."
+  },
+  "scientific_sources": [
+    {
+      "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+      "consumers": [
+        "figure:database-hierarchy"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "consumers": [
+        "appendix-b",
+        "appendix-c"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+      "consumers": [
+        "appendix-a",
+        "appendix-b",
+        "reinforcement-catalog"
+      ],
+      "repository": "https://github.com/civita-network/civita-schema"
+    }
+  ]
+}
