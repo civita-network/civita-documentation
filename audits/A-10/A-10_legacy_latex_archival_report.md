@@ -7,7 +7,7 @@
 | Source commit | `main` at [`3ab3ba4a8e796b7f364a08c8595c69c5a97625d0`](https://github.com/civita-network/civita-documentation/commit/3ab3ba4a8e796b7f364a08c8595c69c5a97625d0); `main.tex` last changed in [`1d96d2e`](https://github.com/civita-network/civita-documentation/commit/1d96d2e9c137782f22928ef5d73f261fce237ca8) |
 | Archival date | 2026-12-24 |
 | Classification | Level 1, documentation maintenance (CIVITA Agent Development Policy v1.3, Section 5) |
-| Status | **Implementation complete; submitted for independent review and project-leader acceptance. Not closed.** |
+| Status | **Initial archival implemented (`50d78a7`). Approved decisions D-5 and D-6 implemented and published (`4d3a80d`). Submitted for independent review. Not closed.** See the [decision implementation report](../A-09-A-10/A-09-A-10_decision_implementation_report.md). |
 | Related | A-09 ([repository reference audit](../A-09/A-09_repository_reference_audit.md)), carried out in the same change |
 
 ## 1. Scope
@@ -119,3 +119,25 @@ A-10 is **not closed**. The implementation is submitted for independent review a
 **D-5: Option B approved.** Move the five legacy-only figures identified in Section 5 into the historical archive, preserving their original relative directory hierarchy and exact bytes. First verify that no active documentation, tooling, or other CIVITA repository depends on their current paths; if dependencies exist, report them before moving affected files. Record original and archival paths and checksums in the archive manifest. Preserve the archived LaTeX unchanged. Implementation pending. A-09 and A-10 remain open until formal closure approval.
 
 **D-6: Option A approved (2026-12-24).** Preserve the archived scientific material as a non-authoritative historical resource. Review relevant portions selectively during future component and documentation development; no comprehensive review or incorporation is authorized now. Any reuse requires verification against current authoritative GitHub resources and approved ADRs and must not supersede current specifications. A-09 and A-10 remain open until formal closure approval.
+
+## Implementation of the approved decisions (2026-12-24)
+
+Full evidence: [A-09/A-10 decision implementation report](../A-09-A-10/A-09-A-10_decision_implementation_report.md).
+
+**D-5: implemented and published** at [`4d3a80d`](https://github.com/civita-network/civita-documentation/commit/4d3a80de8cb5daeef285c79b919bfad56ebb6c6d). A dependency audit of active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests and all other CIVITA repositories found no active use of the five figures of Section 5. They were moved byte for byte into `archive/legacy-main-tex-inactive-material/figs/`, preserving their relative paths:
+
+| Original path | Archived path | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `figs/reinforcements/external_reinforcement.png` | `archive/legacy-main-tex-inactive-material/figs/reinforcements/external_reinforcement.png` | 111,088 | `cb25b8c378710ea511f8b0313827ce16954c2fb72f54e8b2bd33ccbf81c8dec3` |
+| `figs/supports/pad_support.png` | `archive/legacy-main-tex-inactive-material/figs/supports/pad_support.png` | 30,172 | `84c6af2de3ed29512c80c62fb886ae66c0695faeb27887c15ccf69ed15b17bae` |
+| `figs/tests/3pbt.png` | `archive/legacy-main-tex-inactive-material/figs/tests/3pbt.png` | 9,415 | `7be9279dc03aab874fa56fb2801332da934d04d5e593fff9643a267fc8f2f5e6` |
+| `figs/tests/4pbt.png` | `archive/legacy-main-tex-inactive-material/figs/tests/4pbt.png` | 11,697 | `d3e4f64f72b12d22677148bc710841cd48cef2ca8e2a2af54f2ac9699234c9a8` |
+| `figs/tests/axial_test.png` | `archive/legacy-main-tex-inactive-material/figs/tests/axial_test.png` | 10,348 | `bb2f7a04efbbd975f8204eba87c255304b6fdc69434d7061140ebe371d3b4edb` |
+
+Source commit `3f408202dfdb0c840602a8ad6ed77efb07d10164` (all five added in `be1a9f3`, unchanged since); archival date 2026-12-24. `archive_record.json` (`archived_figures`) and the archive README record the paths, Git blobs, sizes, checksums and dependency results; `tests/test_legacy_archive.py` has five new tests. The archived LaTeX is byte-identical (SHA-256 `d8537753…6824982a`); `main.tex` still ends at its only `\end{document}`.
+
+Additional finding: `figs/reinforcements/longitudinal.png`, `figs/reinforcements/stirrups.png` and `figs/supports/roller_support.png` are also used only by the archived text (lines 2531, 2543, 2719) but were not among the five figures approved under D-5. They were left in place pending a project-leader decision.
+
+**D-6: implemented and published** at the same commit. The archive README records the approved preservation policy: historical and non-authoritative; selective future review allowed; reuse only after verification against current authoritative resources and ADRs; never superseding current specifications. No scientific review was conducted and nothing was incorporated into the manuscript.
+
+Publication: PDFs regenerated at [`a431483`](https://github.com/civita-network/civita-documentation/commit/a43148335a4717a1b98c2755a23dd3124f3ab4b8) by run [51592095078](https://github.com/civita-network/civita-documentation/actions/runs/51592095078); extracted text and all 147 + 22 rendered pages identical to the baseline `8657eda`. A-10 is **not closed**: closure awaits independent review and the project leader's decision.
