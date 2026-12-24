@@ -30,8 +30,8 @@
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "366c9e84526a48261ecc94753e1a4c08a3743b18",
-    "source_tree_digest": "0dafeaee6c5b70c7ffd2a0c61346f57e571dfce98f33f6252fb7e07890eadd2f",
+    "source_commit": "8833ace7d70a78d7c39427ddf7e7d023553bef42",
+    "source_tree_digest": "bf4992cb0842b47b3a0091fe8845ea20ba3d7638ec87f4da6807e85f8484735f",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -40,14 +40,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51597908795"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51601636746"
   },
   "outputs": [
     {
       "bytes": 550911,
       "path": "reinforcement_catalog.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "b1699839ace58057ee71226d0631406be55793599dfee7cc0830e91699a3b0af"
+      "sha256": "25d73eeb6fdf44f0d8fd4c80396c3a50955eb76917214a880387310dc82f5b54"
     }
   ],
   "publication": {
