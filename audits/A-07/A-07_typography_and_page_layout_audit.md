@@ -209,6 +209,8 @@ Type: **D** = objectively identifiable defect; **F** = fragile implementation li
 - **Pagination.** Depends on option.
 - **Priority.** Low; deferred.
 
+**Project-leader decision (2026-12-24): Option B approved.** Retain Chapters 9–12 with their titles, numbering, labels and cross-references. Include concise standardized development-status statements; preserve the detailed section and subsection outlines as LaTeX comments until the corresponding scientific content is developed. Exclude undeveloped section and subsection headings from the compiled PDF and table of contents. Implementation pending consolidated A-07 corrections.
+
 ### A-07.14 Scientific Provenance spills onto p. 8
 
 - **Pages.** p. 8 holds the last two lines of the Scientific Provenance section.
