@@ -33,6 +33,19 @@
     "description": "Figures referenced exclusively by the archived legacy text, moved byte for byte from their original paths, preserving the relative directory hierarchy under this archive directory",
     "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
     "archival_date": "2026-12-24",
+    "extensions": [
+      {
+        "decision": "A-10 D-5.1, Option A, approved by the project leader on 2026-12-24",
+        "description": "Extension of the D-5 procedure to the three further figures referenced exclusively by the archived legacy text; the five D-5 entries are unchanged",
+        "source_commit": "948f88af7c23c4676f949bccdfca8c189c0391b4",
+        "archival_date": "2026-12-24",
+        "original_paths": [
+          "figs/reinforcements/longitudinal.png",
+          "figs/reinforcements/stirrups.png",
+          "figs/supports/roller_support.png"
+        ]
+      }
+    ],
     "files": [
       {
         "original_path": "figs/reinforcements/external_reinforcement.png",
@@ -88,6 +101,42 @@
         "sha256": "bb2f7a04efbbd975f8204eba87c255304b6fdc69434d7061140ebe371d3b4edb",
         "archival_date": "2026-12-24",
         "dependency_verification": "No active dependency. Referenced only by line 2646 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/reinforcements/longitudinal.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/reinforcements/longitudinal.png",
+        "decision": "A-10 D-5.1",
+        "source_commit": "948f88af7c23c4676f949bccdfca8c189c0391b4",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "3f929b6aab098505671fb5df8f08372a82cc4314",
+        "bytes": 81880,
+        "sha256": "b3f155c5d945f0a08bbecf9af63d7247e70571337224fe81cc3e63b442a31934",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2531 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/reinforcements/stirrups.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/reinforcements/stirrups.png",
+        "decision": "A-10 D-5.1",
+        "source_commit": "948f88af7c23c4676f949bccdfca8c189c0391b4",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "fe001631ed65b8623257d42410b143382e80ae33",
+        "bytes": 58493,
+        "sha256": "3b47ccf0f9070f109aa40dee10f148f550ca82e7b668563e5e97e0e6280218d8",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2543 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/supports/roller_support.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/supports/roller_support.png",
+        "decision": "A-10 D-5.1",
+        "source_commit": "948f88af7c23c4676f949bccdfca8c189c0391b4",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "32299e5654e6b352ea917c29d93c469d0052f0bb",
+        "bytes": 85841,
+        "sha256": "917468b219062751ad8fe373182b823f3bc1a0cc55a5038eb0542efaca2923e9",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2719 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser). Elsewhere, roller_support occurs only as a controlled-vocabulary term, not as a figure path."
       }
     ]
   }

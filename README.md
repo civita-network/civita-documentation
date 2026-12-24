@@ -383,12 +383,12 @@ correctness, scientific approval, or formal release.
 ## Archived legacy material
 
 `main.tex` ends at its only `\end{document}`. The inactive legacy text that
-formerly followed it (never typeset) and the five figures that only it
+formerly followed it (never typeset) and the eight figures that only it
 referenced are preserved byte for byte, with their source commits and
 checksums, in
 [`archive/legacy-main-tex-inactive-material`](archive/legacy-main-tex-inactive-material/README.md).
 They are historical and not authoritative; do not restore them into the
-manuscript (A-10, decisions D-5 and D-6).
+manuscript (A-10, decisions D-5, D-5.1 and D-6).
 
 ## License and Copyright
 

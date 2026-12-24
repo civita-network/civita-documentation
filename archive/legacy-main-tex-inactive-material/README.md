@@ -68,7 +68,7 @@ approved decisions, the archived text is superseded.
 The file is not compiled. Its `\includegraphics` paths, `\label`s, and
 `\ref`s refer to the repository as it was when the text was written and are
 not maintained: `figs/geometries/double_notched_prism.pdf` does not exist,
-and the five figures listed below, which only this text referenced, are now
+and the eight figures listed below, which only this text referenced, are now
 kept in this archive. The archived LaTeX was not edited to point to them.
 
 ## Archived legacy-only figures (A-10, decision D-5)
@@ -106,6 +106,43 @@ original from a checkout with history:
 git show 3f408202dfdb0c840602a8ad6ed77efb07d10164:figs/tests/3pbt.png \
   | cmp - archive/legacy-main-tex-inactive-material/figs/tests/3pbt.png
 ```
+
+### Additional legacy-only figures (A-10, decision D-5.1)
+
+Under decision D-5.1 (Option A, approved by the project leader on
+2026-12-24), the same procedure was applied to the three further figures
+that only the archived text referenced. Before the move, they were again
+verified to have no active dependency: no active LaTeX source, generated
+file, generator, manifest, provenance declaration, build or publication
+workflow, regression test, website or browser resource, or other CIVITA
+repository listed in the repository inventory referred to their paths
+(`roller_support` occurs elsewhere only as a controlled-vocabulary term).
+The five D-5 figures and the archived LaTeX were not changed.
+
+Source commit (`main` before the move):
+[`948f88af7c23c4676f949bccdfca8c189c0391b4`](https://github.com/civita-network/civita-documentation/tree/948f88af7c23c4676f949bccdfca8c189c0391b4/figs).
+All three were added in
+[`be1a9f3`](https://github.com/civita-network/civita-documentation/commit/be1a9f308d43ef897f13663892b2c70b0f1e3815)
+and never changed afterwards. Archival date: 2026-12-24.
+
+| Original path | Archived path (in this directory) | Line of the archived `.tex` | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `figs/reinforcements/longitudinal.png` | `figs/reinforcements/longitudinal.png` | 2531 | 81,880 | `b3f155c5d945f0a08bbecf9af63d7247e70571337224fe81cc3e63b442a31934` |
+| `figs/reinforcements/stirrups.png` | `figs/reinforcements/stirrups.png` | 2543 | 58,493 | `3b47ccf0f9070f109aa40dee10f148f550ca82e7b668563e5e97e0e6280218d8` |
+| `figs/supports/roller_support.png` | `figs/supports/roller_support.png` | 2719 | 85,841 | `917468b219062751ad8fe373182b823f3bc1a0cc55a5038eb0542efaca2923e9` |
+
+`archive_record.json` records them in `archived_figures.files` with
+`"decision": "A-10 D-5.1"` and their own source commit, and summarizes the
+extension in `archived_figures.extensions`. Check a figure against its
+original from a checkout with history:
+
+```sh
+git show 948f88af7c23c4676f949bccdfca8c189c0391b4:figs/supports/roller_support.png \
+  | cmp - archive/legacy-main-tex-inactive-material/figs/supports/roller_support.png
+```
+
+The archive now holds eight legacy figures: five under D-5 and three under
+D-5.1.
 
 ## Preservation policy (A-10, decision D-6)
 

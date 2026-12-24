@@ -6,7 +6,8 @@ tests check that main.tex ends at its single \\end{document}, that the archived
 file matches its extraction record, and, when the source commit is available
 in the local Git history, that the retained and archived parts reproduce the
 original main.tex exactly. They also check the figures that were referenced
-only by the archived text and were moved into the archive (decision D-5).
+only by the archived text and were moved into the archive (decisions D-5 and
+D-5.1).
 """
 
 import hashlib
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "archive" / "legacy-main-tex-inactive-material"
 RECORD = ARCHIVE / "archive_record.json"
 END_DOCUMENT = rb"\end{document}"
+THIS_TEST = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
 
 def sha256(data: bytes) -> str:
@@ -86,29 +88,59 @@ class LegacyArchiveTests(unittest.TestCase):
             self.assertNotIn("legacy-main-tex-inactive-material", path.read_text(encoding="utf-8"), path.name)
 
 
+D5_FIGURES = [
+    "figs/reinforcements/external_reinforcement.png",
+    "figs/supports/pad_support.png",
+    "figs/tests/3pbt.png",
+    "figs/tests/4pbt.png",
+    "figs/tests/axial_test.png",
+]
+D5_1_FIGURES = [
+    "figs/reinforcements/longitudinal.png",
+    "figs/reinforcements/stirrups.png",
+    "figs/supports/roller_support.png",
+]
+
+
 class ArchivedLegacyFigureTests(unittest.TestCase):
-    """A-10 decision D-5: figures used only by the archived text are archived byte for byte."""
+    """A-10 decisions D-5 and D-5.1: figures used only by the archived text are archived byte for byte."""
 
     @classmethod
     def setUpClass(cls):
         cls.record = json.loads(RECORD.read_text(encoding="utf-8"))
         cls.figures = cls.record["archived_figures"]
         cls.files = cls.figures["files"]
+        cls.extensions = {extension["decision"].split(",")[0]: extension
+                          for extension in cls.figures.get("extensions", [])}
+
+    def expected_source_commit(self, entry):
+        decision = entry.get("decision", "A-10 D-5")
+        if decision == "A-10 D-5":
+            return self.figures["source_commit"]
+        return self.extensions[decision]["source_commit"]
 
     def test_record_lists_the_approved_figures(self):
-        self.assertEqual(sorted(entry["original_path"] for entry in self.files), [
-            "figs/reinforcements/external_reinforcement.png",
-            "figs/supports/pad_support.png",
-            "figs/tests/3pbt.png",
-            "figs/tests/4pbt.png",
-            "figs/tests/axial_test.png",
-        ])
+        self.assertEqual(sorted(entry["original_path"] for entry in self.files),
+                         sorted(D5_FIGURES + D5_1_FIGURES))
+        self.assertEqual(len(self.files), 8, "five figures under D-5 and three under D-5.1")
         for entry in self.files:
             self.assertEqual(entry["archived_path"],
                              ARCHIVE.relative_to(ROOT).as_posix() + "/" + entry["original_path"],
                              "the original relative directory hierarchy is preserved")
-            self.assertEqual(entry["source_commit"], self.figures["source_commit"])
+            self.assertEqual(entry["source_commit"], self.expected_source_commit(entry))
             self.assertTrue(entry["dependency_verification"].startswith("No active dependency"))
+
+    def test_d5_1_extension_is_recorded(self):
+        extension = self.extensions["A-10 D-5.1"]
+        self.assertEqual(extension["original_paths"], D5_1_FIGURES)
+        self.assertRegex(extension["source_commit"], r"^[0-9a-f]{40}$")
+        d5_1 = [entry for entry in self.files if entry.get("decision") == "A-10 D-5.1"]
+        self.assertEqual(sorted(entry["original_path"] for entry in d5_1), D5_1_FIGURES)
+        for entry in d5_1:
+            self.assertEqual(entry["archival_date"], extension["archival_date"])
+        # The five D-5 entries keep their original record.
+        d5 = [entry for entry in self.files if "decision" not in entry]
+        self.assertEqual(sorted(entry["original_path"] for entry in d5), D5_FIGURES)
 
     def test_archived_figures_exist_and_match_their_checksums(self):
         for entry in self.files:
@@ -144,6 +176,25 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8", errors="replace")
             for name in names:
                 self.assertNotIn(name, text, f"{relative} references the archived figure {name}")
+
+    def test_no_active_file_references_an_archived_figure_path(self):
+        result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=False)
+        if result.returncode != 0:
+            self.skipTest("git not available")
+        paths = [entry["original_path"] for entry in self.files]
+        for relative in result.stdout.decode("utf-8").split("\0"):
+            # The archive, the audit records and this test name the original paths by design.
+            if not relative or relative.startswith(("archive/", "audits/")) or relative == THIS_TEST:
+                continue
+            path = ROOT / relative
+            if not path.is_file():
+                continue
+            data = path.read_bytes()
+            if b"\0" in data:
+                continue  # binary file
+            text = data.decode("utf-8", errors="replace")
+            for original in paths:
+                self.assertNotIn(original, text, f"{relative} references the archived figure {original}")
 
     def test_readme_records_each_archived_figure(self):
         readme = (ARCHIVE / "README.md").read_text(encoding="utf-8")
