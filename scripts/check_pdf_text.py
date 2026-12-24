@@ -46,6 +46,10 @@ REQUIRED_IDENTIFIERS = (
     "additionalProperties",
     "GLOB-GEO0001",
     "^SRC[0-9]{4}$",
+    "BCK0001-1",
+    "benchmarks/BCK0001/BCK0001-1.json",
+    "volume_based_strain",
+    "mean_normal_strain",
 )
 
 # Identifiers that the Reinforcement Library Catalog prints in typewriter type.
@@ -80,6 +84,7 @@ FORBIDDEN_FORMS = (
     "database hierarchy.json",
     "geometry library.json",
     "bs 4449 2005 a2 2009",
+    "volume based strain",
 )
 
 # Embedded font names of the Computer Modern typewriter fonts in OT1 encoding.
