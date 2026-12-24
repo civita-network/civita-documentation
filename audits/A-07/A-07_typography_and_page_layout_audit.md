@@ -6,7 +6,7 @@
 | Date | 2026-12-24 |
 | Prepared for | CIVITA project leader |
 | Classification | Level 1 audit (CIVITA Agent Development Policy v1.3, Section 5). Audit only. |
-| Status | **Findings submitted for project-leader review. No correction has been implemented.** |
+| Status | **All dispositions and acceptance criteria approved by the project leader on 2026-12-24. Implementation pending.** |
 | Audited document | `main.pdf`, 164 pages, US letter |
 | Source commit | [`592a549`](https://github.com/civita-network/civita-documentation/commit/592a549127749878f53cf740acd73c564f719a7b) (`docs: complete A-06 OT-A06-1 with the archived OpenAlex search record`) |
 | PDF publication commit | [`10bdcda`](https://github.com/civita-network/civita-documentation/commit/10bdcda42d93c8e4ede93eb82f29756e7741fcac) (`docs: regenerate main.pdf [skip ci]`), first parent `592a549`, changes only `main.pdf` and `main.pdf.build.json` |
@@ -358,3 +358,29 @@ All corrections should wait for project-leader review and approval of these find
 - **Compilation:** established procedure (provenance check, bibliography validation, build identity, `latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode`), exit status 0, 164 pages, no unresolved references or citations; 1 overfull and 38 underfull box warnings, matching the CI log of run 51562051785.
 - **Inspection:** all 164 rendered pages inspected visually; suspect pages re-rendered at up to 300 dpi; findings confirmed on the rendered output and cross-checked with text-layer extraction and the source.
 - **No modification** was made to the manuscript, preamble, generated appendices, figures, provenance records or publication workflows. The inactive material after the first `\end{document}` was not reviewed (A-10). A-06 was not reopened.
+
+## 12. Consolidated project-leader approval (2026-12-24)
+
+All five editorial decisions recorded above and the remaining dispositions and acceptance criteria are approved. Implementation is authorized under the current Agent Development Policy; closure remains subject to verification.
+
+| Finding | Approved disposition |
+| --- | --- |
+| A-07.01 | T1 encoding and Latin Modern; regression-test exact PDF extraction of technical identifiers. |
+| A-07.03 | Empty page style for any remaining intentional blank pages. |
+| A-07.05 | Global widow, club and broken-word page-break controls. |
+| A-07.06 | Prevent isolated headings; standardize draft notices. |
+| A-07.07 | Prevent long-table openings with insufficient initial rows. |
+| A-07.08 | Replace global sloppy setting with microtype and controlled line breaking after generator overflow fixes. |
+| A-07.09 | Improve URL break points without altering URL text or targets. |
+| A-07.10 | Rebalance bar-designation table columns without altering content. |
+| A-07.11 | Improve reinforcement figure placement and remove unnecessary forced breaks. |
+| A-07.12 | Remove fragile Chapter 8 layout overrides. |
+| A-07.14 | Reassess provenance spill after global corrections; avoid page-specific hacks. |
+| A-07.16 | Use hidelinks and accurate PDF metadata. |
+| A-07.17 | Standardize headers consistently with approved minimal header design. |
+| A-07.18 | Preamble and source hygiene. |
+| A-07.19 | Optimize placement and scaling without compromising legibility; defer authoritative figure regeneration to respective library development. |
+
+Implement in four stages: (1) approved global design and page styles; (2) typography and generator corrections; (3) local layout and source hygiene; (4) verification and publication. Change generated appendix output only through generators. Preserve scientific content, equations, references, terminology, data, authoritative source pins and figure bytes. Avoid pagination-dependent manual spacing and forced breaks. Do not reopen A-06 or modify A-10 inactive material.
+
+Acceptance criteria: zero unresolved citations and cross-references; zero overfull boxes in final compilation; no header collisions, unnecessary blank pages, isolated headings or single-line widow pages; correct PDF extraction of technical identifiers; no degradation of figure/table readability; all applicable documentation, generator, bibliography and provenance tests pass; no unauthorized scientific changes or source-pin changes; complete visual inspection of the newly published PDF. Assess remaining underfull warnings individually. Reassess A-07.14 and document any deferred A-07.19 items explicitly. Report evidence and any unmet criteria before requesting closure.
