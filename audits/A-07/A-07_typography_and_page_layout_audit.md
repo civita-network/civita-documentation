@@ -119,6 +119,8 @@ Type: **D** = objectively identifiable defect; **F** = fragile implementation li
 - **Pagination.** `openany` changes pagination throughout.
 - **Priority.** Decision; subjective.
 
+**Project-leader decision (2026-12-24): Option B approved.** Adopt `openany` while retaining the `book` class. Eliminate unnecessary right-hand chapter-opening spacer pages; any remaining intentional blank pages must have empty page style. Review explicit page breaks for consistency. Implementation pending consolidated A-07 corrections.
+
 ### A-07.05 Hyphenated page break and one-line page; widow and club control limited to Chapter 8
 
 - **Pages.** pp. 28 to 30. The last line of p. 28 ends with "CIVITA infras-"; p. 29 holds the single line "tructure develops, while preserving ..." and p. 30 is blank. One hyphenated word therefore produces two pages. See `evidence/E1_pp28-30_widow_and_blank_verso.png`.
