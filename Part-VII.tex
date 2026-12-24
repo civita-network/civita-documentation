@@ -1,0 +1,710 @@
+\part{Benchmarking}
+\label{part:benchmarking}
+
+%============================================================
+\chapter{Scientific Objectives and Benchmarking Principles}
+\label{chap:benchmarking-principles}
+%============================================================
+
+\section{Introduction and Scope}
+\label{sec:benchmarking-introduction}
+
+Benchmarking is one of the three scientific assessment environments of the CIVITA Network, together with Parameter Identification and Validation (Section~\ref{sec:civita-benchmarking}). Its purpose is the systematic comparison of computational results obtained for standardized computational problems whose definition is prescribed in advance, is independent of any particular model or software, and can be reproduced by any computational framework capable of representing it.
+
+A benchmark, in the sense adopted in this Part, is a completely specified computational problem. It defines what is to be computed and how the results are to be reported, but it does not prescribe how the problem is to be solved. The constitutive formulation, the numerical method, the discretization, the solution algorithms, and the software are choices of the contributor and are recorded separately from the benchmark itself. This separation allows the same problem to be solved by different computational frameworks, by different implementations of the same model, and by successive versions of the same software, and it allows the resulting numerical responses to be compared on a common and unambiguous basis.
+
+This Part establishes the scientific foundations and the methodology of CIVITA Benchmarking. The present chapter describes the scientific objectives, the relationship of Benchmarking to the other assessment environments, the categories of benchmarking exercises, and the principles on which benchmark definitions are based. Chapter~\ref{chap:benchmark-definitions} describes the organization of the CIVITA Benchmark Library and the structure of the machine-readable benchmark definitions, using the published specification \texttt{BCK0001-1} as the primary example. Chapter~\ref{chap:benchmark-submissions} describes the information required to record a computational simulation of a benchmark in a reproducible form. Chapter~\ref{chap:benchmark-assessment} discusses the methods available for comparing and interpreting benchmark results.
+
+Throughout this Part, a distinction is maintained between the requirements established by the authoritative benchmark specifications, the conceptual requirements that guide the further development of Benchmarking, and capabilities that are planned but not yet implemented. The authoritative machine-readable benchmark definitions are maintained in the \texttt{civita-benchmarking} repository. The descriptions in this Part refer to the definitions published on the \texttt{main} branch of that repository at the time of writing, whose source revision is recorded in the Git history of this documentation, and they are subordinate to the corresponding JSON specifications at that revision.
+
+
+\section{Scientific Objectives}
+\label{sec:benchmarking-objectives}
+
+The principal scientific objective of CIVITA Benchmarking is to make the numerical responses of different computational frameworks, implementations, and software versions directly comparable, so that differences among them can be detected, quantified, and attributed to identifiable causes. This objective supports several related scientific needs: the detection of unintended changes introduced during software development, the confirmation that independent implementations of a model produce consistent results, the systematic comparison of alternative modeling approaches under identical conditions, and the documentation of the numerical behavior of computational frameworks in a form that other researchers can reproduce.
+
+Comparisons of this kind are meaningful only when all computational results refer to exactly the same problem. In the published literature, simulations of nominally similar problems frequently differ in specimen dimensions, support conditions, interface idealizations, loading rates, or the definition of the reported quantities. Each of these differences can affect the computed response as much as, or more than, the differences among the models being compared. Standardized benchmark definitions remove these sources of ambiguity by prescribing the problem completely and uniformly for every contributor.
+
+\subsection{Complete Definition of the Computational Problem}
+\label{subsec:benchmark-problem-definition}
+
+A benchmark definition must contain all the information necessary to formulate the computational problem without recourse to undocumented assumptions. The following elements are required in general, and each must be specified with sufficient precision to exclude alternative interpretations.
+
+\begin{description}[leftmargin=0pt]
+    \item[Geometry.] The shape, dimensions, and position of every body included in the problem, expressed in a defined coordinate system. Where a specimen geometry corresponds to a reusable definition of the CIVITA Geometry Library (Section~\ref{sec:geometry-library}), the benchmark references that definition and supplies the values of its parameters.
+    \item[Material properties prescribed by the problem.] Only those properties that are part of the problem statement and independent of the computational model, such as mass densities or the idealization of auxiliary bodies as rigid. The constitutive behavior of the material under investigation and its model parameters are, in general, characteristics of the computational framework and are not prescribed by a model-independent benchmark.
+    \item[Initial conditions.] The initial values of the state variables required by the problem, such as displacements, velocities, and boundary reactions, at the beginning of the analysis.
+    \item[Boundary conditions.] The essential (kinematic) and natural (static) conditions applied to each body, the degrees of freedom on which they act, and the location at which they are applied.
+    \item[Interface and interaction conditions.] The mechanical relationship between bodies in contact or connection, including the constrained displacement components and the admissibility of separation or slip.
+    \item[Loading histories.] The time variation of prescribed quantities, including their functional form, the interpolation between defining points, and the associated units.
+    \item[Required output quantities.] The quantities to be reported, each with an explicit definition, the body, location, or region to which it refers, the component, and the formula when it is derived from other quantities.
+    \item[Units and sign conventions.] A consistent system of units and explicit sign conventions for stresses, strains, displacements, velocities, forces, and reactions.
+    \item[Numerical reporting requirements.] The format in which results are reported, the independent variable, and the points at which the outputs are sampled.
+\end{description}
+
+The omission of any of these elements forces contributors to supply their own assumptions, which then become undocumented sources of discrepancy among the submitted results. Conversely, a benchmark definition should not specify elements that belong to the solution method, because doing so would restrict the range of computational frameworks that can participate and would confound the assessment of the methods themselves.
+
+\subsection{Reproducibility, Traceability, and Transparent Reporting}
+\label{subsec:benchmark-reproducibility}
+
+Benchmark results acquire scientific value only when they can be reproduced and when their origin can be reconstructed~\cite{peng_2011,stodden_etal_2016}. Reproducibility requires that a benchmark definition be available in a stable, machine-readable form, and that each simulation be documented with the information needed to repeat it: the identity and revision of the benchmark, the computational framework and its version, the model parameters, the numerical settings, and the post-processing procedures. Traceability requires that each result remain associated with this information throughout its subsequent use, so that a comparison can always be related to the exact definitions and configurations on which it rests~\cite{moreau_etal_2011}. Transparent reporting requires that the procedures used to obtain the reported quantities, including approximations, interpolations, and deviations from the prescribed problem, be stated explicitly rather than left implicit in software.
+
+These requirements are consistent with the cross-cutting principles of interoperability, traceability, and reproducibility that govern all CIVITA components. In Benchmarking they have a particular significance: a benchmark comparison is itself a scientific result, and its interpretation depends entirely on the confidence that the compared simulations address the same problem and report the same quantities.
+
+
+\section{Relationship to Other CIVITA Components}
+\label{sec:benchmarking-relationship}
+
+Benchmarking shares with Parameter Identification and Validation the use of computational frameworks registered in the Computational Database, but its scientific question and its source of evidence are different. The three environments are distinguished as follows.
+
+\begin{description}[leftmargin=0pt]
+    \item[Parameter identification.] The calibration of the parameters of a computational model using selected evidence, normally experimental observations from the Experimental Database. Its result is a parameter configuration, together with the record of the data and procedure used to obtain it (Section~\ref{sec:civita-parameter-identification}).
+    \item[Validation.] The assessment of model predictions against independent experimental evidence that was not used for parameter identification. Its result is a quantified statement of the agreement between predicted and observed responses within a defined domain of application (Section~\ref{sec:civita-validation}).
+    \item[Benchmarking.] The comparison of computational results obtained for prescribed, reproducible computational problems. Its result is a quantified statement of the agreement or disagreement among computational responses, without reference to physical observations.
+\end{description}
+
+The essential distinction lies in the reference against which results are compared. In Validation the reference is physical reality, as represented by independent experimental measurements with their associated uncertainties~\cite{oberkampf_trucano_hirsch_2004,schwer_2007}. In Benchmarking the reference is another computational result, an established baseline, or the ensemble of submitted results. A benchmark problem may be motivated by an experimental configuration, and the benchmark \texttt{BCK0001-1} is modeled on the unconfined compression test, but its definition is a computational idealization and the comparison of its results does not involve experimental data.
+
+Consequently, numerical agreement among computational frameworks is not sufficient to demonstrate physical accuracy or predictive capability. Several frameworks may agree closely because they share the same modeling assumptions, the same idealizations of the problem, or the same deficiencies, and their common result may nonetheless differ substantially from the behavior of the physical system. Benchmarking can establish that frameworks are consistent with each other, or with an earlier version of themselves, for a defined problem. It cannot, by itself, establish that any of them is correct with respect to the physical phenomenon. That question is addressed by Validation.
+
+The three environments are nonetheless complementary. Benchmarking can reveal implementation errors or numerical deficiencies that would otherwise be misattributed to the physical model during parameter identification or validation. Conversely, the parameter configurations produced by parameter identification may be used in benchmark simulations, and the outcome of a validation exercise is more readily interpreted when the numerical behavior of the framework has been characterized through benchmarking.
+
+
+\section{Benchmarking Categories}
+\label{sec:benchmarking-categories}
+
+Benchmarking exercises can be classified according to what is being compared and according to the nature of the computed response. The first four categories below differ in the relationship between the compared computational results; the last two differ in whether the response is deterministic or depends on random quantities. The two classifications are complementary: a cross-implementation comparison, for example, may be deterministic or stochastic.
+
+\subsection{Regression Benchmarking}
+
+\paragraph{Objective.} Regression benchmarking detects unintended changes in the computed response of a computational framework after a modification of its software, such as a correction, a refactoring, a change of compiler or library, or the addition of an unrelated capability. The current results are compared with a baseline obtained previously with the same benchmark, model, parameters, and numerical settings.
+
+\paragraph{Interpretation.} Agreement with the baseline within an appropriate tolerance indicates that the modification has not altered the response for the problems exercised. A discrepancy indicates either an error introduced by the modification or an intended change whose effect must be documented and, where justified, used to establish a new baseline.
+
+\paragraph{Limitations.} Regression benchmarking verifies consistency with a previous state, not correctness. An error present in the baseline is preserved by a successful regression test. Its sensitivity is limited to the features of the framework exercised by the benchmark problems, and its interpretation depends on a tolerance that distinguishes genuine changes from differences caused by floating-point arithmetic, operation ordering, or parallel execution.
+
+\subsection{Cross-Implementation Benchmarking}
+
+\paragraph{Objective.} Cross-implementation benchmarking compares independent software implementations of the same mathematical model, using the same parameter values and the same benchmark definition. Its objective is to confirm that the implementations represent the model consistently and to identify implementation-specific differences.
+
+\paragraph{Interpretation.} Close agreement among independently developed implementations provides evidence that each implements the common formulation consistently, because independent errors are unlikely to produce identical results. Discrepancies point to differences in the interpretation of the model formulation, in numerical algorithms, in discretization, or to implementation errors.
+
+\paragraph{Limitations.} Implementations described as realizing the same model frequently differ in details that are not fixed by the published formulation, such as the treatment of boundary conditions, the integration of the constitutive equations, or the generation of discretizations. Such differences are legitimate unless the model definition excludes them, and they must be documented before discrepancies can be attributed to errors. Agreement does not exclude shared errors originating from a common misinterpretation of the formulation.
+
+\subsection{Cross-Model Benchmarking}
+
+\paragraph{Objective.} Cross-model benchmarking compares computational frameworks based on different mathematical models or modeling approaches, for example continuum and discrete formulations, applied to the same benchmark problem. Its objective is to document the differences in the responses predicted by alternative formulations under identical problem conditions.
+
+\paragraph{Interpretation.} Because the formulations differ, the results are not expected to coincide, and no framework constitutes a reference for the others. The comparison characterizes how the choice of formulation affects the computed response, which response features are robust across formulations, and which depend strongly on the modeling approach.
+
+\paragraph{Limitations.} The parameters of different models are, in general, not equivalent and are obtained separately. Differences among the results therefore reflect both the formulations and the parameter configurations used, and the two contributions cannot be separated without additional information on how the parameters were determined. Cross-model agreement or disagreement carries no direct information on which formulation better represents the physical behavior.
+
+\subsection{Comparisons Among Successive Framework Versions}
+
+\paragraph{Objective.} Comparisons among successive versions of a computational framework document how the computed response evolves as the model formulation, the numerical algorithms, or the implementation are revised. Unlike regression benchmarking, which seeks to confirm the absence of change, this category characterizes changes that are expected or intended.
+
+\paragraph{Interpretation.} The comparison quantifies the effect of each revision on the benchmark responses and allows the consequences of a revision to be reported together with the revision itself. It also preserves the ability to relate results obtained with earlier versions, for example in published studies, to the current state of the framework.
+
+\paragraph{Limitations.} When several modifications are introduced between two versions, their individual effects cannot be distinguished from a single comparison. A meaningful interpretation requires that the versions be identified precisely, including the source revision where the version identifier alone does not determine the software uniquely.
+
+\subsection{Deterministic Benchmarking}
+
+\paragraph{Objective.} Deterministic benchmarking concerns problems and computational frameworks whose response is uniquely determined by the problem definition, the model parameters, and the numerical settings. Repeated simulations with identical inputs are expected to yield the same results, up to the effects of finite-precision arithmetic.
+
+\paragraph{Interpretation.} Each computational framework contributes a single response for each set of inputs, and comparisons can be made directly between individual results.
+
+\paragraph{Limitations.} Deterministic agreement does not guarantee that results are free of discretization or algorithmic errors common to the compared simulations. In addition, problems involving strain softening and localization may be highly sensitive to small perturbations, so that numerically deterministic simulations may nonetheless produce noticeably different postpeak responses in different implementations or on different computing platforms.
+
+\subsection{Stochastic Benchmarking}
+
+\paragraph{Objective.} Stochastic benchmarking concerns computational frameworks whose response depends on random quantities, such as the spatial arrangement of aggregate particles in mesoscale models or randomly distributed material properties. Each simulation corresponds to one realization of the random quantities, and the response of the framework is characterized by the statistical distribution of the results over many realizations.
+
+\paragraph{Interpretation.} Comparisons are made between statistical descriptions of the responses, such as means, standard deviations, and distributions of scalar response quantities, rather than between individual realizations. A difference between two frameworks is meaningful only when it is large relative to the statistical variability of each.
+
+\paragraph{Limitations.} The reliability of statistical comparisons depends on the number of realizations, which is limited by computational cost. The variability among realizations must be distinguished from numerical discrepancies, a distinction discussed in Section~\ref{sec:stochastic-benchmarking}.
+
+
+\section{Scientific Principles}
+\label{sec:benchmarking-principles}
+
+The definition, organization, and use of CIVITA benchmarks rest on the following principles.
+
+\paragraph{Model independence.} A benchmark definition prescribes the computational problem without reference to a particular model, numerical method, or software. Where a requirement applies only to certain classes of formulations, the definition states its applicability explicitly. In \texttt{BCK0001-1}, for example, the rotational restraints of the specimen end surfaces apply only to formulations with rotational degrees of freedom, and the kinetic energy is reported as zero by quasi-static formulations that neglect inertia.
+
+\paragraph{Standardized problem definitions.} Benchmark definitions follow shared conventions for coordinate systems, units, sign conventions, identifiers, and the representation of geometry, interactions, boundary conditions, loading histories, and outputs. Standardization ensures that all contributors interpret a definition identically and supports the automated processing of definitions and results.
+
+\paragraph{Comparability.} The required outputs are defined so that results from different frameworks refer to identical quantities, evaluated at identical locations and sampled at identical values of the independent variable. Comparability is achieved by prescribing the reported quantities and their sampling, not by constraining the internal algorithms of the frameworks.
+
+\paragraph{Reproducibility.} Each benchmark definition is preserved in a stable, machine-readable form, identified by its benchmark identifier, its version identifier, and the source revision of the repository in which it is maintained. Each simulation submission records the information needed to repeat the simulation, as described in Chapter~\ref{chap:benchmark-submissions}.
+
+\paragraph{Extensibility.} The benchmark library can grow by adding new benchmark families and new variants within existing families without modifying the existing definitions. Because each definition is self-contained (Section~\ref{sec:benchmark-self-contained}), the addition of a variant has no effect on the interpretation of previously published variants. The approved scope of the Benchmarking workstream also anticipates separately versioned model-specific extensions of benchmark specifications; their structure and their relationship to benchmark definitions have not yet been defined.
+
+\paragraph{Scientific traceability.} Benchmark definitions, simulation submissions, and comparison results are linked through explicit references to identifiers and revisions. A provenance statement and the license of each benchmark definition are recorded with the definition.
+
+
+\section{Numerical Agreement, Convergence, Correctness, and Validation}
+\label{sec:benchmarking-agreement-validation}
+
+The interpretation of benchmark results requires a careful distinction among four concepts that are frequently conflated. The terminology follows the established distinction between verification, which concerns the relationship between a computational model and its mathematical formulation, and validation, which concerns the relationship between a computational model and physical reality~\cite{oberkampf_trucano_hirsch_2004,schwer_2007}.
+
+\paragraph{Numerical agreement.} Two or more computational results agree when their differences, measured by a defined comparison measure, fall below a stated tolerance. Agreement is a relationship among computed results and carries no information on whether any of them is accurate with respect to the exact solution of the mathematical problem or with respect to the physical system.
+
+\paragraph{Numerical convergence.} A computational result converges when it approaches a limit as the discretization is refined, the time step is reduced, or the solver tolerances are tightened. Convergence concerns the relationship between a discrete solution and the solution of the underlying mathematical problem, and its assessment, often called solution verification, requires a sequence of simulations with systematically varied numerical parameters. Two frameworks may agree while both remain far from convergence, and converged results of different formulations need not agree.
+
+\paragraph{Implementation correctness.} An implementation is correct when it solves the mathematical problem defined by its formulation without programming errors. Its assessment, often called code verification, relies on comparisons with exact or manufactured solutions, on the observed order of convergence, and on comparisons among independent implementations. Cross-implementation benchmarking contributes evidence of correctness, but agreement among implementations is not proof of correctness, since a common misinterpretation of the formulation produces consistent but incorrect results.
+
+\paragraph{Experimental validation.} A computational framework is validated for a given purpose when its predictions agree with independent experimental observations within a degree of accuracy appropriate to that purpose. Validation is the subject of the CIVITA Validation environment and requires experimental evidence. Neither agreement, nor convergence, nor correctness implies validity: a correct, converged implementation of a model may still represent the physical behavior inadequately.
+
+Benchmarking contributes directly to the assessment of numerical agreement, and, when combined with appropriate refinement studies and independent implementations, to the assessment of convergence and implementation correctness. It contributes to validation only indirectly, by establishing the numerical reliability on which the interpretation of validation exercises depends.
+
+
+%============================================================
+\chapter{Benchmark Definitions and Organization}
+\label{chap:benchmark-definitions}
+%============================================================
+
+\section{The CIVITA Benchmark Library}
+\label{sec:benchmark-library}
+
+The CIVITA Benchmark Library is the collection of authoritative benchmark definitions maintained in the \texttt{civita-benchmarking} repository of the CIVITA GitHub organization. The repository is organized by benchmark: each benchmark family has a directory under \texttt{benchmarks/}, which contains the machine-readable definitions of its variants and their accompanying documentation. The repository guidance requires that implementations and comparisons related to a benchmark be kept with the benchmark they exercise.
+
+At the time of writing, the library contains one published benchmark definition, \texttt{BCK0001-1}, located at \texttt{benchmarks/BCK0001/BCK0001-1.json} and documented in the \texttt{README.md} file of the same directory. The repository provides the case specification; it does not yet contain reference simulations or comparison results. The definition is used throughout this chapter to illustrate the architecture of benchmark definitions. The detailed scientific description of individual benchmarks is outside the scope of this chapter (Section~\ref{sec:benchmark-catalog-relationship}).
+
+A benchmark definition in the library is the authoritative statement of the computational problem. The present chapter describes its organization and interpretation. Where the description and the JSON specification differ, the JSON specification governs.
+
+
+\section{Benchmark Families, Variants, and Identifiers}
+\label{sec:benchmark-identifiers}
+
+Benchmarks are organized in \emph{families} and \emph{variants}. A benchmark family groups computational problems that address the same class of mechanical response, for example unconfined compression. A benchmark variant is an individual, completely specified computational problem within a family. Variants of a family may differ, for example, in the specimen geometry, the idealization of auxiliary bodies, the interface conditions, or the loading history. Each variant is a distinct benchmark with its own identifier and its own complete definition.
+
+The published specification adopts the following identifiers. The family identifier of the Unconfined Compression family is \texttt{BCK0001}, recorded in the field \texttt{benchmark\_family\_id}; the family is also designated by the machine-readable name \texttt{unconfined\_\allowbreak compression} in the field \texttt{benchmark\_family}. The benchmark identifier of the first variant of this family is \texttt{BCK0001-1}, recorded in the field \texttt{benchmark\_id}. It designates the unconfined compression of a prismatic specimen between rigid platens with tied interfaces, named \emph{Unconfined Compression - Rigid Platens - Tied Interfaces} in the field \texttt{benchmark\_name}.
+
+In the published specification, the benchmark identifier thus consists of the family identifier, formed by the prefix \texttt{BCK} and a four-digit number, followed by a hyphen and the number of the variant within the family. The family identifier is shared by all variants of a family, whereas the benchmark identifier designates a single computational problem.
+
+Within a benchmark definition, the individual elements of the problem are designated by \emph{local identifiers}. Local identifiers designate elements of the definition in which they appear; the published specification assigns them no scope beyond that definition. They allow elements of the definition to refer to one another unambiguously and allow simulation submissions to report results by reference to the prescribed elements. In \texttt{BCK0001-1}, the following local identifiers are used:
+
+\begin{itemize}
+    \item body identifiers, \texttt{body\_id}: \texttt{specimen}, \texttt{loading\_platen}, and \texttt{fixed\_platen};
+    \item interaction identifiers, \texttt{interaction\_id}: \texttt{INT0001} and \texttt{INT0002};
+    \item boundary condition identifiers, \texttt{bc\_id}: \texttt{BC0001} to \texttt{BC0004};
+    \item loading protocol identifiers, \texttt{loading\_protocol\_id}: \texttt{LDG0001};
+    \item output identifiers, \texttt{output\_id}: \texttt{OUT0001} to \texttt{OUT0019}.
+\end{itemize}
+
+Local identifiers express the internal relationships of a definition. The boundary condition \texttt{BC0002}, for example, prescribes the velocity of the loading platen by reference to the loading protocol \texttt{LDG0001}; the interactions refer to the bodies through their body identifiers; and the derived output \texttt{OUT0010}, the average axial stress, is defined by reference to the platen reactions \texttt{OUT0003} and \texttt{OUT0004}. Because local identifiers have no global scope, the same identifier, for example \texttt{BC0001}, may designate different boundary conditions in different benchmark definitions. A result is therefore identified unambiguously only by the combination of the benchmark identifier and the local identifier.
+
+
+\section{Self-Contained Benchmark Specifications}
+\label{sec:benchmark-self-contained}
+
+Each benchmark has a complete, independently interpretable JSON specification. A definition contains every element needed to formulate the computational problem and to report its results, and it does not inherit or import elements from other benchmark definitions. There is no inheritance between benchmark definitions: a variant is not defined as a modification of another variant or of a family-level template.
+
+This architecture has several consequences. Each definition can be read, validated, cited, and archived on its own, without reconstructing information distributed across several files. A correction to one definition cannot alter the meaning of another definition implicitly. Contributors who solve a benchmark need only the definition of that benchmark. The cost of self-containment is the repetition of conventions and problem elements common to several variants of a family. This repetition is deliberate: consistency among the variants of a family is a matter of editorial and scientific review, not of a dependency mechanism.
+
+Self-containment applies to the relationships among benchmark definitions. A benchmark definition may nevertheless reference shared CIVITA scientific resources, such as the definitions of the Geometry Library, through explicit identifiers and versions. Such references identify established, independently maintained scientific definitions and are discussed in Section~\ref{sec:benchmark-geometry}.
+
+
+\section{Structure of a Machine-Readable Benchmark Definition}
+\label{sec:benchmark-json-structure}
+
+A benchmark definition is a JSON document. The specification of \texttt{BCK0001-1} contains four top-level sections, whose roles are summarized in Table~\ref{tab:benchmark-json-sections} and described in the following subsections.
+
+\begin{table}[!ht]
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+        \toprule
+        Section & Role \\
+        \midrule
+        \texttt{metadata} & Identification of the benchmark: benchmark and family identifiers, family name, benchmark name, and version identifier. \\
+        \texttt{conventions} & Shared conventions for interpreting the definition: coordinate system, sign conventions, references to the Geometry Library and its reference figure, and units. \\
+        \texttt{benchmark\_description} & The computational problem: bodies and their geometry, prescribed mass densities and mechanical behavior, initial conditions, body forces, kinematic assumptions, interactions, boundary conditions, and loading protocols. \\
+        \texttt{required\_simulation\_results} & The required results: output format, definitions of the output quantities and their requirement status, and the output sampling. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Top-level sections of the benchmark definition \texttt{BCK0001-1}.}
+    \label{tab:benchmark-json-sections}
+\end{table}
+
+\subsection{Metadata}
+
+The \texttt{metadata} section identifies the benchmark. In \texttt{BCK0001-1} it contains the benchmark identifier (\texttt{benchmark\_id}), the version identifier (\texttt{benchmark\_version}, \texttt{1.0.0}), the machine-readable family name (\texttt{benchmark\_family}), the descriptive benchmark name (\texttt{benchmark\_name}), and the family identifier (\texttt{benchmark\_family\_id}). The section does not contain provenance, authorship, license, or release-status information; these are recorded in the documentation of the benchmark and in the repository, as discussed in Section~\ref{sec:benchmark-provenance-versioning}.
+
+\subsection{Conventions}
+\label{subsec:benchmark-conventions}
+
+The \texttt{conventions} section establishes the frame of reference in which the rest of the definition is interpreted.
+
+\paragraph{Coordinate system.} The coordinate system is a right-handed Cartesian system (\texttt{right\_handed\_\allowbreak cartesian}). It is established by the specimen geometry as defined in the CIVITA Global Geometry Library, and all additional bodies, interactions, boundary conditions, loading directions, and spatial locations are expressed in it. For the prismatic specimen of \texttt{BCK0001-1}, the origin is the corner point indicated in the reference figure of the prism geometry, and the $x$, $y$, and $z$ axes are directed along the length, thickness, and depth of the prism, respectively (Appendix~\ref{app:geometry-library}, Section~\ref{subsec:geometry_prism}). The specimen therefore occupies the region $0 \le x \le 200$~mm, $0 \le y \le 100$~mm, $0 \le z \le 100$~mm.
+
+\paragraph{Sign conventions.} Normal stress is positive in tension, normal strain is positive in extension, and volumetric strain is positive in dilatation. Displacements, velocities, forces, and reactions are expressed by their components in the global Cartesian system, so that their signs follow the axis directions.
+
+\paragraph{Units.} The definition adopts a consistent system of units with length in \texttt{mm}, time in \texttt{s}, force in \texttt{N}, stress in \texttt{MPa}, energy in \texttt{N mm}, mass in \texttt{t} (tonne), and density in \texttt{t/mm\^{}3}. The system is consistent in the sense of Newton's second law, since
+\begin{equation}
+    1~\mathrm{t} \cdot 1~\mathrm{mm/s^2} = 10^{3}~\mathrm{kg} \cdot 10^{-3}~\mathrm{m/s^2} = 1~\mathrm{N},
+    \qquad
+    1~\mathrm{MPa} = 1~\mathrm{N/mm^2},
+    \label{eq:benchmark-unit-consistency}
+\end{equation}
+so that dynamic simulations can use the prescribed values directly, without conversion factors. A mass density of $2.4 \times 10^{-9}$~t/mm$^3$ corresponds to 2400~kg/m$^3$.
+
+\paragraph{Geometry Library references.} The section records the name of the CIVITA Global Geometry Library and the locations of the library and of the reference figure of the prism geometry in the \texttt{civita-schema} repository, pinned to a specific commit. The benchmark documentation records that these locations are historical references whose targets have since moved. The specimen geometry itself is identified by the geometry type identifier and version, which remain valid independently of file locations (Section~\ref{sec:benchmark-geometry}).
+
+\subsection{Benchmark Description}
+\label{subsec:benchmark-description}
+
+The \texttt{benchmark\_description} section defines the computational problem. In \texttt{BCK0001-1} it contains the following elements.
+
+\paragraph{Specimen.} The body \texttt{specimen} has the geometry \texttt{GLOB-GEO0001}, version \texttt{1.0.0}, with parameters \texttt{length}~$=200$~mm, \texttt{thickness}~$=100$~mm, and \texttt{depth}~$=100$~mm, and a prescribed mass density of $2.4 \times 10^{-9}$~t/mm$^3$.
+
+\paragraph{Additional bodies.} Two auxiliary bodies, \texttt{loading\_platen} and \texttt{fixed\_platen}, are defined directly in the benchmark as rectangular prisms (\texttt{rectangular\_prism}) with dimensions $20 \times 110 \times 110$~mm in the $x$, $y$, and $z$ directions, centered at $(210, 50, 50)$~mm and $(-10, 50, 50)$~mm, respectively. Each platen is therefore in contact with one end face of the specimen and extends 5~mm beyond the specimen on every lateral side. Both platens have rigid mechanical behavior (\texttt{rigid}) and a prescribed mass density of $7.85 \times 10^{-9}$~t/mm$^3$.
+
+\paragraph{Prescribed material properties.} The only material properties prescribed by \texttt{BCK0001-1} are the mass densities of the three bodies and the rigid behavior of the platens. The constitutive behavior of the specimen and the corresponding model parameters are not prescribed. They are characteristics of the computational framework and of the parameter configuration chosen by the contributor, and they are recorded in the simulation submission (Chapter~\ref{chap:benchmark-submissions}). This choice preserves model independence: a benchmark that prescribed, for example, an elastic modulus and a compressive strength would implicitly assume a particular class of constitutive formulations.
+
+\paragraph{Initial conditions and body forces.} The initial displacements, velocities, and boundary reactions are zero. Gravity and other body forces are excluded.
+
+\paragraph{Kinematic assumptions.} The problem is formulated under first-order kinematics, with infinitesimal strains, small rotations, no geometric nonlinearity, and the undeformed configuration as reference configuration.
+
+\paragraph{Interactions.} The interactions \texttt{INT0001} and \texttt{INT0002} tie the specimen end faces at $x = 0$ and $x = 200$~mm to the fixed and loading platens, respectively. Both enforce displacement compatibility of the components $u_x$, $u_y$, and $u_z$ over the entire interface, with neither normal separation nor tangential slip.
+
+\paragraph{Boundary conditions.} Four essential boundary conditions are defined, and no natural boundary conditions. \texttt{BC0001} fixes all six degrees of freedom, three translations and three rotations, of the fixed platen at its geometric center. \texttt{BC0002} prescribes the velocity component $v_x$ of the loading platen at its geometric center through the loading protocol \texttt{LDG0001} and fixes its remaining five degrees of freedom. \texttt{BC0003} and \texttt{BC0004} set the rotations $r_x$, $r_y$, and $r_z$ to zero on the specimen end surfaces $x = 0$ and $x = 200$~mm. Their applicability is restricted to formulations with rotational degrees of freedom (\texttt{formulations\_with\_rotational\_degrees\_of\_freedom}); for formulations without independent rotational degrees of freedom, they do not apply.
+
+\paragraph{Loading protocol.} The loading protocol \texttt{LDG0001} prescribes the velocity $v_L(t)$ of the loading platen in the $x$ direction as a piecewise linear function of time through the points $(0,\,0)$, $(0.002~\mathrm{s},\,-5~\mathrm{mm/s})$, and $(0.401~\mathrm{s},\,-5~\mathrm{mm/s})$, with linear interpolation:
+\begin{equation}
+    v_L(t) =
+    \begin{cases}
+        -2500\,t, & 0 \le t \le 0.002~\mathrm{s},\\
+        -5, & 0.002~\mathrm{s} \le t \le 0.401~\mathrm{s},
+    \end{cases}
+    \label{eq:bck0001-1-velocity}
+\end{equation}
+with $v_L$ in mm/s and $t$ in s. Integration with the initial condition $u_L(0) = 0$ gives the corresponding displacement of the loading platen,
+\begin{equation}
+    u_L(t) =
+    \begin{cases}
+        -1250\,t^2, & 0 \le t \le 0.002~\mathrm{s},\\
+        -5\,t + 0.005, & 0.002~\mathrm{s} \le t \le 0.401~\mathrm{s},
+    \end{cases}
+    \label{eq:bck0001-1-displacement}
+\end{equation}
+with $u_L$ in mm. The final displacement is $u_L(0.401~\mathrm{s}) = -2.000$~mm, which corresponds to an average axial strain of $-0.01$ over the specimen length of 200~mm. During the constant-velocity stage, the average axial strain rate is $-0.025$~s$^{-1}$. Because of the initial ramp, the prescribed velocity is a continuous function of time that starts from zero, consistently with the zero initial velocity. Equation~\eqref{eq:bck0001-1-displacement} is a consequence of the definition and is given here for interpretation; the prescribed quantity is the velocity.
+
+\subsection{Required Simulation Results}
+\label{subsec:benchmark-required-results}
+
+The \texttt{required\_simulation\_results} section defines the results that each simulation must report. In \texttt{BCK0001-1}, the output format is \texttt{time\_history}: every output is reported as a function of time. Each output definition has a local identifier, a category, a machine-readable quantity name, a symbol, a unit, and a requirement status, and, depending on the quantity, the body and location to which it refers, the component, a textual definition, a formula, and the identifiers of the outputs from which it is derived.
+
+The 19 outputs are grouped into four categories:
+
+\begin{itemize}
+    \item kinematic responses (\texttt{kinematic\_response}): the displacement $u_L$ (\texttt{OUT0001}) and velocity $v_L$ (\texttt{OUT0002}) of the loading platen, and four reference-area-weighted averages of lateral displacement components over $10 \times 10$~mm patches at mid-length of the specimen faces $y = 0$, $y = 100$, $z = 0$, and $z = 100$~mm, denoted $\overline{u}_y^-$, $\overline{u}_y^+$, $\overline{u}_z^-$, and $\overline{u}_z^+$ (\texttt{OUT0013} to \texttt{OUT0016});
+    \item force responses (\texttt{force\_response}): the reactions $R_F$ and $R_L$ exerted by the support and prescribed-motion constraints on the fixed and loading platens, respectively, in the global $x$ direction (\texttt{OUT0003} and \texttt{OUT0004});
+    \item energy responses (\texttt{energy\_response}): the kinetic energy $W_{kin}$ of the entire system (\texttt{OUT0005}), the internal energy $W_{int}$ of the specimen (\texttt{OUT0006}), the external work $W_{ext}$ (\texttt{OUT0007}), the energy balance residual $\Delta W$ (\texttt{OUT0008}), and the dissipated energy $W_{dis}$ (\texttt{OUT0009});
+    \item macroscopic responses (\texttt{macroscopic\_response}): the average axial stress $\sigma_x$ (\texttt{OUT0010}), the average axial strain $\varepsilon_x$ (\texttt{OUT0011}), the volume-based strain $\varepsilon_V$ (\texttt{OUT0012}), the average lateral strains $\varepsilon_y$ and $\varepsilon_z$ (\texttt{OUT0017} and \texttt{OUT0018}), and the mean normal strain $\varepsilon_m$ (\texttt{OUT0019}).
+\end{itemize}
+
+The derived macroscopic quantities are defined by explicit formulas in terms of other outputs:
+\begin{align}
+    \sigma_x &= \frac{R_L - R_F}{2A_0}, &
+    \varepsilon_x &= \frac{u_L - u_F}{L_0},
+    \label{eq:bck0001-1-axial}\\
+    \varepsilon_y &= \frac{\overline{u}_y^+ - \overline{u}_y^-}{B_0}, &
+    \varepsilon_z &= \frac{\overline{u}_z^+ - \overline{u}_z^-}{D_0},
+    \label{eq:bck0001-1-lateral}\\
+    \varepsilon_V &= \frac{V - V_0}{3V_0}, &
+    \varepsilon_m &= \frac{\varepsilon_x + \varepsilon_y + \varepsilon_z}{3},
+    \label{eq:bck0001-1-volumetric}
+\end{align}
+where $A_0 = 10^4$~mm$^2$ is the initial cross-sectional area of the specimen, $L_0 = 200$~mm its initial length, $u_F = 0$ the displacement of the fixed platen, $B_0 = D_0 = 100$~mm the initial transverse dimensions in the $y$ and $z$ directions, $V_0 = 2 \times 10^6$~mm$^3$ the initial specimen volume, and $V$ the current volume enclosed by the external envelope of the deformed specimen, including internal cracks and voids and excluding the platens. With the adopted sign conventions, the support reaction on the fixed platen is positive and the reaction on the loading platen is negative during compression, so that $\sigma_x$ is negative. In dynamic analyses the magnitudes of the two reactions differ because of inertia; Eq.~\eqref{eq:bck0001-1-axial} averages $R_L$ and $-R_F$.
+
+The energy outputs are defined by
+\begin{align}
+    W_{int}(t) &= \int_0^t \int_{V_0} \boldsymbol{\sigma} : \dot{\boldsymbol{\varepsilon}} \; \mathrm{d}V \, \mathrm{d}\tau,
+    \label{eq:bck0001-1-internal-energy}\\
+    W_{ext}(t) &= \int_0^t R_L(\tau)\, v_L(\tau) \, \mathrm{d}\tau,
+    \label{eq:bck0001-1-external-work}\\
+    \Delta W(t) &= W_{ext}(t) - W_{int}(t) - \bigl[ W_{kin}(t) - W_{kin}(0) \bigr],
+    \label{eq:bck0001-1-energy-residual}
+\end{align}
+where $\boldsymbol{\sigma}$ is the stress tensor, $\dot{\boldsymbol{\varepsilon}}$ the strain-rate tensor, and $V_0$ the initial specimen volume. The internal energy includes both recoverable and dissipated contributions; for discrete formulations, the specification requires the equivalent accumulated work of the internal interactions through their work-conjugate kinematic quantities. The kinetic energy includes the translational and rotational contributions of the specimen and both platens, and it is reported as zero by quasi-static formulations that neglect inertia, in which case the kinetic-energy change in Eq.~\eqref{eq:bck0001-1-energy-residual} is taken as zero. During compression both $R_L$ and $v_L$ are negative, so that the external work is positive.
+
+The requirement status distinguishes mandatory outputs (\texttt{mandatory}), which every simulation submission must report, from optional outputs (\texttt{optional}), which are reported when available. In \texttt{BCK0001-1}, 18 outputs are mandatory, and the dissipated energy \texttt{OUT0009} is optional; it is reported separately when available and is already included in the internal energy.
+
+\paragraph{Output sampling.} The output sampling defines the values of the independent variable at which all outputs are reported. In \texttt{BCK0001-1}, the independent variable is time, in seconds, and the outputs are reported at 1,000 uniformly distributed points in the interval from 0 to 0.401~s, including both endpoints:
+\begin{equation}
+    t_k = \frac{k}{N - 1}\, t_f, \qquad k = 0, 1, \ldots, N - 1, \qquad N = 1000, \quad t_f = 0.401~\mathrm{s}.
+    \label{eq:bck0001-1-sampling}
+\end{equation}
+The output interval is therefore $\Delta t_{out} = t_f/(N-1) \approx 4.014 \times 10^{-4}$~s. The use of the prescribed sampling in simulation submissions is discussed in Section~\ref{sec:bck0001-1-reporting}.
+
+
+\section{Geometry and Shared Scientific Resources}
+\label{sec:benchmark-geometry}
+
+Benchmark definitions use the shared scientific resources of CIVITA where these provide established, reusable definitions. The most important of these is the Geometry Library maintained in the \texttt{civita-schema} repository (Section~\ref{sec:geometry-library} and Appendix~\ref{app:geometry-library}). A Geometry Library definition establishes a parametrization scheme: the independent parameters of a shape, their units and admissible ranges, and the local coordinate system in which the shape is described.
+
+A benchmark references such a definition by its geometry type identifier and version, and supplies the parameter values of the particular specimen. In \texttt{BCK0001-1}, the specimen geometry is the prism \texttt{GLOB-GEO0001}, version \texttt{1.0.0}, with the parameter values given in Section~\ref{subsec:benchmark-description}. The reference fixes both the shape and the coordinate system in which the entire benchmark is expressed.
+
+A reference to a reusable geometry definition must be distinguished from the complete geometric configuration of a benchmark. The geometric configuration of \texttt{BCK0001-1} comprises, in addition to the specimen, the position and dimensions of the two platens, the location of the interfaces, the points at which boundary conditions are applied, and the patches over which lateral displacements are averaged. These elements are specific to the benchmark and are defined in the benchmark itself, in the coordinate system established by the specimen geometry. In particular, the platens are described directly by their shape, dimensions, and center rather than by reference to the Geometry Library. The Geometry Library provides the reusable description of the specimen shape; the benchmark provides the complete configuration of the problem.
+
+Because the Geometry Library may evolve, a reference by identifier and version is complemented, where exact reproducibility is required, by the source revision of the library used, in accordance with the pre-release versioning policy discussed in Section~\ref{sec:benchmark-provenance-versioning}.
+
+
+\section{Provenance, Versioning, and Development Status}
+\label{sec:benchmark-provenance-versioning}
+
+\paragraph{Provenance.} The provenance of a benchmark definition is recorded in its accompanying documentation and in the history of the repository. For \texttt{BCK0001-1}, the documentation records that the specification was developed by its original contributors and is maintained by CIVITA in the benchmark catalog with its original scientific content, that the specification and its documentation are licensed under the Creative Commons Attribution 4.0 International license, and that citations should identify CIVITA, the benchmark identifier, the version, and the repository revision used.
+
+\paragraph{Versioning.} Benchmark definitions follow the CIVITA pre-release versioning policy (CIVITA-ADR-0004). A component that has not been formally released may be corrected and extended without changing its existing version identifier, and a version identifier alone does not establish that a component has been released. The version identifier \texttt{1.0.0} of \texttt{BCK0001-1} therefore does not, by itself, designate an immutable definition. Where exact reproducibility is required, a simulation or comparison must record the Git revision of the \texttt{civita-benchmarking} repository from which the definition was taken, or an immutable snapshot of the definition, in addition to the benchmark identifier and version. The Git history, together with the scientific decisions and project-management records, preserves the evolution of each definition. A formal release, which would establish a stable, authoritative version with its recorded source revision, requires explicit approval and publication; publication of a definition in the repository does not by itself constitute a formal release.
+
+\paragraph{Development status.} The JSON specification of \texttt{BCK0001-1} contains no development- or release-status field. Its status is determined by the project-level release procedures described above, not by the content of the definition. The state of a benchmark is therefore documented by complementary records: the definition itself, its documentation, the repository history, and the applicable project decisions.
+
+
+\section{Relationship to the Benchmark Catalog}
+\label{sec:benchmark-catalog-relationship}
+
+The present chapter describes the general architecture of benchmark definitions and uses \texttt{BCK0001-1} only to illustrate it. A Benchmark Catalog, reserved as Appendix~D of this manual, will provide detailed human-readable scientific descriptions of the individual benchmark families and variants, including the geometric configuration, boundary and interface conditions, loading histories, and required outputs of each benchmark, with figures and tables.
+
+The Benchmark Catalog will be a documentation of the benchmark definitions, not a replacement for them. The authoritative machine-readable definitions remain in the \texttt{civita-benchmarking} repository, and any difference between the catalog and a definition will be resolved in favor of the definition at the source revision documented by the catalog.
+
+
+%============================================================
+\chapter{Computational Simulation Submissions}
+\label{chap:benchmark-submissions}
+%============================================================
+
+\section{Scope and Implementation Maturity}
+\label{sec:submission-maturity}
+
+A benchmark acquires its scientific purpose when it is solved. Each solution is a particular numerical realization of the benchmark problem, obtained with a particular computational framework, parameter configuration, discretization, and set of numerical procedures. This chapter describes the information that must accompany such a realization so that it can be reproduced, compared with other realizations, and interpreted.
+
+The requirements presented in this chapter are conceptual. No benchmark simulation submission schema exists or has been approved, and neither the \texttt{civita-benchmarking} repository nor the \texttt{civita-computational-database-schema} repository currently defines a machine-readable submission format. The development of result schemas, computational framework references, parameter set references, simulation configurations, automated output verification, persistent storage, and contribution workflows is within the approved scope of the Benchmarking workstream but has not yet been implemented. Until a submission specification is approved, the guidance of the benchmark repository applies: an implementation of a benchmark should reference the authoritative model identifier and version maintained in the Computational Database schema repository, for example \texttt{CMM0001} version \texttt{1.0.0} for the LDPM17 model, and should document the benchmark revision, the solver revision, and the run-specific inputs alongside the benchmark.
+
+The terms introduced below, and the categories of information listed, describe what a reproducible submission must contain. They do not define field names, data types, or validation rules, which remain subject to future approval.
+
+
+\section{Benchmark Definitions, Computational Frameworks, and Simulation Submissions}
+\label{sec:submission-concepts}
+
+Three distinct scientific objects are involved in every benchmark simulation.
+
+\begin{description}[leftmargin=0pt]
+    \item[Benchmark definition.] The prescribed computational problem, independent of the model and of the numerical implementation used to solve it. It specifies the geometry, prescribed properties, initial conditions, interactions, boundary conditions, loading histories, required outputs, and output sampling (Chapter~\ref{chap:benchmark-definitions}).
+    \item[Computational framework.] The model formulation and the computational components used to solve the benchmark. Following the Computational Database architecture described in Part~I, a computational framework is defined through the combination of a concrete material model, numerical methods and algorithms, a software implementation, and a computational architecture. These components characterize the computational methodology independently of the particular problem to which it is applied.
+    \item[Simulation submission.] A particular numerical realization of a benchmark obtained with a computational framework. It records the benchmark and the framework used, the model parameters, the discretization, the numerical procedures and settings, the computed outputs, and the provenance of the simulation.
+\end{description}
+
+The relationships among these objects are many-to-many. A benchmark may be solved with several computational frameworks, and each framework may contribute several simulation submissions for the same benchmark, differing for example in the discretization, the parameter configuration, the numerical settings, or the stochastic realization. Conversely, a computational framework may be applied to many benchmarks. Table~\ref{tab:submission-concepts} summarizes the information associated with each object.
+
+\begin{table}[!ht]
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+        \toprule
+        Object & Principal information \\
+        \midrule
+        Benchmark definition & Benchmark identifier and version; conventions; geometry; prescribed properties; initial conditions; interactions; boundary conditions; loading protocols; required outputs and output sampling. \\
+        Computational framework & Material model and version; numerical methods and algorithms; software implementation and version; computational architecture. \\
+        Simulation submission & References to the benchmark definition (with source revision) and to the computational framework; model parameters; discretization; implementation of the prescribed conditions; solver settings; computed outputs; interpolation procedures; stochastic realization; computational provenance; optional performance data. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Information associated with benchmark definitions, computational frameworks, and simulation submissions.}
+    \label{tab:submission-concepts}
+\end{table}
+
+
+\section{Prescribed Requirements and Simulation-Specific Choices}
+\label{sec:submission-separation}
+
+The benchmark definition and the simulation submission divide the information about a simulation into two parts with different scientific status. The benchmark prescribes the problem and the reported quantities; these are common to all submissions and are not open to choice. The submission records the modeling and numerical choices made to solve the problem; these are specific to each submission and are the object of the comparison.
+
+In \texttt{BCK0001-1}, the specimen dimensions, the rigid behavior and position of the platens, the tied interfaces, the prescribed velocity history, the definitions of the 19 outputs, and the output sampling are prescribed. The constitutive model of the specimen, its parameters, the spatial discretization, the method by which the rigidity of the platens and the tied interfaces are enforced, the time integration scheme and time step, the solver tolerances, and the procedure used to evaluate the outputs are simulation-specific.
+
+This separation has two consequences. First, a benchmark definition should constrain the numerical algorithms no more than is necessary to make the results comparable. Second, every simulation-specific choice that affects the results must be recorded in the submission, because it constitutes part of the explanation of any difference between submissions. In particular, if a framework cannot represent a prescribed condition exactly, for example if a rigid platen is approximated by a very stiff deformable body or a tied interface by a penalty formulation, the approximation is a simulation-specific choice that must be documented, since it represents a departure from the prescribed problem rather than a different solution of the same problem.
+
+
+\section{Information Required for Reproducible Simulations}
+\label{sec:submission-information}
+
+The following categories of information are required for a simulation submission to be reproducible and interpretable. Their relevance varies among computational frameworks, and the level of detail must be sufficient for an independent researcher with access to the same framework to repeat the simulation.
+
+\subsection{Benchmark Identification}
+
+The submission identifies the benchmark by its benchmark identifier, for example \texttt{BCK0001-1}, by its version identifier, and by the Git revision of the \texttt{civita-benchmarking} repository from which the definition was taken. Under the pre-release versioning policy, the revision is necessary because a draft definition may be corrected without a change of version identifier (Section~\ref{sec:benchmark-provenance-versioning}).
+
+\subsection{Computational Framework}
+
+The submission references the computational framework used, through its components: the material model and its version, identified where available by the authoritative identifier of the Computational Database, such as the model identifier \texttt{CMM0001} and model version \texttt{1.0.0} of the LDPM17 record; the numerical methods and algorithms; the software implementation and its version, together with the source revision where the version identifier does not determine the software uniquely; and the computational architecture. Where a component of the framework has not yet been registered in the Computational Database, it is described in sufficient detail to be identified unambiguously.
+
+\subsection{Model Parameters}
+
+The submission records the complete set of model parameters with their values and units, using the parameter definitions of the corresponding model record where these exist. It also records the origin of the parameter configuration, for example a parameter identification exercise, a published reference set, or a choice made for the purpose of the benchmark. In cross-implementation benchmarking, identical parameter values are a precondition of the comparison and must be verifiable from the submissions. In cross-model benchmarking, the origin of the parameters is essential to the interpretation, since differences in the results reflect the parameter configurations as well as the formulations.
+
+\subsection{Discretization}
+
+The submission describes the spatial discretization of every deformable body: for continuum formulations, the mesh, the element types, the characteristic element size, and the number of elements and degrees of freedom; for discrete and particle formulations, the generation procedure of the particle system, the particle size distribution, the number of particles, and the resulting connectivity. In formulations in which the discretization is intrinsically related to the material representation, as declared for example by the \texttt{intrinsic} discretization relationship of the LDPM17 model record, the particle realization is part of the model rather than a purely numerical approximation, and its description is correspondingly important. Where practicable, the mesh or particle realization itself is preserved, so that the simulation can be repeated with the identical discretization.
+
+\subsection{Implementation of the Prescribed Conditions}
+
+The submission describes how the initial conditions, interactions, boundary conditions, and loading protocols of the benchmark were implemented: for example, whether the rigid platens are represented as rigid bodies with six degrees of freedom or by kinematic constraints on the specimen end faces, how the displacement compatibility of the tied interfaces is enforced, how the prescribed velocity is applied, and whether conditions restricted to particular formulations, such as \texttt{BC0003} and \texttt{BC0004} of \texttt{BCK0001-1}, were applied or were not applicable.
+
+\subsection{Solver Settings and Numerical Integration}
+
+The submission records the solution procedure: the analysis type, for example explicit dynamic, implicit dynamic, or quasi-static; the time integration scheme and time step, or the time-step control procedure; the nonlinear solution strategy and its convergence criteria and tolerances; numerical damping, artificial viscosity, or mass scaling, if used; the algorithm for integrating the constitutive equations; and the spatial quadrature rules. Settings that alter the physical problem, such as mass scaling or artificial damping, require particular attention, since their effects appear in the energy outputs and may affect the comparison.
+
+\subsection{Required Outputs, Sampling, and Interpolation}
+
+The submission reports every mandatory output, and the optional outputs that are available, using the output identifiers, units, sign conventions, and sampling prescribed by the benchmark. It documents how each output was evaluated, including the calculation of reactions, of averaged displacements over the measurement patches, of the current volume used for the volume-based strain, and of cumulative energy quantities, and it documents the interpolation from the solver time points to the prescribed output points (Section~\ref{sec:bck0001-1-reporting}). Derived outputs are calculated with the formulas of the benchmark definition.
+
+\subsection{Stochastic Realization}
+
+For computational frameworks with random components, the submission records the information that identifies each realization: the random-number generator and its seed, or the preserved realization itself, together with the statistical description of the random quantities, such as the particle size distribution or the random field parameters. When several realizations are submitted, the submission identifies the number of realizations and the relationship among them, for example whether they differ only in the seed. A fixed seed reproduces a realization only within the same implementation, random-number generator, and generation algorithm; independent implementations generally produce different realizations from the same seed.
+
+\subsection{Computational Provenance and Reproducibility}
+
+The submission records the provenance of the computation: the contributors, the date of the simulation, the software environment, including the operating system, compilers, and libraries where relevant, the input files, and the scripts used for pre-processing and post-processing, preferably with checksums of the preserved files. Together with the preceding information, these records allow an independent researcher to repeat the simulation and to determine whether a later result differs because of the problem, the framework, the inputs, or the computing environment.
+
+\subsection{Computational Performance Data}
+
+Computational performance data, such as wall-clock time, processor time, memory use, the number of processor cores or accelerators, and the number of time steps or iterations, are optional. When reported, they must be accompanied by a description of the hardware and of the parallel configuration, since performance figures are meaningless without this context (Section~\ref{sec:benchmark-performance}).
+
+
+\section{Standardized Result Reporting: The Example of BCK0001-1}
+\label{sec:bck0001-1-reporting}
+
+The output sampling of \texttt{BCK0001-1} illustrates how a benchmark can standardize the reporting of results without constraining the numerical algorithms. All outputs are reported at the 1,000 uniformly distributed time points of Eq.~\eqref{eq:bck0001-1-sampling}, between 0 and 0.401~s, including both endpoints. The time steps used for numerical integration are not prescribed. Each computational framework may use the time steps required by its own integration scheme, whether fixed or adaptive, larger or smaller than the output interval, and may interpolate its results to the prescribed output points. In keeping with the conceptual requirements of Section~\ref{sec:submission-information}, the interpolation procedure is documented in the submission.
+
+Let $q$ denote an output quantity computed at the solver time points $t^{(0)} < t^{(1)} < \dots < t^{(M)}$, with values $q^{(n)} = q(t^{(n)})$. For an output point $t_k$ with $t^{(n)} \le t_k \le t^{(n+1)}$, piecewise linear interpolation gives
+\begin{equation}
+    q(t_k) \approx q^{(n)} + \frac{t_k - t^{(n)}}{t^{(n+1)} - t^{(n)}} \left( q^{(n+1)} - q^{(n)} \right).
+    \label{eq:linear-interpolation}
+\end{equation}
+For a sufficiently smooth response, the error of linear interpolation is bounded by $\frac{1}{8}\, (\Delta t^{(n)})^2 \max |\ddot{q}|$, where $\Delta t^{(n)} = t^{(n+1)} - t^{(n)}$ and the maximum of the second time derivative $\ddot{q}$ is taken over the interval. The interpolation error is therefore negligible when the solver time step is much smaller than the time scale over which the response varies, as is typical of explicit dynamic analyses, but it may be significant when an implicit or quasi-static analysis uses time steps comparable to or larger than the output interval, particularly near the peak of the response and in the postpeak regime. In that case, features of the response between solver time points cannot be recovered by interpolation, and the solver time steps themselves are part of the information needed to interpret the reported outputs.
+
+Two further aspects of the sampling deserve attention. First, the uniform output interval $\Delta t_{out} \approx 4.014 \times 10^{-4}$~s corresponds to a sampling frequency of approximately 2,491~Hz, so that oscillations with frequencies above approximately 1,246~Hz, half the sampling frequency, cannot be represented by the sampled outputs. Dynamic analyses may produce such oscillations, for example in the platen reactions; if the outputs are filtered or averaged before sampling, the procedure should be reported, because it modifies the reported response. Second, cumulative quantities such as the internal energy and the external work of Eqs.~\eqref{eq:bck0001-1-internal-energy} and \eqref{eq:bck0001-1-external-work} are integrals over time. When they are evaluated by numerical quadrature of sampled values rather than accumulated at every solver time step, the quadrature error depends on the sampling, and the procedure should be stated. The initial velocity ramp, which lasts 0.002~s, is represented by approximately five output intervals, so that the start of the loading is resolved by only a few output points.
+
+The prescribed sampling thus achieves comparability, since every submission reports the same quantities at the same instants, while leaving the numerical integration to each framework. The documentation of the interpolation and of any filtering is what makes this flexibility compatible with transparent reporting.
+
+
+\section{Toward a Simulation Submission Specification}
+\label{sec:submission-specification-outlook}
+
+The conceptual requirements of this chapter describe the content that a future benchmark simulation submission specification would need to accommodate. The approved scope of the Benchmarking workstream includes result schemas, references to computational frameworks and parameter sets, simulation configurations, automated verification of submitted outputs against the benchmark definition, persistent storage, and contribution workflows. It also includes a Benchmarking Application for benchmark discovery and download, result submission, framework selection, graphical comparisons, quantitative metrics, regression analysis, comparisons of computational efficiency, and export. None of these capabilities is operational at present.
+
+The approved scope of the Computational Database also includes the registration of simulation configurations and results, with geometries, boundary conditions, loading specifications, model references, parameter sets, solver settings, discretization, computational results, performance metadata, and reproducibility information. The relationship between benchmark simulation submissions and the simulation records of the Computational Database has not been defined, and, in accordance with the CIVITA principle of application-driven interoperability, will be established as the actual requirements of Benchmarking emerge. A submission specification and its relationship to the Computational Database are scientific and architectural decisions that require explicit approval before implementation.
+
+
+%============================================================
+\chapter{Benchmark Comparison and Assessment}
+\label{chap:benchmark-assessment}
+%============================================================
+
+\section{Scope}
+\label{sec:assessment-scope}
+
+This chapter discusses the methods available for comparing computational results obtained for a benchmark and for interpreting the outcome of such comparisons. The selection of comparison measures, numerical tolerances, and result submission formats remains an outstanding decision of the Benchmarking workstream. No comparison metric, acceptance criterion, or numerical tolerance has been adopted as a CIVITA standard, and the measures presented below are not prescribed. They are presented to make the options and their properties explicit, so that each comparison can state which measures it uses and why.
+
+Throughout this chapter, $q$ denotes a reported output quantity, and superscripts $a$ and $b$ denote two simulation submissions being compared. For time histories sampled according to the benchmark definition, $q_k^a = q^a(t_k)$, with $k = 0, 1, \ldots, N - 1$, denotes the value of submission $a$ at the output point $t_k$. Where one submission serves as a reference, for example the baseline of a regression comparison, it is denoted by $b$.
+
+
+\section{Response Quantities}
+\label{sec:assessment-responses}
+
+Benchmark comparisons may involve several types of response quantities, each with its own comparison requirements.
+
+\paragraph{Scalar quantities.} Single values characterizing the response, such as the peak compressive stress, the strain at peak stress, the final value of an energy quantity, or the time at which a response feature occurs. Scalar quantities are often derived from reported time histories rather than reported directly, in which case the procedure used to extract them must be defined identically for all compared submissions.
+
+\paragraph{Time histories.} Quantities reported as functions of time at the prescribed output points. Because all submissions are sampled at the same instants, time histories can be compared point by point without further interpolation. In \texttt{BCK0001-1}, all 19 outputs are time histories.
+
+\paragraph{Load--displacement curves.} Relationships between a force and a displacement, such as the platen reaction $R_L$ as a function of the platen displacement $u_L$. They are obtained by combining two time histories at common output points, so that the curve is parametrized by time. When the displacement is prescribed as a monotonic function of time, as in \texttt{BCK0001-1}, comparisons of load--displacement curves are equivalent to comparisons of the force time histories, apart from the change of independent variable.
+
+\paragraph{Stress--strain curves.} Relationships between average stresses and strains, such as $\sigma_x$ as a function of $\varepsilon_x$, or the lateral strains $\varepsilon_y$ and $\varepsilon_z$ and the volume-based strain $\varepsilon_V$ as functions of $\varepsilon_x$ or $\sigma_x$. Curves whose abscissa is not a monotonic function of time, for example a stress plotted against a lateral strain that reverses its direction, cannot be resampled onto a common abscissa without ambiguity and are compared more appropriately as parametric curves in time or through arc-length parametrizations.
+
+\paragraph{Energetic quantities.} Kinetic energy, internal energy, external work, dissipated energy, and the energy balance residual. Energy quantities integrate the response over the specimen and over time, so they are generally less sensitive to local fluctuations than reactions or local displacements, and they provide a means of assessing the internal consistency of each simulation (Section~\ref{sec:assessment-consistency}).
+
+\paragraph{Spatially distributed responses.} Fields of displacement, strain, damage, or crack patterns over the specimen, where a benchmark prescribes them as outputs. \texttt{BCK0001-1} prescribes no field outputs: its spatial information is limited to displacements averaged over four lateral measurement patches. The comparison of fields, where prescribed, requires a common spatial sampling or a mapping between different discretizations, and the comparison of localized features, such as the position of a macroscopic crack, may require measures that are insensitive to small shifts in position.
+
+
+\section{Quantitative Comparison Measures}
+\label{sec:assessment-measures}
+
+A comparison measure maps two responses to a number expressing their difference. Different measures emphasize different aspects of the response, and no single measure describes all relevant differences. The choice of measures should therefore reflect the purpose of the comparison and the response features of interest.
+
+\subsection{Absolute and Relative Differences}
+
+The pointwise absolute difference between two time histories,
+\begin{equation}
+    e_k = q_k^a - q_k^b,
+    \label{eq:absolute-difference}
+\end{equation}
+retains the unit of the compared quantity and is directly interpretable in physical terms. It may be summarized by its maximum magnitude over the sampled interval, $\max_k |e_k|$, which identifies the largest local discrepancy.
+
+The pointwise relative difference with respect to a reference submission,
+\begin{equation}
+    r_k = \frac{q_k^a - q_k^b}{|q_k^b|},
+    \label{eq:relative-difference}
+\end{equation}
+is dimensionless and allows quantities of different magnitude to be compared. It is, however, undefined where $q_k^b = 0$ and unstable where $|q_k^b|$ is small. In \texttt{BCK0001-1}, every reported quantity vanishes at $t = 0$, and several, such as the lateral strains and the energy balance residual, remain small throughout much of the analysis or change sign. Pointwise relative differences are therefore unsuitable for these quantities.
+
+\subsection{Normalized Discrepancies}
+
+A normalized discrepancy divides the absolute difference by a reference scale $Q_{ref} > 0$ that characterizes the magnitude of the response over the whole interval rather than at each point:
+\begin{equation}
+    \delta_k = \frac{q_k^a - q_k^b}{Q_{ref}},
+    \qquad \text{for example} \qquad
+    Q_{ref} = \max_k |q_k^b|.
+    \label{eq:normalized-discrepancy}
+\end{equation}
+The choice of $Q_{ref}$ determines the interpretation and must be stated. When no submission is privileged, as in cross-implementation and cross-model comparisons, a symmetric choice, such as $Q_{ref} = \max_k \max(|q_k^a|, |q_k^b|)$, avoids designating either submission as the reference.
+
+\subsection{Curve-Based Comparison Measures}
+
+Integral norms of the difference between two time histories summarize the discrepancy over the entire interval. A normalized discrete $L^2$ measure is
+\begin{equation}
+    E_2 = \left( \frac{\sum_{k=0}^{N-1} w_k \left( q_k^a - q_k^b \right)^2}{\sum_{k=0}^{N-1} w_k \left( q_k^b \right)^2} \right)^{1/2},
+    \label{eq:l2-discrepancy}
+\end{equation}
+where the weights $w_k$ are quadrature weights, for example those of the trapezoidal rule, $w_0 = w_{N-1} = \Delta t_{out}/2$ and $w_k = \Delta t_{out}$ otherwise. The measure $E_2$ is dimensionless and weights discrepancies according to their duration, so that brief local differences contribute less than persistent ones. A corresponding maximum norm, $E_\infty = \max_k |q_k^a - q_k^b| / \max_k |q_k^b|$, emphasizes the largest local discrepancy. Both measures may be evaluated over a subinterval, for example the prepeak or postpeak part of the response, when the comparison concerns a specific regime.
+
+Pointwise and integral measures compare responses at equal values of the independent variable. Two responses of the same shape that are slightly shifted in time, for example because the peak occurs at slightly different instants, may then exhibit large discrepancies even though their difference is a simple shift. Measures that separate differences in magnitude from differences in phase or position, or distances between parametric curves that do not depend on a pointwise correspondence, may be more appropriate in such cases. Their use requires a clear statement of the definition adopted.
+
+\subsection{Peak-Response Discrepancies}
+
+The peak of the response is of particular interest in problems involving strain softening. For \texttt{BCK0001-1}, the compressive peak of the average axial stress and the corresponding axial strain may be defined, for a submission $a$, as
+\begin{equation}
+    \sigma_p^a = \min_k \sigma_{x,k}^a, \qquad \varepsilon_p^a = \varepsilon_{x,k_p}^a,
+    \label{eq:peak-definition}
+\end{equation}
+where $k_p$ is the index at which the minimum occurs, the minimum being taken because compressive stresses are negative under the adopted sign convention. The relative discrepancies of the peak stress and of the strain at peak are then
+\begin{equation}
+    \Delta_{\sigma_p} = \frac{\sigma_p^a - \sigma_p^b}{|\sigma_p^b|},
+    \qquad
+    \Delta_{\varepsilon_p} = \frac{\varepsilon_p^a - \varepsilon_p^b}{|\varepsilon_p^b|}.
+    \label{eq:peak-discrepancy}
+\end{equation}
+Because the peak is identified on the sampled response, its location is uncertain to within about one output interval, and its value to within the change of the response over that interval. When the response is flat near the peak, the strain at peak may be sensitive to small perturbations, and its discrepancy should be interpreted accordingly.
+
+\subsection{Integral Response Measures}
+
+Integral response measures characterize the response as a whole. Examples include the energy quantities reported directly by the benchmark and integrals derived from the reported curves, such as the work per unit initial volume associated with the average axial stress and strain,
+\begin{equation}
+    w(t_k) = \int_0^{\varepsilon_x(t_k)} \sigma_x \, \mathrm{d}\varepsilon_x,
+    \label{eq:stress-strain-work}
+\end{equation}
+evaluated by quadrature over the sampled points. Integral measures are generally less sensitive to local fluctuations than pointwise measures. They may, however, conceal compensating differences, since responses of different shape can enclose the same area.
+
+\subsection{Postpeak Behavior}
+
+The postpeak response of concrete in compression is governed by the localization of deformation and, as experimental investigations have shown, depends on the specimen geometry and the boundary conditions~\cite{kotsovos_1983,vanmier_etal_1997}. In computational simulations it is, in addition, sensitive to the formulation and to numerical details. Its comparison requires measures that describe the softening branch specifically. Possible measures include the strain at which the stress has decreased to a stated fraction $\alpha$ of its peak value on the softening branch,
+\begin{equation}
+    \varepsilon_\alpha^a = \varepsilon_{x}^a(t_\alpha), \qquad
+    t_\alpha = \min \left\{ t_k > t_{k_p} : |\sigma_{x,k}^a| \le \alpha\, |\sigma_p^a| \right\},
+    \label{eq:postpeak-strain}
+\end{equation}
+the average slope of the softening branch between two such fractions, and the integral measure of Eq.~\eqref{eq:stress-strain-work} evaluated over the postpeak interval only. Any such fraction $\alpha$ is a choice of the comparison, not a requirement of the benchmark, and must be stated. Since the loading of \texttt{BCK0001-1} ends at an average axial strain of $-0.01$, the extent of the postpeak response available for comparison depends on the response of each framework and may differ among submissions; measures that require stress levels not reached within the analysis interval are then undefined and must be reported as such.
+
+\subsection{Comparisons of Several Submissions}
+
+When more than two submissions are compared without a privileged reference, as in multi-framework cross-implementation or cross-model exercises, the comparison may be expressed relative to an ensemble description, for example the pointwise mean and standard deviation of the submitted responses, or through the matrix of pairwise discrepancies. An ensemble mean is a descriptive summary of the submissions, not a reference solution; it carries no implication of accuracy and is itself affected by the composition of the ensemble.
+
+
+\section{Numerical Tolerances}
+\label{sec:assessment-tolerances}
+
+A numerical tolerance $\tau$ is the largest value of a comparison measure for which two results are regarded as consistent for a stated purpose. A comparison with a measure $E$ and a tolerance $\tau$ classifies the results as consistent when $E \le \tau$. The tolerance is therefore inseparable from the measure to which it applies and from the purpose of the comparison.
+
+In regression benchmarking, the tolerance distinguishes genuine changes in the computed response from differences that arise without any change in the formulation, for example from changes of compiler, mathematical library, operation ordering, or the number of parallel processes. Results that are identical to the last digit can be expected only when the software, the build, the platform, and the parallel configuration are all unchanged. In cross-implementation benchmarking, the tolerance must accommodate legitimate differences among implementations in algorithms, discretizations, and the treatment of details not fixed by the formulation, and it is generally larger than in regression benchmarking.
+
+No universal tolerance can be prescribed, because the appropriate value depends on several factors.
+
+\begin{description}[leftmargin=0pt]
+    \item[Model formulation.] Formulations involving strain softening, damage, or fracture amplify small numerical differences, particularly after the peak of the response.
+    \item[Discretization.] Discretization errors, and the differences between discretizations used by different submissions, set a lower bound on the agreement that can be expected unless the results are converged.
+    \item[Numerical algorithms.] Time integration schemes, nonlinear solution strategies, and constitutive integration algorithms introduce algorithm-dependent errors.
+    \item[Convergence behavior.] The tolerance must be consistent with the level of convergence of the compared results, which is established through the procedures of Section~\ref{sec:assessment-consistency}.
+    \item[Response quantity.] Integral quantities such as energies are generally reproduced more closely than local quantities such as patch-averaged lateral displacements, and prepeak quantities more closely than postpeak quantities.
+    \item[Stochastic variability.] For stochastic frameworks, differences among realizations may exceed numerical differences by a large margin, so that tolerances on individual realizations are not meaningful and comparisons must be statistical (Section~\ref{sec:stochastic-benchmarking}).
+\end{description}
+
+A tolerance must therefore be justified for each benchmark, response quantity, comparison measure, and benchmarking category, and it must be recorded with the comparison. Tolerances adopted for regression testing of a particular framework, based on the observed variability of that framework, do not establish tolerances for comparisons among different frameworks.
+
+
+\section{Numerical Consistency}
+\label{sec:assessment-consistency}
+
+The interpretation of differences among submissions requires an assessment of the numerical consistency of each submission. A difference between two frameworks is informative only when it exceeds the numerical uncertainty of each.
+
+\paragraph{Discretization sensitivity and refinement.} The sensitivity of the results to the spatial discretization is assessed by repeating the simulation with systematically refined discretizations. For a scalar quantity $q$ obtained with three discretizations of characteristic sizes $h_1 < h_2 < h_3$ and a constant refinement ratio $r = h_2/h_1 = h_3/h_2 > 1$, the observed order of convergence is
+\begin{equation}
+    p = \frac{\ln \left[ (q_3 - q_2)/(q_2 - q_1) \right]}{\ln r},
+    \label{eq:observed-order}
+\end{equation}
+and, in the asymptotic range, the Richardson extrapolation $q_1 + (q_1 - q_2)/(r^p - 1)$ provides an estimate of the discretization-independent value, from which uniform measures of discretization uncertainty can be constructed~\cite{roache_1994}. These procedures assume monotonic convergence in the asymptotic range and are not directly applicable to every response quantity, particularly in the postpeak regime.
+
+\paragraph{Mesh objectivity and particle refinement.} In continuum formulations with strain softening and no intrinsic length scale, the postpeak response does not converge to a discretization-independent limit as the mesh is refined, because the dissipation localizes in a region whose size depends on the mesh~\cite{bazant_oh_1983}. Formulations of this type require regularization, and refinement studies then assess whether the regularized response is objective with respect to the discretization. In discrete mesoscale formulations in which the particle system represents the mesostructure of the material, as declared by the \texttt{intrinsic} discretization relationship of the LDPM17 model record, the particle size distribution is a characteristic of the material representation rather than a numerical parameter, and the particle system cannot be refined independently of the material description. Refinement studies in the classical sense are then not applicable to the particle discretization, and the numerical consistency of such formulations is assessed with respect to the time integration and the solver settings, while the effect of the particle arrangement is treated statistically.
+
+\paragraph{Time integration.} The sensitivity of the results to the time step is assessed by repeating the simulation with reduced time steps. For explicit integration schemes, which are conditionally stable, the time step is bounded by a critical value determined by the discretization and the material properties, and stability alone does not guarantee accuracy. When dynamic solution procedures are used to solve problems that are intended to be essentially quasi-static, the ratio of the kinetic energy to the external work, $W_{kin}/W_{ext}$, is a useful indicator of the significance of inertial effects. In \texttt{BCK0001-1}, the mass densities and the kinetic energy output are part of the definition, and the definitions of the kinetic energy and of the energy balance residual explicitly provide for quasi-static formulations that neglect inertia, so that both classes of formulations are admitted; differences between the two classes that arise from inertia are differences of idealization, which should be identified as such in the comparison.
+
+\paragraph{Solver tolerances.} For implicit procedures, the convergence tolerances of the nonlinear solver determine the residual imbalance accepted at each step. Their influence is assessed by tightening the tolerances and observing the change in the results, particularly near the peak and in the postpeak regime, where loss of convergence or excessive step reductions may occur.
+
+\paragraph{Energy consistency.} The energy balance residual $\Delta W$ of Eq.~\eqref{eq:bck0001-1-energy-residual} provides an internal check of each simulation that is independent of other submissions. A normalized residual, for example
+\begin{equation}
+    \eta(t_k) = \frac{|\Delta W(t_k)|}{\max_{j \le k} W_{ext}(t_j)},
+    \label{eq:normalized-energy-residual}
+\end{equation}
+expresses the residual relative to the work supplied up to time $t_k$; it is undefined at the beginning of the analysis, where the external work vanishes, and must be evaluated only where the denominator is not negligible. A residual that is significant relative to the external work indicates energy that is not accounted for in the internal and kinetic energies, for example dissipation by numerical damping, artificial viscosity, or penalty enforcement of constraints, or errors in the evaluation of the energy quantities. The definition of $\eta$ given here is an example; no threshold for the energy residual has been adopted.
+
+\paragraph{Numerical stability.} Spurious oscillations, unbounded growth of kinetic energy, or abrupt changes of the response that disappear under refinement of the time step indicate numerical instability rather than physical behavior. Such features must be identified before differences among submissions are interpreted.
+
+\paragraph{Sensitivity to numerical settings.} The combined effect of the numerical settings on each reported quantity can be characterized by varying the settings individually and recording the resulting changes. The magnitude of these changes provides an estimate of the numerical uncertainty of a submission and a basis for judging whether a difference between submissions is significant.
+
+
+\section{Stochastic Benchmarking}
+\label{sec:stochastic-benchmarking}
+
+When the response of a computational framework depends on random quantities, each simulation is one realization, and the framework is characterized by the distribution of the results over realizations. For a scalar response quantity $q$, for example the peak stress $\sigma_p$, obtained from $M$ realizations $q_1, \ldots, q_M$, the sample mean and the sample standard deviation are
+\begin{equation}
+    \bar{q} = \frac{1}{M} \sum_{i=1}^{M} q_i,
+    \qquad
+    s_q = \left( \frac{1}{M - 1} \sum_{i=1}^{M} \left( q_i - \bar{q} \right)^2 \right)^{1/2},
+    \label{eq:sample-statistics}
+\end{equation}
+and the standard error of the mean is $s_q / \sqrt{M}$. The coefficient of variation $s_q / |\bar{q}|$ expresses the relative variability of the response among realizations.
+
+The comparison of two stochastic frameworks $a$ and $b$ is then a comparison of distributions. A difference between the sample means is significant only when it is large relative to the combined standard error,
+\begin{equation}
+    z = \frac{\bar{q}^a - \bar{q}^b}{\left( (s_q^a)^2 / M^a + (s_q^b)^2 / M^b \right)^{1/2}},
+    \label{eq:mean-difference-statistic}
+\end{equation}
+and differences in variability are assessed by comparing the standard deviations or the complete empirical distributions. The number of realizations required for a given resolution increases with the variability of the response, and the statistical conclusions must be stated together with the number of realizations on which they rest.
+
+Two levels of statistical description should be distinguished. Statistics of scalar quantities, such as the peak stress, are computed from the scalar value extracted from each realization. Statistics of time histories, such as the pointwise mean and standard deviation of $\sigma_x(t_k)$ over realizations, describe the scatter of the curves. The two are not interchangeable: since the peaks of individual realizations occur at different times, the peak of the pointwise mean curve is generally smaller in magnitude than the mean of the individual peaks.
+
+Stochastic variability must be distinguished from numerical discrepancy. Stochastic variability is a property of the model and of the statistical description of its random quantities; it does not decrease as the numerical accuracy improves. Numerical discrepancy arises from discretization, algorithms, and implementation, and it is present even for a single realization. In cross-implementation benchmarking of a stochastic model, the two can be separated when the implementations solve the benchmark with an identical realization, for example the same particle system, in which case the remaining differences are numerical and can be compared deterministically. When identical realizations cannot be used, implementation differences can be detected only statistically, and only when they exceed the resolution allowed by the number of realizations.
+
+
+\section{Computational Performance}
+\label{sec:benchmark-performance}
+
+Benchmark problems provide a common basis for documenting the computational cost of different frameworks. Possible performance measures include the wall-clock time, the total processor time, the number of processor cores or accelerators used, the peak memory use, the number of degrees of freedom or particles, and the number of time steps or iterations. Normalized measures, such as the processor time per degree of freedom and time step, facilitate comparisons among problems of different size.
+
+Performance comparisons are subject to severe limitations. Measured times depend on the processor architecture, the clock frequency, the memory system, the compiler and its optimization settings, the mathematical libraries, the parallel configuration, the input and output operations, and the load of the computing system at the time of execution. Results obtained on different hardware, with different numbers of processes, or with different software stacks are therefore not directly comparable, and differences of a factor of several may arise from these causes alone. Parallel performance depends further on the communication pattern and on the size of the problem relative to the number of processes, so that a comparison at a single configuration does not describe the scaling behavior of a framework.
+
+Reproducible performance reporting requires a description of the hardware, including processor model, number of nodes, cores, and threads, and accelerators; of the software environment, including compiler, libraries, and their versions; of the parallel configuration; and of what the reported times include, for example whether pre-processing, discretization generation, and output are counted. Performance comparisons are meaningful only between simulations of comparable accuracy: a faster simulation that produces less accurate or less converged results does not demonstrate greater efficiency. Performance data are therefore interpreted together with the numerical consistency of the corresponding submissions.
+
+
+\section{Scientific Interpretation and Reporting}
+\label{sec:assessment-reporting}
+
+The outcome of a benchmark comparison is reported through graphical comparisons, quantitative assessments, and traceable documentation.
+
+\paragraph{Graphical comparisons.} Superimposed plots of the compared time histories and response curves on common axes give an immediate overview of the agreement and of the regimes in which differences arise. They are complemented by plots of the pointwise differences or normalized discrepancies, which make small differences visible that are hidden in superimposed curves, and, for stochastic frameworks, by plots of ensemble means with bands representing the variability among realizations. All plots should identify the submissions, the output identifiers, the units, and the sign conventions.
+
+\paragraph{Quantitative assessments.} Quantitative results are reported with the explicit definition of each comparison measure, including the reference scale or reference submission, the interval over which it is evaluated, and the quadrature or extraction procedure. Where a tolerance is used to classify results as consistent, the tolerance and its justification are reported with the result.
+
+\paragraph{Traceable reporting.} Each comparison identifies the benchmark identifier, version, and source revision; the simulation submissions compared, with their computational frameworks, parameter configurations, and numerical settings; the comparison measures and tolerances; and the software used to perform the comparison. Comparison results are thereby scientific records that can be reproduced and reassessed when new submissions or revised definitions become available.
+
+\paragraph{Interpretation.} The interpretation of a comparison distinguishes among the possible sources of difference: differences in the formulation, in the parameter configuration, in the discretization, in the numerical algorithms and settings, in the implementation of the prescribed conditions, in the evaluation of outputs, stochastic variability, and programming errors. Benchmark comparisons establish the degree of consistency among computational results for a defined problem. They do not establish that any of the compared results represents the physical behavior correctly. Agreement among computational predictions must not be conflated with demonstrated experimental validity, which can be established only by comparison with independent experimental evidence in the CIVITA Validation environment~\cite{oberkampf_trucano_hirsch_2004,schwer_2007}. Disagreement, conversely, does not indicate which of the compared results is in error, unless additional evidence, such as convergence studies, exact solutions, or independent implementations, supports a conclusion.
+
+Reported in this manner, benchmark comparisons contribute to the cumulative and traceable documentation of the numerical behavior of computational frameworks, complementing the evidence on predictive capability that parameter identification and validation provide.

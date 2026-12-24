@@ -211,7 +211,7 @@ in `provenance/declarations.json` by `appendix_source`.
 
 ## Bibliography
 
-The narrative chapters of Parts I to III cite external peer-reviewed literature
+The narrative chapters of Parts I to III and VII cite external peer-reviewed literature
 from the authored BibTeX database [`references.bib`](references.bib). The
 manual uses `natbib` with numbered, citation-ordered references
 (`\bibliographystyle{unsrtnat}`); a single Bibliography follows the
