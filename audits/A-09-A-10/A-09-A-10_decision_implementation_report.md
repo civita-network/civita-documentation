@@ -7,7 +7,7 @@
 | Date | 2026-12-24 |
 | Baseline | `civita-documentation` `main` at [`3f40820`](https://github.com/civita-network/civita-documentation/commit/3f408202dfdb0c840602a8ad6ed77efb07d10164); original A-09/A-10 implementation [`50d78a7`](https://github.com/civita-network/civita-documentation/commit/50d78a74d985b271f1ee8e39eb478bcfb8febb85), PDF publication [`8657eda`](https://github.com/civita-network/civita-documentation/commit/8657eda623cdf3414cef9a550c4808265e015db7) |
 | Classification | Level 1, implementation of approved decisions (Agent Development Policy, Section 5) |
-| Status | **D-1, D-2, D-5, D-5.1, D-5.2, D-6, D-7, D-8 implemented and published. D-3 transferred to Workstream 01 (approved, implementation pending). D-4 approved, deferred: blocked by the execution environment, which refuses GitHub tag writes; the incoming branch is retained unchanged. Submitted for independent review (Sections 16, 18, 19, 21 to 23). A-09 and A-10 are not closed.** |
+| Status | **A-09 and A-10 formally closed on 2026-12-24; D-3 transferred, D-4 deferred and outstanding.** See final closure record below. |
 
 ## 1. Executive summary
 
@@ -877,3 +877,7 @@ Expected differences only. Bytes (160 in `main.pdf`, 168 in the catalog) differ 
 ### Submission for independent review
 
 D-7 and D-8 are submitted for independent review. Suggested scope: the Overleaf evidence in Section 21 (findings 1–7 can be rechecked from Git history alone); `8833ace` removes exactly the six files from the index and adds one ignore rule; `e39f569` is a pure rename with pure additions to `archive_record.json`; the 26 earlier assets and the archived LaTeX are unchanged; `5bde4ee` was produced by the compile workflow from `8833ace` with unchanged typeset content. D-7 and D-8 are maintenance activities and are not prerequisites for the closure of A-09 and A-10, which remain **not closed** pending explicit project-leader approval.
+
+## Formal closure of A-09 and A-10 (2026-12-24)
+
+**Formal closure approved by the project leader on 2026-12-24 following independent review. A-09 and A-10 are closed.** D-1, D-2, D-5, D-5.1, D-5.2 and D-6 are implemented and accepted; D-7 and D-8 maintenance is accepted. D-3 remains assigned to Workstream 01 and is not closed by this decision. D-4 remains an approved, outstanding deferred follow-up owned by Workstream 06: retain `incoming/openalex-search-record` unchanged until normal tag-write access is available, publish and verify `archive/openalex-search-record-original` at `7d2b6a39c74419441225bc9787bec64fedd64cff`, verify preservation on main, then remove the branch under the existing approved procedure. No tag or branch operation is performed by this closure. Overleaf synchronization behavior remains to be observed at the next normal pull; compilation and Git tracking were verified. Independent review verified Git object identity, scoped repository changes and successful CI; local test counts and PDF rendering comparisons were reported by the implementing agent, not independently rerun. This closes the two audit findings only, not the Documentation workstream or a formal scientific release.
