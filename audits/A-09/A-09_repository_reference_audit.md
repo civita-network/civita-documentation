@@ -170,3 +170,5 @@ A-09 is **not closed**. The implementation is submitted for independent review a
 ## Project-leader decisions (2026-12-24)
 
 **D-1: Option A approved.** Use version-independent references to the authoritative `civita-project-management/AGENT_DEVELOPMENT_POLICY.md` in applicable CIVITA repository agent instruction files (`CLAUDE.md`, `AGENTS.md`). Coordinate the update across repositories; preserve historical policy citations in audit records. Implementation pending. A-09 and A-10 remain open until formal closure approval.
+
+**D-2: Option A approved (2026-12-24).** Replace `parametrization-libraries/README.md` with concise navigation to the authoritative geometry and reinforcement libraries in `civita-schema` and their documentation catalogs. Do not duplicate scientific definitions or introduce unapproved planned libraries. Preserve the previous README through Git history. Implementation pending; A-09 and A-10 remain open.
