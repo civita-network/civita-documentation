@@ -5,7 +5,7 @@
 | Audit finding | A-06, insufficient scientific literature citations |
 | Scope | Active content of `main.tex` up to the first `\end{document}`: `Part-I.tex`, `Part-II.tex`, `Part-III.tex`. The generated Appendices A, B and C and the legacy text after `\end{document}` are outside the scope. |
 | Date | 2026-12-24 |
-| Status | Historical record of the initial audit and proposal. The project-leader decisions on R-1 to R-13 and the consolidated editorial revision of 2026-12-24, which removed eight of the references below and added Wilkinson et al. (2016), are recorded in the [scientific citation review](A-06_scientific_citation_review.md#implementation-status). The tables below are not updated to the current manuscript. |
+| Status | Historical record of the initial audit and proposal; A-06 formally closed on 2026-12-24. The project-leader decisions on R-1 to R-13 and the consolidated editorial revision of 2026-12-24, which removed eight of the references below and added Wilkinson et al. (2016), are recorded in the [scientific citation review](A-06_scientific_citation_review.md#implementation-status). The tables below are not updated to the current manuscript. |
 | Companion report | [Scientific citation review](A-06_scientific_citation_review.md) |
 
 ## Method
@@ -140,3 +140,9 @@ not checked against the article itself.
 | Wilkinson et al. 2016, The FAIR Guiding Principles, Scientific Data 3:160018 | 10.1038/sdata.2016.18 | Foundational and metadata verified, but the journal is article-processing-charge open access, not Diamond; outside the literature-selection policy without an approved exception (R-6) |
 | Drevon, Fursa, Malcolm 2017, WebPlotDigitizer reliability, Behavior Modification 41(2):323–339 | 10.1177/0145445516673998 | Reports high reliability and validity in single-case design research; would not support the cautionary statement at III-8 as written |
 | Reineck et al. 2013, ACI-DAfStb database of shear tests on slender RC beams without stirrups, ACI Structural Journal 110(5) | 10.14359/51685839 | Crossref record lacks authors and pages; relevance to III-2 and III-12 (assembly and screening of literature data) requires project-leader judgment (R-7) |
+
+## Formal closure of A-06 and conclusion of the audit cycle (2026-12-24)
+
+The project leader explicitly approved formal closure of A-06 on 2026-12-24. All approved R-1 to R-13 editorial decisions and OT-A06-1 are accepted as implemented. The OpenAlex integration source is `592a549127749878f53cf740acd73c564f719a7b`, published at `10bdcda42d93c8e4ede93eb82f29756e7741fcac`. The superseding R-5 decision remains controlling: search precision and recall were not assessed and are not closure requirements. Existing citation verification limits, rights confirmations and the optional R-7 editorial observation remain disclosed; closure does not resolve those limitations. D-4 remains deferred under Workstream 06; D-3 remains assigned to Workstream 01.
+
+The current documentation audit cycle is concluded. The accepted PDF baseline is documentation commit `5bde4ee65c429927bf57c480fa50544347553be2` (147-page manual, 22-page reinforcement catalog; 250 tests reported passing). A-07, A-09 and A-10 are formally closed; prior implemented audit corrections are retained. Deferred A-07.19 figure-label improvements, D-4, next normal Overleaf pull observation, and rights confirmations remain follow-ups. Future work proceeds under Workstream 06, including formal assessment, remaining chapters, Parts IV–VII, Appendix D benchmark catalog and release preparation, subject to current approved architecture. This is neither a formal workstream assessment nor a scientific resource release. No scientific source, PDF, tag or branch changes are authorized by this closure.
