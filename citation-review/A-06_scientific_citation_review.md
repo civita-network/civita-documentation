@@ -193,6 +193,8 @@ balanced and is a matter of scientific judgment. The citation follows
 *Proposed resolution.* Confirm or adjust the selection (for example add or
 substitute microplane, smeared-crack, or phase-field formulations).
 
+**Project-leader decision: R-8 Option C approved.** Remove the five model-specific citations from the introductory sentence in Chapter 1, preserving the model-agnostic motivation and the approved R-1 wording. Remove the corresponding bibliography entries only if unused elsewhere in active content. Model-specific references may be introduced in future chapters where scientifically relevant. Implementation pending consolidated editorial revision.
+
 ## Qualified support (confirmation requested)
 
 ### R-9. Borgman (2012) for the distribution of experimental information
