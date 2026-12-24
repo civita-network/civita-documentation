@@ -117,3 +117,5 @@ A-10 is **not closed**. The implementation is submitted for independent review a
 ## Project-leader decisions (2026-12-24)
 
 **D-5: Option B approved.** Move the five legacy-only figures identified in Section 5 into the historical archive, preserving their original relative directory hierarchy and exact bytes. First verify that no active documentation, tooling, or other CIVITA repository depends on their current paths; if dependencies exist, report them before moving affected files. Record original and archival paths and checksums in the archive manifest. Preserve the archived LaTeX unchanged. Implementation pending. A-09 and A-10 remain open until formal closure approval.
+
+**D-6: Option A approved (2026-12-24).** Preserve the archived scientific material as a non-authoritative historical resource. Review relevant portions selectively during future component and documentation development; no comprehensive review or incorporation is authorized now. Any reuse requires verification against current authoritative GitHub resources and approved ADRs and must not supersede current specifications. A-09 and A-10 remain open until formal closure approval.
