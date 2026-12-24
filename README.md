@@ -202,6 +202,22 @@ In the consolidated provenance, `references.bib` is registered as authored
 source tree digest, and the build record lists it under `bibtex_databases`
 from the BibTeX log, because BibTeX, not the LaTeX run, reads it.
 
+## Bibliometric record (Figure 1.1)
+
+Figure 1.1 and the publication counts in Part I, Section 1.1 come from the
+archived OpenAlex search record in [`bibliometrics/`](bibliometrics/README.md):
+the original archive and its extracted package (README with the exact query and
+API requests, annual counts as CSV, query and plotting scripts, figures, and
+checksums), preserved byte for byte. The manual includes the package's
+absolute-count figure unchanged. Check the record with:
+
+```sh
+python3 -m unittest tests.test_bibliometric_record -v
+```
+
+The counts are search matches retrieved on 10 December 2026; search precision
+and recall were not assessed (A-06, R-5).
+
 ## Scientific provenance
 
 The document has one consolidated, machine-readable provenance record,

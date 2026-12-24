@@ -191,7 +191,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "54150fd08c28318b76dae32c4a310b62d8298cec36a7b50be7bddcddb442a9b7",
+    "canonical_sha256": "8fba69c9951789d2054d80d34d195877134ddb4274cc0d3ee9885bec71265251",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -221,14 +221,14 @@
   "figure_inventory_size": 15,
   "figures": [
     {
-      "basis": "Manually maintained in this repository; no machine-readable CIVITA source. Bibliometric provenance unresolved (A-06): the database export, search query and fields, document types, covered years, and extraction date are not recorded in the repository, so the plotted counts cannot be independently reproduced; author-supplied information is required.",
+      "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification.",
       "category": "manual",
-      "id": "scopus-publications",
-      "label": "fig:scopus-concrete-nodeling",
-      "path": "figs/scopus.png",
+      "id": "openalex-publications",
+      "label": "fig:openalex-concrete-modeling",
+      "path": "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
       "provenance_record": "provenance/declarations.json",
-      "sha256": "52a35cfbda957671ad3e1ce3c34b76b70eaefc6bc9c60fc1118b5735f638bab8",
-      "title": "Concrete modeling publication trend",
+      "sha256": "85277a3ad51aed0617befbdb183f3d8a439666cd17a84a82f81377a59377a237",
+      "title": "Annual publications on computational and numerical modeling of concrete (OpenAlex, 1990-2025)",
       "used_in": [
         "Part-I.tex"
       ]
@@ -476,8 +476,8 @@
     "bibliography_basis": "Authored BibTeX database of external peer-reviewed literature cited in the narrative. It is not a CIVITA scientific specification and is not generated from one; bibliographic consistency is checked by scripts/validate_bibliography.py, which does not assess scientific relevance.",
     "category": "C",
     "figures": [
-      "figs/civita_scientific_architecture.png",
-      "figs/scopus.png"
+      "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
+      "figs/civita_scientific_architecture.png"
     ],
     "tex": [
       "main.tex",

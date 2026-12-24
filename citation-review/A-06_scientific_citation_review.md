@@ -6,7 +6,7 @@
 | Date | 2026-12-24 |
 | Prepared for | CIVITA project leader |
 | Basis | [Citation audit](A-06_citation_audit.md) of the active Parts I to III |
-| Status | Project-leader decision review of R-1 to R-13 completed (commit `ab7a85c`). Approved editorial decisions implemented in the consolidated editorial revision (2026-12-24); see [Implementation status](#implementation-status). OpenAlex bibliometric validation and replacement of Figure 1.1 pending ([OT-A06-1](#outstanding-task-ot-a06-1-openalex-bibliometric-validation)). A-06 is not closed. |
+| Status | Project-leader decision review of R-1 to R-13 completed (commit `ab7a85c`). Approved editorial decisions implemented in the consolidated editorial revision (2026-12-24); see [Implementation status](#implementation-status). OT-A06-1 implemented (2026-12-24): the archived OpenAlex search record is integrated and Figure 1.1 replaced; see [OT-A06-1](#outstanding-task-ot-a06-1-openalex-figure-replacement-and-archived-source-integration). A-06 awaits project-leader closure review; A-07 and A-10 remain separate. |
 
 The initial implementation added 18 verified references at 11 locations
 without changing the scientific meaning of any sentence; only `\cite` commands
@@ -139,9 +139,11 @@ declarations reference it.
 
 **Project-leader decision on R-4 and R-5 (2026-12-24).** R-4 Option A approved: retain absolute publication counts and do not normalize to other disciplines, but use the newly supplied OpenAlex publication-growth figure when validated. R-5 Option B approved: **defer replacement until search precision has been validated**. The candidate OpenAlex figure covers 1990–2025, 65,568 records in articles/conference papers/reviews retrieved December 2026, using a title-and-abstract search for concrete/cementitious terms AND modeling-method terms; its annotation expressly states precision not yet validated. Required before replacing the Scopus figure: preserve the exact machine-readable OpenAlex query and filters, retrieval snapshot/date, year counts, and conduct/document a reproducible relevance/precision assessment using an identified sampling protocol. Until validation, leave the existing figure and manuscript narrative unchanged. Upon approval replace Scopus wording, source/caption and label with OpenAlex-appropriate wording, and update provenance and rights records. User supplied the candidate graphic in conversation; no GitHub figure replacement authorized before validation.
 
-*Implementation (2026-12-24).* No change. The Scopus figure `figs/scopus.png`, its numerical discussion, caption, and label `fig:scopus-concrete-nodeling` are preserved, together with the provenance declaration and the rights qualification in `LICENSING.md`. No normalized counts were introduced, the OpenAlex figure was not recreated, and neither bibliometric dataset is represented as validated. The validation is recorded as [OT-A06-1](#outstanding-task-ot-a06-1-openalex-bibliometric-validation).
+*Implementation (2026-12-24).* No change. The Scopus figure `figs/scopus.png`, its numerical discussion, caption, and label `fig:scopus-concrete-nodeling` are preserved, together with the provenance declaration and the rights qualification in `LICENSING.md`. No normalized counts were introduced, the OpenAlex figure was not recreated, and neither bibliometric dataset is represented as validated. The validation is recorded as [OT-A06-1](#outstanding-task-ot-a06-1-openalex-figure-replacement-and-archived-source-integration).
 
 **Project-leader superseding decision on R-5 (2026-12-24, after receipt of archived OpenAlex search package).** The requirement for further search-precision validation is **withdrawn**. Accept the author-supplied OpenAlex publication-count search as a descriptive bibliometric illustration, based on its documented query, 10 December 2026 retrieval, archived annual counts, plotting scripts and checksums. Replace the legacy Scopus figure and associated obsolete Scopus numerical narrative with the supplied OpenAlex absolute-count figure (1990–2025; 164 in 1990, 6,759 in 2025). Add a **short factual provenance statement in the LaTeX figure caption** identifying the OpenAlex source, title-and-abstract keyword search, document-type scope and retrieval date; avoid claiming precision or recall were validated. The figure embedded image has its own source/limitations note. Do not perform additional precision or recall screening. Preserve author-provided original CSV, scripts, README and checksums as reproducibility support and update figure declarations, licensing and publication provenance. This decision supersedes the prior R-5 Option B validation gate, while preserving R-4 Option A absolute counts. Implementation remains for consolidated A-06 editorial work.
+
+*Implementation of the superseding decision (2026-12-24).* Implemented under [OT-A06-1](#outstanding-task-ot-a06-1-openalex-figure-replacement-and-archived-source-integration): the Scopus figure, its narrative, and label are replaced by the archived OpenAlex absolute-count figure with a caption provenance statement, label `fig:openalex-concrete-modeling`; the original package is preserved in `bibliometrics/`. No precision or recall screening was performed. The earlier implementation note above is superseded.
 
 ### R-6. FAIR Guiding Principles: literature-selection exception
 
@@ -278,10 +280,10 @@ Workstream 06 record of `civita-project-management`.
 
 | Status | Items |
 | --- | --- |
-| Approved and implemented | R-1, R-2, R-3 (Part I, Sec. 1.1); R-6 (Part III, Sec. 7.3; bibliography); R-7 (Part III, Sec. 7.5); R-8 (Part I, Sec. 1.1; bibliography); R-9 (Part III, Sec. 7.1; bibliography); R-10 (Part I, Sec. 2.5; bibliography); R-11 (Part III, Sec. 7.4; bibliography) |
-| Approved, requiring no immediate change | R-4 (absolute counts retained; no normalization); R-12; R-13 |
+| Approved and implemented | R-1, R-2, R-3 (Part I, Sec. 1.1); R-4 and R-5 (Part I, Sec. 1.1 and Figure 1.1; `bibliometrics/`; OT-A06-1); R-6 (Part III, Sec. 7.3; bibliography); R-7 (Part III, Sec. 7.5); R-8 (Part I, Sec. 1.1; bibliography); R-9 (Part III, Sec. 7.1; bibliography); R-10 (Part I, Sec. 2.5; bibliography); R-11 (Part III, Sec. 7.4; bibliography) |
+| Approved, requiring no immediate change | R-12; R-13 |
 | Deferred to component development | R-12 (normative references to technical standards and data formats); R-13 (AI-assisted extraction, support and bearing-pad effects, feedback-controlled testing); detailed methodological support for R-10 |
-| Outstanding | R-4/R-5: OpenAlex bibliometric validation and replacement of Figure 1.1 ([OT-A06-1](#outstanding-task-ot-a06-1-openalex-bibliometric-validation)) |
+| Outstanding | None within A-06. Closure is a project-leader decision. |
 
 **Bibliography.** The initial 18 entries were reduced to 11. Removed (each
 verified unused in the active documentation): `hillerborg_modeer_petersson_1976`,
@@ -330,9 +332,9 @@ make, any further substantive revision.
 | Field | Value |
 | --- | --- |
 | Origin | R-4 Option A and the subsequently **superseded** R-5 Option B; current R-5 decision recorded in commit `ca925b532b2672eae57c50f98026a9d6f44d707e` |
-| Status | Open: editorial revision implemented; OpenAlex source-package incorporation, figure replacement, and publication verification outstanding. **No additional precision validation required.** |
+| Status | **Implemented 2026-12-24** (see [Implementation record](#ot-a06-1-implementation-record)). No precision or recall validation performed, as decided. |
 | Affected content | Part I, Chapter 1, Section 1.1, opening figure narrative and Figure 1.1; `provenance/declarations.json`, `documentation_provenance.json`, `LICENSING.md`, generated PDF and build identity |
-| Supplied source package | Project leader uploaded `concrete_modeling_search_record.zip` and `README papers search.md` in the CIVITA conversation. They are **not yet committed** in the repository. |
+| Supplied source package | Project leader uploaded `concrete_modeling_search_record.zip` and `README papers search.md` in the CIVITA conversation. The archive was uploaded to branch `incoming/openalex-search-record` (commit `7d2b6a39c74419441225bc9787bec64fedd64cff`) and is now committed in `bibliometrics/`. No separate `README papers search.md` was uploaded; the package's own `README.md`, covered by its checksums, is used as the search record. |
 | Dataset | OpenAlex title-and-abstract Boolean keyword search for concrete/cementitious materials and numerical/computational-modeling methods; `type=article|review` (conference papers categorized as articles); publication years 1990–2025; retrieved 10 December 2026 (America/Chicago) |
 | Reported results | 65,568 matched records in 1990–2025, including 164 in 1990 and 6,759 in 2025; these are search-match counts, not a validated census of all relevant research. |
 | Scientific limitation | Search precision and recall were not assessed. This is transparently disclosed in the supplied README and **is not a blocker** under the current project-leader decision. |
@@ -349,6 +351,26 @@ make, any further substantive revision.
 **Decisions superseded:** The prior R-5 sampling-protocol, manual relevance classification and precision-estimation requirements are formally withdrawn. Do not request another project-leader decision about conducting precision validation.
 
 **Closure criterion:** A-06 can be reconsidered for closure after integration of the archived OpenAlex package, figure and manuscript replacement, provenance/licensing updates and verification. Other independently identified findings (including A-07 and A-10) remain separate.
+
+### OT-A06-1 implementation record
+
+| Requirement | Implementation and evidence |
+| --- | --- |
+| 1. Original package | `bibliometrics/concrete_modeling_search_record.zip` (SHA-256 `3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec`, identical to upload commit `7d2b6a3`) and its unchanged extraction `bibliometrics/concrete_modeling_search_record/` (README, CSV, query script, three plotting scripts, three figures, `SHA256SUMS.txt`). `bibliometrics/.gitattributes` disables line-ending conversion so the checksums verify on every platform. Described in `bibliometrics/README.md`. |
+| 2. Integrity and consistency | All nine entries of `SHA256SUMS.txt` verify; extracted files are byte-identical to the archive members. The CSV has 36 consecutive years (1990 to 2025); `share_pct` agrees with the raw counts; totals 65,568 (modeling) and 763,029 (all concrete), 164 in 1990, 6,759 in 2025, 39,245 in 2016 to 2025, increments summing to 6,595, the three largest increments and the five decreases all agree with the package README. The archived plotting script reproduces the supplied absolute-count figure from the archived CSV with identical pixels (matplotlib 3.11.2). These checks are automated in `tests/test_bibliometric_record.py`. No new OpenAlex request was made. |
+| 3. Figure | `figs/scopus.png` removed. Figure 1.1 includes `bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png` unchanged, at text width so that its embedded source note remains legible. Absolute counts only; the share, increment, and two-panel figures of the package are preserved but not used. |
+| 4. Narrative | Part I, Sec. 1.1, para. 1: the Scopus sentence is replaced by the OpenAlex counts for 1990, 2000, 2010, and 2025, the 1990 to 2025 total, and the share published in 2016 to 2025 (about 60%), all from the archived CSV and described as matches of a title-and-abstract keyword search. The surrounding sentences, including the approved R-1 wording, are unchanged. |
+| 5. Caption | "Annual publications on computational and numerical modeling of concrete, 1990--2025. Source: OpenAlex title-and-abstract keyword search, articles and reviews (including conference papers), retrieved December 10, 2026. The counts are search matches, not a complete census of the relevant literature." |
+| 6. Label | `fig:scopus-concrete-nodeling` replaced by `fig:openalex-concrete-modeling` in `Part-I.tex` and in the figure declaration; the generated Scientific Provenance section was regenerated. No other active reference to the old label exists. |
+| 7. Provenance and rights | `provenance/declarations.json`: entry `scopus-publications` replaced by `openalex-publications` (category manual, with the archive checksum and limitations in its basis); `documentation_provenance.json` and `provenance/scientific_provenance.tex` regenerated with `scripts/documentation_provenance.py generate`. `LICENSING.md`: the figure and `bibliometrics/` retain their original terms pending confirmation of rights; OpenAlex data are CC0. README section "Bibliometric record (Figure 1.1)" added. |
+
+Remaining limitations, disclosed and not blocking under the R-5 superseding
+decision: search precision and recall were not assessed; the 2014 to 2016
+decrease may be an indexing artifact; abstract coverage is weaker for older
+records; the embedded figure note reads "precision not yet validated", which is
+accurate and was kept because the figure is used unchanged. Rights in the
+author-supplied figure, scripts, and README remain to be confirmed, as for the
+other manual figures.
 
 ## Verification limits
 

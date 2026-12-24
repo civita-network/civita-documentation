@@ -143,12 +143,12 @@
       "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
     },
     {
-      "id": "scopus-publications",
-      "title": "Concrete modeling publication trend",
-      "path": "figs/scopus.png",
-      "label": "fig:scopus-concrete-nodeling",
+      "id": "openalex-publications",
+      "title": "Annual publications on computational and numerical modeling of concrete (OpenAlex, 1990-2025)",
+      "path": "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
+      "label": "fig:openalex-concrete-modeling",
       "category": "manual",
-      "basis": "Manually maintained in this repository; no machine-readable CIVITA source. Bibliometric provenance unresolved (A-06): the database export, search query and fields, document types, covered years, and extraction date are not recorded in the repository, so the plotted counts cannot be independently reproduced; author-supplied information is required."
+      "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification."
     },
     {
       "id": "civita-architecture",
