@@ -204,6 +204,8 @@ in general, not concrete research specifically (Part III, Sec. 7.1). Confirm
 that general support is acceptable or replace it with a domain-specific
 reference.
 
+**Project-leader decision: R-9 Option C approved.** Remove the Borgman (2012) citation and retain the existing discussion as a qualitative assessment motivating the CIVITA Experimental Database. Remove the bibliography entry if unused elsewhere in active content. Implementation pending consolidated editorial revision.
+
 ### R-10. Optimization-based parameter identification
 
 Only probabilistic calibration is cited (Kennedy and O'Hagan 2001; Part I,
