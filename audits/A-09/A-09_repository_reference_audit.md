@@ -166,3 +166,7 @@ See the A-10 report, Section 6, for the joint verification of the change (tests,
 ## 8. Closure
 
 A-09 is **not closed**. The implementation is submitted for independent review and for acceptance by the project leader, who decides on closure and on D-1 to D-4.
+
+## Project-leader decisions (2026-12-24)
+
+**D-1: Option A approved.** Use version-independent references to the authoritative `civita-project-management/AGENT_DEVELOPMENT_POLICY.md` in applicable CIVITA repository agent instruction files (`CLAUDE.md`, `AGENTS.md`). Coordinate the update across repositories; preserve historical policy citations in audit records. Implementation pending. A-09 and A-10 remain open until formal closure approval.
