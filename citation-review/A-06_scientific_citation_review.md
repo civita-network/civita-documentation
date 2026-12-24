@@ -82,6 +82,12 @@ concrete-specific framework, building on general verification and validation
 methodology (Oberkampf et al. 2004; Schwer 2007), for assessing whether such models are reliable,
 predictive, and useful for practical applications."
 
+**Project-leader decision: Approved (Option B).** Replace the sentence addressed by R-3 with:
+
+> The central problem is the lack of a broadly accepted, concrete-specific framework, building upon established verification and validation methodologies [references], for assessing whether computational models are reliable, predictive, and useful for practical engineering applications.
+
+Use existing citation keys `oberkampf_trucano_hirsch_2004` and `schwer_2007` for the established methodologies. Implementation pending consolidated editorial revision.
+
 ### R-4. Publication volume and practical engineering impact
 
 *Location.* Part I, Ch. 1, Sec. 1.1, paras. 1 to 3.
