@@ -9,6 +9,7 @@
       "Appendix-A.tex",
       "Appendix-B.tex",
       "Appendix-C.tex",
+      "Appendix-D.tex",
       "Part-I.tex",
       "Part-II.tex",
       "Part-III.tex",
@@ -16,6 +17,9 @@
       "Part-V.tex",
       "Part-VI.tex",
       "Part-VII.tex",
+      "benchmark-specifications/BCK0001-1.tex",
+      "benchmark-specifications/catalog.tex",
+      "benchmarks/BCK0001.tex",
       "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
       "figs/civita_scientific_architecture.png",
       "figs/database_hierarchy.pdf",
@@ -80,12 +84,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "d9194bef1a244c9ea92ffeade080c66fa3f06c4d28c392e597084c6e4f7a06a3",
+      "canonical_sha256": "0006c8bdcc7a19f43718537f60388d7a8ae10d814902c37068105cfc48992ff9",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "a34738b913359729fb9c7923f1ed8e01a969bac9",
-    "source_tree_digest": "dea6fd055f3321b2aeddba44d7a8402a47ea98b66cb0c484569a4c825af2a976",
+    "source_commit": "c967eb0404b2a6b01d74cebc491ce74bc8246238",
+    "source_tree_digest": "5686ec715270d44edb7e5f831a76d8e35d5a25d5bda0905002d23791fdf57c20",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -94,14 +98,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51609539087"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51625562731"
   },
   "outputs": [
     {
-      "bytes": 2398689,
+      "bytes": 2533258,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "a7939dcf1fa7f04a3ebec706e5ac67c2ebd8ec7ae736d9179023a0e83ce72399"
+      "sha256": "e1f3a4310bf6076bd1fcc409f9065060e01503705e9951ec47eadbec89928e6f"
     }
   ],
   "publication": {
@@ -114,6 +118,13 @@
     "scientific": "The scientific content is reproducible from the source commit and the pinned scientific revisions."
   },
   "scientific_sources": [
+    {
+      "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
+      "consumers": [
+        "appendix-d"
+      ],
+      "repository": "https://github.com/civita-network/civita-benchmarking"
+    },
     {
       "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
       "consumers": [
