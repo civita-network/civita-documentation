@@ -224,6 +224,8 @@ Type: **D** = objectively identifiable defect; **F** = fragile implementation li
 - **Pagination.** Yes, entire document.
 - **Priority.** Low; subjective.
 
+**Project-leader decision (2026-12-24): Option A approved.** Retain US Letter paper, 11 pt body font, symmetric 1-inch margins and the existing 6.5-inch text width consistently across narrative chapters and technical appendices. Address line-breaking and table-readability issues without changing the document geometry. Implementation and verification pending the consolidated A-07 corrections.
+
 ### A-07.16 Hyperlink appearance and PDF metadata
 
 - **Pages.** All; most visible in the table of contents (pp. 3 to 6), where every entry is framed in red, and in the appendices (cyan URL frames, green citation frames).
