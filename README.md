@@ -212,7 +212,7 @@ The narrative chapters of Parts I to III cite external peer-reviewed literature
 from the authored BibTeX database [`references.bib`](references.bib). The
 manual uses `natbib` with numbered, citation-ordered references
 (`\bibliographystyle{unsrtnat}`); a single Bibliography follows the
-appendices, before the first `\end{document}` of `main.tex`. DOIs are printed
+appendices, immediately before the `\end{document}` of `main.tex`. DOIs are printed
 as links. The generated appendices never cite the bibliography.
 
 The bibliography is not a CIVITA scientific specification. CIVITA schemas,
@@ -379,6 +379,15 @@ example, the committed hierarchy figure was produced by pdfTeX 1.40.26, and
 recompiling its TikZ source with pdfTeX 1.40.25 yields a visually identical
 PDF with different bytes. Complete provenance does not establish scientific
 correctness, scientific approval, or formal release.
+
+## Archived legacy material
+
+`main.tex` ends at its only `\end{document}`. The inactive legacy text that
+formerly followed it (never typeset) is preserved byte for byte, with its
+source commit and checksums, in
+[`archive/legacy-main-tex-inactive-material`](archive/legacy-main-tex-inactive-material/README.md).
+It is obsolete and not authoritative; do not restore it into the manuscript
+(A-10).
 
 ## License and Copyright
 

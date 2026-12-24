@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "finding": "A-10",
+  "status": "Obsolete, inactive historical source. Not authoritative.",
+  "archival_date": "2026-12-24",
+  "repository": "https://github.com/civita-network/civita-documentation",
+  "source_file": "main.tex",
+  "source_commit": "3ab3ba4a8e796b7f364a08c8595c69c5a97625d0",
+  "source_file_last_changed_in": "1d96d2e9c137782f22928ef5d73f261fce237ca8",
+  "source_blob": "1c7201b1fccdbb057ccca25dbda2929bc08061e5",
+  "source_lines": 6658,
+  "source_bytes": 270984,
+  "source_sha256": "1c8e330dd998675547a1e48e0b5b15a0cfdd84d9e6da771fe798cb125cd2e254",
+  "boundary": {
+    "description": "Everything after the newline that ends the first (active) \\end{document} of main.tex",
+    "end_document_line": 202,
+    "byte_offset": 7952
+  },
+  "retained": {
+    "lines": [1, 202],
+    "bytes": 7952,
+    "sha256": "a67b5b74f9b125bedcb4405e0f8e500f3614365d98803b5d60cd7293bd182b4e"
+  },
+  "archived": {
+    "path": "archive/legacy-main-tex-inactive-material/main_tex_inactive_material.tex",
+    "lines": [203, 6658],
+    "line_count": 6456,
+    "bytes": 263032,
+    "sha256": "d85377530a5d256ddddccde556d6385f77aa7f1771226c42426ed9fc6824982a"
+  }
+}
