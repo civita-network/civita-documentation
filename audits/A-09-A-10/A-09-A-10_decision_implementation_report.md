@@ -7,7 +7,7 @@
 | Date | 2026-12-24 |
 | Baseline | `civita-documentation` `main` at [`3f40820`](https://github.com/civita-network/civita-documentation/commit/3f408202dfdb0c840602a8ad6ed77efb07d10164); original A-09/A-10 implementation [`50d78a7`](https://github.com/civita-network/civita-documentation/commit/50d78a74d985b271f1ee8e39eb478bcfb8febb85), PDF publication [`8657eda`](https://github.com/civita-network/civita-documentation/commit/8657eda623cdf3414cef9a550c4808265e015db7) |
 | Classification | Level 1, implementation of approved decisions (Agent Development Policy, Section 5) |
-| Status | **D-1, D-2, D-5, D-6 implemented and published. D-3 transferred to Workstream 01 (approved, implementation pending). D-4 blocked: the archival tag could not be published from the implementation environment; the incoming branch was therefore not deleted. Submitted for independent review. A-09 and A-10 are not closed.** |
+| Status | **D-1, D-2, D-5, D-6 implemented and published. D-3 transferred to Workstream 01 (approved, implementation pending). D-4 approved, deferred: blocked by the execution environment, which refuses GitHub tag writes; the incoming branch is retained unchanged. Submitted for independent review (Section 16). A-09 and A-10 are not closed.** |
 
 ## 1. Executive summary
 
@@ -21,12 +21,14 @@ checksums and regression tests (D-5), and the archive README records the
 approved preservation policy (D-6). D-3 is recorded in Workstream 01 as an
 approved development task, pending, and does not block A-09.
 
-D-4 is incomplete. The archival tag `archive/openalex-search-record-original`
-was created locally at the exact original commit and verified, but the push was
-refused by the session's Git proxy (HTTP 403) and creation through the GitHub
-API was not permitted in this environment. As required, the branch
-`incoming/openalex-search-record` was **not** deleted. The commit, the branch
-and the search record on `main` remain intact.
+D-4 is the one remaining deferred operation. The archival tag
+`archive/openalex-search-record-original` was created locally at the exact
+original commit and verified, but the cloud execution environment's GitHub
+proxy refuses tag writes, both by `git push` and through the GitHub REST API.
+On 2026-12-24 the project leader deferred D-4 until normal GitHub tag-write
+access is available and directed that the branch `incoming/openalex-search-record`
+be retained unchanged and that no alternative method be used to circumvent the
+proxy. The commit, the branch and the search record on `main` remain intact.
 
 A second inconsistency was found and is reported for decision rather than
 acted on: three further figures (`figs/reinforcements/longitudinal.png`,
@@ -62,7 +64,7 @@ Library Catalog).
 | D-1 | **Implemented, published** | 13 commits on `main`, Section 4 |
 | D-2 | **Implemented, published** | [`4d3a80d`](https://github.com/civita-network/civita-documentation/commit/4d3a80de8cb5daeef285c79b919bfad56ebb6c6d), Section 5 |
 | D-3 | **Transferred** to Workstream 01; approved, implementation pending; not a prerequisite for A-09 closure | Section 6 |
-| D-4 | **Blocked** (tag not published; branch intentionally retained) | Section 7 |
+| D-4 | **Approved, deferred: blocked by the execution environment** (tag not published; branch retained unchanged by project-leader direction) | Section 7 |
 | D-5 | **Implemented, published** (five approved figures); three further legacy-only figures reported, not moved | [`4d3a80d`](https://github.com/civita-network/civita-documentation/commit/4d3a80de8cb5daeef285c79b919bfad56ebb6c6d), Section 8 |
 | D-6 | **Implemented, published** (archive README) | [`4d3a80d`](https://github.com/civita-network/civita-documentation/commit/4d3a80de8cb5daeef285c79b919bfad56ebb6c6d), Section 9 |
 | Independent verification | Pending | — |
@@ -182,22 +184,60 @@ annotations, validation behavior, and website publication infrastructure.
 | Existing tags | None in the repository |
 | Tag workflows | No workflow is triggered by tags; no GitHub release exists |
 | Tag created | Annotated tag `archive/openalex-search-record-original` created locally; `git rev-parse 'archive/openalex-search-record-original^{commit}'` = `7d2b6a39c74419441225bc9787bec64fedd64cff`. Its message states that it is a provenance reference, not a release or scientific resource version |
-| Tag published | **No.** `git push` of the tag was refused by the session Git proxy (HTTP 403); creating the tag through the GitHub REST API was not permitted in this environment |
-| Branch deleted | **No.** Deletion is conditional on a verified remote tag, so the procedure stopped here |
+| Tag published | **No.** `git push origin refs/tags/archive/openalex-search-record-original` was refused by the environment's Git proxy (HTTP 403, three attempts). One explicitly authorized GitHub REST API request (`POST repos/civita-network/civita-documentation/git/tags`) was refused by the same proxy: "Write access to this GitHub API path is not permitted through this proxy" (HTTP 403). Nothing was created on GitHub. Push access to the repository's branches is unaffected; only tag writes are blocked |
+| Branch deleted | **No.** Deletion is conditional on a verified remote tag. By project-leader direction (2026-12-24) the branch is retained unchanged until D-4 can be completed |
+| State at deferral | `git ls-remote`: `refs/heads/incoming/openalex-search-record` = `7d2b6a39c74419441225bc9787bec64fedd64cff`; no tags in the repository |
+
+**Status: approved, deferred.** D-4 is blocked by the current execution
+environment, not by an open question. Its implementation resumes when normal
+GitHub tag-write access is available (for example from the project leader's
+workspace). No alternative method was or will be used to circumvent the
+environment's proxy restrictions.
 
 Existing references to the original commit (`bibliometrics/README.md`, the
 A-06 citation review, the A-09 report) are unchanged.
 
-Remaining action, by an account that can push tags:
+Remaining commands, from a `civita-documentation` checkout with normal GitHub
+tag-write access. Run each separately and check its result before the next.
 
-```sh
-git fetch origin incoming/openalex-search-record
-git tag -a archive/openalex-search-record-original 7d2b6a39c74419441225bc9787bec64fedd64cff \
-  -m "Archival provenance tag (A-09 D-4): original OpenAlex search record upload. Not a release."
-git push origin refs/tags/archive/openalex-search-record-original
-git ls-remote origin 'refs/tags/archive/openalex-search-record-original^{}'   # must print 7d2b6a39…
-git push origin --delete incoming/openalex-search-record
-```
+1. Create the tag locally and check it:
+
+   ```sh
+   git fetch origin incoming/openalex-search-record
+   git tag -a archive/openalex-search-record-original 7d2b6a39c74419441225bc9787bec64fedd64cff \
+     -m "Archival provenance tag (A-09 D-4): original OpenAlex search record upload. Not a formal CIVITA release or scientific resource version."
+   git rev-parse 'archive/openalex-search-record-original^{commit}'   # 7d2b6a39c74419441225bc9787bec64fedd64cff
+   ```
+
+2. Publish only the tag:
+
+   ```sh
+   git push origin refs/tags/archive/openalex-search-record-original
+   ```
+
+3. Verify the remote tag:
+
+   ```sh
+   git ls-remote origin 'refs/tags/archive/openalex-search-record-original^{}'   # 7d2b6a39c74419441225bc9787bec64fedd64cff
+   ```
+
+4. Confirm that deleting the branch loses no unpreserved material:
+
+   ```sh
+   git fetch origin main incoming/openalex-search-record
+   git log --oneline origin/main..origin/incoming/openalex-search-record   # only: 7d2b6a3 Add files via upload
+   git rev-parse origin/incoming/openalex-search-record:concrete_modeling_search_record.zip \
+     origin/main:bibliometrics/concrete_modeling_search_record.zip       # both 791ad5176d1d7fc46ef9a51e1d03cb08833d8d32
+   ```
+
+5. Only if steps 3 and 4 match, delete the branch:
+
+   ```sh
+   git push origin --delete incoming/openalex-search-record
+   ```
+
+Then record the tag object, the verification output and the deletion in the
+A-09 report, this report and the project-management records.
 
 ## 8. D-5 · Legacy-only figures
 
@@ -364,8 +404,9 @@ is unchanged, as expected for changes outside the compiled sources.
 
 ## 14. Remaining issues, blockers and deviations
 
-1. **D-4 blocked.** The archival tag is not on GitHub and the incoming branch
-   was not deleted. Requires an account or environment allowed to push tags
+1. **D-4 deferred (approved, blocked by the execution environment).** The
+   archival tag is not on GitHub; the incoming branch is retained unchanged by
+   project-leader direction. Completion requires normal GitHub tag-write access
    (commands in Section 7). Not a deviation: the procedure stopped where the
    decision requires.
 2. **Three further legacy-only figures** (Section 8) need a project-leader
@@ -382,9 +423,35 @@ is unchanged, as expected for changes outside the compiled sources.
 
 ## 15. Recommendation on closure
 
-A-09 can be closed once the archival tag of D-4 is published and verified and
-the incoming branch is deleted; every other A-09 decision is implemented (D-1,
+A-09 can be closed once the deferred D-4 operation is completed (archival tag
+published and verified, incoming branch deleted), or once the project leader
+decides to close A-09 with D-4 tracked as a deferred follow-up; every other A-09 decision is implemented (D-1,
 D-2) or transferred (D-3). A-10 can be closed after independent review of D-5
 and D-6, together with a project-leader decision on the three additional
 legacy-only figures (which can also be recorded as a separate follow-up
 without holding A-10 open). Neither finding is closed by this report.
+
+## 16. Submission for independent review
+
+This report is submitted for independent review of the implementation of D-1,
+D-2, D-5 and D-6, the transfer of D-3, and the D-4 verification performed so
+far. Suggested review scope:
+
+- D-1: the 13 commits of Section 4 change only the policy reference sentence;
+  the URL resolves to the current policy on `civita-project-management` `main`.
+- D-2: `parametrization-libraries/README.md` contains no scientific definitions,
+  obsolete structures or unapproved libraries, and all links resolve.
+- D-5: the five archived figures equal their originals at `3f40820` (checksums
+  in Section 8; `tests/test_legacy_archive.py`), no active resource depended on
+  them, and the archived LaTeX is unchanged.
+- D-6: the archive README states the approved policy.
+- Publication: `a431483` was produced by the compile workflow from `4d3a80d`,
+  and the typeset content equals the baseline (Section 13).
+
+**Remaining deferred operation: D-4** (archival tag publication, remote
+verification and deletion of `incoming/openalex-search-record`), approved and
+blocked by the current execution environment (Section 7). Also open for the
+project leader: the three additional legacy-only figures (Section 8).
+
+A-09 and A-10 are **not closed**. Formal closure requires independent review
+and explicit project-leader approval.
