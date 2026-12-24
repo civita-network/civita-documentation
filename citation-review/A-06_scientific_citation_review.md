@@ -131,6 +131,8 @@ per year around 2000". The figure label `fig:scopus-concrete-nodeling`
 contains a typographical error; it was kept because the provenance
 declarations reference it.
 
+**Project-leader decision on R-4 and R-5 (2026-12-24).** R-4 Option A approved: retain absolute publication counts and do not normalize to other disciplines, but use the newly supplied OpenAlex publication-growth figure when validated. R-5 Option B approved: **defer replacement until search precision has been validated**. The candidate OpenAlex figure covers 1990–2025, 65,568 records in articles/conference papers/reviews retrieved December 2026, using a title-and-abstract search for concrete/cementitious terms AND modeling-method terms; its annotation expressly states precision not yet validated. Required before replacing the Scopus figure: preserve the exact machine-readable OpenAlex query and filters, retrieval snapshot/date, year counts, and conduct/document a reproducible relevance/precision assessment using an identified sampling protocol. Until validation, leave the existing figure and manuscript narrative unchanged. Upon approval replace Scopus wording, source/caption and label with OpenAlex-appropriate wording, and update provenance and rights records. User supplied the candidate graphic in conversation; no GitHub figure replacement authorized before validation.
+
 ### R-6. FAIR Guiding Principles: literature-selection exception
 
 *Location.* Part III, Ch. 7, Sec. 7.3, para. 1 ("conceived in accordance with
