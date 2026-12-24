@@ -325,48 +325,30 @@ make, any further substantive revision.
    extraction" anticipates the extraction modalities described in the next
    paragraph of Sec. 7.5, consistently with them.
 
-## Outstanding task OT-A06-1: OpenAlex bibliometric validation
+## Outstanding task OT-A06-1: OpenAlex figure replacement and archived-source integration
 
 | Field | Value |
 | --- | --- |
-| Origin | R-4 (Option A) and R-5 (Option B), decided 2026-12-24 |
-| Status | Open. Blocks closure of A-06. |
-| Affected content | Part I, Ch. 1, Sec. 1.1, para. 1 and Figure 1.1 (`figs/scopus.png`, label `fig:scopus-concrete-nodeling`); `provenance/declarations.json` entry `scopus-publications`; `LICENSING.md` |
-| Candidate data | OpenAlex figure supplied by the project leader in conversation: 1990 to 2025, 65,568 records (articles, conference papers, reviews), retrieved December 2026, title-and-abstract search for concrete or cementitious terms AND modeling-method terms. These values are preliminary, have not been independently validated, and are not in the repository. |
+| Origin | R-4 Option A and the subsequently **superseded** R-5 Option B; current R-5 decision recorded in commit `ca925b532b2672eae57c50f98026a9d6f44d707e` |
+| Status | Open: editorial revision implemented; OpenAlex source-package incorporation, figure replacement, and publication verification outstanding. **No additional precision validation required.** |
+| Affected content | Part I, Chapter 1, Section 1.1, opening figure narrative and Figure 1.1; `provenance/declarations.json`, `documentation_provenance.json`, `LICENSING.md`, generated PDF and build identity |
+| Supplied source package | Project leader uploaded `concrete_modeling_search_record.zip` and `README papers search.md` in the CIVITA conversation. They are **not yet committed** in the repository. |
+| Dataset | OpenAlex title-and-abstract Boolean keyword search for concrete/cementitious materials and numerical/computational-modeling methods; `type=article|review` (conference papers categorized as articles); publication years 1990–2025; retrieved 10 December 2026 (America/Chicago) |
+| Reported results | 65,568 matched records in 1990–2025, including 164 in 1990 and 6,759 in 2025; these are search-match counts, not a validated census of all relevant research. |
+| Scientific limitation | Search precision and recall were not assessed. This is transparently disclosed in the supplied README and **is not a blocker** under the current project-leader decision. |
 
-The following are required before the Scopus figure can be replaced. None of
-the missing information has been reconstructed or estimated in this
-repository.
+**Approved implementation requirements:**
 
-1. **Query.** Recover the exact OpenAlex query, including every search term,
-   Boolean operator, and the search fields (for example title, abstract).
-2. **Filters and coverage.** Identify the document-type filters and any other
-   filters applied, and the covered publication years.
-3. **Retrieval record.** Preserve the exact retrieval date (or snapshot) and
-   the query implementation (API request URL or script, with its parameters).
-4. **Annual counts.** Preserve the annual publication counts in a
-   machine-readable file (for example CSV with year and count) committed to
-   this repository, with the script that produces the figure from it.
-5. **Sampling protocol.** Define a reproducible sampling protocol for
-   evaluating search precision: sample size and its justification, sampling
-   frame and method (for example stratified by period), and the random seed
-   or list of sampled work identifiers.
-6. **Relevance criteria.** State explicit scientific criteria by which a
-   sampled publication is judged relevant to computational modeling of
-   concrete, and who applied them.
-7. **Precision estimate.** Document the precision estimate with its
-   uncertainty (for example a confidence interval), its variation across
-   periods if assessed, and the limitations (recall not assessed, indexing
-   delays affecting recent years, abstract coverage).
-8. **Project-leader review.** Obtain project-leader review and approval of
-   the validation before the existing figure is replaced.
+1. Incorporate the *original* uploaded OpenAlex package into the documentation repository or a clearly linked immutable project repository: CSV of annual counts, query script, plotting scripts, README, checksums, and the selected absolute-count PNG. Preserve the original data and provenance; do not substitute an approximate or recreated dataset.
+2. Verify archived checksums and internal numerical consistency. Avoid claiming the archived OpenAlex counts are a full scientific census or that precision/recall were validated. Repeating live API requests will return changing counts; the archived retrieval is the relevant record.
+3. Replace the obsolete Scopus PNG and numerical narrative with the author-supplied OpenAlex annual-publication figure (1990–2025), keeping the approved **absolute count** presentation.
+4. Use a concise caption provenance statement, along these lines: “Annual publications on computational and numerical modeling of concrete, 1990–2025. Source: OpenAlex title-and-abstract keyword search, articles and reviews (including conference papers); retrieved December 10, 2026.” Distinguish retrieved matches from all papers if helpful.
+5. Correct the LaTeX figure label (for example, `fig:openalex-concrete-modeling`) and all references; update generated-figure versus external-source declarations, figure licensing/rights, reproducibility and build provenance according to the authoritative repository tooling.
+6. Run bibliography, provenance and documentation tests, compile the PDF, visually inspect the changed figure, and verify publication workflows.
 
-After validation and approval, a separate implementation task will replace the
-figure, revise the figure-specific narrative and caption, update the figure
-label, and reconcile the provenance declaration and the rights record. Until
-then the Scopus figure, its narrative, and its existing provenance and rights
-qualifications remain unchanged, and neither dataset is described as
-validated.
+**Decisions superseded:** The prior R-5 sampling-protocol, manual relevance classification and precision-estimation requirements are formally withdrawn. Do not request another project-leader decision about conducting precision validation.
+
+**Closure criterion:** A-06 can be reconsidered for closure after integration of the archived OpenAlex package, figure and manuscript replacement, provenance/licensing updates and verification. Other independently identified findings (including A-07 and A-10) remain separate.
 
 ## Verification limits
 
