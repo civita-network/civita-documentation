@@ -6,13 +6,14 @@
 \label{sec:schema_loading_histories}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{loading\_\allowbreak{}histories}
     \item[Hierarchy description:] Prescribed loading protocol or time history associated with a test. Detailed associations with control and measurement instrumentation are deferred to entity development.
     \item[Identifier property:] \texttt{loading\_\allowbreak{}id}, format \texttt{LDG0001}
     \item[Implementation status:] Hierarchy only. No authoritative entity schema \texttt{loading\_\allowbreak{}histories.\allowbreak{}schema.\allowbreak{}json} exists in the source repository at commit \texttt{ba9d3f7ba34d}.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.

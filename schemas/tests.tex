@@ -6,19 +6,20 @@
 \label{sec:schema_tests}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{tests}
     \item[Hierarchy description:] Definition of an experimental test configuration applied to a specimen configuration; the same test may be repeated, with individual repetition results or aggregate results recorded in data.
-    \item[Identifier property:] \texttt{test\_\allowbreak{}id}, format \texttt{TST0001}; schema pattern \texttt{\char94{}TST[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{test\_\allowbreak{}id}, format \texttt{TST0001}; schema pattern \texttt{\char94{}TST\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/tests.schema.json}{\texttt{tests.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}tests.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}tests.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}tests}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Tests Schema
     \item[Schema description:] A nominal experimental configuration applied to exactly one specimen configuration. Independent executions with the same structured configuration share one record. Common infrastructure only: no test type is admissible until its scientific definition is approved.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -40,6 +41,7 @@ Child & Experimental Data (Sec.~\ref{sec:schema_data}) & \texttt{many\_\allowbre
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines fourteen top-level fields: four required fields, two conditional fields, and eight optional fields. No other property is admitted (\texttt{additionalProperties: false}). Conditional fields are governed by the rules in the subsection on conditional requirements.
@@ -56,14 +58,14 @@ Field & Type & Requirement & Specification (\textit{Experimental Tests, continue
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{test\_\allowbreak{}id} & string & Required & Test configuration identifier unique within the literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}TST[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by all associated records.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{specimen\_\allowbreak{}id} & string & Required & The single specimen configuration tested. Geometric positions, directions and orientations inherit the coordinate system of its geometry.\par \textit{Constraints:} Pattern: \texttt{\char94{}SPC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{test\_\allowbreak{}type} & string & Required & Canonical identifier of a scientifically approved, purpose-based test type. Aliases are not admissible; preserve original terminology in notes.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}test\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains no terms at this revision. No value is admissible: the schema declares \texttt{not:\ \char123{}\char125{}}. \\[2pt]
+\texttt{test\_\allowbreak{}id} & string & Required & Test configuration identifier unique within the literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}TST\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by all associated records.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{specimen\_\allowbreak{}id} & string & Required & The single specimen configuration tested. Geometric positions, directions and orientations inherit the coordinate system of its geometry.\par \textit{Constraints:} Pattern: \texttt{\char94{}SPC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{test\_\allowbreak{}type} & string & Required & Canonical identifier of a scientifically approved, purpose-based test type. Aliases are not admissible; preserve original terminology in notes.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}test\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains no terms at this revision. No value is admissible: the schema declares \texttt{not:\ \char123{}\char125{}}. \\[2pt]
 \texttt{test\_\allowbreak{}standard} & string & Conditional (C2, C3) & One experimental standard applicable to the canonical test type, as designated by its test type definition.\par \textit{Constraints:} Minimum length: 1. \\[2pt]
 \texttt{test\_\allowbreak{}standard\_\allowbreak{}compliance} & string & Conditional (C1) & Compliance reported by the source: compliant, modified (document modifications in notes) or unknown. Required with \texttt{test\_\allowbreak{}standard} and prohibited otherwise. CIVITA does not certify compliance.\par \textit{Constraints:} Admissible values: \texttt{compliant}, \texttt{modified}, \texttt{unknown}. \\[2pt]
 \texttt{age\_\allowbreak{}days} & number & Optional & Concrete age at commencement of testing, in days from initial contact between cementitious binder and mixing water.\par \textit{Units:} \texttt{days}.\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{conditioning\_\allowbreak{}history} & array of object & Optional & Pretest conditioning stages, such as curing, environmental exposure and material preconditioning, in chronological array order. Partial histories and unknown endpoints are admissible; gaps represent unreported information. Environmental conditions during testing belong to Boundary Interfaces and Loading Histories.\par \textit{Constraints:} Minimum number of items: 1. Each item is an object documented in the nested structure \texttt{conditioning\_\allowbreak{}history[\allowbreak{}]\allowbreak{}}. \\[2pt]
+\texttt{conditioning\_\allowbreak{}history} & array of object & Optional & Pretest conditioning stages, such as curing, environmental exposure and material preconditioning, in chronological array order. Partial histories and unknown endpoints are admissible; gaps represent unreported information. Environmental conditions during testing belong to Boundary Interfaces and Loading Histories.\par \textit{Constraints:} Minimum number of items: 1. Each item is an object documented in the nested structure \texttt{conditioning\_\allowbreak{}history[\allowbreak{}]}. \\[2pt]
 \texttt{notes} & string & Optional & Supplementary information, including original test terminology and modifications to the standard. \\[2pt]
 \texttt{number\_\allowbreak{}of\_\allowbreak{}repeats} & integer & Optional & Number of independent experimental executions sharing this nominal configuration. Omit when unknown or unreported; there is no default.\par \textit{Constraints:} Range: $[1,\ \infty)$. \\[2pt]
 \texttt{parameters} & object & Optional & Test-specific parameters defined by the test type definition. Omit for zero-parameter definitions; arbitrary parameters are rejected.\par \textit{Constraints:} Minimum number of properties: 1. Property names and values are not restricted by this schema. \\[2pt]
@@ -77,7 +79,8 @@ Field & Type & Requirement & Specification (\textit{Experimental Tests, continue
 
 Nested objects are documented below by their path in the record; \texttt{[]} denotes the items of an array. Requirement statuses refer to the enclosing object.
 
-\paragraph{\texttt{conditioning\_\allowbreak{}history[\allowbreak{}]\allowbreak{}}}
+\civitaneedspace{12\baselineskip}
+\paragraph{\texttt{conditioning\_\allowbreak{}history[\allowbreak{}]}}
 
 The object defines five fields. No other property is admitted.
 
@@ -88,12 +91,12 @@ Field & Type & Requirement & Specification \\
 \midrule
 \endfirsthead
 \toprule
-Field & Type & Requirement & Specification (\textit{\texttt{conditioning\_\allowbreak{}history[\allowbreak{}]\allowbreak{}}, continued}) \\
+Field & Type & Requirement & Specification (\textit{\texttt{conditioning\_\allowbreak{}history[\allowbreak{}]}, continued}) \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{conditioning\_\allowbreak{}type} & string & Required & Approved conditioning type, including curing, environmental exposure and material preconditioning.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}conditioning\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains no terms at this revision. No value is admissible: the schema declares \texttt{not:\ \char123{}\char125{}}. \\[2pt]
+\texttt{conditioning\_\allowbreak{}type} & string & Required & Approved conditioning type, including curing, environmental exposure and material preconditioning.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}conditioning\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains no terms at this revision. No value is admissible: the schema declares \texttt{not:\ \char123{}\char125{}}. \\[2pt]
 \texttt{end\_\allowbreak{}age\_\allowbreak{}days} & number & Optional & Concrete age at the end of the stage, in days from initial contact between cementitious binder and mixing water. Must exceed \texttt{start\_\allowbreak{}age\_\allowbreak{}days} when both are known. Omit when unknown.\par \textit{Units:} \texttt{days}.\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{relative\_\allowbreak{}humidity\_\allowbreak{}percent} & number & Optional & Nominal relative humidity during the stage, in percent.\par \textit{Units:} \texttt{percent}.\par \textit{Constraints:} Range: $[0,\ 100]$. \\[2pt]
 \texttt{start\_\allowbreak{}age\_\allowbreak{}days} & number & Optional & Concrete age at the start of the stage, in days from initial contact between cementitious binder and mixing water. Omit when unknown.\par \textit{Units:} \texttt{days}.\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
@@ -115,9 +118,9 @@ The following rules are stated by the schema expressions identified in parenthes
 
 Properties annotated with \texttt{x-civita-vocabulary} reference the following controlled vocabularies of the source repository, resolved relative to the schema file. Standard JSON Schema validators ignore this annotation. The vocabularies themselves belong to Appendix~\ref{app:experimental-vocabularies}.
 
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}conditioning\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:conditioning_types}), status \texttt{draft}
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}test\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:test_types}), status \texttt{draft}
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}conditioning\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:conditioning_types}), status \texttt{draft}
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}test\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:test_types}), status \texttt{draft}
 \end{itemize}
 
 \noindent The catalogue of applicable external standards (annotation \texttt{x-civita-test-standards}) is empty at this revision.

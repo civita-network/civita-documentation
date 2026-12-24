@@ -6,19 +6,20 @@
 \label{sec:schema_printing_variables}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{printing\_\allowbreak{}variables}
     \item[Hierarchy description:] Reusable definition of printing processes.
-    \item[Identifier property:] \texttt{printing\_\allowbreak{}id}, format \texttt{PRI0001}; schema pattern \texttt{\char94{}PRI[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{printing\_\allowbreak{}id}, format \texttt{PRI0001}; schema pattern \texttt{\char94{}PRI\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/printing_variables.schema.json}{\texttt{printing\_\allowbreak{}variables.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}printing\_\allowbreak{}variables.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}printing\_\allowbreak{}variables.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}printing\_\allowbreak{}variables}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Printing Variables Schema
     \item[Schema description:] Defines reusable printing configurations for the CIVITA Experimental Database.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -36,6 +37,7 @@ Child & Specimens (Sec.~\ref{sec:schema_specimens}) & \texttt{many\_\allowbreak{
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines seventeen top-level fields: two required fields and fifteen optional fields. No other property is admitted (\texttt{additionalProperties: false}).
@@ -52,8 +54,8 @@ Field & Type & Requirement & Specification (\textit{Printing Variables, continue
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{printing\_\allowbreak{}id} & string & Required & Identifier of the printing configuration within its literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}PRI[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{PRI0001}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Identifier of the literature source associated with the printing configuration.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
+\texttt{printing\_\allowbreak{}id} & string & Required & Identifier of the printing configuration within its literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}PRI\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{PRI0001}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Identifier of the literature source associated with the printing configuration.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
 \texttt{arm\_\allowbreak{}model} & string & Optional & Reported printing arm model. \\[2pt]
 \texttt{arm\_\allowbreak{}type} & string & Optional & Reported printing arm type. \\[2pt]
 \texttt{deliver\_\allowbreak{}method} & string & Optional & Reported material delivery method. \\[2pt]
@@ -74,9 +76,9 @@ Field & Type & Requirement & Specification (\textit{Printing Variables, continue
 
 \paragraph{Field groups.}
 
-The schema declares the following presentation groups (annotation \texttt{x-civita-field-groups}).
+The schema declares the following presentation groups (annotation \texttt{x-{}\allowbreak{}civita-{}\allowbreak{}field-{}\allowbreak{}groups}).
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item[Identification.] \texttt{printing\_\allowbreak{}id}, \texttt{source\_\allowbreak{}id}
     \item[Processing/Printing Parameters.] \texttt{printing\_\allowbreak{}speed\_\allowbreak{}mm\_\allowbreak{}sec}, \texttt{volumetric\_\allowbreak{}flow\_\allowbreak{}rate\_\allowbreak{}m3\_\allowbreak{}h}, \texttt{nozzle\_\allowbreak{}orientation\_\allowbreak{}angle\_\allowbreak{}deg}, \texttt{nozzle\_\allowbreak{}shape}, \texttt{nozzle\_\allowbreak{}size\_\allowbreak{}mm}
     \item[Pumping Parameters.] \texttt{extrusion\_\allowbreak{}pressure\_\allowbreak{}pa}, \texttt{hose\_\allowbreak{}length\_\allowbreak{}m}, \texttt{hose\_\allowbreak{}diameter\_\allowbreak{}mm}, \texttt{pump\_\allowbreak{}type}, \texttt{pump\_\allowbreak{}model}

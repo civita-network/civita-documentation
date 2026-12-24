@@ -69,7 +69,7 @@
       "id": "appendix-b",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "e2b42ae0b2176275bb8923664519ef7c5e225641c3e8a6352cb73736541b4192",
+      "manifest_canonical_sha256": "8d90c01db7373479da07d7a4ef270c9d8a0cf90aa8a829368c6ee180ca813221",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -123,7 +123,7 @@
       "id": "appendix-c",
       "label": "app:experimental-schema",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "82651a3d3f86276d276a74eb0a8f7439bf1233979ab017a203e4deace428d118",
+      "manifest_canonical_sha256": "74ad15e53e3afaefb3a623008f4c5e120842bb3a2aa44ee0d6a9f3d3f4193764",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",

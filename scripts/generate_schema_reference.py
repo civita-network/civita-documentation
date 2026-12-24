@@ -171,24 +171,66 @@ def escape(text: str) -> str:
     return "".join(LATEX_SPECIALS.get(ch, ch) for ch in text)
 
 
+# Line-break opportunities in typewriter text (A-07.08, A-07.09). Breaks are
+# zero-width (\allowbreak) and add no character to the PDF text layer; the
+# typewriter font never hyphenates.
+IDENTIFIER_BREAKS = "_/.[]-"
+URL_BREAKS = "/.-_?#=&"
+PATTERN_BREAKS_AFTER = "])}|*+"
+
+
+def escape_tt_char(ch: str) -> str:
+    if ch == "_":
+        return r"\_"
+    if ch in "\\{}$&#%^~<>|":
+        return rf"\char{ord(ch)}{{}}"
+    if ch == " ":
+        return r"\ "
+    if ch == "-":
+        return "-{}"
+    return ch
+
+
 def escape_tt(text: str, break_everywhere: bool = False) -> str:
     """Escape text set in typewriter type, allowing line breaks after
-    underscores, slashes, dots, and brackets (or after every character)."""
+    underscores, slashes, dots, brackets, and hyphens (or after every
+    character)."""
     out = []
-    for ch in text:
-        if ch == "_":
-            out.append(r"\_")
-        elif ch in "\\{}$&#%^~<>|":
-            out.append(rf"\char{ord(ch)}{{}}")
-        elif ch == " ":
-            out.append(r"\ ")
-        elif ch in "-":
-            out.append("-{}")
-        else:
-            out.append(ch)
-        if break_everywhere or ch in "_/.[]":
+    for index, ch in enumerate(text):
+        out.append(escape_tt_char(ch))
+        if index < len(text) - 1 and (break_everywhere or ch in IDENTIFIER_BREAKS):
             out.append(r"\allowbreak{}")
     return "".join(out)
+
+
+def url_tt(url: str) -> str:
+    """Typewriter text of a URL with break points after its delimiters only
+    (never inside a word, a number, a percent-encoded octet, or //)."""
+    tokens = re.findall(r"%[0-9A-Fa-f]{2}|.", url, flags=re.DOTALL)
+    out = []
+    for index, token in enumerate(tokens):
+        out.append("".join(escape_tt_char(ch) for ch in token))
+        if index == len(tokens) - 1 or token == "/" and tokens[index + 1] == "/":
+            continue
+        if token in URL_BREAKS or token.startswith("%"):
+            out.append(r"\allowbreak{}")
+    return r"\texttt{" + "".join(out) + "}"
+
+
+def pattern_tt(pattern: str) -> str:
+    """Typewriter text of a regular expression with break points between its
+    syntactic units: before an escape sequence, a group, or a character class,
+    and after a closing bracket, an alternation, or a quantifier. Escape
+    sequences such as \u0085 are never split."""
+    tokens = re.findall(r"\\u[0-9A-Fa-f]{4}|\\.|.", pattern, flags=re.DOTALL)
+    out = []
+    for index, token in enumerate(tokens):
+        if index and (token[0] in "\\[(" ) and not out[-1].endswith(r"\allowbreak{}"):
+            out.append(r"\allowbreak{}")
+        out.append("".join(escape_tt_char(ch) for ch in token))
+        if index < len(tokens) - 1 and token in PATTERN_BREAKS_AFTER:
+            out.append(r"\allowbreak{}")
+    return r"\texttt{" + "".join(out) + "}"
 
 
 def tt(text: str, break_everywhere: bool = False) -> str:
@@ -615,7 +657,7 @@ def value_constraints(schema, ctx: SchemaContext, pointer: str, nested: list[Obj
         items.append("Admissible values: " + ", ".join(inline_value(value) for value in values) + ".")
     if "pattern" in schema:
         pattern = check_text(schema["pattern"], pointer)
-        items.append("Pattern: " + tt(pattern, break_everywhere=len(pattern) > 20) + ".")
+        items.append("Pattern: " + pattern_tt(pattern) + ".")
     if "format" in schema:
         items.append(f"Format annotation: {code(schema['format'])}.")
     if "minLength" in schema:
@@ -916,6 +958,61 @@ def reference_properties(record_schema: dict, target: Entity) -> list[str]:
 # LaTeX rendering
 # --------------------------------------------------------------------------
 
+# Table openings (A-07.07). A long table does not start at the foot of a page
+# with its header and too few rows, and it is not separated from the heading,
+# the one-line label, or the heading and one-paragraph introduction that
+# directly precede it: the generated LaTeX requests a minimum amount of space
+# before that material. \civitaneedspace (defined in main.tex) is skipped
+# directly after a heading, where a page break is not allowed.
+TABLE_SPACE = r"\civitaneedspace{8\baselineskip}"
+HEADING_TABLE_SPACE = r"\civitaneedspace{12\baselineskip}"
+TABLE_LABEL_LENGTH = 200  # a one-line \noindent label, such as "Source ...:" or "Standard parameters."
+HEADING_LINE = re.compile(r"\\(?:section|subsection|subsubsection|paragraph)\*?\{")
+
+
+def _previous_content_line(lines: list[str], index: int) -> int:
+    index -= 1
+    while index >= 0 and (not lines[index].strip() or lines[index].lstrip().startswith("%")
+                          or lines[index].startswith(r"\label{")):
+        index -= 1
+    return index
+
+
+def keep_table_openings(text: str) -> str:
+    lines = text.split("\n")
+    inserts: dict[int, str] = {}
+    for index, line in enumerate(lines):
+        if not line.startswith(r"\begin{longtable}"):
+            continue
+        start = index
+        while start > 0 and lines[start - 1].startswith(r"\setlength{"):
+            start -= 1
+        if start > 0 and lines[start - 1] in (r"{\small", "{"):
+            start -= 1
+        previous = _previous_content_line(lines, start)
+        if previous >= 0 and HEADING_LINE.match(lines[previous]):
+            outer = previous
+            while True:
+                candidate = _previous_content_line(lines, outer)
+                if candidate >= 0 and HEADING_LINE.match(lines[candidate]):
+                    outer = candidate
+                else:
+                    break
+            inserts[outer] = HEADING_TABLE_SPACE
+        elif previous >= 0 and lines[previous].startswith(r"\noindent") and len(lines[previous]) <= TABLE_LABEL_LENGTH:
+            inserts[previous] = TABLE_SPACE
+        elif (previous >= 0 and not lines[previous].startswith("\\")
+              and (heading := _previous_content_line(lines, previous)) >= 0 and HEADING_LINE.match(lines[heading])
+              and lines[previous - 1].strip() == ""):
+            # A heading and a one-paragraph introduction stay with the table.
+            inserts[heading] = HEADING_TABLE_SPACE
+        else:
+            inserts[start] = TABLE_SPACE
+    for position in sorted(inserts, reverse=True):
+        lines.insert(position, inserts[position])
+    return "\n".join(lines)
+
+
 def field_table(docs: list[FieldDoc], caption_hint: str) -> list[str]:
     lines = [r"{\small", r"\begin{longtable}{" + TABLE_SPEC + "}", r"\toprule",
              r"Field & Type & Requirement & Specification \\", r"\midrule", r"\endfirsthead",
@@ -1033,7 +1130,7 @@ def render_entity(entity: Entity, hierarchy: Hierarchy, schemas: dict[str, dict]
         identification += [
             ("Implementation status", f"Implemented entity schema, lifecycle status {tt(metadata['status'])}"),
             ("Schema file", link(blob + info["file"], tt(info["file"])) + f" at commit {tt(commit[:12])}"),
-            ("Schema identifier", tt(schema["$id"], break_everywhere=False)),
+            ("Schema identifier", url_tt(schema["$id"])),
             ("Metadata identifier", tt(metadata["id"])),
             ("Schema version", tt(metadata["version"])),
             ("Schema title", escape(schema["title"])),
@@ -1044,13 +1141,13 @@ def render_entity(entity: Entity, hierarchy: Hierarchy, schemas: dict[str, dict]
         id_prop = info["record_schema"]["properties"][entity.identifier]
         if isinstance(id_prop, dict) and "pattern" in id_prop:
             identification[2] = (identification[2][0], identification[2][1]
-                                 + f"; schema pattern {tt(id_prop['pattern'], break_everywhere=len(id_prop['pattern']) > 20)}")
+                                 + f"; schema pattern {pattern_tt(id_prop['pattern'])}")
     else:
         identification.append(("Implementation status",
                                "Hierarchy only. No authoritative entity schema "
                                + tt(f"{entity.key}.schema.json") + " exists in the source repository at "
                                f"commit {tt(commit[:12])}."))
-    out.append(r"\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]")
+    out.append(r"\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]")
     for term, value in identification:
         out.append(rf"    \item[{term}:] {value}")
     out += [r"\end{description}", ""]
@@ -1111,8 +1208,8 @@ def render_entity(entity: Entity, hierarchy: Hierarchy, schemas: dict[str, dict]
     groups = schema.get("x-civita-field-groups")
     if groups is not None:
         out += [r"\paragraph{Field groups.}", "", "The schema declares the following presentation groups "
-                "(annotation \\texttt{x-civita-field-groups}).", "",
-                r"\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt]"]
+                "(annotation " + tt("x-civita-field-groups") + ").", "",
+                r"\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]"]
         for group in groups:
             out.append(rf"    \item[{escape(group['title'])}.] " + ", ".join(tt(f) for f in group["fields"]))
         out += [r"\end{description}", ""]
@@ -1174,13 +1271,13 @@ def external_section(entity: Entity, info: dict, ctx: SchemaContext, labels: set
     if libraries:
         lines += ["The schema identifies the following shared CIVITA resources through schema-level annotations. "
                   "Their scientific definitions are not reproduced here.", "",
-                  r"\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt]"]
+                  r"\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]"]
         for key in libraries:
             config = LIBRARY_ANNOTATIONS[key]
             url = check_text(schema[key], f"{entity.key} {key}")
             if not url.startswith("https://"):
                 raise GenerationError(f"{entity.key}: {key} must be an https URL")
-            text = (f"{escape(config['title'])}: {link(url, tt(url, break_everywhere=False))} "
+            text = (f"{escape(config['title'])}: {link(url, url_tt(url))} "
                     f"(annotation {tt(key)}).")
             if config["label"]:
                 if config["label"] in labels:
@@ -1204,7 +1301,7 @@ def external_section(entity: Entity, info: dict, ctx: SchemaContext, labels: set
                   "vocabularies of the source repository, resolved relative to the schema file. Standard JSON "
                   "Schema validators ignore this annotation. The vocabularies themselves belong to "
                   f"Appendix~\\ref{{{VOCABULARY_APPENDIX_LABEL}}}.", "",
-                  r"\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]"] + vocab_refs + [r"\end{itemize}", ""]
+                  r"\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]"] + vocab_refs + [r"\end{itemize}", ""]
     if standards is not None:
         if not isinstance(standards, dict):
             raise GenerationError(f"{entity.key}: x-civita-test-standards must be an object")
@@ -1527,8 +1624,8 @@ def build(schema_dir: Path, docs_dir: Path, commit: str, repository: str,
     entries = []
     for key in hierarchy.order:
         entity = hierarchy.entities[key]
-        tex = render_entity(entity, hierarchy, schemas, repository, commit, source_line, labels,
-                            validators, dataset_validators).encode("utf-8")
+        tex = keep_table_openings(render_entity(entity, hierarchy, schemas, repository, commit, source_line,
+                                                labels, validators, dataset_validators)).encode("utf-8")
         path = f"{OUTPUT_DIR}/{key}.tex"
         outputs[path] = tex
         entry = {"entity": key, "title": entity.title, "identifier": entity.identifier,
@@ -1554,7 +1651,8 @@ def build(schema_dir: Path, docs_dir: Path, commit: str, repository: str,
             entry["implementation"] = "hierarchy_only"
         entry["validators"] = [p for p, _ in validators[key]]
         entries.append(entry)
-    catalog = render_catalog(hierarchy, schemas, repository, commit, source_line).encode("utf-8")
+    catalog = keep_table_openings(render_catalog(hierarchy, schemas, repository, commit,
+                                                 source_line)).encode("utf-8")
     outputs[CATALOG_FILE] = catalog
     manifest = {
         "generator": {"script": GENERATOR_SCRIPT, "version": GENERATOR_VERSION},

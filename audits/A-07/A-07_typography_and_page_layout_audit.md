@@ -6,7 +6,7 @@
 | Date | 2026-12-24 |
 | Prepared for | CIVITA project leader |
 | Classification | Level 1 audit (CIVITA Agent Development Policy v1.3, Section 5). Audit only. |
-| Status | **All dispositions and acceptance criteria approved by the project leader on 2026-12-24. Implementation pending.** |
+| Status | **All dispositions and acceptance criteria approved by the project leader on 2026-12-24. Implementation complete and published (2026-12-24); submitted for independent review and project-leader closure. Not closed.** See the [implementation report](A-07_implementation_report.md). |
 | Audited document | `main.pdf`, 164 pages, US letter |
 | Source commit | [`592a549`](https://github.com/civita-network/civita-documentation/commit/592a549127749878f53cf740acd73c564f719a7b) (`docs: complete A-06 OT-A06-1 with the archived OpenAlex search record`) |
 | PDF publication commit | [`10bdcda`](https://github.com/civita-network/civita-documentation/commit/10bdcda42d93c8e4ede93eb82f29756e7741fcac) (`docs: regenerate main.pdf [skip ci]`), first parent `592a549`, changes only `main.pdf` and `main.pdf.build.json` |
@@ -384,3 +384,7 @@ All five editorial decisions recorded above and the remaining dispositions and a
 Implement in four stages: (1) approved global design and page styles; (2) typography and generator corrections; (3) local layout and source hygiene; (4) verification and publication. Change generated appendix output only through generators. Preserve scientific content, equations, references, terminology, data, authoritative source pins and figure bytes. Avoid pagination-dependent manual spacing and forced breaks. Do not reopen A-06 or modify A-10 inactive material.
 
 Acceptance criteria: zero unresolved citations and cross-references; zero overfull boxes in final compilation; no header collisions, unnecessary blank pages, isolated headings or single-line widow pages; correct PDF extraction of technical identifiers; no degradation of figure/table readability; all applicable documentation, generator, bibliography and provenance tests pass; no unauthorized scientific changes or source-pin changes; complete visual inspection of the newly published PDF. Assess remaining underfull warnings individually. Reassess A-07.14 and document any deferred A-07.19 items explicitly. Report evidence and any unmet criteria before requesting closure.
+
+## 13. Implementation status
+
+All approved corrections were implemented on 2026-12-24. The finding-by-finding disposition, the verification evidence and the acceptance-criteria matrix are recorded in the [A-07 implementation report](A-07_implementation_report.md). A-07 remains open until independent review and project-leader closure approval.

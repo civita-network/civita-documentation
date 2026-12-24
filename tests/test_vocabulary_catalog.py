@@ -383,7 +383,7 @@ class SyntheticTests(unittest.TestCase):
         tex = outputs["vocabularies/geometry_standards.tex"].decode()
         for expected in ("Synthetic Type A", "Synthetic locator D1", "\\texttt{in}", "1371.6", "42.333",
                          "3 decimal places", "Synthetic equivalence method.", "Synthetic limitation.",
-                         "Synthetic check.", "GLOB-{}GEO9999", "\\label{vocab:geometry_standards:synthetic_block_type_a}",
+                         "Synthetic check.", "GLOB-{}\\allowbreak{}GEO9999", "\\label{vocab:geometry_standards:synthetic_block_type_a}",
                          "659 \\texttt{in2}"):
             self.assertIn(expected, tex)
         self.assertNotIn("subsec:geometry_synthetic_block", tex)  # no such label in the manuscript

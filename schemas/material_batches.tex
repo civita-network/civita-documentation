@@ -6,13 +6,13 @@
 \label{sec:schema_material_batches}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{material\_\allowbreak{}batches}
     \item[Hierarchy description:] Material mixture, batch, or material system definition.
-    \item[Identifier property:] \texttt{batch\_\allowbreak{}id}, format \texttt{BAT0001}; schema pattern \texttt{\char94{}BAT[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{batch\_\allowbreak{}id}, format \texttt{BAT0001}; schema pattern \texttt{\char94{}BAT\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/material_batches.schema.json}{\texttt{material\_\allowbreak{}batches.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}material\_\allowbreak{}batches.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}material\_\allowbreak{}batches.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}material\_\allowbreak{}batches}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Material Batches Schema
@@ -20,6 +20,7 @@
     \item[Metadata description:] Defines material batch records and mixture composition fields for the CIVITA Experimental Database.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -37,6 +38,7 @@ Child & Specimens (Sec.~\ref{sec:schema_specimens}) & \texttt{many\_\allowbreak{
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines 38 top-level fields: three required fields and 35 optional fields. No other property is admitted (\texttt{additionalProperties: false}).
@@ -53,44 +55,44 @@ Field & Type & Requirement & Specification (\textit{Material Batches, continued}
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{batch\_\allowbreak{}id} & string & Required & Unique identifier for the material batch.\par \textit{Constraints:} Pattern: \texttt{\char94{}BAT[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{BAT0001}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Source identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
-\texttt{material\_\allowbreak{}class} & string & Required & General material class from the controlled vocabulary.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}materials\_\allowbreak{}class.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains ten terms at this revision. \\[2pt]
-\texttt{aggregate\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}aggregate\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains 22 terms at this revision. \\[2pt]
+\texttt{batch\_\allowbreak{}id} & string & Required & Unique identifier for the material batch.\par \textit{Constraints:} Pattern: \texttt{\char94{}BAT\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{BAT0001}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Source identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
+\texttt{material\_\allowbreak{}class} & string & Required & General material class from the controlled vocabulary.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}materials\_\allowbreak{}class.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains ten terms at this revision. \\[2pt]
+\texttt{aggregate\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}aggregate\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains 22 terms at this revision. \\[2pt]
 \texttt{air\_\allowbreak{}content\_\allowbreak{}percent\_\allowbreak{}volume\_\allowbreak{}concrete} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ 100]$. \\[2pt]
 \texttt{air\_\allowbreak{}entrainment\_\allowbreak{}content\_\allowbreak{}ml\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{air\_\allowbreak{}entrainment\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}air\_\allowbreak{}entrainment\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains eight terms at this revision. \\[2pt]
+\texttt{air\_\allowbreak{}entrainment\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}air\_\allowbreak{}entrainment\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains eight terms at this revision. \\[2pt]
 \texttt{batch\_\allowbreak{}label} & string & Optional & Label used in the original source. \\[2pt]
 \texttt{cement\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & Cement mass per unit concrete volume.\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{cement\_\allowbreak{}type} & string & Optional & Cement classification, designation, or product description.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}cement\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains 40 terms at this revision. \\[2pt]
+\texttt{cement\_\allowbreak{}type} & string & Optional & Cement classification, designation, or product description.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}cement\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains 40 terms at this revision. \\[2pt]
 \texttt{coarse\_\allowbreak{}aggregate\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{coarse\_\allowbreak{}aggregate\_\allowbreak{}dry\_\allowbreak{}density\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{date\_\allowbreak{}of\_\allowbreak{}pouring\_\allowbreak{}yyyy\_\allowbreak{}mm\_\allowbreak{}dd} & string & Optional & Casting date in ISO format.\par \textit{Constraints:} Pattern: \texttt{\char94{}\char92{}d\char123{}4\char125{}-{}\char92{}d\char123{}2\char125{}-{}\char92{}d\char123{}2\char125{}\char36{}}. \\[2pt]
+\texttt{date\_\allowbreak{}of\_\allowbreak{}pouring\_\allowbreak{}yyyy\_\allowbreak{}mm\_\allowbreak{}dd} & string & Optional & Casting date in ISO format.\par \textit{Constraints:} Pattern: \texttt{\char94{}\allowbreak{}\char92{}d\char123{}4\char125{}\allowbreak{}-{}\allowbreak{}\char92{}d\char123{}2\char125{}\allowbreak{}-{}\allowbreak{}\char92{}d\char123{}2\char125{}\allowbreak{}\char36{}}. \\[2pt]
 \texttt{fiber\_\allowbreak{}diameter\_\allowbreak{}mm} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{fiber\_\allowbreak{}length\_\allowbreak{}mm} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{fiber\_\allowbreak{}product\_\allowbreak{}name} & string & Optional & \textit{No description is provided in the schema.} \\[2pt]
-\texttt{fiber\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}fiber\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains fourteen terms at this revision. \\[2pt]
+\texttt{fiber\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}fiber\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains fourteen terms at this revision. \\[2pt]
 \texttt{fiber\_\allowbreak{}volume\_\allowbreak{}fraction} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{fine\_\allowbreak{}aggregate\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{fine\_\allowbreak{}aggregate\_\allowbreak{}dry\_\allowbreak{}density\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{fly\_\allowbreak{}ash\_\allowbreak{}class} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}fly\_\allowbreak{}ash\_\allowbreak{}classes.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains six terms at this revision. \\[2pt]
+\texttt{fly\_\allowbreak{}ash\_\allowbreak{}class} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}fly\_\allowbreak{}ash\_\allowbreak{}classes.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains six terms at this revision. \\[2pt]
 \texttt{fly\_\allowbreak{}ash\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{hydration\_\allowbreak{}accelerator\_\allowbreak{}content\_\allowbreak{}ml\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{hydration\_\allowbreak{}accelerator\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}hydration\_\allowbreak{}accelerator\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains fourteen terms at this revision. \\[2pt]
+\texttt{hydration\_\allowbreak{}accelerator\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}hydration\_\allowbreak{}accelerator\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains fourteen terms at this revision. \\[2pt]
 \texttt{max\_\allowbreak{}aggregate\_\allowbreak{}size\_\allowbreak{}mm} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{mixing\_\allowbreak{}protocol\_\allowbreak{}file\_\allowbreak{}name} & string & Optional & Text file describing the mixing, batching, curing, or specimen preparation protocol.\par \textit{Constraints:} Pattern: \texttt{\char94{}\allowbreak{}[\allowbreak{}A\allowbreak{}-{}\allowbreak{}Z\allowbreak{}a\allowbreak{}-{}\allowbreak{}z\allowbreak{}0\allowbreak{}-{}\allowbreak{}9\allowbreak{}\_\allowbreak{}\char92{}\allowbreak{}-{}\allowbreak{}]\allowbreak{}+\allowbreak{}\char92{}\allowbreak{}.\allowbreak{}(\allowbreak{}t\allowbreak{}x\allowbreak{}t\allowbreak{}\char124{}\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}\char124{}\allowbreak{}d\allowbreak{}o\allowbreak{}c\allowbreak{}\char124{}\allowbreak{}d\allowbreak{}o\allowbreak{}c\allowbreak{}x\allowbreak{}\char124{}\allowbreak{}m\allowbreak{}d\allowbreak{})\allowbreak{}\char36{}\allowbreak{}}. \\[2pt]
+\texttt{mixing\_\allowbreak{}protocol\_\allowbreak{}file\_\allowbreak{}name} & string & Optional & Text file describing the mixing, batching, curing, or specimen preparation protocol.\par \textit{Constraints:} Pattern: \texttt{\char94{}\allowbreak{}[A-{}Za-{}z0-{}9\_\allowbreak{}\char92{}-{}]\allowbreak{}+\allowbreak{}\char92{}.\allowbreak{}(txt\char124{}\allowbreak{}pdf\char124{}\allowbreak{}doc\char124{}\allowbreak{}docx\char124{}\allowbreak{}md)\allowbreak{}\char36{}}. \\[2pt]
 \texttt{notes} & string & Optional & Additional information about the mixture, batching procedure, curing protocol, constituent materials, or specimen preparation. \\[2pt]
 \texttt{printable} & string & Optional & Indicates whether the material is intended for additive manufacturing.\par \textit{Constraints:} Admissible values: \texttt{yes}, \texttt{no}. \\[2pt]
 \texttt{rheology\_\allowbreak{}modifier\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{rheology\_\allowbreak{}modifier\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}rheology\_\allowbreak{}modifier\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains thirteen terms at this revision. \\[2pt]
+\texttt{rheology\_\allowbreak{}modifier\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}rheology\_\allowbreak{}modifier\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains thirteen terms at this revision. \\[2pt]
 \texttt{self\_\allowbreak{}consolidating} & string & Optional & Indicates whether the material is self consolidating.\par \textit{Constraints:} Admissible values: \texttt{yes}, \texttt{no}. \\[2pt]
 \texttt{silica\_\allowbreak{}fume\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{slag\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{superplasticizer\_\allowbreak{}content\_\allowbreak{}kg\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{superplasticizer\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}superplasticizer\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\[2pt]
+\texttt{superplasticizer\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}superplasticizer\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\[2pt]
 \texttt{water\_\allowbreak{}binder\_\allowbreak{}ratio} & number & Optional & Ratio of water mass to total binder mass.\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
 \texttt{water\_\allowbreak{}reducer\_\allowbreak{}content\_\allowbreak{}ml\_\allowbreak{}m3} & number & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Range: $[0,\ \infty)$. \\[2pt]
-\texttt{water\_\allowbreak{}reducer\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}water\_\allowbreak{}reducer\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\
+\texttt{water\_\allowbreak{}reducer\_\allowbreak{}type} & string & Optional & \textit{No description is provided in the schema.}\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}water\_\allowbreak{}reducer\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\
 \end{longtable}
 }
 
@@ -98,17 +100,17 @@ Field & Type & Requirement & Specification (\textit{Material Batches, continued}
 
 Properties annotated with \texttt{x-civita-vocabulary} reference the following controlled vocabularies of the source repository, resolved relative to the schema file. Standard JSON Schema validators ignore this annotation. The vocabularies themselves belong to Appendix~\ref{app:experimental-vocabularies}.
 
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}aggregate\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:aggregate_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}air\_\allowbreak{}entrainment\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:air_entrainment_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}cement\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:cement_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}fiber\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:fiber_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}fly\_\allowbreak{}ash\_\allowbreak{}classes.\allowbreak{}json} (Sec.~\ref{vocab:fly_ash_classes})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}hydration\_\allowbreak{}accelerator\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:hydration_accelerator_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}materials\_\allowbreak{}class.\allowbreak{}json} (Sec.~\ref{vocab:materials_class})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}rheology\_\allowbreak{}modifier\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:rheology_modifier_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}superplasticizer\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:superplasticizer_types})
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}water\_\allowbreak{}reducer\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:water_reducer_types})
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}aggregate\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:aggregate_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}air\_\allowbreak{}entrainment\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:air_entrainment_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}cement\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:cement_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}fiber\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:fiber_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}fly\_\allowbreak{}ash\_\allowbreak{}classes.\allowbreak{}json} (Sec.~\ref{vocab:fly_ash_classes})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}hydration\_\allowbreak{}accelerator\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:hydration_accelerator_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}materials\_\allowbreak{}class.\allowbreak{}json} (Sec.~\ref{vocab:materials_class})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}rheology\_\allowbreak{}modifier\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:rheology_modifier_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}superplasticizer\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:superplasticizer_types})
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}water\_\allowbreak{}reducer\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:water_reducer_types})
 \end{itemize}
 
 \subsection{Validation Responsibilities}
@@ -119,7 +121,7 @@ The constraints in the tables above are expressed in standard Draft 2020-12 keyw
 
 \paragraph{Validation notes recorded in the schema.}
 
-Dataset validators must check vocabulary membership in addition to JSON Schema validation. Resolve each \texttt{x-{}civita-{}vocabulary} path relative to the schema file. For each annotated field present in a record, require an exact, case-sensitive match to an entries[].term value in the referenced vocabulary.
+Dataset validators must check vocabulary membership in addition to JSON Schema validation. Resolve each \texttt{x-{}\allowbreak{}civita-{}\allowbreak{}vocabulary} path relative to the schema file. For each annotated field present in a record, require an exact, case-sensitive match to an entries[].term value in the referenced vocabulary.
 
 \paragraph{Executable validation.}
 

@@ -6,19 +6,20 @@
 \label{sec:schema_reinforcement_materials}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{reinforcement\_\allowbreak{}materials}
     \item[Hierarchy description:] Reusable definition of properties for reinforcement materials.
-    \item[Identifier property:] \texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}id}, format \texttt{RMT0001}; schema pattern \texttt{\char94{}RMT[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}id}, format \texttt{RMT0001}; schema pattern \texttt{\char94{}RMT\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/reinforcement_materials.schema.json}{\texttt{reinforcement\_\allowbreak{}materials.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}reinforcement\_\allowbreak{}materials.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}reinforcement\_\allowbreak{}materials.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}reinforcement\_\allowbreak{}materials}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Reinforcement Materials Schema
     \item[Schema description:] Defines reinforcement material properties and stress-strain relationships for the CIVITA Experimental Database.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -36,6 +37,7 @@ Child & Reinforcement Components (Sec.~\ref{sec:schema_reinforcement_components}
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines ten top-level fields: three required fields, three conditional fields, and four optional fields. No other property is admitted (\texttt{additionalProperties: false}). Conditional fields are governed by the rules in the subsection on conditional requirements.
@@ -52,9 +54,9 @@ Field & Type & Requirement & Specification (\textit{Reinforcement Materials, con
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}id} & string & Required & Local identifier of the reinforcement material.\par \textit{Constraints:} Pattern: \texttt{\char94{}RMT[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{RMT0001}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Local identifier of the literature source for this record. A source may define multiple reinforcement materials.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
-\texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}type} & string & Required & Classification of the reinforcement material.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}reinforcement\_\allowbreak{}material\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains six terms at this revision. \\[2pt]
+\texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}id} & string & Required & Local identifier of the reinforcement material.\par \textit{Constraints:} Pattern: \texttt{\char94{}RMT\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{RMT0001}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Local identifier of the literature source for this record. A source may define multiple reinforcement materials.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
+\texttt{reinforcement\_\allowbreak{}material\_\allowbreak{}type} & string & Required & Classification of the reinforcement material.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}reinforcement\_\allowbreak{}material\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains six terms at this revision. \\[2pt]
 \texttt{rupture\_\allowbreak{}strength\_\allowbreak{}mpa} & number & Conditional (C2) & Reported engineering tensile stress at fracture in megapascals (MPa).\par \textit{Constraints:} Range: $(0,\ \infty)$. \\[2pt]
 \texttt{ultimate\_\allowbreak{}strength\_\allowbreak{}mpa} & number & Conditional (C2) & Reported maximum engineering tensile stress in megapascals (MPa).\par \textit{Constraints:} Range: $(0,\ \infty)$. \\[2pt]
 \texttt{yield\_\allowbreak{}strength\_\allowbreak{}mpa} & number & Conditional (C1, C2) & Reported engineering yield stress in megapascals (MPa). For steel, use the source's applicable conventional yield or proof-stress definition.\par \textit{Constraints:} Range: $(0,\ \infty)$. \\[2pt]
@@ -69,6 +71,7 @@ Field & Type & Requirement & Specification (\textit{Reinforcement Materials, con
 
 Nested objects are documented below by their path in the record; \texttt{[]} denotes the items of an array. Requirement statuses refer to the enclosing object.
 
+\civitaneedspace{12\baselineskip}
 \paragraph{\texttt{stress\_\allowbreak{}strain\_\allowbreak{}curve}}
 
 Source-reported average tensile response, which may be partial. Values at the same index form one point. Preserve the original values and their order independently of the scalar properties. The object defines three fields. No other property is admitted.
@@ -104,8 +107,8 @@ The following rules are stated by the schema expressions identified in parenthes
 
 Properties annotated with \texttt{x-civita-vocabulary} reference the following controlled vocabularies of the source repository, resolved relative to the schema file. Standard JSON Schema validators ignore this annotation. The vocabularies themselves belong to Appendix~\ref{app:experimental-vocabularies}.
 
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}reinforcement\_\allowbreak{}material\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:reinforcement_material_types}), status \texttt{draft}
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}reinforcement\_\allowbreak{}material\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:reinforcement_material_types}), status \texttt{draft}
 \end{itemize}
 
 \subsection{Validation Responsibilities}
@@ -116,7 +119,7 @@ The constraints in the tables above are expressed in standard Draft 2020-12 keyw
 
 \paragraph{Validation notes recorded in the schema.}
 
-Resolve \texttt{x-{}civita-{}vocabulary} relative to this schema file and require an exact match to an entries[].term. If \texttt{stress\_\allowbreak{}strain\_\allowbreak{}curve} is present, require equal array lengths and strictly increasing strain. In-memory numerical values must be finite. An absent \texttt{elastic\_\allowbreak{}modulus\_\allowbreak{}mpa} produces a nonblocking completeness warning.
+Resolve \texttt{x-{}\allowbreak{}civita-{}\allowbreak{}vocabulary} relative to this schema file and require an exact match to an entries[].term. If \texttt{stress\_\allowbreak{}strain\_\allowbreak{}curve} is present, require equal array lengths and strictly increasing strain. In-memory numerical values must be finite. An absent \texttt{elastic\_\allowbreak{}modulus\_\allowbreak{}mpa} produces a nonblocking completeness warning.
 
 \paragraph{Executable validation.}
 

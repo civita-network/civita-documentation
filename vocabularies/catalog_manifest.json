@@ -67,7 +67,7 @@
   "empty_vocabulary_count": 2,
   "term_count": 255,
   "catalog": "vocabularies/catalog.tex",
-  "catalog_sha256": "4f55bb7ec00a07ead6846ddf09b93ae131df248c07a037fcf6756028c1368989",
+  "catalog_sha256": "56d9aedef5413770f4edeacae2cb768b114ad2f2dad7f0d081c0fda16012d0a9",
   "vocabularies": [
     {
       "key": "source_types",
@@ -100,7 +100,7 @@
         }
       ],
       "latex": "vocabularies/source_types.tex",
-      "latex_sha256": "bd0d6a3173810369265d257c808df9b5a38a110becf4cab760a2da21be73a0a0"
+      "latex_sha256": "7dc7f33419ae7f623976dd420c1d63ec6e4ba6228bff7efef7daa2ffe4ba80e4"
     },
     {
       "key": "materials_class",
@@ -136,7 +136,7 @@
         }
       ],
       "latex": "vocabularies/materials_class.tex",
-      "latex_sha256": "e40229287e1b9100b34529131f5bd32bf772b65f76f5d9455fc482b21af88036"
+      "latex_sha256": "ef4655121a8f42152a679df5d7acbcbd45e5526e5a5db367cfd0254205702d85"
     },
     {
       "key": "cement_types",
@@ -202,7 +202,7 @@
         }
       ],
       "latex": "vocabularies/cement_types.tex",
-      "latex_sha256": "a3f04d889a75d9b80addb721897138af7deed034038992a43663f8a36e4ec22f"
+      "latex_sha256": "d20f0acecde06d2e9b37123f6e9f7676e6b63e8849b0b6a9725c5a74761b06df"
     },
     {
       "key": "fly_ash_classes",
@@ -234,7 +234,7 @@
         }
       ],
       "latex": "vocabularies/fly_ash_classes.tex",
-      "latex_sha256": "6c23f23c5f59d28197d43f7a1b92cdbc79b38f4b19e732ffbbccf7d61eab3fa2"
+      "latex_sha256": "14c51dc35a7434c0e43ef0ac3a6b2168290c39c3a5d68bc943ca7a148d24220c"
     },
     {
       "key": "aggregate_types",
@@ -282,7 +282,7 @@
         }
       ],
       "latex": "vocabularies/aggregate_types.tex",
-      "latex_sha256": "6854f5263a2f88df186b91542ab23964f5d0c426423f26e2491931cefc31464d"
+      "latex_sha256": "5fbdefe5030c21480dfaf6a09bc37f59b9afeb19610662ce85d8cc28ab4a4cd4"
     },
     {
       "key": "superplasticizer_types",
@@ -315,7 +315,7 @@
         }
       ],
       "latex": "vocabularies/superplasticizer_types.tex",
-      "latex_sha256": "d27d2bd4cf3a3f9a95c75626544b201894f85f77628c2eed73aa29a757ca607c"
+      "latex_sha256": "38e035ccee1d7bb9e39809ce1c1fe8edb5ab3294bffc4e7814df278d87174039"
     },
     {
       "key": "water_reducer_types",
@@ -348,7 +348,7 @@
         }
       ],
       "latex": "vocabularies/water_reducer_types.tex",
-      "latex_sha256": "3304ae3816e685df2e41ee0e0d46d3d9d07c99426524353629bce7e084e39e5e"
+      "latex_sha256": "9e2ca5599deab87413dc85338063d6e30888b3964385cf23992f219bf650e965"
     },
     {
       "key": "air_entrainment_types",
@@ -382,7 +382,7 @@
         }
       ],
       "latex": "vocabularies/air_entrainment_types.tex",
-      "latex_sha256": "33c787189d3b5c9fcc915ebef42ee1243a40b2bc8e39f7209265bdcb7ee92134"
+      "latex_sha256": "5a1b919c5fd0a211d4da0b2492be68e34e9c0bf01ef4d616a3ddde1506673839"
     },
     {
       "key": "rheology_modifier_types",
@@ -421,7 +421,7 @@
         }
       ],
       "latex": "vocabularies/rheology_modifier_types.tex",
-      "latex_sha256": "4b07486aa6c6992f7b802f5229fb2263080ecfea6a142d735efef2dc37f243ee"
+      "latex_sha256": "dcf423e284414a5d8d795d036d950aa53c009b0956cf33a5d22742be3ca5cff8"
     },
     {
       "key": "hydration_accelerator_types",
@@ -461,7 +461,7 @@
         }
       ],
       "latex": "vocabularies/hydration_accelerator_types.tex",
-      "latex_sha256": "6f941f1c1f4758185ab85453534e9f9eaa4e383a0da4b5f1db8e3282bbc5381c"
+      "latex_sha256": "1991dba68cd3489eea0b911a57a8ab1d55aac2241cdc3bbaa4cf862d56ad8130"
     },
     {
       "key": "fiber_types",
@@ -501,7 +501,7 @@
         }
       ],
       "latex": "vocabularies/fiber_types.tex",
-      "latex_sha256": "1bc3b7582a0653b97da8df98fe5f968395b6ebac00e91e252d9aec57436dde7a"
+      "latex_sha256": "7df675e95ac5490ac4301d647ec53a999cdcf69bb6a490fde99113b38e506f77"
     },
     {
       "key": "reinforcement_material_types",
@@ -533,7 +533,7 @@
         }
       ],
       "latex": "vocabularies/reinforcement_material_types.tex",
-      "latex_sha256": "79d41d80cdbe63b704f85c3d7b29bc08b38d2acdc0d33caf9364203d98879551"
+      "latex_sha256": "482eaeaa61005f802854933d23a2852f177a02f483ebc9e7abeb4fdfaa0b8d7e"
     },
     {
       "key": "bar_designations",
@@ -649,7 +649,7 @@
         }
       ],
       "latex": "vocabularies/bar_designations.tex",
-      "latex_sha256": "13d459a998421076ab8080568c0e771ed76789972163ddd6e5e14caf2d6b7a66"
+      "latex_sha256": "aefbf46323e6ab933dd22dff5da09db42a28dc7cb4c51c59c8c56d99268c12ca"
     },
     {
       "key": "geometry_standards",
@@ -685,7 +685,7 @@
         }
       ],
       "latex": "vocabularies/geometry_standards.tex",
-      "latex_sha256": "e171742fa9646e37f590a0d8ab49d82b8a5e8697fabf2b8181117b6157337543"
+      "latex_sha256": "b1fde5d9c68dd04295d7466ef227a2b952eb2536de578e293ec462b27440a076"
     },
     {
       "key": "structural_form_types",
@@ -720,7 +720,7 @@
         }
       ],
       "latex": "vocabularies/structural_form_types.tex",
-      "latex_sha256": "be453f6d50baafe69a5b3f46dce3bf6b37bf8b8d72945295c844168ee89293d9"
+      "latex_sha256": "322318a1f012d49de92fe748108e81818b9df6c7d3571a1691a4363342e0bdc3"
     },
     {
       "key": "test_types",
@@ -745,7 +745,7 @@
         }
       ],
       "latex": "vocabularies/test_types.tex",
-      "latex_sha256": "aaaa934abe9b8e5e2c55e9582ce50d2a20ecabeb8dfb27504d4cd815c99b1e75"
+      "latex_sha256": "257958fbfe8882f65717c0af536ddc75b8b93b848e4e3a562d11d958b36e418d"
     },
     {
       "key": "conditioning_types",
@@ -770,7 +770,7 @@
         }
       ],
       "latex": "vocabularies/conditioning_types.tex",
-      "latex_sha256": "fa10de24a65ac448023ca5e7c4ef43e274d17caa878d57284b4d631ad51725d3"
+      "latex_sha256": "cbde827d6d0d7abc9b5c2688aea17a1db20ee58bad32396fc926644640bce6e2"
     }
   ],
   "planned": [

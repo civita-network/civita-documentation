@@ -24,6 +24,7 @@ on:
       - 'provenance/**'
       - 'documentation_provenance.json'
       - 'scripts/validate_bibliography.py'
+      - 'scripts/check_pdf_text.py'
       - '.github/workflows/compile-documentation.yml'
 
   workflow_dispatch:
@@ -63,6 +64,15 @@ jobs:
 
       - name: Verify PDF exists
         run: test -s main.pdf
+
+      # Identifiers printed in the PDF can be extracted intact (A-07.01).
+      - name: Check the extractable text of the compiled PDF
+        run: |
+          if ! command -v pdftotext >/dev/null || ! command -v pdffonts >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          python3 scripts/check_pdf_text.py main.pdf
 
       # Every citation resolves and BibTeX processed references.bib cleanly.
       - name: Verify citations and bibliography of the compiled document

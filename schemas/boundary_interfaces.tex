@@ -6,13 +6,14 @@
 \label{sec:schema_boundary_interfaces}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{boundary\_\allowbreak{}interfaces}
     \item[Hierarchy description:] Physical component of a test configuration through which mechanical, thermal, hygral, hydraulic, electrical, chemical or other physical interactions between the specimen and its external environment are established or controlled. Its interface function does not provide measurements.
     \item[Identifier property:] \texttt{boundary\_\allowbreak{}interface\_\allowbreak{}id}, format \texttt{BIN0001}
     \item[Implementation status:] Hierarchy only. No authoritative entity schema \texttt{boundary\_\allowbreak{}interfaces.\allowbreak{}schema.\allowbreak{}json} exists in the source repository at commit \texttt{ba9d3f7ba34d}.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.

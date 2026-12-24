@@ -6,19 +6,20 @@
 \label{sec:schema_literature_sources}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{literature\_\allowbreak{}sources}
     \item[Hierarchy description:] Top-level entity representing one publication, report, thesis, dataset, or experimental campaign.
-    \item[Identifier property:] \texttt{source\_\allowbreak{}id}, format \texttt{SRC0001}; schema pattern \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{source\_\allowbreak{}id}, format \texttt{SRC0001}; schema pattern \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/literature_sources.schema.json}{\texttt{literature\_\allowbreak{}sources.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}literature\_\allowbreak{}sources.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}literature\_\allowbreak{}sources.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}literature\_\allowbreak{}sources}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Literature Sources Schema
     \item[Schema description:] Defines literature source records for the CIVITA Experimental Database.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -47,6 +48,7 @@ Child & Experimental Data (Sec.~\ref{sec:schema_data}) & listed as child only; \
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines fourteen top-level fields: four required fields and ten optional fields. No other property is admitted (\texttt{additionalProperties: false}).
@@ -63,11 +65,11 @@ Field & Type & Requirement & Specification (\textit{Literature Sources, continue
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{source\_\allowbreak{}id} & string & Required & Unique identifier of the source document, dataset, report, thesis, or experimental campaign.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Unique identifier of the source document, dataset, report, thesis, or experimental campaign.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}.\par \textit{Examples:} \texttt{SRC0001}. \\[2pt]
 \texttt{authors} & string & Required & Author list as reported in the source. Multiple authors should be comma-separated.\par \textit{Constraints:} Minimum length: 1. \\[2pt]
-\texttt{source\_\allowbreak{}type} & string & Required & Type of source. Must correspond to an entry in the controlled vocabulary \texttt{source\_\allowbreak{}types.\allowbreak{}json}.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}source\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\[2pt]
+\texttt{source\_\allowbreak{}type} & string & Required & Type of source. Must correspond to an entry in the controlled vocabulary \texttt{source\_\allowbreak{}types.\allowbreak{}json}.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}source\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains seven terms at this revision. \\[2pt]
 \texttt{title} & string & Required & Full title of the source.\par \textit{Constraints:} Minimum length: 1. \\[2pt]
-\texttt{doi} & string & Optional & Digital Object Identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}\allowbreak{}\char36{}\allowbreak{}\char124{}\allowbreak{}\char94{}\allowbreak{}1\allowbreak{}0\allowbreak{}\char92{}\allowbreak{}.\allowbreak{}\char92{}\allowbreak{}d\allowbreak{}\char123{}\allowbreak{}4\allowbreak{},\allowbreak{}9\allowbreak{}\char125{}\allowbreak{}/\allowbreak{}[\allowbreak{}-{}\allowbreak{}.\allowbreak{}\_\allowbreak{};\allowbreak{}(\allowbreak{})\allowbreak{}/\allowbreak{}:\allowbreak{}A\allowbreak{}-{}\allowbreak{}Z\allowbreak{}a\allowbreak{}-{}\allowbreak{}z\allowbreak{}0\allowbreak{}-{}\allowbreak{}9\allowbreak{}]\allowbreak{}+\allowbreak{}\char36{}\allowbreak{}}. \\[2pt]
+\texttt{doi} & string & Optional & Digital Object Identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}\char36{}\char124{}\allowbreak{}\char94{}10\allowbreak{}\char92{}.\allowbreak{}\char92{}d\char123{}4,9\char125{}\allowbreak{}/\allowbreak{}[-{}.\_;\allowbreak{}()\allowbreak{}/:A-{}Za-{}z0-{}9]\allowbreak{}+\allowbreak{}\char36{}}. \\[2pt]
 \texttt{institution} & string & Optional & Institution associated with a report, thesis, dataset, or experimental campaign. \\[2pt]
 \texttt{issue} & string & Optional & Issue number if available. \\[2pt]
 \texttt{journal\_\allowbreak{}or\_\allowbreak{}publisher} & string & Optional & Journal name, publisher, report agency, hosting institution, or conference proceedings. \\[2pt]
@@ -84,8 +86,8 @@ Field & Type & Requirement & Specification (\textit{Literature Sources, continue
 
 Properties annotated with \texttt{x-civita-vocabulary} reference the following controlled vocabularies of the source repository, resolved relative to the schema file. Standard JSON Schema validators ignore this annotation. The vocabularies themselves belong to Appendix~\ref{app:experimental-vocabularies}.
 
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}source\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:source_types}), status \texttt{draft}
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}source\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:source_types}), status \texttt{draft}
 \end{itemize}
 
 \subsection{Validation Responsibilities}

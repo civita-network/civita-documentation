@@ -1,23 +1,110 @@
 
-\documentclass[11pt]{book}
+\documentclass[11pt,openany]{book}
 
-\usepackage[margin=1in]{geometry}
+% Page geometry (A-07.15): US Letter, 11 pt, symmetric 1 in margins and a
+% 6.5 in text block throughout. headheight only reserves room for the
+% running header inside the top margin; the text block is unchanged.
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+
+% Fonts (A-07.01): T1 encoding with Latin Modern, so that underscores and
+% other ASCII symbols of technical identifiers are real, extractable glyphs.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{enumitem}
 % Numbered citations of the external literature (references.bib), loaded before hyperref.
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{listings}
 \usepackage{amsmath}
 \usepackage{authblk}
-\usepackage{sectsty}
-\usepackage{cmtt}
-\usepackage{array}
-\sloppy
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+% Intentional blank pages carry neither running header nor page number (A-07.03).
+\usepackage{emptypage}
+% Part headings in blue (formerly set with sectsty); patched before
+% hyperref, which wraps \@part.
+\makeatletter
+\patchcmd{\@part}{\huge\bfseries \partname}{\color{blue}\LARGE\bfseries \partname}{}{\PackageError{main}{Cannot patch the part number font}{}}
+\patchcmd{\@part}{\Huge \bfseries #2}{\color{blue}\LARGE\bfseries #2}{}{\PackageError{main}{Cannot patch the part title font}{}}
+\makeatother
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation},
+  pdfauthor={Grand Challenge Working Group},
+  pdfsubject={Concrete Grand Challenge},
+}
+
+% Line breaking (A-07.08): no global \sloppy. microtype and a moderate
+% emergency stretch let TeX find acceptable breaks; long identifiers, URLs,
+% and patterns carry explicit break points from their generators.
+\setlength{\emergencystretch}{1.5em}
+
+% Pagination (A-07.05): no club or widow lines and no hyphenated word
+% across a page break. \@clubpenalty is the value LaTeX restores after a
+% heading, so it is set as well.
+\makeatletter
+\widowpenalty=10000
+\clubpenalty=10000
+\@clubpenalty=\clubpenalty
+\brokenpenalty=10000
+
+% Headings (A-07.06): a heading starts a new page unless a heading and a
+% meaningful part of its content fit. The check is skipped directly after
+% another heading, where a page break is not allowed.
+% \civitaneedspace is also used by the generated appendices before long
+% tables (A-07.07). It measures the space left on the page and breaks only
+% when the requested space is not available. When the page is already full,
+% the normal page break precedes the heading and no break is added. Unlike
+% \needspace, it adds no permanent break penalty, which longtable could
+% select later and follow with a spurious continuation header.
+\newcommand{\civitaneedspace}[1]{\par\if@nobreak\else
+  \begingroup
+    \setlength{\dimen@}{#1}%
+    \dimen@ii\pagegoal
+    \advance\dimen@ii-\pagetotal
+    \ifdim\dimen@ii>\z@
+      \ifdim\dimen@>\dimen@ii
+        \vfil\penalty-\@M
+      \fi
+    \fi
+  \endgroup
+\fi}
+\newcommand{\civitaheadingspace}{\civitaneedspace{5\baselineskip}}
+\AddToHook{cmd/section/before}{\civitaheadingspace}
+\AddToHook{cmd/subsection/before}{\civitaheadingspace}
+\AddToHook{cmd/subsubsection/before}{\civitaheadingspace}
+
+% Draft and development-status notices (A-07.06, A-07.13, A-07.18). The
+% notice cannot be separated from its heading or from the first lines of
+% the text that follows it.
+\newcommand{\draftnotice}[1]{%
+  \par\nobreak\noindent\textcolor{red}{\textbf{#1}}\par\nobreak}
+\newcommand{\chapterinpreparation}{%
+  \draftnotice{In preparation -- The content of this chapter will be developed together with the corresponding Experimental Database capabilities.}}
+
+% Running headers (A-07.02, A-07.17): only the chapter or appendix
+% designation, or a concise title for unnumbered front matter and the
+% bibliography. Full titles remain in headings, contents, and bookmarks.
+% Chapter-opening pages use the plain style (page number only).
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE,LO]{\nouppercase{\slshape\leftmark}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter}{\@chapapp\ \thechapter}}
+\renewcommand{\sectionmark}[1]{}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\makeatother
 
 %\title{\textbf{\huge{Concrete Grand Challenge Experimental Data Documentation and Submission Instructions }}}
 
@@ -42,23 +129,20 @@
 
 \date{\today}
 
-\newcommand{\fieldtableheader}{\toprule Field & Required & Type & Units & Description & Example \\ \midrule}
-\newcommand{\fieldtablefooter}{\bottomrule}
-
-\partfont{\color{blue}\LARGE\bfseries} % changes font/color/size for \part
-
 % DOI links in the bibliography (used by unsrtnat; the .bbl only provides a fallback).
 \newcommand{\doi}[1]{doi:~\href{https://doi.org/#1}{\nolinkurl{#1}}}
 
 \begin{document}
 
+% Front matter in lowercase roman numerals; Arabic numbering starts at Part I (A-07.20).
+\frontmatter
 \maketitle
 \tableofcontents
-\newpage
 
 % Scientific Provenance, generated by scripts/documentation_provenance.py.
 \input{provenance/scientific_provenance}
 
+\mainmatter
 %├── Part I    The CIVITA Network
 \input{Part-I}
 %
@@ -84,7 +168,7 @@
 %    External peer-reviewed literature cited in the narrative (references.bib).
 %    CIVITA specifications are referenced through the Scientific Provenance
 %    section and the generated appendices, not through this bibliography.
-\cleardoublepage
+\clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{\bibname}
 \bibliographystyle{unsrtnat}

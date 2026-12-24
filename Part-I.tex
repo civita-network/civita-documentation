@@ -7,7 +7,7 @@
 \section{Motivation and Background}
 Despite several decades of research, advanced computational models capable of describing the nonlinear behavior, progressive damage, and failure of concrete have achieved only limited adoption in routine engineering practice. This limited translation is not due to a lack of scientific activity. On the contrary, the number of publications related to computational modeling of concrete has increased dramatically. Figure~\ref{fig:openalex-concrete-modeling} shows the annual number of publications on computational and numerical modeling of concrete identified in OpenAlex by a title-and-abstract keyword search. The number of matching publications increased from 164 in 1990 to 414 in 2000 and 2,002 in 2010, and reached 6,759 in 2025, for a total of 65,568 publications between 1990 and 2025, about 60\% of which appeared between 2016 and 2025.
 
-\begin{figure}[h!]
+\begin{figure}[!ht]
     \centering
     \includegraphics[width=\linewidth]{./bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png}
     \caption{Annual publications on computational and numerical modeling of concrete, 1990--2025. Source: OpenAlex title-and-abstract keyword search, articles and reviews (including conference papers), retrieved December 10, 2026. The counts are search matches, not a complete census of the relevant literature.}
@@ -45,7 +45,6 @@ CIVITA is conceived as an open, community-driven platform that will evolve throu
 
 \input{working_group}
 
-\normalsize
 \chapter{CIVITA Vision and Architecture}
 
 
@@ -67,9 +66,9 @@ Through these principles, CIVITA seeks to support cumulative scientific progress
 
 CIVITA is organized around two complementary scientific databases and three computational assessment modules, collectively providing an integrated environment for the systematic evaluation of concrete computational models. The overall architecture is illustrated in Fig.~\ref{fig:civita-architecture}.
 
-\begin{figure}[h!]
+\begin{figure}[!ht]
     \centering
-    \includegraphics[width=0.9\linewidth]{./figs/civita_scientific_architecture.png}
+    \includegraphics[width=\linewidth]{./figs/civita_scientific_architecture.png}
     \caption{CIVITA scientific architecture, integrating experimental and computational databases with parameter identification, validation, and benchmarking environments.}
     \label{fig:civita-architecture}
 \end{figure}
@@ -94,7 +93,7 @@ The Experimental Database is conceived as an evolving community resource, incorp
 
 \section{Computational Database}
 
-\noindent\textcolor{red}{\textbf{Draft -- Subject to revision during module development.}}
+\draftnotice{Draft -- Subject to revision during module development.}
 
 The CIVITA Computational Database provides a structured environment for the registration, documentation, and management of computational frameworks used to simulate the mechanical and physical behavior of concrete and cementitious materials. Its primary objective is to establish a common, traceable, and reusable representation of computational methodologies, facilitating their systematic application, evaluation, and comparison within the CIVITA Network.
 
@@ -108,7 +107,7 @@ The Computational Database provides the common scientific reference system for P
 \section{Parameter Identification}
 \label{sec:civita-parameter-identification}
 
-\noindent\textcolor{red}{\textbf{Draft -- Subject to revision during module development.}}
+\draftnotice{Draft -- Subject to revision during module development.}
 
 The CIVITA Parameter Identification Module provides an environment for determining the parameters of computational models through systematic comparison with experimental observations. It supports the definition and execution of calibration procedures using experimental datasets and computational frameworks registered within CIVITA.
 
@@ -118,7 +117,7 @@ The module is intended to accommodate a broad range of parameter identification 
 \section{Validation}
 \label{sec:civita-validation}
 
-\noindent\textcolor{red}{\textbf{Draft -- Subject to revision during module development.}}
+\draftnotice{Draft -- Subject to revision during module development.}
 
 The CIVITA Validation Module provides a systematic environment for assessing the predictive capabilities of computational models through comparison with independent experimental evidence~\cite{oberkampf_trucano_hirsch_2004,schwer_2007}. Its primary objective is to quantify the accuracy and reliability of model predictions under conditions that are distinct from those used for parameter identification.
 
@@ -128,7 +127,7 @@ Validation activities will associate experimental datasets with specific computa
 \section{Benchmarking}
 \label{sec:civita-benchmarking}
 
-\noindent\textcolor{red}{\textbf{Draft -- Subject to revision during module development.}}
+\draftnotice{Draft -- Subject to revision during module development.}
 
 The CIVITA Benchmarking Module provides a common environment for the systematic comparison of computational models and their numerical implementations through standardized simulation problems. Each benchmark defines a reproducible computational problem, including the relevant geometry, boundary conditions, loading history, and expected simulation outputs.
 
@@ -138,7 +137,7 @@ The module is intended to support comparisons among successive versions of the s
 \section{Interoperability and Integrated Scientific Workflows}
 \label{sec:civita-interoperability}
 
-\noindent\textcolor{red}{\textbf{Draft -- Subject to revision as the CIVITA architecture evolves.}}
+\draftnotice{Draft -- Subject to revision as the CIVITA architecture evolves.}
 
 A fundamental objective of CIVITA is to enable the exchange and reuse of scientific information across its databases and computational assessment modules. This interoperability is based on shared scientific definitions, persistent identifiers, standardized data structures, and explicit relationships among experimental datasets, computational frameworks, parameter configurations, and simulation results.
 

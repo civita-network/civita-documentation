@@ -6,19 +6,20 @@
 \label{sec:schema_specimens}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{specimens}
     \item[Hierarchy description:] Intermediate entity representing a physical specimen or specimen family defined by the combination of material batch, geometry, optional reinforcement, and optional printing variables.
-    \item[Identifier property:] \texttt{specimen\_\allowbreak{}id}, format \texttt{SPC0001}; schema pattern \texttt{\char94{}SPC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{specimen\_\allowbreak{}id}, format \texttt{SPC0001}; schema pattern \texttt{\char94{}SPC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/specimens.schema.json}{\texttt{specimens.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}specimens.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}specimens.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}specimens}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Specimens Schema
     \item[Schema description:] A distinct physical configuration representing one specimen or several nominally identical specimens. Tests and Data distinguish repetitions.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -40,6 +41,7 @@ Child & Experimental Tests (Sec.~\ref{sec:schema_tests}) & \texttt{many\_\allowb
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines nine top-level fields: five required fields, one conditional field, and three optional fields. No other property is admitted (\texttt{additionalProperties: false}). Conditional fields are governed by the rules in the subsection on conditional requirements.
@@ -56,15 +58,15 @@ Field & Type & Requirement & Specification (\textit{Specimens, continued}) \\
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{specimen\_\allowbreak{}id} & string & Required & Specimen configuration identifier unique within the literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}SPC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by all associated records.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{batch\_\allowbreak{}id} & string & Required & Single material batch used for this configuration.\par \textit{Constraints:} Pattern: \texttt{\char94{}BAT[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{geometry\_\allowbreak{}id} & string & Required & Host geometry. Any associated reinforcement layout must reference this exact identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}GEO[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{printing\_\allowbreak{}id} & string & Conditional (C1, C2) & Printing configuration. Required for printed specimens and prohibited for cast specimens.\par \textit{Constraints:} Pattern: \texttt{\char94{}PRI[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id} & string & Optional & Reinforcement assembly for this geometry. Omit for unreinforced specimens.\par \textit{Constraints:} Pattern: \texttt{\char94{}RFL[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
+\texttt{specimen\_\allowbreak{}id} & string & Required & Specimen configuration identifier unique within the literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}SPC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by all associated records.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{batch\_\allowbreak{}id} & string & Required & Single material batch used for this configuration.\par \textit{Constraints:} Pattern: \texttt{\char94{}BAT\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{geometry\_\allowbreak{}id} & string & Required & Host geometry. Any associated reinforcement layout must reference this exact identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}GEO\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{printing\_\allowbreak{}id} & string & Conditional (C1, C2) & Printing configuration. Required for printed specimens and prohibited for cast specimens.\par \textit{Constraints:} Pattern: \texttt{\char94{}PRI\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id} & string & Optional & Reinforcement assembly for this geometry. Omit for unreinforced specimens.\par \textit{Constraints:} Pattern: \texttt{\char94{}RFL\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
 \texttt{manufacturing\_\allowbreak{}method} & string & Required & Conventional casting or additive manufacturing.\par \textit{Constraints:} Admissible values: \texttt{cast}, \texttt{printed}. \\[2pt]
 \texttt{notes} & string & Optional & Supplementary specimen information without an established structured representation. \\[2pt]
-\texttt{structural\_\allowbreak{}form\_\allowbreak{}type} & string & Optional & Intended structural form independent of geometry parametrization and test loading. Omit when inapplicable.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}structural\_\allowbreak{}form\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains nine terms at this revision. \\
+\texttt{structural\_\allowbreak{}form\_\allowbreak{}type} & string & Optional & Intended structural form independent of geometry parametrization and test loading. Omit when inapplicable.\par \textit{Constraints:} Controlled vocabulary \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}structural\_\allowbreak{}form\_\allowbreak{}types.\allowbreak{}json} (annotation \texttt{x-civita-vocabulary}). It contains nine terms at this revision. \\
 \end{longtable}
 }
 
@@ -81,8 +83,8 @@ The following rules are stated by the schema expressions identified in parenthes
 
 Properties annotated with \texttt{x-civita-vocabulary} reference the following controlled vocabularies of the source repository, resolved relative to the schema file. Standard JSON Schema validators ignore this annotation. The vocabularies themselves belong to Appendix~\ref{app:experimental-vocabularies}.
 
-\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt]
-    \item \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}structural\_\allowbreak{}form\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:structural_form_types}), status \texttt{draft}
+\begin{itemize}[itemsep=1pt, topsep=3pt, parsep=0pt, before=\raggedright]
+    \item \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/\allowbreak{}structural\_\allowbreak{}form\_\allowbreak{}types.\allowbreak{}json} (Sec.~\ref{vocab:structural_form_types}), status \texttt{draft}
 \end{itemize}
 
 \subsection{Validation Responsibilities}

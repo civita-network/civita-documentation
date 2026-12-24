@@ -271,22 +271,50 @@ def escape(text: str) -> str:
     return "".join(LATEX_SPECIALS.get(ch, ch) for ch in text)
 
 
+# Line-break opportunities in typewriter text (A-07.08, A-07.09). Breaks are
+# zero-width (\allowbreak) and add no character to the PDF text layer; the
+# typewriter font never hyphenates. Identifiers break after these delimiters.
+IDENTIFIER_BREAKS = "_/.[]=+*(),-"
+# URLs break only after their structural delimiters, never inside a word or a
+# number; a percent-encoded octet such as %20 is kept whole.
+URL_BREAKS = "/.-_?#=&"
+
+
+def escape_tt_char(ch: str) -> str:
+    if ch == "_":
+        return r"\_"
+    if ch in EXTRA_CHARACTERS:
+        return EXTRA_CHARACTERS[ch]
+    if ch in "\\{}$&#%^~<>|":
+        return rf"\char{ord(ch)}{{}}"
+    if ch == " ":
+        return r"\ "
+    if ch == "-":
+        return "-{}"
+    return ch
+
+
 def escape_tt(text: str, break_everywhere: bool = False) -> str:
     out = []
-    for ch in text:
-        if ch == "_":
-            out.append(r"\_")
-        elif ch in EXTRA_CHARACTERS:
-            out.append(EXTRA_CHARACTERS[ch])
-        elif ch in "\\{}$&#%^~<>|":
-            out.append(rf"\char{ord(ch)}{{}}")
-        elif ch == " ":
-            out.append(r"\ ")
-        elif ch == "-":
-            out.append("-{}")
-        else:
-            out.append(ch)
-        if break_everywhere or ch in "_/.[]=+*(),":
+    for index, ch in enumerate(text):
+        out.append(escape_tt_char(ch))
+        if index < len(text) - 1 and (break_everywhere or ch in IDENTIFIER_BREAKS):
+            out.append(r"\allowbreak{}")
+    return "".join(out)
+
+
+def escape_url_tt(url: str) -> str:
+    """Typewriter text of a URL with break points after its delimiters only.
+    The URL text itself is reproduced exactly."""
+    tokens = re.findall(r"%[0-9A-Fa-f]{2}|.", url, flags=re.DOTALL)
+    out = []
+    for index, token in enumerate(tokens):
+        out.append("".join(escape_tt_char(ch) for ch in token))
+        last = index == len(tokens) - 1
+        following = "" if last else tokens[index + 1]
+        if last or following == "/" and token == "/":
+            continue
+        if token in URL_BREAKS or token.startswith("%"):
             out.append(r"\allowbreak{}")
     return "".join(out)
 
@@ -363,7 +391,7 @@ def link(url: str, text: str) -> str:
 
 
 def url_text(url: str) -> str:
-    return link(url, tt(url, break_everywhere=True))
+    return link(url, r"\texttt{" + escape_url_tt(url) + "}")
 
 
 def latex_label(text: str) -> str:
@@ -390,10 +418,12 @@ def pointer_path(pointer: str) -> str:
     return out
 
 
-def table(spec: str, header: list[str], rows: list[list[str]], hint: str, small: bool = True) -> list[str]:
+def table(spec: str, header: list[str], rows: list[list[str]], hint: str, small: bool = True,
+          column_separation: str | None = None) -> list[str]:
     head = " & ".join(header) + r" \\"
     cont = rf"\multicolumn{{{len(header)}}}{{@{{}}l@{{}}}}{{\textit{{{hint}, continued}}}} \\"
-    lines = ([r"{\small"] if small else ["{"]) + [
+    lines = ([r"{\small"] if small else ["{"]) + (
+        [rf"\setlength{{\tabcolsep}}{{{column_separation}}}"] if column_separation else []) + [
         r"\begin{longtable}{" + spec + "}", r"\toprule", head, r"\midrule", r"\endfirsthead",
         cont, r"\toprule", head, r"\midrule", r"\endhead", r"\bottomrule", r"\endlastfoot"]
     for index, row in enumerate(rows):
@@ -402,6 +432,61 @@ def table(spec: str, header: list[str], rows: list[list[str]], hint: str, small:
         lines.append(" & ".join(row) + (r" \\[2pt]" if index < len(rows) - 1 else r" \\"))
     lines += [r"\end{longtable}", "}"]
     return lines
+
+
+# Table openings (A-07.07). A long table does not start at the foot of a page
+# with its header and too few rows, and it is not separated from the heading,
+# the one-line label, or the heading and one-paragraph introduction that
+# directly precede it: the generated LaTeX requests a minimum amount of space
+# before that material. \civitaneedspace (defined in main.tex) is skipped
+# directly after a heading, where a page break is not allowed.
+TABLE_SPACE = r"\civitaneedspace{8\baselineskip}"
+HEADING_TABLE_SPACE = r"\civitaneedspace{12\baselineskip}"
+TABLE_LABEL_LENGTH = 200  # a one-line \noindent label, such as "Source ...:" or "Standard parameters."
+HEADING_LINE = re.compile(r"\\(?:section|subsection|subsubsection|paragraph)\*?\{")
+
+
+def _previous_content_line(lines: list[str], index: int) -> int:
+    index -= 1
+    while index >= 0 and (not lines[index].strip() or lines[index].lstrip().startswith("%")
+                          or lines[index].startswith(r"\label{")):
+        index -= 1
+    return index
+
+
+def keep_table_openings(text: str) -> str:
+    lines = text.split("\n")
+    inserts: dict[int, str] = {}
+    for index, line in enumerate(lines):
+        if not line.startswith(r"\begin{longtable}"):
+            continue
+        start = index
+        while start > 0 and lines[start - 1].startswith(r"\setlength{"):
+            start -= 1
+        if start > 0 and lines[start - 1] in (r"{\small", "{"):
+            start -= 1
+        previous = _previous_content_line(lines, start)
+        if previous >= 0 and HEADING_LINE.match(lines[previous]):
+            outer = previous
+            while True:
+                candidate = _previous_content_line(lines, outer)
+                if candidate >= 0 and HEADING_LINE.match(lines[candidate]):
+                    outer = candidate
+                else:
+                    break
+            inserts[outer] = HEADING_TABLE_SPACE
+        elif previous >= 0 and lines[previous].startswith(r"\noindent") and len(lines[previous]) <= TABLE_LABEL_LENGTH:
+            inserts[previous] = TABLE_SPACE
+        elif (previous >= 0 and not lines[previous].startswith("\\")
+              and (heading := _previous_content_line(lines, previous)) >= 0 and HEADING_LINE.match(lines[heading])
+              and lines[previous - 1].strip() == ""):
+            # A heading and a one-paragraph introduction stay with the table.
+            inserts[heading] = HEADING_TABLE_SPACE
+        else:
+            inserts[start] = TABLE_SPACE
+    for position in sorted(inserts, reverse=True):
+        lines.insert(position, inserts[position])
+    return "\n".join(lines)
 
 
 def columns(*widths: str) -> str:
@@ -982,7 +1067,11 @@ def render_bar_designations(vocab: Vocabulary, labels: set[str]) -> tuple[str, l
     head = ["Entry key", "Designation"] + (["Metric designation"] if has_metric else []) + [
         rf"Nominal diameter [{tt(units['bar_nominal_diameter'])}]",
         rf"Nominal area [{tt(units['bar_nominal_area'])}]"] + (["Notes"] if has_notes else [])
-    widths = ["4.4cm", "2.0cm"] + (["1.9cm"] if has_metric else []) + ["2.0cm", "1.9cm"] + (["*"] if has_notes else [])
+    # Column widths follow the content (A-07.10): the entry key fits the longest
+    # canonical key, the short designations and dimensions take narrow
+    # columns with a reduced column separation, and the notes take the
+    # remaining width.
+    widths = ["4.3cm", "1.9cm"] + (["1.9cm"] if has_metric else []) + ["1.5cm", "1.5cm"] + (["*"] if has_notes else [])
     if not has_notes:
         widths[0] = "*"
     for source_id, run in runs:
@@ -997,7 +1086,7 @@ def render_bar_designations(vocab: Vocabulary, labels: set[str]) -> tuple[str, l
                 row.append(prose(entry["notes"], key) if "notes" in entry else "--")
             rows.append(row)
         out += [r"\noindent Source " + tt(source_id) + ":", ""]
-        out += table(columns(*widths), head, rows, tt(source_id))
+        out += table(columns(*widths), head, rows, tt(source_id), column_separation="4pt")
         out.append("")
     return "\n".join(out) + "\n", terms
 
@@ -1345,7 +1434,7 @@ def build(edb_dir: Path, schema_dir: Path, docs_dir: Path, edb_commit: str, sche
     ordered = dict(sorted(vocabularies.items(), key=lambda item: sort_key(item[1])))
     for key, vocab in ordered.items():
         tex, terms = render_vocabulary(vocab, labels, geometry_library)
-        data = tex.encode("utf-8")
+        data = keep_table_openings(tex).encode("utf-8")
         path = f"{OUTPUT_DIR}/{key}.tex"
         if path in (CATALOG_FILE, MANIFEST_FILE):
             raise GenerationError(f"vocabulary key {key!r} collides with a catalog file")
@@ -1366,7 +1455,8 @@ def build(edb_dir: Path, schema_dir: Path, docs_dir: Path, edb_commit: str, sche
             "latex": path, "latex_sha256": sha256(data),
         })
     catalog = render_catalog(config["areas"], ordered, term_counts, other, planned, entity_order, entity_area,
-                             sources_line, (edb_repo, edb_commit), (schema_repo, schema_commit)).encode("utf-8")
+                             sources_line, (edb_repo, edb_commit), (schema_repo, schema_commit))
+    catalog = keep_table_openings(catalog).encode("utf-8")
     outputs[CATALOG_FILE] = catalog
     manifest = {
         "generator": {"script": GENERATOR_SCRIPT, "version": GENERATOR_VERSION},

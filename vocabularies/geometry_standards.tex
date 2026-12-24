@@ -7,11 +7,11 @@
     \item[Title:] CIVITA Geometry Standards
     \item[Vocabulary identifier:] \texttt{civita.\allowbreak{}common.\allowbreak{}geometry\_\allowbreak{}standards}
     \item[Scientific purpose:] Source-attributed designations of externally standardized geometries. Each term resolves to exactly one generic geometry type and version of the CIVITA Geometry Library and determines its standard-defined parameters from the original source dimensions.
-    \item[Scope and ownership:] Global controlled vocabulary, maintained in \texttt{civita-{}network/\allowbreak{}civita-{}schema}
+    \item[Scope and ownership:] Global controlled vocabulary, maintained in \texttt{civita-{}\allowbreak{}network/\allowbreak{}civita-{}\allowbreak{}schema}
     \item[Source file:] \href{https://github.com/civita-network/civita-schema/blob/92e94f07db167ffa8f2779a42e2611074d9aed20/libraries/geometry/geometry_standards.json}{\texttt{libraries/\allowbreak{}geometry/\allowbreak{}geometry\_\allowbreak{}standards.\allowbreak{}json}} at commit \texttt{92e94f07db16}
     \item[Version:] \texttt{1.\allowbreak{}0.\allowbreak{}0} (metadata)
     \item[Lifecycle status:] \texttt{draft}
-    \item[Referenced by:] the \texttt{geometries} schema (Sec.~\ref{sec:schema_geometries}), schema-level annotation \texttt{x-{}civita-{}geometry-{}standards}.
+    \item[Referenced by:] the \texttt{geometries} schema (Sec.~\ref{sec:schema_geometries}), schema-level annotation \texttt{x-{}\allowbreak{}civita-{}\allowbreak{}geometry-{}\allowbreak{}standards}.
     \item[Terms:] nine
 \end{description}
 
@@ -23,7 +23,7 @@ The vocabulary states the following conventions.
 
 \begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Identifier:] Use the entry key as the \texttt{standard\_\allowbreak{}geometry} value of a geometry record. Terms are lowercase words joined by underscores, contain no numeric record identifiers, and identify one designation in one source edition.
-    \item[Editions:] Each term resolves through \texttt{source\_\allowbreak{}id} to exactly one source edition (CIVITA-ADR-EDB-0001, GEO-19). A term without a qualifier denotes the edition recorded in its source. Any other edition, even with unchanged dimensions, receives a new term formed by appending an edition qualifier to the designation term (\textless{}term\textgreater{}\texttt{\_\allowbreak{}}\textless{}qualifier\textgreater{}). Once formally released, the dimensions of a term are never changed.
+    \item[Editions:] Each term resolves through \texttt{source\_\allowbreak{}id} to exactly one source edition (CIVITA-ADR-EDB-0001, GEO-19). A term without a qualifier denotes the edition recorded in its source. Any other edition, even with unchanged dimensions, receives a new term formed by appending an edition qualifier to the designation term (\textless{}term\textgreater{}\texttt{\_}\textless{}qualifier\textgreater{}). Once formally released, the dimensions of a term are never changed.
     \item[Generic geometry:] Each term references exactly one generic geometry type and version. The Geometry Library remains authoritative for parameter names, units, bounds, constraints, and derived parameters.
     \item[Acquisition:] In generic mode the contributor supplies every independent parameter and omits \texttt{standard\_\allowbreak{}geometry}. In standard mode the contributor selects a term and supplies only its \texttt{contributor\_\allowbreak{}parameters}; all other parameters are taken from \texttt{standard\_\allowbreak{}parameters}. Standard-defined values cannot be overridden while the term is claimed. A geometry that differs from the standard is recorded in generic mode.
     \item[Canonical record:] A geometry record keeps one complete parameters object. Standard-defined and contributor-supplied values are not separated; the vocabulary preserves their provenance. Derived parameters are not stored.
@@ -51,12 +51,12 @@ The vocabulary records two source editions.
     \item[Edition:] Appendix B sheets B-7 and B-8, revision Nov 11
     \item[Locator:] Appendix B-7 (dimension and property tables) and Appendix B-8 (section drawings)
     \item[Retrieved:] 2026-12-21
-    \item[Document:] \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Design_Resources/Transportation_Resources/AASHTO\%20I\%20Beams.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}T\allowbreak{}r\allowbreak{}a\allowbreak{}n\allowbreak{}s\allowbreak{}p\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}A\allowbreak{}A\allowbreak{}S\allowbreak{}H\allowbreak{}T\allowbreak{}O\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}e\allowbreak{}a\allowbreak{}m\allowbreak{}s\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}
-    \item[Index:] \href{https://www.pci.org/PCI/PCI/Design_Resources/Transportation_Engineering_Resources/Bridge_Design.aspx}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}T\allowbreak{}r\allowbreak{}a\allowbreak{}n\allowbreak{}s\allowbreak{}p\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}\_\allowbreak{}E\allowbreak{}n\allowbreak{}g\allowbreak{}i\allowbreak{}n\allowbreak{}e\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}n\allowbreak{}g\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}d\allowbreak{}g\allowbreak{}e\allowbreak{}\_\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}.\allowbreak{}a\allowbreak{}s\allowbreak{}p\allowbreak{}x\allowbreak{}}}
-    \item[SHA-256 of the document:] \texttt{b\allowbreak{}8\allowbreak{}b\allowbreak{}5\allowbreak{}d\allowbreak{}6\allowbreak{}9\allowbreak{}5\allowbreak{}5\allowbreak{}2\allowbreak{}2\allowbreak{}4\allowbreak{}e\allowbreak{}0\allowbreak{}c\allowbreak{}f\allowbreak{}3\allowbreak{}e\allowbreak{}7\allowbreak{}f\allowbreak{}5\allowbreak{}a\allowbreak{}d\allowbreak{}2\allowbreak{}2\allowbreak{}8\allowbreak{}7\allowbreak{}3\allowbreak{}7\allowbreak{}8\allowbreak{}b\allowbreak{}e\allowbreak{}8\allowbreak{}c\allowbreak{}a\allowbreak{}6\allowbreak{}6\allowbreak{}8\allowbreak{}a\allowbreak{}a\allowbreak{}9\allowbreak{}4\allowbreak{}8\allowbreak{}b\allowbreak{}6\allowbreak{}a\allowbreak{}0\allowbreak{}3\allowbreak{}5\allowbreak{}1\allowbreak{}0\allowbreak{}0\allowbreak{}2\allowbreak{}4\allowbreak{}8\allowbreak{}9\allowbreak{}a\allowbreak{}b\allowbreak{}f\allowbreak{}e\allowbreak{}9\allowbreak{}b\allowbreak{}e\allowbreak{}c\allowbreak{}}
+    \item[Document:] \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Design_Resources/Transportation_Resources/AASHTO\%20I\%20Beams.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Design\_\allowbreak{}Resources/\allowbreak{}Transportation\_\allowbreak{}Resources/\allowbreak{}AASHTO\char37{}20\allowbreak{}I\char37{}20\allowbreak{}Beams.\allowbreak{}pdf}}
+    \item[Index:] \href{https://www.pci.org/PCI/PCI/Design_Resources/Transportation_Engineering_Resources/Bridge_Design.aspx}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}PCI/\allowbreak{}PCI/\allowbreak{}Design\_\allowbreak{}Resources/\allowbreak{}Transportation\_\allowbreak{}Engineering\_\allowbreak{}Resources/\allowbreak{}Bridge\_\allowbreak{}Design.\allowbreak{}aspx}}
+    \item[SHA-256 of the document:] \texttt{b\allowbreak{}8\allowbreak{}b\allowbreak{}5\allowbreak{}d\allowbreak{}6\allowbreak{}9\allowbreak{}5\allowbreak{}5\allowbreak{}2\allowbreak{}2\allowbreak{}4\allowbreak{}e\allowbreak{}0\allowbreak{}c\allowbreak{}f\allowbreak{}3\allowbreak{}e\allowbreak{}7\allowbreak{}f\allowbreak{}5\allowbreak{}a\allowbreak{}d\allowbreak{}2\allowbreak{}2\allowbreak{}8\allowbreak{}7\allowbreak{}3\allowbreak{}7\allowbreak{}8\allowbreak{}b\allowbreak{}e\allowbreak{}8\allowbreak{}c\allowbreak{}a\allowbreak{}6\allowbreak{}6\allowbreak{}8\allowbreak{}a\allowbreak{}a\allowbreak{}9\allowbreak{}4\allowbreak{}8\allowbreak{}b\allowbreak{}6\allowbreak{}a\allowbreak{}0\allowbreak{}3\allowbreak{}5\allowbreak{}1\allowbreak{}0\allowbreak{}0\allowbreak{}2\allowbreak{}4\allowbreak{}8\allowbreak{}9\allowbreak{}a\allowbreak{}b\allowbreak{}f\allowbreak{}e\allowbreak{}9\allowbreak{}b\allowbreak{}e\allowbreak{}c}
     \item[Notes:] The sheets print the revision mark (Nov 11) but no edition number. PCI lists them on its Bridge Design resources page with the PCI Bridge Design Manual, 3rd Edition (MNL-133-11). CIVITA identifies the edition by the printed revision mark only.
-    \item[Verification reference 1:] Geren, K. L., and Tadros, M. K. (1994). The NU Precast/Prestressed Concrete Bridge I-Girder Series. PCI Journal, 39(3), 26-39. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/1994/May-June/The\%20NU\%20Precast\%20Prestressed\%20Concrete\%20Bridge\%20I-Girder\%20Series.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}u\allowbreak{}b\allowbreak{}l\allowbreak{}i\allowbreak{}c\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}J\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}n\allowbreak{}a\allowbreak{}l\allowbreak{}/\allowbreak{}1\allowbreak{}9\allowbreak{}9\allowbreak{}4\allowbreak{}/\allowbreak{}M\allowbreak{}a\allowbreak{}y\allowbreak{}-{}\allowbreak{}J\allowbreak{}u\allowbreak{}n\allowbreak{}e\allowbreak{}/\allowbreak{}T\allowbreak{}h\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}N\allowbreak{}U\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}P\allowbreak{}r\allowbreak{}e\allowbreak{}c\allowbreak{}a\allowbreak{}s\allowbreak{}t\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}P\allowbreak{}r\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}r\allowbreak{}e\allowbreak{}s\allowbreak{}s\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}C\allowbreak{}o\allowbreak{}n\allowbreak{}c\allowbreak{}r\allowbreak{}e\allowbreak{}t\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}d\allowbreak{}g\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}I\allowbreak{}-{}\allowbreak{}G\allowbreak{}i\allowbreak{}r\allowbreak{}d\allowbreak{}e\allowbreak{}r\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}S\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}e\allowbreak{}s\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}\par\textit{Use:} Appendix A, Table A1, confirms the dimensions of the AASHTO Types I to VI.
-    \item[Verification reference 2:] Brice, R., and Pickings, R. (2021). Appendix: Section properties of standard precast concrete girders, to Saint-Venant Torsion Constant of Modern Precast Concrete Bridge Girders. PCI Journal, May-June 2021. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/2021/May-June/19-0034\%20Brice_Appendix_MJ21.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}u\allowbreak{}b\allowbreak{}l\allowbreak{}i\allowbreak{}c\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}J\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}n\allowbreak{}a\allowbreak{}l\allowbreak{}/\allowbreak{}2\allowbreak{}0\allowbreak{}2\allowbreak{}1\allowbreak{}/\allowbreak{}M\allowbreak{}a\allowbreak{}y\allowbreak{}-{}\allowbreak{}J\allowbreak{}u\allowbreak{}n\allowbreak{}e\allowbreak{}/\allowbreak{}1\allowbreak{}9\allowbreak{}-{}\allowbreak{}0\allowbreak{}0\allowbreak{}3\allowbreak{}4\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}c\allowbreak{}e\allowbreak{}\_\allowbreak{}A\allowbreak{}p\allowbreak{}p\allowbreak{}e\allowbreak{}n\allowbreak{}d\allowbreak{}i\allowbreak{}x\allowbreak{}\_\allowbreak{}M\allowbreak{}J\allowbreak{}2\allowbreak{}1\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}\par\textit{Use:} Table A.1 lists the cross-sectional areas of the dimensioned AASHTO Types I to VI: 276.0, 369.0, 559.5, 789.0, 1013.0, and 1085.0 in2.
+    \item[Verification reference 1:] Geren, K. L., and Tadros, M. K. (1994). The NU Precast/Prestressed Concrete Bridge I-Girder Series. PCI Journal, 39(3), 26-39. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/1994/May-June/The\%20NU\%20Precast\%20Prestressed\%20Concrete\%20Bridge\%20I-Girder\%20Series.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Publications/\allowbreak{}PCI\char37{}20\allowbreak{}Journal/\allowbreak{}1994/\allowbreak{}May-{}\allowbreak{}June/\allowbreak{}The\char37{}20\allowbreak{}NU\char37{}20\allowbreak{}Precast\char37{}20\allowbreak{}Prestressed\char37{}20\allowbreak{}Concrete\char37{}20\allowbreak{}Bridge\char37{}20\allowbreak{}I-{}\allowbreak{}Girder\char37{}20\allowbreak{}Series.\allowbreak{}pdf}}\par\textit{Use:} Appendix A, Table A1, confirms the dimensions of the AASHTO Types I to VI.
+    \item[Verification reference 2:] Brice, R., and Pickings, R. (2021). Appendix: Section properties of standard precast concrete girders, to Saint-Venant Torsion Constant of Modern Precast Concrete Bridge Girders. PCI Journal, May-June 2021. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/2021/May-June/19-0034\%20Brice_Appendix_MJ21.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Publications/\allowbreak{}PCI\char37{}20\allowbreak{}Journal/\allowbreak{}2021/\allowbreak{}May-{}\allowbreak{}June/\allowbreak{}19-{}\allowbreak{}0034\char37{}20\allowbreak{}Brice\_\allowbreak{}Appendix\_\allowbreak{}MJ21.\allowbreak{}pdf}}\par\textit{Use:} Table A.1 lists the cross-sectional areas of the dimensioned AASHTO Types I to VI: 276.0, 369.0, 559.5, 789.0, 1013.0, and 1085.0 in2.
 \end{description}
 
 \subparagraph{\texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}pci\_\allowbreak{}bulb\_\allowbreak{}tees\_\allowbreak{}nov\_\allowbreak{}2011}}
@@ -68,12 +68,12 @@ The vocabulary records two source editions.
     \item[Edition:] Appendix B sheets B-9 and B-10, revision Nov 11
     \item[Locator:] Appendix B-9 (section drawing and property table)
     \item[Retrieved:] 2026-12-21
-    \item[Document:] \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Design_Resources/Transportation_Resources/AASHTO-PCI\%20Bulb-Tees.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}T\allowbreak{}r\allowbreak{}a\allowbreak{}n\allowbreak{}s\allowbreak{}p\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}A\allowbreak{}A\allowbreak{}S\allowbreak{}H\allowbreak{}T\allowbreak{}O\allowbreak{}-{}\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}u\allowbreak{}l\allowbreak{}b\allowbreak{}-{}\allowbreak{}T\allowbreak{}e\allowbreak{}e\allowbreak{}s\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}
-    \item[Index:] \href{https://www.pci.org/PCI/PCI/Design_Resources/Transportation_Engineering_Resources/Bridge_Design.aspx}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}T\allowbreak{}r\allowbreak{}a\allowbreak{}n\allowbreak{}s\allowbreak{}p\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}\_\allowbreak{}E\allowbreak{}n\allowbreak{}g\allowbreak{}i\allowbreak{}n\allowbreak{}e\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}n\allowbreak{}g\allowbreak{}\_\allowbreak{}R\allowbreak{}e\allowbreak{}s\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}c\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}d\allowbreak{}g\allowbreak{}e\allowbreak{}\_\allowbreak{}D\allowbreak{}e\allowbreak{}s\allowbreak{}i\allowbreak{}g\allowbreak{}n\allowbreak{}.\allowbreak{}a\allowbreak{}s\allowbreak{}p\allowbreak{}x\allowbreak{}}}
-    \item[SHA-256 of the document:] \texttt{d\allowbreak{}9\allowbreak{}b\allowbreak{}f\allowbreak{}0\allowbreak{}7\allowbreak{}0\allowbreak{}7\allowbreak{}a\allowbreak{}8\allowbreak{}7\allowbreak{}7\allowbreak{}f\allowbreak{}7\allowbreak{}8\allowbreak{}b\allowbreak{}9\allowbreak{}d\allowbreak{}b\allowbreak{}c\allowbreak{}0\allowbreak{}1\allowbreak{}b\allowbreak{}e\allowbreak{}2\allowbreak{}5\allowbreak{}2\allowbreak{}e\allowbreak{}1\allowbreak{}8\allowbreak{}2\allowbreak{}c\allowbreak{}d\allowbreak{}9\allowbreak{}a\allowbreak{}4\allowbreak{}c\allowbreak{}6\allowbreak{}4\allowbreak{}4\allowbreak{}3\allowbreak{}6\allowbreak{}2\allowbreak{}8\allowbreak{}c\allowbreak{}a\allowbreak{}5\allowbreak{}a\allowbreak{}e\allowbreak{}7\allowbreak{}d\allowbreak{}7\allowbreak{}7\allowbreak{}b\allowbreak{}0\allowbreak{}1\allowbreak{}4\allowbreak{}1\allowbreak{}2\allowbreak{}8\allowbreak{}8\allowbreak{}a\allowbreak{}6\allowbreak{}b\allowbreak{}}
+    \item[Document:] \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Design_Resources/Transportation_Resources/AASHTO-PCI\%20Bulb-Tees.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Design\_\allowbreak{}Resources/\allowbreak{}Transportation\_\allowbreak{}Resources/\allowbreak{}AASHTO-{}\allowbreak{}PCI\char37{}20\allowbreak{}Bulb-{}\allowbreak{}Tees.\allowbreak{}pdf}}
+    \item[Index:] \href{https://www.pci.org/PCI/PCI/Design_Resources/Transportation_Engineering_Resources/Bridge_Design.aspx}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}PCI/\allowbreak{}PCI/\allowbreak{}Design\_\allowbreak{}Resources/\allowbreak{}Transportation\_\allowbreak{}Engineering\_\allowbreak{}Resources/\allowbreak{}Bridge\_\allowbreak{}Design.\allowbreak{}aspx}}
+    \item[SHA-256 of the document:] \texttt{d\allowbreak{}9\allowbreak{}b\allowbreak{}f\allowbreak{}0\allowbreak{}7\allowbreak{}0\allowbreak{}7\allowbreak{}a\allowbreak{}8\allowbreak{}7\allowbreak{}7\allowbreak{}f\allowbreak{}7\allowbreak{}8\allowbreak{}b\allowbreak{}9\allowbreak{}d\allowbreak{}b\allowbreak{}c\allowbreak{}0\allowbreak{}1\allowbreak{}b\allowbreak{}e\allowbreak{}2\allowbreak{}5\allowbreak{}2\allowbreak{}e\allowbreak{}1\allowbreak{}8\allowbreak{}2\allowbreak{}c\allowbreak{}d\allowbreak{}9\allowbreak{}a\allowbreak{}4\allowbreak{}c\allowbreak{}6\allowbreak{}4\allowbreak{}4\allowbreak{}3\allowbreak{}6\allowbreak{}2\allowbreak{}8\allowbreak{}c\allowbreak{}a\allowbreak{}5\allowbreak{}a\allowbreak{}e\allowbreak{}7\allowbreak{}d\allowbreak{}7\allowbreak{}7\allowbreak{}b\allowbreak{}0\allowbreak{}1\allowbreak{}4\allowbreak{}1\allowbreak{}2\allowbreak{}8\allowbreak{}8\allowbreak{}a\allowbreak{}6\allowbreak{}b}
     \item[Notes:] The sheets print the revision mark (Nov 11) but no edition number. PCI lists them on its Bridge Design resources page with the PCI Bridge Design Manual, 3rd Edition (MNL-133-11). CIVITA identifies the edition by the printed revision mark only. The drawing dimensions are common to BT-54, BT-63, and BT-72; only H and Hw differ. The symbols D1 to D6 and B1 to B6 are assigned by CIVITA following the AASHTO I-Beams table.
-    \item[Verification reference 1:] Geren, K. L., and Tadros, M. K. (1994). The NU Precast/Prestressed Concrete Bridge I-Girder Series. PCI Journal, 39(3), 26-39. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/1994/May-June/The\%20NU\%20Precast\%20Prestressed\%20Concrete\%20Bridge\%20I-Girder\%20Series.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}u\allowbreak{}b\allowbreak{}l\allowbreak{}i\allowbreak{}c\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}J\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}n\allowbreak{}a\allowbreak{}l\allowbreak{}/\allowbreak{}1\allowbreak{}9\allowbreak{}9\allowbreak{}4\allowbreak{}/\allowbreak{}M\allowbreak{}a\allowbreak{}y\allowbreak{}-{}\allowbreak{}J\allowbreak{}u\allowbreak{}n\allowbreak{}e\allowbreak{}/\allowbreak{}T\allowbreak{}h\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}N\allowbreak{}U\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}P\allowbreak{}r\allowbreak{}e\allowbreak{}c\allowbreak{}a\allowbreak{}s\allowbreak{}t\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}P\allowbreak{}r\allowbreak{}e\allowbreak{}s\allowbreak{}t\allowbreak{}r\allowbreak{}e\allowbreak{}s\allowbreak{}s\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}C\allowbreak{}o\allowbreak{}n\allowbreak{}c\allowbreak{}r\allowbreak{}e\allowbreak{}t\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}d\allowbreak{}g\allowbreak{}e\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}I\allowbreak{}-{}\allowbreak{}G\allowbreak{}i\allowbreak{}r\allowbreak{}d\allowbreak{}e\allowbreak{}r\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}S\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}e\allowbreak{}s\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}\par\textit{Use:} Appendix A, Table A1, confirms the dimensions of the AASHTO-PCI bulb-tees BT-54, BT-63, and BT-72.
-    \item[Verification reference 2:] Brice, R., and Pickings, R. (2021). Appendix: Section properties of standard precast concrete girders, to Saint-Venant Torsion Constant of Modern Precast Concrete Bridge Girders. PCI Journal, May-June 2021. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/2021/May-June/19-0034\%20Brice_Appendix_MJ21.pdf}{\texttt{h\allowbreak{}t\allowbreak{}t\allowbreak{}p\allowbreak{}s\allowbreak{}:\allowbreak{}/\allowbreak{}/\allowbreak{}w\allowbreak{}w\allowbreak{}w\allowbreak{}.\allowbreak{}p\allowbreak{}c\allowbreak{}i\allowbreak{}.\allowbreak{}o\allowbreak{}r\allowbreak{}g\allowbreak{}/\allowbreak{}C\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}o\allowbreak{}n\allowbreak{}/\allowbreak{}U\allowbreak{}p\allowbreak{}l\allowbreak{}o\allowbreak{}a\allowbreak{}d\allowbreak{}e\allowbreak{}d\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}f\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}/\allowbreak{}P\allowbreak{}u\allowbreak{}b\allowbreak{}l\allowbreak{}i\allowbreak{}c\allowbreak{}a\allowbreak{}t\allowbreak{}i\allowbreak{}o\allowbreak{}n\allowbreak{}s\allowbreak{}/\allowbreak{}P\allowbreak{}C\allowbreak{}I\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}J\allowbreak{}o\allowbreak{}u\allowbreak{}r\allowbreak{}n\allowbreak{}a\allowbreak{}l\allowbreak{}/\allowbreak{}2\allowbreak{}0\allowbreak{}2\allowbreak{}1\allowbreak{}/\allowbreak{}M\allowbreak{}a\allowbreak{}y\allowbreak{}-{}\allowbreak{}J\allowbreak{}u\allowbreak{}n\allowbreak{}e\allowbreak{}/\allowbreak{}1\allowbreak{}9\allowbreak{}-{}\allowbreak{}0\allowbreak{}0\allowbreak{}3\allowbreak{}4\allowbreak{}\char37{}\allowbreak{}2\allowbreak{}0\allowbreak{}B\allowbreak{}r\allowbreak{}i\allowbreak{}c\allowbreak{}e\allowbreak{}\_\allowbreak{}A\allowbreak{}p\allowbreak{}p\allowbreak{}e\allowbreak{}n\allowbreak{}d\allowbreak{}i\allowbreak{}x\allowbreak{}\_\allowbreak{}M\allowbreak{}J\allowbreak{}2\allowbreak{}1\allowbreak{}.\allowbreak{}p\allowbreak{}d\allowbreak{}f\allowbreak{}}}\par\textit{Use:} Table A.1 lists the cross-sectional areas of the dimensioned AASHTO-PCI bulb-tees BT-54, BT-63, and BT-72: 659.0, 713.0, and 767.0 in2.
+    \item[Verification reference 1:] Geren, K. L., and Tadros, M. K. (1994). The NU Precast/Prestressed Concrete Bridge I-Girder Series. PCI Journal, 39(3), 26-39. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/1994/May-June/The\%20NU\%20Precast\%20Prestressed\%20Concrete\%20Bridge\%20I-Girder\%20Series.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Publications/\allowbreak{}PCI\char37{}20\allowbreak{}Journal/\allowbreak{}1994/\allowbreak{}May-{}\allowbreak{}June/\allowbreak{}The\char37{}20\allowbreak{}NU\char37{}20\allowbreak{}Precast\char37{}20\allowbreak{}Prestressed\char37{}20\allowbreak{}Concrete\char37{}20\allowbreak{}Bridge\char37{}20\allowbreak{}I-{}\allowbreak{}Girder\char37{}20\allowbreak{}Series.\allowbreak{}pdf}}\par\textit{Use:} Appendix A, Table A1, confirms the dimensions of the AASHTO-PCI bulb-tees BT-54, BT-63, and BT-72.
+    \item[Verification reference 2:] Brice, R., and Pickings, R. (2021). Appendix: Section properties of standard precast concrete girders, to Saint-Venant Torsion Constant of Modern Precast Concrete Bridge Girders. PCI Journal, May-June 2021. \href{https://www.pci.org/Common/Uploaded\%20files/PCI/Publications/PCI\%20Journal/2021/May-June/19-0034\%20Brice_Appendix_MJ21.pdf}{\texttt{https://\allowbreak{}www.\allowbreak{}pci.\allowbreak{}org/\allowbreak{}Common/\allowbreak{}Uploaded\char37{}20\allowbreak{}files/\allowbreak{}PCI/\allowbreak{}Publications/\allowbreak{}PCI\char37{}20\allowbreak{}Journal/\allowbreak{}2021/\allowbreak{}May-{}\allowbreak{}June/\allowbreak{}19-{}\allowbreak{}0034\char37{}20\allowbreak{}Brice\_\allowbreak{}Appendix\_\allowbreak{}MJ21.\allowbreak{}pdf}}\par\textit{Use:} Table A.1 lists the cross-sectional areas of the dimensioned AASHTO-PCI bulb-tees BT-54, BT-63, and BT-72: 659.0, 713.0, and 767.0 in2.
 \end{description}
 
 \paragraph{Terms.}
@@ -87,11 +87,12 @@ The vocabulary defines nine terms, documented below in the order of the vocabula
     \item[Designation:] AASHTO Type I
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type I, 28 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{exact}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -122,6 +123,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -144,6 +146,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -189,11 +192,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO Type II
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type II, 36 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{exact}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -224,6 +228,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -246,6 +251,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -291,11 +297,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO Type III
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type III, 45 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{exact}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -326,6 +333,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -348,6 +356,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -393,11 +402,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO Type IV
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type IV, 54 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{exact}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -428,6 +438,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -450,6 +461,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -495,11 +507,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO Type V
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type V, 63 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{approximate}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -530,6 +543,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -550,6 +564,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -571,7 +586,7 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
 \texttt{top\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D2} & 127 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}width} & \texttt{direct} & \texttt{B2} & 711.2 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D6} & 203.2 & \texttt{mm} & -- \\[2pt]
-\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\ B3)\allowbreak{}} & 118.035 & \texttt{mm} & 3 decimal places \\[2pt]
+\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\allowbreak{}\ B3)} & 118.035 & \texttt{mm} & 3 decimal places \\[2pt]
 \texttt{bottom\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{direct} & \texttt{D5} & 254 & \texttt{mm} & -- \\
 \end{longtable}
 }
@@ -604,11 +619,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO Type VI
     \item[Description:] AASHTO standard precast, prestressed concrete I-beam Type VI, 72 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}i\_\allowbreak{}beams\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{approximate}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -639,6 +655,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -659,6 +676,7 @@ Condition & Description \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -680,7 +698,7 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
 \texttt{top\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D2} & 127 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}width} & \texttt{direct} & \texttt{B2} & 711.2 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D6} & 203.2 & \texttt{mm} & -- \\[2pt]
-\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\ B3)\allowbreak{}} & 118.035 & \texttt{mm} & 3 decimal places \\[2pt]
+\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\allowbreak{}\ B3)} & 118.035 & \texttt{mm} & 3 decimal places \\[2pt]
 \texttt{bottom\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{direct} & \texttt{D5} & 254 & \texttt{mm} & -- \\
 \end{longtable}
 }
@@ -713,11 +731,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO-PCI BT-54
     \item[Description:] AASHTO-PCI precast, prestressed concrete bulb-tee BT-54, 54 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}pci\_\allowbreak{}bulb\_\allowbreak{}tees\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{approximate}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -748,6 +767,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -765,10 +785,11 @@ Condition & Description \\
 \endlastfoot
 \texttt{B1\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4\ +\allowbreak{}\ 2\ *\allowbreak{}\ B5} & The two top tapers together span the full top flange projection beyond the web. \\[2pt]
 \texttt{B2\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B6} & The bottom taper spans the full bottom flange projection beyond the web. \\[2pt]
-\texttt{D1\ -{}\ D2\ -{}\ D3\ -{}\ D4\ -{}\ D5\ -{}\ D6\ =\allowbreak{}\ 36} & The clear web height equals the published Hw of BT-54 (Appendix B-9, Properties table). \\
+\texttt{D1\ -{}\allowbreak{}\ D2\ -{}\allowbreak{}\ D3\ -{}\allowbreak{}\ D4\ -{}\allowbreak{}\ D5\ -{}\allowbreak{}\ D6\ =\allowbreak{}\ 36} & The clear web height equals the published Hw of BT-54 (Appendix B-9, Properties table). \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -790,7 +811,7 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
 \texttt{top\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D2} & 88.9 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}width} & \texttt{direct} & \texttt{B2} & 660.4 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D6} & 152.4 & \texttt{mm} & -- \\[2pt]
-\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\ B3)\allowbreak{}} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
+\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\allowbreak{}\ B3)} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
 \texttt{bottom\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{direct} & \texttt{D5} & 114.3 & \texttt{mm} & -- \\
 \end{longtable}
 }
@@ -824,11 +845,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO-PCI BT-63
     \item[Description:] AASHTO-PCI precast, prestressed concrete bulb-tee BT-63, 63 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}pci\_\allowbreak{}bulb\_\allowbreak{}tees\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{approximate}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -859,6 +881,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -876,10 +899,11 @@ Condition & Description \\
 \endlastfoot
 \texttt{B1\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4\ +\allowbreak{}\ 2\ *\allowbreak{}\ B5} & The two top tapers together span the full top flange projection beyond the web. \\[2pt]
 \texttt{B2\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B6} & The bottom taper spans the full bottom flange projection beyond the web. \\[2pt]
-\texttt{D1\ -{}\ D2\ -{}\ D3\ -{}\ D4\ -{}\ D5\ -{}\ D6\ =\allowbreak{}\ 45} & The clear web height equals the published Hw of BT-63 (Appendix B-9, Properties table). \\
+\texttt{D1\ -{}\allowbreak{}\ D2\ -{}\allowbreak{}\ D3\ -{}\allowbreak{}\ D4\ -{}\allowbreak{}\ D5\ -{}\allowbreak{}\ D6\ =\allowbreak{}\ 45} & The clear web height equals the published Hw of BT-63 (Appendix B-9, Properties table). \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -901,7 +925,7 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
 \texttt{top\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D2} & 88.9 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}width} & \texttt{direct} & \texttt{B2} & 660.4 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D6} & 152.4 & \texttt{mm} & -- \\[2pt]
-\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\ B3)\allowbreak{}} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
+\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\allowbreak{}\ B3)} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
 \texttt{bottom\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{direct} & \texttt{D5} & 114.3 & \texttt{mm} & -- \\
 \end{longtable}
 }
@@ -935,11 +959,12 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
     \item[Designation:] AASHTO-PCI BT-72
     \item[Description:] AASHTO-PCI precast, prestressed concrete bulb-tee BT-72, 72 in deep.
     \item[Source:] \texttt{pci\_\allowbreak{}bdm\_\allowbreak{}appendix\_\allowbreak{}b\_\allowbreak{}aashto\_\allowbreak{}pci\_\allowbreak{}bulb\_\allowbreak{}tees\_\allowbreak{}nov\_\allowbreak{}2011}
-    \item[Generic geometry:] \texttt{GLOB-{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
+    \item[Generic geometry:] \texttt{GLOB-{}\allowbreak{}GEO0008} version \texttt{1.\allowbreak{}0.\allowbreak{}0}, \texttt{i\_\allowbreak{}section\_\allowbreak{}prism} (Sec.~\ref{subsec:geometry_i_section_prism})
     \item[Representation:] \texttt{approximate}
     \item[Contributor parameters:] \texttt{length}
 \end{description}
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Original dimensions.}
 
 {\small
@@ -970,6 +995,7 @@ Symbol & Value & Unit & Description and locator \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Source conditions.}
 
 {\small
@@ -987,10 +1013,11 @@ Condition & Description \\
 \endlastfoot
 \texttt{B1\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4\ +\allowbreak{}\ 2\ *\allowbreak{}\ B5} & The two top tapers together span the full top flange projection beyond the web. \\[2pt]
 \texttt{B2\ =\allowbreak{}\ B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B6} & The bottom taper spans the full bottom flange projection beyond the web. \\[2pt]
-\texttt{D1\ -{}\ D2\ -{}\ D3\ -{}\ D4\ -{}\ D5\ -{}\ D6\ =\allowbreak{}\ 54} & The clear web height equals the published Hw of BT-72 (Appendix B-9, Properties table). \\
+\texttt{D1\ -{}\allowbreak{}\ D2\ -{}\allowbreak{}\ D3\ -{}\allowbreak{}\ D4\ -{}\allowbreak{}\ D5\ -{}\allowbreak{}\ D6\ =\allowbreak{}\ 54} & The clear web height equals the published Hw of BT-72 (Appendix B-9, Properties table). \\
 \end{longtable}
 }
 
+\civitaneedspace{8\baselineskip}
 \noindent\textit{Standard parameters.}
 
 {\small
@@ -1012,7 +1039,7 @@ Parameter & Mapping & Expression & Value & Unit & Rounding \\
 \texttt{top\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D2} & 88.9 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}width} & \texttt{direct} & \texttt{B2} & 660.4 & \texttt{mm} & -- \\[2pt]
 \texttt{bottom\_\allowbreak{}flange\_\allowbreak{}thickness} & \texttt{direct} & \texttt{D6} & 152.4 & \texttt{mm} & -- \\[2pt]
-\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\ B3)\allowbreak{}} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
+\texttt{top\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{area\_\allowbreak{}preserving\_\allowbreak{}equivalent} & \texttt{2\ *\allowbreak{}\ (\allowbreak{}D3\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}B1\ +\allowbreak{}\ (\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{}\ +\allowbreak{}\ D4\ *\allowbreak{}\ (\allowbreak{}(\allowbreak{}(\allowbreak{}B3\ +\allowbreak{}\ 2\ *\allowbreak{}\ B4)\allowbreak{}\ +\allowbreak{}\ B3)\allowbreak{}\ /\allowbreak{}\ 2\ -{}\allowbreak{}\ B3)\allowbreak{})\allowbreak{}\ /\allowbreak{}\ (\allowbreak{}B1\ -{}\allowbreak{}\ B3)} & 62.089 & \texttt{mm} & 3 decimal places \\[2pt]
 \texttt{bottom\_\allowbreak{}transition\_\allowbreak{}height} & \texttt{direct} & \texttt{D5} & 114.3 & \texttt{mm} & -- \\
 \end{longtable}
 }

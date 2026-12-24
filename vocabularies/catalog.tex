@@ -4,10 +4,11 @@
 \section{Vocabulary Resource Inventory}
 \label{sec:vocab-inventory}
 
-This catalog was generated from \texttt{civita-{}network/\allowbreak{}civita-{}experimental-{}database-{}schema} at commit \href{https://github.com/civita-network/civita-experimental-database-schema/tree/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70}{\texttt{ba9d3f7ba34d}} and \texttt{civita-{}network/\allowbreak{}civita-{}schema} at commit \href{https://github.com/civita-network/civita-schema/tree/92e94f07db167ffa8f2779a42e2611074d9aed20}{\texttt{92e94f07db16}}. It documents seventeen authoritative controlled vocabularies with 255 terms in total; two of them are empty. A vocabulary is authoritative here because an implemented entity schema references it; the other resources listed below are not admissible vocabularies and their terms are not reproduced.
+This catalog was generated from \texttt{civita-{}\allowbreak{}network/\allowbreak{}civita-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}schema} at commit \href{https://github.com/civita-network/civita-experimental-database-schema/tree/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70}{\texttt{ba9d3f7ba34d}} and \texttt{civita-{}\allowbreak{}network/\allowbreak{}civita-{}\allowbreak{}schema} at commit \href{https://github.com/civita-network/civita-schema/tree/92e94f07db167ffa8f2779a42e2611074d9aed20}{\texttt{92e94f07db16}}. It documents seventeen authoritative controlled vocabularies with 255 terms in total; two of them are empty. A vocabulary is authoritative here because an implemented entity schema references it; the other resources listed below are not admissible vocabularies and their terms are not reproduced.
 
-Resources of scope EDB are files of \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}} in \texttt{civita-{}network/\allowbreak{}civita-{}experimental-{}database-{}schema}; resources of scope Global are files of \texttt{civita-{}network/\allowbreak{}civita-{}schema}.
+Resources of scope EDB are files of \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/} in \texttt{civita-{}\allowbreak{}network/\allowbreak{}civita-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}schema}; resources of scope Global are files of \texttt{civita-{}\allowbreak{}network/\allowbreak{}civita-{}\allowbreak{}schema}.
 
+\civitaneedspace{8\baselineskip}
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-(5.6cm+1.2cm+2.9cm)-6\tabcolsep\relax}@{}}
 \toprule
@@ -40,9 +41,9 @@ Resource & Scope & Classification & Documentation or basis \\
 \texttt{conditioning\_\allowbreak{}types.\allowbreak{}json} & EDB & Authoritative, empty & Sec.~\ref{vocab:conditioning_types}; no terms \\[2pt]
 \texttt{boundary\_\allowbreak{}interface\_\allowbreak{}types.\allowbreak{}json} & EDB & Planned, file absent & CIVITA-ADR-EDB-0011, EDB-LIB-04 \\[2pt]
 \texttt{measurement\_\allowbreak{}device\_\allowbreak{}types.\allowbreak{}json} & EDB & Planned, file absent & CIVITA-ADR-EDB-0011, EDB-LIB-04 \\[2pt]
-\texttt{OLD/\allowbreak{}devices\_\allowbreak{}and\_\allowbreak{}supports\_\allowbreak{}parametrization\_\allowbreak{}library-{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
-\texttt{OLD/\allowbreak{}devices\_\allowbreak{}and\_\allowbreak{}supports\_\allowbreak{}types-{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
-\texttt{OLD/\allowbreak{}tests\_\allowbreak{}types-{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
+\texttt{OLD/\allowbreak{}devices\_\allowbreak{}and\_\allowbreak{}supports\_\allowbreak{}parametrization\_\allowbreak{}library-{}\allowbreak{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
+\texttt{OLD/\allowbreak{}devices\_\allowbreak{}and\_\allowbreak{}supports\_\allowbreak{}types-{}\allowbreak{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
+\texttt{OLD/\allowbreak{}tests\_\allowbreak{}types-{}\allowbreak{}OLD.\allowbreak{}json} & EDB & Archived & archive directory OLD/ \\[2pt]
 \texttt{curing\_\allowbreak{}conditions.\allowbreak{}json} & EDB & Superseded & CIVITA-ADR-EDB-0012, TST-08 and TST-16 \\[2pt]
 \texttt{data\_\allowbreak{}types.\allowbreak{}json} & EDB & Preliminary & CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema \\[2pt]
 \texttt{devices\_\allowbreak{}and\_\allowbreak{}supports\_\allowbreak{}library.\allowbreak{}json} & EDB & Legacy compatibility & CIVITA-ADR-EDB-0011, EDB-LIB-04 \\[2pt]
@@ -115,7 +116,7 @@ The generic geometry types belong to the global Geometry Library, which is a par
 
 \subsection*{Planned, Superseded, and Other Resources}
 
-The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}}.
+The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/}.
 
 \begin{itemize}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item \texttt{curing\_\allowbreak{}conditions.\allowbreak{}json}: \textit{Superseded} (CIVITA-ADR-EDB-0012, TST-08 and TST-16). Former curing vocabulary, superseded by \texttt{conditioning\_\allowbreak{}types.\allowbreak{}json} (curing is a form of conditioning) and retained only for existing consumers until its retirement. Its terms are not admissible Conditioning Types.
@@ -129,7 +130,7 @@ The following resources are not authoritative vocabularies of this area. Their t
 
 \subsection*{Planned, Superseded, and Other Resources}
 
-The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}}.
+The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/}.
 
 \begin{itemize}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item \texttt{boundary\_\allowbreak{}interface\_\allowbreak{}types.\allowbreak{}json}: \textit{Planned} (CIVITA-ADR-EDB-0011, EDB-LIB-04). Vocabulary of the approved architecture for the property \texttt{boundary\_\allowbreak{}interface\_\allowbreak{}type} of the \texttt{boundary\_\allowbreak{}interfaces} entity. Its file does not exist at this revision; no term is defined.
@@ -145,7 +146,7 @@ The following resources are not authoritative vocabularies of this area. Their t
 
 \subsection*{Planned, Superseded, and Other Resources}
 
-The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}}.
+The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/}.
 
 \begin{itemize}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item \texttt{measurement\_\allowbreak{}device\_\allowbreak{}types.\allowbreak{}json}: \textit{Planned} (CIVITA-ADR-EDB-0011, EDB-LIB-04). Vocabulary of the approved architecture for the property \texttt{measurement\_\allowbreak{}device\_\allowbreak{}type} of the \texttt{measurement\_\allowbreak{}devices} entity. Its file does not exist at this revision; no term is defined.
@@ -158,7 +159,7 @@ The following resources are not authoritative vocabularies of this area. Their t
 
 \subsection*{Planned, Superseded, and Other Resources}
 
-The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}}.
+The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/}.
 
 \begin{itemize}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item \texttt{loading\_\allowbreak{}mode\_\allowbreak{}types.\allowbreak{}json}: \textit{Preliminary} (CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Loading Histories schema). Preliminary vocabulary of the collection workbook. The Loading Histories entity has no implemented schema, and its terms have not been reviewed under the approved architecture.
@@ -171,7 +172,7 @@ The following resources are not authoritative vocabularies of this area. Their t
 
 \subsection*{Planned, Superseded, and Other Resources}
 
-The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}experimental-{}database-{}vocab/\allowbreak{}}.
+The following resources are not authoritative vocabularies of this area. Their terms are not admissible and are not reproduced; the notes record their documented status for traceability only. File names are relative to \texttt{concrete-{}\allowbreak{}experimental-{}\allowbreak{}database-{}\allowbreak{}vocab/}.
 
 \begin{itemize}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]
     \item \texttt{data\_\allowbreak{}types.\allowbreak{}json}: \textit{Preliminary} (CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Data schema). Preliminary vocabulary of the collection workbook. The Data entity has no implemented schema, and its terms have not been reviewed under the approved architecture.

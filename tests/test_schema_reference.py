@@ -302,7 +302,7 @@ class SyntheticTests(unittest.TestCase):
         tex = self.repo.build()[0]["schemas/beta_items.tex"].decode()
         self.assertIn(r"\subsection{Nested Structures}", tex)
         self.assertIn(r"\paragraph{\texttt{curve}}", tex)
-        self.assertIn(r"\paragraph{\texttt{stages[\allowbreak{}]\allowbreak{}}}", tex)
+        self.assertIn(r"\paragraph{\texttt{stages[\allowbreak{}]}}", tex)
         self.assertIn(r"Defined by \texttt{\char35{}/\allowbreak{}\char36{}defs/\allowbreak{}curve}", tex)
         self.assertIn("array of number", tex)
 

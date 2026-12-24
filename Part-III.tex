@@ -12,7 +12,6 @@
 
 \chapter[Experimental Database: Scientific Objectives and Principles]
 {Experimental Database: Scientific Objectives and Principles}
-\chaptermark{Experimental Database}
 \label{chap:experimental-objectives}
 
 
@@ -422,20 +421,9 @@ tools for concrete materials and structures.
 
 
 %============================================================
-\begingroup
-% Keep the hierarchy figure with its introduction on the opening page.
-\AddToHookNext{cmd/@makechapterhead/before}{\vspace*{-48pt}}
-\AddToHookNext{cmd/@makechapterhead/after}{\vspace{-20pt}}
 \chapter{Experimental Database: Data Model and Hierarchy}
 \label{chap:experimental-data-model}
-\chaptermark{Experimental Database: Data Model}
 %============================================================
-
-% Avoid single-line fragments and discourage two-line splits.
-\clubpenalties 3 10000 2500 0
-\widowpenalties 3 10000 2500 0
-\raggedbottom
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \section{Overall Database Organization}
 
@@ -467,7 +455,7 @@ repeatedly storing identical information.
 The database hierarchy is illustrated in
 Fig.~\ref{fig:database_hierarchy}.
 
-\begin{figure}[!ht]
+\begin{figure}[tb]
     \centering
     \includegraphics[width=0.96\linewidth]
     {./figs/database_hierarchy.pdf}
@@ -1546,106 +1534,117 @@ and identifier management
 are discussed in
 Chapter~\ref{chap:experimental-curation}.
 
-\clearpage
-% Keep the book's right-hand chapter opening and leave the spacer unmarked.
-\pagestyle{empty}
-\cleardoublepage
-\endgroup
 
 
 %============================================================
 \chapter{Experimental Data Representation and Scientific Standards}
 \label{chap:experimental-data-standards}
 %============================================================
+\chapterinpreparation
 
-\section{Metadata and Scientific Descriptors}
+% Planned outline (A-07.13): the headings below are retained as comments
+% until the corresponding content is developed.
 
-\section{Controlled Vocabularies}
+% \section{Metadata and Scientific Descriptors}
 
-\section{Parametrization Libraries}
+% \section{Controlled Vocabularies}
 
-\section{Units and Coordinate Systems}
+% \section{Parametrization Libraries}
 
-\section{Representation of Experimental Measurements}
+% \section{Units and Coordinate Systems}
 
-\subsection{Scalar Quantities}
+% \section{Representation of Experimental Measurements}
 
-\subsection{Curves and Time Histories}
+% \subsection{Scalar Quantities}
 
-\subsection{Tabular Data}
+% \subsection{Curves and Time Histories}
 
-\subsection{Multidimensional and Field Measurements}
+% \subsection{Tabular Data}
 
-\subsection{Images, Videos, and Other Supporting Files}
+% \subsection{Multidimensional and Field Measurements}
 
-\section{File Formats and Data Exchange}
+% \subsection{Images, Videos, and Other Supporting Files}
 
-\section{Missing Data and Measurement Uncertainty}
+% \section{File Formats and Data Exchange}
 
-\section{Data Quality and Scientific Consistency}
+% \section{Missing Data and Measurement Uncertainty}
+
+% \section{Data Quality and Scientific Consistency}
 
 
 %============================================================
 \chapter{Experimental Data Submission}
 \label{chap:experimental-submission}
 %============================================================
+\chapterinpreparation
 
-\section{Introduction and General Workflow}
+% Planned outline (A-07.13): the headings below are retained as comments
+% until the corresponding content is developed.
 
-\section{Submission Architecture and Common Data Format}
+% \section{Introduction and General Workflow}
 
-\section{Manual Data Extraction and Digitization}
+% \section{Submission Architecture and Common Data Format}
 
-\section{Manual Entry of Existing Datasets}
+% \section{Manual Data Extraction and Digitization}
 
-\section{Local AI Data Extraction}
+% \section{Manual Entry of Existing Datasets}
 
-\section{Personal AI and Direct JSON Submission}
+% \section{Local AI Data Extraction}
 
-\section{Dataset Review and Validation}
+% \section{Personal AI and Direct JSON Submission}
 
-\section{Submission and Data Transfer}
+% \section{Dataset Review and Validation}
+
+% \section{Submission and Data Transfer}
 
 
 %============================================================
 \chapter{Experimental Data Curation and Database Ingestion}
 \label{chap:experimental-curation}
 %============================================================
+\chapterinpreparation
 
-\section{Introduction and Scope}
+% Planned outline (A-07.13): the headings below are retained as comments
+% until the corresponding content is developed.
 
-\section{Dataset Acceptance and Validation}
+% \section{Introduction and Scope}
 
-\section{Scientific Review and Quality Assurance}
+% \section{Dataset Acceptance and Validation}
 
-\section{Provenance Verification}
+% \section{Scientific Review and Quality Assurance}
 
-\section{Identifier Management and Referential Integrity}
+% \section{Provenance Verification}
 
-\section{Database Ingestion and Publication}
+% \section{Identifier Management and Referential Integrity}
 
-\section{Dataset Versioning and Corrections}
+% \section{Database Ingestion and Publication}
 
-\section{Long-Term Preservation and Stewardship}
+% \section{Dataset Versioning and Corrections}
+
+% \section{Long-Term Preservation and Stewardship}
 
 
 %============================================================
 \chapter{Experimental Database Search and Retrieval}
 \label{chap:experimental-search}
 %============================================================
+\chapterinpreparation
 
-\section{Introduction and Scientific Objectives}
+% Planned outline (A-07.13): the headings below are retained as comments
+% until the corresponding content is developed.
 
-\section{Search Application Architecture}
+% \section{Introduction and Scientific Objectives}
 
-\section{Parameter Discovery and Query Construction}
+% \section{Search Application Architecture}
 
-\section{Boolean Queries and Relationships Among Records}
+% \section{Parameter Discovery and Query Construction}
 
-\section{Search Results and Scientific Interpretation}
+% \section{Boolean Queries and Relationships Among Records}
 
-\section{Dataset Inspection and Retrieval}
+% \section{Search Results and Scientific Interpretation}
 
-\section{Data Export and Reuse}
+% \section{Dataset Inspection and Retrieval}
 
-\section{Integration with Other CIVITA Components}
+% \section{Data Export and Reuse}
+
+% \section{Integration with Other CIVITA Components}

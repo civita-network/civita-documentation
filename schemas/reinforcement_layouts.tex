@@ -6,19 +6,20 @@
 \label{sec:schema_reinforcement_layouts}
 %============================================================
 
-\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape]
+\begin{description}[itemsep=1pt, topsep=3pt, parsep=0pt, font=\normalfont\itshape, before=\raggedright]
     \item[Canonical entity key:] \texttt{reinforcement\_\allowbreak{}layouts}
     \item[Hierarchy description:] Assembly for one \texttt{geometry\_\allowbreak{}id}. \texttt{reinforcement\_\allowbreak{}component\_\allowbreak{}ids} lists distinct \texttt{reinforcement\_\allowbreak{}component\_\allowbreak{}id} values. Each component may participate in multiple layouts.
-    \item[Identifier property:] \texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id}, format \texttt{RFL0001}; schema pattern \texttt{\char94{}RFL[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}
+    \item[Identifier property:] \texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id}, format \texttt{RFL0001}; schema pattern \texttt{\char94{}RFL\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}
     \item[Implementation status:] Implemented entity schema, lifecycle status \texttt{draft}
     \item[Schema file:] \href{https://github.com/civita-network/civita-experimental-database-schema/blob/ba9d3f7ba34d999fd57410d3e02c84c900b8ac70/reinforcement_layouts.schema.json}{\texttt{reinforcement\_\allowbreak{}layouts.\allowbreak{}schema.\allowbreak{}json}} at commit \texttt{ba9d3f7ba34d}
-    \item[Schema identifier:] \texttt{https:/\allowbreak{}/\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}reinforcement\_\allowbreak{}layouts.\allowbreak{}schema.\allowbreak{}json}
+    \item[Schema identifier:] \texttt{https://\allowbreak{}civita.\allowbreak{}network/\allowbreak{}schemas/\allowbreak{}experimental/\allowbreak{}reinforcement\_\allowbreak{}layouts.\allowbreak{}schema.\allowbreak{}json}
     \item[Metadata identifier:] \texttt{civita.\allowbreak{}experimental.\allowbreak{}reinforcement\_\allowbreak{}layouts}
     \item[Schema version:] \texttt{1.\allowbreak{}0.\allowbreak{}0}
     \item[Schema title:] CIVITA Experimental Reinforcement Layouts Schema
     \item[Schema description:] Defines an assembly of reusable reinforcement components for one host geometry within a single literature source.
 \end{description}
 
+\civitaneedspace{12\baselineskip}
 \subsection{Relationships}
 
 Relationships are taken from the authoritative hierarchy. Reference properties are the properties of the entity schemas whose identifier pattern matches the identifier format of the related entity; their requirement status is that of the schema, which may add record-level conditions to the hierarchy relationship.
@@ -38,6 +39,7 @@ Child & Specimens (Sec.~\ref{sec:schema_specimens}) & \texttt{many\_\allowbreak{
 \end{longtable}
 }
 
+\civitaneedspace{12\baselineskip}
 \subsection{Fields}
 
 The record defines five top-level fields: four required fields and one optional field. No other property is admitted (\texttt{additionalProperties: false}).
@@ -54,10 +56,10 @@ Field & Type & Requirement & Specification (\textit{Reinforcement Layouts, conti
 \endhead
 \bottomrule
 \endlastfoot
-\texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id} & string & Required & Identifier of this layout within its literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}RFL[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by the layout, host geometry and all selected components.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{geometry\_\allowbreak{}id} & string & Required & Host geometry defining the assembly coordinate system. Every selected component and referencing specimen must use this exact identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}GEO[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
-\texttt{reinforcement\_\allowbreak{}component\_\allowbreak{}ids} & array of string & Required & Distinct component identifiers. A component may belong to multiple layouts. Preserve submitted order, which has no scientific significance.\par \textit{Constraints:} Minimum number of items: 1. Items must be distinct. Each item is of type string. Item constraints: Pattern: \texttt{\char94{}REF[\allowbreak{}0-{}9]\allowbreak{}\char123{}4\char125{}\char36{}}. \\[2pt]
+\texttt{reinforcement\_\allowbreak{}layout\_\allowbreak{}id} & string & Required & Identifier of this layout within its literature source.\par \textit{Constraints:} Pattern: \texttt{\char94{}RFL\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{source\_\allowbreak{}id} & string & Required & Literature source shared by the layout, host geometry and all selected components.\par \textit{Constraints:} Pattern: \texttt{\char94{}SRC\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{geometry\_\allowbreak{}id} & string & Required & Host geometry defining the assembly coordinate system. Every selected component and referencing specimen must use this exact identifier.\par \textit{Constraints:} Pattern: \texttt{\char94{}GEO\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
+\texttt{reinforcement\_\allowbreak{}component\_\allowbreak{}ids} & array of string & Required & Distinct component identifiers. A component may belong to multiple layouts. Preserve submitted order, which has no scientific significance.\par \textit{Constraints:} Minimum number of items: 1. Items must be distinct. Each item is of type string. Item constraints: Pattern: \texttt{\char94{}REF\allowbreak{}[0-{}9]\allowbreak{}\char123{}4\char125{}\allowbreak{}\char36{}}. \\[2pt]
 \texttt{notes} & string & Optional & Optional information about the reinforcement assembly. \\
 \end{longtable}
 }
