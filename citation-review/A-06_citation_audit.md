@@ -5,7 +5,7 @@
 | Audit finding | A-06, insufficient scientific literature citations |
 | Scope | Active content of `main.tex` up to the first `\end{document}`: `Part-I.tex`, `Part-II.tex`, `Part-III.tex`. The generated Appendices A, B and C and the legacy text after `\end{document}` are outside the scope. |
 | Date | 2026-12-24 |
-| Status | Implemented as a proposal. Citation relevance and the flagged statements await project-leader scientific review. |
+| Status | Historical record of the initial audit and proposal. The project-leader decisions on R-1 to R-13 and the consolidated editorial revision of 2026-12-24, which removed eight of the references below and added Wilkinson et al. (2016), are recorded in the [scientific citation review](A-06_scientific_citation_review.md#implementation-status). The tables below are not updated to the current manuscript. |
 | Companion report | [Scientific citation review](A-06_scientific_citation_review.md) |
 
 ## Method

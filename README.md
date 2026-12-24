@@ -167,7 +167,7 @@ never cited as evidence for an internal CIVITA architectural decision.
 Entries follow these conventions:
 
 - stable, lowercase keys ending with the year: up to three author surnames
-  (`bazant_oh_1983`, `cusatis_pelessone_mencarelli_2011`), otherwise the first
+  (`schwer_2007`, `oberkampf_trucano_hirsch_2004`), otherwise the first
   author and `etal` (`stodden_etal_2016`); a cited key is never renamed;
 - metadata copied from the Crossref record of the DOI, with the field
   `verification = {crossref:YYYY-MM-DD}`; corrections to the Crossref record
