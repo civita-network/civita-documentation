@@ -141,3 +141,7 @@ Additional finding: `figs/reinforcements/longitudinal.png`, `figs/reinforcements
 **D-6: implemented and published** at the same commit. The archive README records the approved preservation policy: historical and non-authoritative; selective future review allowed; reuse only after verification against current authoritative resources and ADRs; never superseding current specifications. No scientific review was conducted and nothing was incorporated into the manuscript.
 
 Publication: PDFs regenerated at [`a431483`](https://github.com/civita-network/civita-documentation/commit/a43148335a4717a1b98c2755a23dd3124f3ab4b8) by run [51592095078](https://github.com/civita-network/civita-documentation/actions/runs/51592095078); extracted text and all 147 + 22 rendered pages identical to the baseline `8657eda`. A-10 is **not closed**: closure awaits independent review and the project leader's decision.
+
+## Additional project-leader decision: D-5.1
+
+**D-5.1: Option A approved (2026-12-24).** Extend the approved D-5 archival procedure to `figs/reinforcements/longitudinal.png`, `figs/reinforcements/stirrups.png`, and `figs/supports/roller_support.png`. Verify absence of active dependencies across CIVITA before moving each figure; preserve exact bytes and relative paths in the existing legacy archive, extend the archive manifest and regression tests, and preserve archived LaTeX unchanged. Implementation pending. D-4 remains deferred; A-09 and A-10 remain open pending explicit closure approval.
