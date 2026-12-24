@@ -151,6 +151,8 @@ definition, which the manual names directly, or retain the statement without
 a citation. If approved, add the entry with key `wilkinson_etal_2016` and cite
 it after "FAIR data principles".
 
+**Project-leader decision: R-6 Option A approved (individual exception).** The general CIVITA literature-selection preference remains unchanged: avoid APC-funded open-access journals unless individually approved. Approve the specific citation of Wilkinson et al. (2016), *The FAIR Guiding Principles for scientific data management and stewardship*, *Scientific Data* 3, 160018, DOI `10.1038/sdata.2016.18`, as a foundational peer-reviewed source directly defining the FAIR principles cited in CIVITA. This approval does not create a general exception for *Scientific Data* or other APC-funded journals. Add BibTeX key `wilkinson_etal_2016` and a targeted citation following “FAIR data principles” during consolidated editorial implementation. No change to the bibliography or compiled manual yet.
+
 ### R-7. Heterogeneous and incomplete reporting of concrete experiments
 
 *Location.* Part III, Ch. 7, Sec. 7.1, para. 2 (heterogeneous terminology,
