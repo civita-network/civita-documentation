@@ -253,6 +253,13 @@ jobs:
           python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --check
           python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --check
 
+      - name: Update the consolidated provenance
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        run: |
+          python3 scripts/documentation_provenance.py generate
+          python3 scripts/documentation_provenance.py check
+
       # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
       # so the document is compiled here before the proposal is opened.
       - name: Compile LaTeX document
@@ -276,14 +283,14 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add -- vocabularies schemas
+          git add -- vocabularies schemas documentation_provenance.json provenance
           title="docs: synchronize vocabulary catalog with ${EDB_COMMIT:0:12} and ${COMMON_COMMIT:0:12}"
           git commit -m "$title"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
             echo "Automated regeneration of Appendix B from civita-network/civita-experimental-database-schema@${EDB_COMMIT} and civita-network/civita-schema@${COMMON_COMMIT}."
             echo
-            echo "The source validators and tests passed, the documentation tests passed, the committed files of Appendices B and C match the regenerated output, and \`main.tex\` compiled."
+            echo "The source validators and tests passed, the documentation tests passed, the committed files of Appendices B and C match the regenerated output, the consolidated provenance was updated and checked, and \`main.tex\` compiled."
             echo
             echo '```'
             git diff --stat HEAD~1 HEAD

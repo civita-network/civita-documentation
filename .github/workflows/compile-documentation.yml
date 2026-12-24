@@ -1,6 +1,16 @@
 
 name: Compile CIVITA documentation
 
+# Compiles main.tex and publishes main.pdf with its build record.
+#
+# Source commit and publication commit are distinct. The PDF is compiled from
+# the pushed source commit ($GITHUB_SHA), which it names in its Scientific
+# Provenance section (provenance/build_identity.tex, written at build time and
+# never committed). The publication commit, whose parent is the source commit,
+# adds only main.pdf and main.pdf.build.json, the build record holding the PDF
+# checksum, so neither file contains its own checksum. The publication commit
+# is marked [skip ci] and touches no trigger path, so it cannot cause a loop.
+
 on:
   push:
     branches:
@@ -10,6 +20,8 @@ on:
       - '**/*.sty'
       - '**/*.cls'
       - 'figs/**'
+      - 'provenance/**'
+      - 'documentation_provenance.json'
       - '.github/workflows/compile-documentation.yml'
 
   workflow_dispatch:
@@ -29,6 +41,13 @@ jobs:
       - name: Check out documentation
         uses: actions/checkout@v4
 
+      # A PDF is published only when its provenance section is current.
+      - name: Check the consolidated scientific provenance
+        run: python3 scripts/documentation_provenance.py check
+
+      - name: Record the documentation source revision
+        run: python3 scripts/documentation_provenance.py build-identity --source-commit "$GITHUB_SHA"
+
       - name: Compile LaTeX document
         uses: xu-cheng/latex-action@v4
         with:
@@ -39,15 +58,20 @@ jobs:
       - name: Verify PDF exists
         run: test -s main.pdf
 
+      - name: Write the build record
+        run: |
+          python3 scripts/documentation_provenance.py build-record \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
       - name: Commit updated PDF
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -f main.pdf
+          git add -f main.pdf main.pdf.build.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "docs: regenerate main.pdf [skip ci]"
+            git commit -m "docs: regenerate main.pdf [skip ci]" -m "Built from source commit $GITHUB_SHA."
             git push origin HEAD:main
           else
             echo "PDF unchanged. Nothing to commit."

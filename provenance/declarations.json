@@ -1,0 +1,163 @@
+{
+  "format_version": "1",
+  "description": "Reviewed provenance declarations for the CIVITA documentation. Consumed by scripts/documentation_provenance.py to generate documentation_provenance.json. Generated components keep their own catalog manifests; this file only registers them and declares the provenance of figures that have no component manifest.",
+  "documentation": {
+    "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation",
+    "repository": "https://github.com/civita-network/civita-documentation",
+    "entry_point": "main.tex",
+    "build": {
+      "workflow": ".github/workflows/compile-documentation.yml",
+      "tool": "latexmk",
+      "engine": "pdflatex",
+      "latexmk_arguments": "-pdf -file-line-error -halt-on-error -interaction=nonstopmode",
+      "texlive_version": "2025"
+    },
+    "outputs": [
+      {
+        "path": "main.pdf",
+        "build_record": "main.pdf.build.json"
+      }
+    ]
+  },
+  "repositories": {
+    "civita-schema": "https://github.com/civita-network/civita-schema",
+    "civita-experimental-database-schema": "https://github.com/civita-network/civita-experimental-database-schema"
+  },
+  "components": [
+    {
+      "id": "appendix-a",
+      "title": "Appendix A: Geometry Library Catalog",
+      "short_title": "Geometry Library",
+      "appendix_source": "Appendix-A.tex",
+      "label": "app:geometry-library",
+      "manifest": "geometries/catalog_manifest.json",
+      "workflow": ".github/workflows/geometry-catalog.yml",
+      "check_command": "python3 scripts/generate_geometry_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check"
+    },
+    {
+      "id": "appendix-b",
+      "title": "Appendix B: Experimental Database Controlled Vocabulary Catalog",
+      "short_title": "Controlled vocabularies",
+      "appendix_source": "Appendix-B.tex",
+      "label": "app:experimental-vocabularies",
+      "manifest": "vocabularies/catalog_manifest.json",
+      "workflow": ".github/workflows/vocabulary-catalog.yml",
+      "check_command": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check"
+    },
+    {
+      "id": "appendix-c",
+      "title": "Appendix C: Experimental Database Schema Reference",
+      "short_title": "Experimental Database schemas",
+      "appendix_source": "Appendix-C.tex",
+      "label": "app:experimental-schema",
+      "manifest": "schemas/catalog_manifest.json",
+      "workflow": ".github/workflows/schema-reference.yml",
+      "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
+    }
+  ],
+  "figures": [
+    {
+      "id": "database-hierarchy",
+      "title": "Experimental Database hierarchy",
+      "path": "figs/database_hierarchy.pdf",
+      "label": "fig:database_hierarchy",
+      "category": "generated",
+      "generator": "figs/build_database_hierarchy.py",
+      "generated_source": "figs/database_hierarchy.tex",
+      "supporting_sources": [
+        "figs/database_hierarchy_icons.tex"
+      ],
+      "derived_files": [
+        "figs/database_hierarchy.png",
+        "figs/database_hierarchy.svg"
+      ],
+      "source": {
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+        "path": "database_hierarchy.json"
+      },
+      "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision."
+    },
+    {
+      "id": "reinforcement-longitudinal-single-straight",
+      "title": "Longitudinal bar layer, single straight bar",
+      "path": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+      "label": "fig:longitudinal_reinf_single",
+      "category": "synchronized",
+      "source": {
+        "repository": "https://github.com/civita-network/civita-schema",
+        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
+        "declared_by": "libraries/reinforcements/reinforcement_library.json",
+        "integrity_record": "libraries/reinforcements/figures/integrity.json",
+        "integrity_key": "longitudinal_bar_layer_single_straight"
+      },
+      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
+    },
+    {
+      "id": "reinforcement-longitudinal-straight-layer",
+      "title": "Longitudinal bar layer, straight layer",
+      "path": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+      "label": "fig:longitudinal_reinf",
+      "category": "synchronized",
+      "source": {
+        "repository": "https://github.com/civita-network/civita-schema",
+        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
+        "declared_by": "libraries/reinforcements/reinforcement_library.json",
+        "integrity_record": "libraries/reinforcements/figures/integrity.json",
+        "integrity_key": "longitudinal_bar_layer_straight_layer"
+      },
+      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
+    },
+    {
+      "id": "reinforcement-longitudinal-single-bend-layer",
+      "title": "Longitudinal bar layer bent at the start",
+      "path": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+      "label": "fig:longitudinal_reinf_one_bend",
+      "category": "synchronized",
+      "source": {
+        "repository": "https://github.com/civita-network/civita-schema",
+        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
+        "declared_by": "libraries/reinforcements/reinforcement_library.json",
+        "integrity_record": "libraries/reinforcements/figures/integrity.json",
+        "integrity_key": "longitudinal_bar_layer_single_bend_layer"
+      },
+      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
+    },
+    {
+      "id": "reinforcement-longitudinal-bent-layer",
+      "title": "Longitudinal bar layer bent at both ends",
+      "path": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+      "label": "fig:longitudinal_reinf_two_bends",
+      "category": "synchronized",
+      "source": {
+        "repository": "https://github.com/civita-network/civita-schema",
+        "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+        "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
+        "declared_by": "libraries/reinforcements/reinforcement_library.json",
+        "integrity_record": "libraries/reinforcements/figures/integrity.json",
+        "integrity_key": "longitudinal_bar_layer_bent_layer"
+      },
+      "basis": "Copied manually from the Reinforcement Library reference figures; pinned during A-04 to the civita-schema revision of Appendices A and B after byte comparison."
+    },
+    {
+      "id": "scopus-publications",
+      "title": "Concrete modeling publication trend",
+      "path": "figs/scopus.png",
+      "label": "fig:scopus-concrete-nodeling",
+      "category": "manual",
+      "basis": "Manually maintained in this repository; no machine-readable CIVITA source."
+    },
+    {
+      "id": "civita-architecture",
+      "title": "CIVITA scientific architecture",
+      "path": "figs/civita_scientific_architecture.png",
+      "label": "fig:civita-architecture",
+      "category": "manual",
+      "basis": "Manually maintained in this repository; inspected against CIVITA-ADR-0001. No machine-readable CIVITA source."
+    }
+  ],
+  "acknowledged_divergences": []
+}

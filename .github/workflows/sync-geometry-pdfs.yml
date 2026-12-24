@@ -1,21 +1,28 @@
 name: Sync geometry PDFs
 
+# Report-only since A-04 (consolidated scientific provenance).
+#
+# This workflow used to copy the authoritative geometry PDFs from civita-schema
+# main and push them straight to documentation main. Those pushes bypassed
+# review and left the figure checksums in geometries/catalog_manifest.json, and
+# therefore the consolidated provenance, stale. The sync job of the Geometry
+# catalog workflow already copies the figures (--sync-figures) together with the
+# regenerated catalog, its manifest and the consolidated provenance, and
+# proposes them as a reviewable pull request.
+#
+# On demand, this workflow only reports which committed geometry PDFs differ
+# from civita-schema main. It never pushes.
+
 on:
-  schedule:
-    - cron: '23 */6 * * *'
   workflow_dispatch:
 
-# Serialize pushes with the existing documentation build.
-concurrency:
-  group: civita-documentation-pdf
-  queue: max
+permissions:
+  contents: read
 
 jobs:
-  sync:
+  report:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
       - name: Check out documentation
@@ -23,6 +30,7 @@ jobs:
         with:
           ref: main
           path: documentation
+          persist-credentials: false
 
       - name: Check out CIVITA Schema
         uses: actions/checkout@v6
@@ -32,45 +40,27 @@ jobs:
           path: schema
           persist-credentials: false
 
-      - name: Synchronize and publish PDFs
+      - name: Report differences from the authoritative PDFs
         working-directory: documentation
         shell: bash
         run: |
           shopt -s nullglob
-          updated_pdfs=()
           source_dir=../schema/libraries/geometry/figures/generated
-          if [[ ! -d "$source_dir" ]]; then
-            source_dir=../schema/figures/geometries/generated
-          fi
           sources=("$source_dir"/*.pdf)
           if ((${#sources[@]} == 0)); then
             echo "No authoritative geometry PDFs found." >&2
             exit 1
           fi
+          differing=0
           for source in "${sources[@]}"; do
-            [[ -f "$source" && ! -L "$source" ]] || continue
             destination="figs/geometries/${source##*/}"
-            if [[ ! -L "$destination" ]] && cmp -s -- "$source" "$destination"; then
-              continue
+            if ! cmp -s -- "$source" "$destination"; then
+              echo "::warning::$destination differs from civita-schema main"
+              differing=$((differing + 1))
             fi
-
-            mkdir -p -- figs/geometries
-            cp -T --remove-destination -- "$source" "$destination"
-            updated_pdfs+=("$destination")
           done
-
-          if ((${#updated_pdfs[@]} == 0)); then
-            echo "No new or changed geometry PDFs."
-            exit 0
+          if ((differing == 0)); then
+            echo "All geometry PDFs match civita-schema main."
+          else
+            echo "$differing geometry PDF(s) differ. Run the Geometry catalog workflow to propose a reviewed update."
           fi
-
-          git --literal-pathspecs add -- "${updated_pdfs[@]}"
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Sync geometry PDFs from CIVITA Schema'
-          git push origin HEAD:refs/heads/main

@@ -194,6 +194,13 @@ jobs:
           python3 -m unittest tests.test_schema_reference -v
           python3 scripts/generate_schema_reference.py --schema-dir ../edb --check
 
+      - name: Update the consolidated provenance
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        run: |
+          python3 scripts/documentation_provenance.py generate
+          python3 scripts/documentation_provenance.py check
+
       # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
       # so the document is compiled here before the proposal is opened.
       - name: Compile LaTeX document
@@ -216,13 +223,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add -- schemas
+          git add -- schemas documentation_provenance.json provenance
           git commit -m "docs: synchronize schema reference with experimental database schemas ${SOURCE_COMMIT:0:12}"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
             echo "Automated regeneration of Appendix C from civita-network/civita-experimental-database-schema@${SOURCE_COMMIT}."
             echo
-            echo "The source repository's tests passed, the documentation tests passed, the committed files match the regenerated output, and \`main.tex\` compiled."
+            echo "The source repository's tests passed, the documentation tests passed, the committed files match the regenerated output, the consolidated provenance was updated and checked, and \`main.tex\` compiled."
             echo
             echo '```'
             git diff --stat HEAD~1 HEAD

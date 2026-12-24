@@ -163,6 +163,13 @@ jobs:
           python3 -m unittest discover -s tests -v
           python3 scripts/generate_geometry_catalog.py --schema-dir ../schema --check
 
+      - name: Update the consolidated provenance
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        run: |
+          python3 scripts/documentation_provenance.py generate
+          python3 scripts/documentation_provenance.py check
+
       # Pull requests opened with GITHUB_TOKEN do not trigger other workflows,
       # so the document is compiled here before the proposal is opened.
       - name: Compile LaTeX document
@@ -185,13 +192,13 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add -- geometries figs/geometries
+          git add -- geometries figs/geometries documentation_provenance.json provenance
           git commit -m "docs: synchronize geometry catalog with civita-schema ${SOURCE_COMMIT:0:12}"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
             echo "Automated regeneration of Appendix A from \`libraries/geometry/geometry_library.json\` at civita-network/civita-schema@${SOURCE_COMMIT}."
             echo
-            echo "The Geometry Library was validated with \`npm run validate:geometry\`, the catalog tests passed, the committed files match the regenerated output, and \`main.tex\` compiled."
+            echo "The Geometry Library was validated with \`npm run validate:geometry\`, the catalog tests passed, the committed files match the regenerated output, the consolidated provenance was updated and checked, and \`main.tex\` compiled."
             echo
             echo '```'
             git diff --stat HEAD~1 HEAD

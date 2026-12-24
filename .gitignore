@@ -20,3 +20,6 @@
 
 # Python bytecode
 __pycache__/
+
+# Build-time provenance identity (scripts/documentation_provenance.py build-identity)
+provenance/build_identity.tex

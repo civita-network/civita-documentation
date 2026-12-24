@@ -1,0 +1,92 @@
+name: Documentation provenance
+
+# Validates the consolidated scientific provenance of the documentation
+# (documentation_provenance.json, provenance/) with
+# scripts/documentation_provenance.py. It generates nothing and never pushes.
+#
+# The appendix workflows remain responsible for their own components. This
+# workflow checks the document as a whole: every component manifest and
+# generated output, every included figure, every source commit and checksum
+# against the authoritative repositories, the hierarchy figure derivation, the
+# reproduction check of each appendix at its pinned revisions, the consistency
+# of resources used at several revisions, and the build record of main.pdf.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.tex'
+      - 'figs/**'
+      - 'geometries/**'
+      - 'schemas/**'
+      - 'vocabularies/**'
+      - 'provenance/**'
+      - 'documentation_provenance.json'
+      - 'main.pdf'
+      - 'main.pdf.build.json'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/documentation-provenance.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.tex'
+      - 'figs/**'
+      - 'geometries/**'
+      - 'schemas/**'
+      - 'vocabularies/**'
+      - 'provenance/**'
+      - 'documentation_provenance.json'
+      - 'main.pdf'
+      - 'main.pdf.build.json'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/documentation-provenance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # Full histories: pinned commits must resolve and belong to main, and the
+      # build record is checked against its source and publication commits.
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          path: documentation
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out CIVITA Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-schema
+          ref: main
+          path: schema
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the Experimental Database schemas
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: main
+          path: edb
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run provenance tests
+        working-directory: documentation
+        env:
+          CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
+          CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+        run: python3 -m unittest tests.test_documentation_provenance -v
+
+      - name: Verify the consolidated provenance against the sources
+        working-directory: documentation
+        run: |
+          python3 scripts/documentation_provenance.py verify \
+            --schema-dir ../schema --edb-dir ../edb --run-component-checks
