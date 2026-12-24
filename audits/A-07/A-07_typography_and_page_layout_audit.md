@@ -6,7 +6,7 @@
 | Date | 2026-12-24 |
 | Prepared for | CIVITA project leader |
 | Classification | Level 1 audit (CIVITA Agent Development Policy v1.3, Section 5). Audit only. |
-| Status | **All dispositions and acceptance criteria approved by the project leader on 2026-12-24. Implementation complete and published (2026-12-24); submitted for independent review and project-leader closure. Not closed.** See the [implementation report](A-07_implementation_report.md). |
+| Status | **Closed by project-leader approval on 2026-12-24. All approved corrective actions implemented and published (2026-12-24); submitted for independent review and project-leader closure. Not closed.** See the [implementation report](A-07_implementation_report.md). |
 | Audited document | `main.pdf`, 164 pages, US letter |
 | Source commit | [`592a549`](https://github.com/civita-network/civita-documentation/commit/592a549127749878f53cf740acd73c564f719a7b) (`docs: complete A-06 OT-A06-1 with the archived OpenAlex search record`) |
 | PDF publication commit | [`10bdcda`](https://github.com/civita-network/civita-documentation/commit/10bdcda42d93c8e4ede93eb82f29756e7741fcac) (`docs: regenerate main.pdf [skip ci]`), first parent `592a549`, changes only `main.pdf` and `main.pdf.build.json` |
@@ -387,4 +387,8 @@ Acceptance criteria: zero unresolved citations and cross-references; zero overfu
 
 ## 13. Implementation status
 
-All approved corrections were implemented on 2026-12-24. The finding-by-finding disposition, the verification evidence and the acceptance-criteria matrix are recorded in the [A-07 implementation report](A-07_implementation_report.md). A-07 remains open until independent review and project-leader closure approval.
+All approved corrections were implemented on 2026-12-24. The finding-by-finding disposition, the verification evidence and the acceptance-criteria matrix are recorded in the [A-07 implementation report](A-07_implementation_report.md). Independent repository, source, build-record, and CI review completed; the project leader reviewed the published documentation and reinforcement catalog and approved closure on 2026-12-24. No remaining A-07 implementation is required. Deferred source-figure label improvements remain with the authoritative figure owners and are not represented as resolved.
+
+## 14. Project-leader closure decision (2026-12-24)
+
+**A-07 formally closed.** The project leader approved the completed A-07 typography and layout implementation and the subsequent editorial changes: the Scientific Provenance section is retained as a commented LaTeX input while provenance verification continues; Section 6.3 now introduces the reinforcement library and links to the separately published generated Reinforcement Library Catalog. Independent review verified the authoritative GitHub implementation, build records, successful CI workflows and preserved scientific source pins. Claude's reported visual inspection was considered along with the project leader's review of the published document. The remaining figure label-size improvements (A-07.19) are deferred to their authoritative figure owners; the former provenance pagination issue (A-07.14) no longer applies. This closure does not close A-06, A-09 or A-10, nor declare a formal documentation release.
