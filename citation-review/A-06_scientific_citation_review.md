@@ -59,6 +59,12 @@ reported without systematic validation against independent experimental
 evidence or comparison with competing approaches, which limits the
 cumulative assessment of their predictive capability."
 
+**Project-leader decision: Approved (Option B).** Replace the two sentences addressed by R-2 with:
+
+> Significant intellectual and financial resources continue to be invested in the development of new models, refinements of existing formulations, and increasingly complex numerical implementations. Yet, many of these developments are reported without systematic validation against independent experimental evidence or quantitative benchmarking against competing approaches, limiting the cumulative assessment of their predictive capabilities.
+
+The prevalence assertion remains a qualitative scientific assessment without an identified systematic survey. Implementation pending consolidated editorial revision.
+
 ### R-3. "Lack of a broadly accepted framework" for model assessment
 
 *Location.* Part I, Ch. 1, Sec. 1.1, para. 3, sentence 1.
