@@ -1,0 +1,143 @@
+{
+  "build": {
+    "engine": "pdflatex",
+    "entry_point": "main.tex",
+    "latex_inputs": [
+      "Appendix-A.tex",
+      "Appendix-B.tex",
+      "Appendix-C.tex",
+      "Part-I.tex",
+      "Part-II.tex",
+      "Part-III.tex",
+      "figs/civita_scientific_architecture.png",
+      "figs/database_hierarchy.pdf",
+      "figs/geometries/cube.pdf",
+      "figs/geometries/cylinder.pdf",
+      "figs/geometries/dogbone.pdf",
+      "figs/geometries/ell_shape.pdf",
+      "figs/geometries/i_section_prism.pdf",
+      "figs/geometries/notched_cylinder.pdf",
+      "figs/geometries/notched_prism.pdf",
+      "figs/geometries/prism.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+      "figs/scopus.png",
+      "geometries/catalog.tex",
+      "geometries/cube.tex",
+      "geometries/cylinder.tex",
+      "geometries/dogbone.tex",
+      "geometries/ell_shape.tex",
+      "geometries/i_section_prism.tex",
+      "geometries/notched_cylinder.tex",
+      "geometries/notched_prism.tex",
+      "geometries/prism.tex",
+      "main.tex",
+      "provenance/scientific_provenance.tex",
+      "schemas/boundary_interfaces.tex",
+      "schemas/catalog.tex",
+      "schemas/data.tex",
+      "schemas/geometries.tex",
+      "schemas/keywords.tex",
+      "schemas/literature_sources.tex",
+      "schemas/loading_histories.tex",
+      "schemas/material_batches.tex",
+      "schemas/measurement_devices.tex",
+      "schemas/printing_variables.tex",
+      "schemas/reinforcement_components.tex",
+      "schemas/reinforcement_layouts.tex",
+      "schemas/reinforcement_materials.tex",
+      "schemas/specimens.tex",
+      "schemas/tests.tex",
+      "vocabularies/aggregate_types.tex",
+      "vocabularies/air_entrainment_types.tex",
+      "vocabularies/bar_designations.tex",
+      "vocabularies/catalog.tex",
+      "vocabularies/cement_types.tex",
+      "vocabularies/conditioning_types.tex",
+      "vocabularies/fiber_types.tex",
+      "vocabularies/fly_ash_classes.tex",
+      "vocabularies/geometry_standards.tex",
+      "vocabularies/hydration_accelerator_types.tex",
+      "vocabularies/materials_class.tex",
+      "vocabularies/reinforcement_material_types.tex",
+      "vocabularies/rheology_modifier_types.tex",
+      "vocabularies/source_types.tex",
+      "vocabularies/structural_form_types.tex",
+      "vocabularies/superplasticizer_types.tex",
+      "vocabularies/test_types.tex",
+      "vocabularies/water_reducer_types.tex",
+      "working_group.tex"
+    ],
+    "latexmk_arguments": "-pdf -file-line-error -halt-on-error -interaction=nonstopmode",
+    "tex_engine_banner": "This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.3.4)",
+    "texlive_version": "2025",
+    "tool": "latexmk",
+    "workflow": ".github/workflows/compile-documentation.yml"
+  },
+  "documentation": {
+    "provenance_manifest": {
+      "canonical_sha256": "27672c5442eb6a496896a422a66184f21e8879a371311d7455bf99aaa450a8d2",
+      "path": "documentation_provenance.json"
+    },
+    "repository": "https://github.com/civita-network/civita-documentation",
+    "source_commit": "237947d6bce027d390dcdb08a7365fdcff9e7f58",
+    "source_tree_digest": "c53e01c762510a8eb72f4fab0027c29d22dc87a7e88ea67af583e72304cd6f34",
+    "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
+    "worktree_clean": true
+  },
+  "generator": {
+    "script": "scripts/documentation_provenance.py",
+    "version": "1"
+  },
+  "non_reproducible_build_metadata": {
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51492138235"
+  },
+  "outputs": [
+    {
+      "bytes": 2070727,
+      "path": "main.pdf",
+      "pdf_producer": "pdfTeX-1.40.28",
+      "sha256": "10911bb7ac1522b71380c366097091de05a99fdfc61dadb5fe6cd5aab76f8bf3"
+    }
+  ],
+  "publication": {
+    "commit": null,
+    "identification": "The publication commit is the commit that adds this record next to the PDF. It cannot be stored here without a self-reference; its first parent is the source commit and it changes only the publication outputs."
+  },
+  "record_format_version": "1",
+  "reproducibility": {
+    "byte_for_byte": "Not guaranteed. The PDF embeds the build date (\\today) and PDF metadata, and its bytes depend on the TeX Live version.",
+    "scientific": "The scientific content is reproducible from the source commit and the pinned scientific revisions."
+  },
+  "scientific_sources": [
+    {
+      "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+      "consumers": [
+        "figure:database-hierarchy"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+      "consumers": [
+        "appendix-b",
+        "appendix-c"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+      "consumers": [
+        "appendix-a",
+        "appendix-b",
+        "figure:reinforcement-longitudinal-bent-layer",
+        "figure:reinforcement-longitudinal-single-bend-layer",
+        "figure:reinforcement-longitudinal-single-straight",
+        "figure:reinforcement-longitudinal-straight-layer"
+      ],
+      "repository": "https://github.com/civita-network/civita-schema"
+    }
+  ]
+}
