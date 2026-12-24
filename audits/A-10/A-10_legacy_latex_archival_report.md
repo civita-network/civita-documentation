@@ -7,7 +7,7 @@
 | Source commit | `main` at [`3ab3ba4a8e796b7f364a08c8595c69c5a97625d0`](https://github.com/civita-network/civita-documentation/commit/3ab3ba4a8e796b7f364a08c8595c69c5a97625d0); `main.tex` last changed in [`1d96d2e`](https://github.com/civita-network/civita-documentation/commit/1d96d2e9c137782f22928ef5d73f261fce237ca8) |
 | Archival date | 2026-12-24 |
 | Classification | Level 1, documentation maintenance (CIVITA Agent Development Policy v1.3, Section 5) |
-| Status | **Initial archival implemented (`50d78a7`). Approved decisions D-5 and D-6 implemented and published (`4d3a80d`). Submitted for independent review. Not closed.** See the [decision implementation report](../A-09-A-10/A-09-A-10_decision_implementation_report.md). |
+| Status | **Initial archival implemented (`50d78a7`). Approved decisions D-5 and D-6 implemented and published (`4d3a80d`). D-5.1 implemented and published (`576a514`, PDFs `5d32451`). Submitted for independent review. Not closed.** See the [decision implementation report](../A-09-A-10/A-09-A-10_decision_implementation_report.md). |
 | Related | A-09 ([repository reference audit](../A-09/A-09_repository_reference_audit.md)), carried out in the same change |
 
 ## 1. Scope
@@ -145,3 +145,21 @@ Publication: PDFs regenerated at [`a431483`](https://github.com/civita-network/c
 ## Additional project-leader decision: D-5.1
 
 **D-5.1: Option A approved (2026-12-24).** Extend the approved D-5 archival procedure to `figs/reinforcements/longitudinal.png`, `figs/reinforcements/stirrups.png`, and `figs/supports/roller_support.png`. Verify absence of active dependencies across CIVITA before moving each figure; preserve exact bytes and relative paths in the existing legacy archive, extend the archive manifest and regression tests, and preserve archived LaTeX unchanged. Implementation pending. D-4 remains deferred; A-09 and A-10 remain open pending explicit closure approval.
+
+## Implementation of D-5.1 (2026-12-24)
+
+Full evidence: [A-09/A-10 decision implementation report, Section 18](../A-09-A-10/A-09-A-10_decision_implementation_report.md#18-d-51--three-further-legacy-only-figures).
+
+**D-5.1: implemented and published** at [`576a514`](https://github.com/civita-network/civita-documentation/commit/576a5147b64f1e235959b3d3aac1ad6ad2e84631), with the PDFs regenerated at [`5d32451`](https://github.com/civita-network/civita-documentation/commit/5d324517f1ebfc0f8d0de703b03b75ff979ecd01) by run [51595529483](https://github.com/civita-network/civita-documentation/actions/runs/51595529483). The D-5 dependency audit was repeated for the three figures at source commit `948f88af7c23c4676f949bccdfca8c189c0391b4` across active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests and all 16 other repositories of `REPOSITORIES.md`, including `civita-website` and `civita-browser`. No active dependency was found; the archived text is the sole reference to each path. They were moved as pure renames:
+
+| Original path | Archived path | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `figs/reinforcements/longitudinal.png` | `archive/legacy-main-tex-inactive-material/figs/reinforcements/longitudinal.png` | 81,880 | `b3f155c5d945f0a08bbecf9af63d7247e70571337224fe81cc3e63b442a31934` |
+| `figs/reinforcements/stirrups.png` | `archive/legacy-main-tex-inactive-material/figs/reinforcements/stirrups.png` | 58,493 | `3b47ccf0f9070f109aa40dee10f148f550ca82e7b668563e5e97e0e6280218d8` |
+| `figs/supports/roller_support.png` | `archive/legacy-main-tex-inactive-material/figs/supports/roller_support.png` | 85,841 | `917468b219062751ad8fe373182b823f3bc1a0cc55a5038eb0542efaca2923e9` |
+
+All three were added in `be1a9f3` and never changed afterwards; archival date 2026-12-24. `archive_record.json` has three new entries (`"decision": "A-10 D-5.1"`) and an `archived_figures.extensions` summary. The five D-5 entries are unchanged. The archive README and `tests/test_legacy_archive.py` cover all eight figures (240 tests pass). The archive now holds eight legacy figures. The archived LaTeX is byte-identical (SHA-256 `d8537753…6824982a`), and `main.tex` is unchanged (SHA-256 `a67b5b74…bd182b4e`). The typeset content of both PDFs is unchanged: extracted text is identical, and all 147 + 22 rendered pages are pixel-identical to `a431483`.
+
+Final inventory: under `figs/`, no figure is referenced only by the archived text. Eighteen unreferenced files remain under `parametrization-libraries/*/`: byte-identical copies of the eight archived figures, seven geometry PNGs, and three PowerPoint files. They are outside the D-5.1 scope and were not moved; see the implementation report, Section 18.
+
+A-10 is **not closed**: closure awaits independent review and explicit project-leader approval.
