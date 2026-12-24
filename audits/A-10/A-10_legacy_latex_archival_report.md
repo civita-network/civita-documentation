@@ -163,3 +163,7 @@ All three were added in `be1a9f3` and never changed afterwards; archival date 20
 Final inventory: under `figs/`, no figure is referenced only by the archived text. Eighteen unreferenced files remain under `parametrization-libraries/*/`: byte-identical copies of the eight archived figures, seven geometry PNGs, and three PowerPoint files. They are outside the D-5.1 scope and were not moved; see the implementation report, Section 18.
 
 A-10 is **not closed**: closure awaits independent review and explicit project-leader approval.
+
+## Additional project-leader decision: D-5.2
+
+**D-5.2: Option A approved (2026-12-24).** Archive all 18 historical assets (15 PNGs and three PowerPoint sources) in the four legacy parametrization subdirectories under `parametrization-libraries/`, preserving exact bytes, original relative hierarchy and duplicate copies in the existing historical archive. Verify absence of active dependencies across CIVITA before moving each asset; record original and archival paths, source revisions and checksums, extend archive regression tests, and leave the active navigation README in place. Preserve archived LaTeX and previously archived assets unchanged. Implementation pending. D-4 remains deferred; A-09 and A-10 remain open pending explicit closure approval.
