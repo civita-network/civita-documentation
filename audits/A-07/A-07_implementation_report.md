@@ -6,7 +6,7 @@
 | Approval | Consolidated project-leader approval of 2026-12-24 (audit Section 12), recorded in commit [`e2bcdf8`](https://github.com/civita-network/civita-documentation/commit/e2bcdf82a37f7445f2db853ffb3e911333915a4a) |
 | Date | 2026-12-24 |
 | Status | **Implementation complete and published. Submitted for independent review and project-leader closure. A-07 is not closed.** |
-| Implementation commit | See Section 13 |
+| Implementation commit | [`be2dd54`](https://github.com/civita-network/civita-documentation/commit/be2dd546a38ebff7d78bcfd38047e89c64d868c8); PDF publication commit [`f9d79fb`](https://github.com/civita-network/civita-documentation/commit/f9d79fb2d0d9c289f31992314695937f7f9c9165) (Section 13) |
 | Governing policy | CIVITA Agent Development Policy (CIVITA-ADR-0009); pre-release versioning (CIVITA-ADR-0004): no version numbers were changed |
 | Scope exclusions | A-06 not reopened (Figure 1.1, its caption and the bibliography content are unchanged). The inactive material after the first `\end{document}` of `main.tex` (A-10) is byte-identical to the baseline. |
 
@@ -84,16 +84,18 @@ Not modified: the geometry catalog generator and `geometries/`, the provenance g
 
 Procedure: `documentation_provenance.py check`, `validate_bibliography.py`, `build-identity`, `latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode main.tex`, `validate_bibliography.py --log --blg --bbl`. Local builds use TeX Live 2023, the toolchain of the audit; the CI build uses TeX Live 2025 (Section 13).
 
+Values are those of the final pdflatex pass; earlier latexmk passes report references as undefined until the auxiliary files exist, as in every build.
+
 | Measure | Baseline (`e2bcdf8`) | Final, local | Final, published (CI) |
 | --- | --- | --- | --- |
-| Pages | 164 | 149 (vi + 143) | see Section 13 |
-| Blank or spacer pages | 15 (3 blank, 12 spacer) | 0 | see Section 13 |
-| Overfull boxes | 1 | 0 | see Section 13 |
-| Underfull boxes | 38 | 5 | see Section 13 |
-| Unresolved citations | 0 | 0 | see Section 13 |
-| Unresolved references | 0 | 0 | see Section 13 |
-| Other LaTeX and package warnings | 4 | 0 | see Section 13 |
-| Running-header collisions | 25 pages | 0 | see Section 13 |
+| Pages | 164 | 149 (vi + 143) | 149 (vi + 143) |
+| Blank or spacer pages | 15 (3 blank, 12 spacer) | 0 | 0 |
+| Overfull boxes | 1 | 0 | 0 |
+| Underfull boxes | 38 | 5 | 5 (the same five) |
+| Unresolved citations | 0 | 0 | 0 |
+| Unresolved references | 0 | 0 | 0 |
+| Other LaTeX and package warnings | 4 | 0 | 0 |
+| Running-header collisions | 25 pages | 0 | 0 |
 
 ## 7. Test results
 
@@ -132,6 +134,8 @@ The authoritative source pins are unchanged: `civita-schema@92e94f07db16` (Appen
 
 All five pages were inspected at 150 dpi; none shows a visible formatting defect that requires correction. No warning was suppressed (`\hbadness` and `\vbadness` are unchanged). Short pages: p. vi (two lines of Scientific Provenance, A-07.14) and p. 18 (last two lines of Chapter 5, followed by the Chapter 6 opening); both carry two lines, not one.
 
+TeX Live 2025 only: the final CI pass also reports 21 diagnostics "ignored error: Infinite glue shrinkage found in box being split", emitted by `longtable` at page breaks inside long tables (Working Group table and Appendix B term tables). They are not new: the baseline CI build of `592a549` reports 33 of them, and TeX Live 2023 reports none. They do not affect the output; every page break of these tables was inspected. They are recorded here for transparency and are not suppressed; following them up belongs to the TeX Live toolchain, not to A-07.
+
 ## 11. Deferred items
 
 | Item | Reason |
@@ -162,21 +166,30 @@ All 149 pages of the final build were rendered and inspected, with suspect pages
 
 ## 13. Implementation and PDF publication commits
 
-To be completed after publication.
+| Item | Value |
+| --- | --- |
+| Implementation (source) commit | [`be2dd54`](https://github.com/civita-network/civita-documentation/commit/be2dd546a38ebff7d78bcfd38047e89c64d868c8), pushed to `main` on top of `e2bcdf8` (no concurrent changes, no force push) |
+| PDF publication commit | [`f9d79fb`](https://github.com/civita-network/civita-documentation/commit/f9d79fb2d0d9c289f31992314695937f7f9c9165) (`docs: regenerate main.pdf [skip ci]`), first parent `be2dd54`, changes only `main.pdf` and `main.pdf.build.json` |
+| Publication workflow run | [51572935233](https://github.com/civita-network/civita-documentation/actions/runs/51572935233), TeX Live 2025, conclusion `success`; the new PDF text check passed in the run |
+| Other workflows on `be2dd54` | Documentation provenance, Schema reference, Vocabulary catalog, Geometry catalog, Bibliography: all `success` |
+| Published PDF SHA-256 | `cdcc6ea074a8a6a33a3d49c597d8cf518a8fcecf8ef4bdf8a1c7024397af8c25`, equal to the value in `main.pdf.build.json`; the build record names source commit `be2dd54`, `worktree_clean: true` |
+| Published PDF | 149 pages, US Letter; page labels i to vi and 1 to 143; title, author and subject metadata set; all link borders `[0 0 0]` |
+| Post-publication checks | `check_pdf_text.py main.pdf` passes; `documentation_provenance.py verify` passes without the earlier "predates the current scientific baseline" warning; header-collision, blank-page, isolated-heading and empty-continuation scans of the published PDF find nothing |
+| Visual inspection of the published PDF | All 149 pages rendered and inspected; a per-page pixel comparison with the local TeX Live 2023 build shows only rasterization differences and the build identity on p. v; pagination is identical |
 
 ## 14. Acceptance-criteria compliance matrix
 
 | # | Criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| 1 | Zero unresolved citations | Met (local); CI in Section 13 | `main.log`, `validate_bibliography.py --log` |
-| 2 | Zero unresolved cross-references | Met (local); CI in Section 13 | `main.log` |
-| 3 | Zero overfull boxes | Met (local); CI in Section 13 | `main.log` |
+| 1 | Zero unresolved citations | Met | `main.log`, `validate_bibliography.py --log` |
+| 2 | Zero unresolved cross-references | Met | `main.log` |
+| 3 | Zero overfull boxes | Met | `main.log` |
 | 4 | No header collisions | Met | geometric header check, F5 |
 | 5 | No unnecessary blank pages | Met | 0 pages without content |
 | 6 | No isolated headings | Met | scripted scan and visual inspection |
 | 7 | No single-line widow pages | Met | shortest pages carry two lines (Section 10) |
 | 8 | Correct PDF extraction of technical identifiers | Met | `check_pdf_text.py`, Section 4 (A-07.01) |
 | 9 | No degradation of figure or table readability | Met | Sections 4 (A-07.10, A-07.11, A-07.19) and 12 |
-| 10 | All applicable tests pass | Met (local); CI in Section 13 | Section 7 |
+| 10 | All applicable tests pass | Met | Section 7; all six workflows of `be2dd54` succeeded |
 | 11 | No unauthorized scientific or source-pin changes | Met | Sections 8 and 9 |
-| 12 | Complete visual inspection of the newly published PDF | See Section 13 | |
+| 12 | Complete visual inspection of the newly published PDF | Met | Section 13 |
