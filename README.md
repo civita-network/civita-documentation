@@ -150,6 +150,58 @@ proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
+## Bibliography
+
+The narrative chapters of Parts I to III cite external peer-reviewed literature
+from the authored BibTeX database [`references.bib`](references.bib). The
+manual uses `natbib` with numbered, citation-ordered references
+(`\bibliographystyle{unsrtnat}`); a single Bibliography follows the
+appendices, before the first `\end{document}` of `main.tex`. DOIs are printed
+as links. The generated appendices never cite the bibliography.
+
+The bibliography is not a CIVITA scientific specification. CIVITA schemas,
+libraries, vocabularies, and decisions are referenced through the Scientific
+Provenance section and the generated appendices; a peer-reviewed publication is
+never cited as evidence for an internal CIVITA architectural decision.
+
+Entries follow these conventions:
+
+- stable, lowercase keys ending with the year: up to three author surnames
+  (`bazant_oh_1983`, `cusatis_pelessone_mencarelli_2011`), otherwise the first
+  author and `etal` (`stodden_etal_2016`); a cited key is never renamed;
+- metadata copied from the Crossref record of the DOI, with the field
+  `verification = {crossref:YYYY-MM-DD}`; corrections to the Crossref record
+  are explained in a comment above the entry;
+- bare DOIs (`10.xxxx/...`), page ranges with `--`, ASCII only with diacritics
+  as LaTeX escapes, and proper names and acronyms in titles protected by braces.
+
+Check the bibliography before and after compilation:
+
+```sh
+python3 scripts/validate_bibliography.py
+latexmk -pdf main.tex
+python3 scripts/validate_bibliography.py --log main.log --blg main.blg --bbl main.bbl
+python3 -m unittest tests.test_bibliography -v
+```
+
+The validator reports missing or unused keys, duplicate keys, DOIs and
+publications, missing required fields, malformed DOIs, non-ASCII text,
+unprotected acronyms, citations in generated appendices, stale generated
+content, unresolved citations, BibTeX warnings, and a compiled bibliography
+that does not match the citations. The
+[Bibliography workflow](.github/workflows/bibliography.yml) runs it with a test
+compilation on every relevant push and pull request, and the compile workflow
+runs both checks before publishing `main.pdf`. Bibliographic consistency does
+not establish that a publication supports the statement where it is cited;
+citation relevance remains subject to scientific review. The A-06 citation
+audit and the open scientific questions are recorded in
+[`citation-review/`](citation-review/).
+
+In the consolidated provenance, `references.bib` is registered as authored
+(category C) content under `manual_content.bibliography`. It is part of the
+source tree digest, and the build record lists it under `bibtex_databases`
+from the BibTeX log, because BibTeX, not the LaTeX run, reads it.
+
 ## Scientific provenance
 
 The document has one consolidated, machine-readable provenance record,
@@ -168,7 +220,7 @@ and accounts for every figure included in the compiled document:
 | B, synchronized | Geometry reference figures | `geometries/catalog_manifest.json` |
 | B, synchronized | Reinforcement figures of Part II | `provenance/declarations.json` |
 | B, generated here | Experimental Database hierarchy figure | `provenance/declarations.json` |
-| C, manual | Narrative chapters, appendix introductions, manual figures | documentation Git revision only |
+| C, manual | Narrative chapters, appendix introductions, manual figures, bibliography | documentation Git revision only |
 
 [`provenance/declarations.json`](provenance/declarations.json) is the reviewed
 input: it registers the components and declares the source repository, commit,

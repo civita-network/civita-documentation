@@ -1,0 +1,57 @@
+name: Bibliography
+
+# Checks the authored bibliography (references.bib) and its citations with
+# scripts/validate_bibliography.py: bibliographic consistency before
+# compilation, then a test compilation verifying that every citation resolves.
+# It publishes nothing; main.pdf is published by compile-documentation.yml.
+# Bibliographic consistency does not establish the scientific relevance of a
+# citation, which remains subject to scientific review.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.tex'
+      - '**/*.bib'
+      - 'scripts/validate_bibliography.py'
+      - 'scripts/documentation_provenance.py'
+      - 'tests/test_bibliography.py'
+      - '.github/workflows/bibliography.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.tex'
+      - '**/*.bib'
+      - 'scripts/validate_bibliography.py'
+      - 'scripts/documentation_provenance.py'
+      - 'tests/test_bibliography.py'
+      - '.github/workflows/bibliography.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bibliography:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run bibliography tests
+        run: python3 -m unittest tests.test_bibliography -v
+
+      - name: Check the bibliography against the active citations
+        run: python3 scripts/validate_bibliography.py
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          texlive_version: '2025'
+          args: '-pdf -file-line-error -halt-on-error -interaction=nonstopmode'
+
+      - name: Verify citations and bibliography of the compiled document
+        run: python3 scripts/validate_bibliography.py --log main.log --blg main.blg --bbl main.bbl

@@ -6,6 +6,8 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{enumitem}
+% Numbered citations of the external literature (references.bib), loaded before hyperref.
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{graphicx}
@@ -45,6 +47,9 @@
 
 \partfont{\color{blue}\LARGE\bfseries} % changes font/color/size for \part
 
+% DOI links in the bibliography (used by unsrtnat; the .bbl only provides a fallback).
+\newcommand{\doi}[1]{doi:~\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
 \begin{document}
 
 \maketitle
@@ -74,6 +79,16 @@
 \input{Appendix-A}
 \input{Appendix-B}
 \input{Appendix-C}
+
+%└── Bibliography
+%    External peer-reviewed literature cited in the narrative (references.bib).
+%    CIVITA specifications are referenced through the Scientific Provenance
+%    section and the generated appendices, not through this bibliography.
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 
 \end{document}
 

@@ -5,7 +5,7 @@
 \chapter{The Concrete Modeling Grand Challenge}
 
 \section{Motivation and Background}
-Despite several decades of research, computational models for concrete have achieved only limited adoption in engineering practice. This limited translation is not due to a lack of scientific activity. On the contrary, the number of publications related to computational modeling of concrete has increased dramatically. Figure \ref{fig:scopus-concrete-nodeling} shows that Scopus-indexed publications on computational modeling of concrete increased from only a few hundred papers per year in the late 1970s and early 1980s to about 1,500–2,000 papers per year around 2000, then grew rapidly to roughly 7,000–8,000 papers per year by 2012–2015, and accelerated further after 2020, reaching more than 20,000 publications per year in the most recent data.
+Despite several decades of research~\cite{hillerborg_modeer_petersson_1976,bazant_oh_1983,schlangen_vanmier_1992,lee_fenves_1998,cusatis_pelessone_mencarelli_2011}, computational models for concrete have achieved only limited adoption in engineering practice. This limited translation is not due to a lack of scientific activity. On the contrary, the number of publications related to computational modeling of concrete has increased dramatically. Figure \ref{fig:scopus-concrete-nodeling} shows that Scopus-indexed publications on computational modeling of concrete increased from only a few hundred papers per year in the late 1970s and early 1980s to about 1,500–2,000 papers per year around 2000, then grew rapidly to roughly 7,000–8,000 papers per year by 2012–2015, and accelerated further after 2020, reaching more than 20,000 publications per year in the most recent data.
 
 \begin{figure}[h!]
     \centering
@@ -53,7 +53,7 @@ CIVITA is conceived as an open, community-driven platform that will evolve throu
 
 The long-term vision of CIVITA is to establish an open, collaborative scientific environment in which experimental evidence, computational models, parameter configurations, simulation results, and model assessment procedures are represented through structured, interoperable, and reusable scientific objects.
 
-CIVITA is founded on the principle that progress in computational modeling should be supported by systematic accumulation of evidence regarding the predictive capabilities and limitations of computational models. This requires transparent calibration procedures, rigorous validation against independent experimental observations, and reproducible comparisons among alternative modeling approaches and numerical implementations.
+CIVITA is founded on the principle that progress in computational modeling should be supported by systematic accumulation of evidence regarding the predictive capabilities and limitations of computational models. This requires transparent calibration procedures, rigorous validation against independent experimental observations, and reproducible comparisons among alternative modeling approaches and numerical implementations~\cite{oberkampf_trucano_hirsch_2004,peng_2011}.
 
 The CIVITA Network is designed to be model-agnostic, accommodating different constitutive theories, discrete and continuum formulations, multiscale approaches, and numerical implementations. It does not prescribe preferred computational models but provides a common scientific framework within which their performance can be objectively assessed.
 
@@ -112,7 +112,7 @@ The Computational Database provides the common scientific reference system for P
 
 The CIVITA Parameter Identification Module provides an environment for determining the parameters of computational models through systematic comparison with experimental observations. It supports the definition and execution of calibration procedures using experimental datasets and computational frameworks registered within CIVITA.
 
-The module is intended to accommodate different parameter identification strategies, including optimization-based and probabilistic approaches, while preserving the information necessary to reproduce the calibration process. The resulting parameter configurations, together with their associated experimental references, computational frameworks, and calibration procedures, will constitute reusable scientific objects that can be employed in subsequent validation and benchmarking activities.
+The module is intended to accommodate different parameter identification strategies, including optimization-based and probabilistic approaches~\cite{kennedy_ohagan_2001}, while preserving the information necessary to reproduce the calibration process. The resulting parameter configurations, together with their associated experimental references, computational frameworks, and calibration procedures, will constitute reusable scientific objects that can be employed in subsequent validation and benchmarking activities.
 
 
 \section{Validation}
@@ -120,7 +120,7 @@ The module is intended to accommodate different parameter identification strateg
 
 \noindent\textcolor{red}{\textbf{Draft -- Subject to revision during module development.}}
 
-The CIVITA Validation Module provides a systematic environment for assessing the predictive capabilities of computational models through comparison with independent experimental evidence. Its primary objective is to quantify the accuracy and reliability of model predictions under conditions that are distinct from those used for parameter identification.
+The CIVITA Validation Module provides a systematic environment for assessing the predictive capabilities of computational models through comparison with independent experimental evidence~\cite{oberkampf_trucano_hirsch_2004,schwer_2007}. Its primary objective is to quantify the accuracy and reliability of model predictions under conditions that are distinct from those used for parameter identification.
 
 Validation activities will associate experimental datasets with specific computational frameworks and previously determined parameter configurations. Standardized assessment procedures and quantitative comparison metrics will support objective evaluations of predictive performance. The resulting validation records will contribute to establishing the capabilities, limitations, and domains of applicability of different computational models.
 

@@ -191,7 +191,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "c0573035ad801ed8de338fdd4fb0a99e345a7cdc7956be764390f126284ca9e7",
+    "canonical_sha256": "54150fd08c28318b76dae32c4a310b62d8298cec36a7b50be7bddcddb442a9b7",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -221,7 +221,7 @@
   "figure_inventory_size": 15,
   "figures": [
     {
-      "basis": "Manually maintained in this repository; no machine-readable CIVITA source.",
+      "basis": "Manually maintained in this repository; no machine-readable CIVITA source. Bibliometric provenance unresolved (A-06): the database export, search query and fields, document types, covered years, and extraction date are not recorded in the repository, so the plotted counts cannot be independently reproduced; author-supplied information is required.",
       "category": "manual",
       "id": "scopus-publications",
       "label": "fig:scopus-concrete-nodeling",
@@ -462,7 +462,7 @@
   ],
   "generator": {
     "script": "scripts/documentation_provenance.py",
-    "version": "1"
+    "version": "2"
   },
   "limitations": [
     "Complete provenance identifies the sources used; it does not establish scientific correctness, scientific approval, or formal release.",
@@ -470,6 +470,10 @@
   ],
   "manifest_format_version": "1",
   "manual_content": {
+    "bibliography": [
+      "references.bib"
+    ],
+    "bibliography_basis": "Authored BibTeX database of external peer-reviewed literature cited in the narrative. It is not a CIVITA scientific specification and is not generated from one; bibliographic consistency is checked by scripts/validate_bibliography.py, which does not assess scientific relevance.",
     "category": "C",
     "figures": [
       "figs/civita_scientific_architecture.png",

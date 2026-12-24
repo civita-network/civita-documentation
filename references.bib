@@ -1,0 +1,255 @@
+% CIVITA documentation: bibliography of external peer-reviewed literature.
+%
+% Authored source of the manual (not a CIVITA scientific specification). CIVITA
+% schemas, libraries, vocabularies and decisions are referenced through the
+% Scientific Provenance section and the generated appendices, never here.
+%
+% Conventions (checked by scripts/validate_bibliography.py):
+%   * keys: lowercase author surnames (up to three, otherwise first author and
+%     "etal"), underscores, publication year; keys are stable once cited;
+%   * metadata are copied from the Crossref record of the DOI and recorded in
+%     the field "verification" as source:date; corrections to the Crossref
+%     record are noted in a comment above the entry;
+%   * DOIs in bare form; titles keep the publisher capitalization, with proper
+%     names and acronyms protected by braces; ASCII only, diacritics as LaTeX
+%     escapes.
+% Bibliographic verification does not establish that a publication supports
+% the statement where it is cited; that remains a matter of scientific review.
+
+% ---------------------------------------------------------------------------
+% Computational modeling of concrete fracture
+% ---------------------------------------------------------------------------
+
+@article{hillerborg_modeer_petersson_1976,
+  author       = {Hillerborg, A. and Mod{\'e}er, M. and Petersson, P.-E.},
+  title        = {Analysis of crack formation and crack growth in concrete by means of fracture mechanics and finite elements},
+  journal      = {Cement and Concrete Research},
+  year         = {1976},
+  volume       = {6},
+  number       = {6},
+  pages        = {773--781},
+  doi          = {10.1016/0008-8846(76)90007-7},
+  verification = {crossref:2026-12-24},
+}
+
+@article{bazant_oh_1983,
+  author       = {Ba{\v{z}}ant, Zden{\v{e}}k P. and Oh, B. H.},
+  title        = {Crack band theory for fracture of concrete},
+  journal      = {Mat{\'e}riaux et Constructions},
+  year         = {1983},
+  volume       = {16},
+  number       = {3},
+  pages        = {155--177},
+  doi          = {10.1007/BF02486267},
+  verification = {crossref:2026-12-24},
+}
+
+@article{schlangen_vanmier_1992,
+  author       = {Schlangen, E. and van Mier, J. G. M.},
+  title        = {Simple lattice model for numerical simulation of fracture of concrete materials and structures},
+  journal      = {Materials and Structures},
+  year         = {1992},
+  volume       = {25},
+  number       = {9},
+  pages        = {534--542},
+  doi          = {10.1007/BF02472449},
+  verification = {crossref:2026-12-24},
+}
+
+@article{lee_fenves_1998,
+  author       = {Lee, Jeeho and Fenves, Gregory L.},
+  title        = {Plastic-Damage Model for Cyclic Loading of Concrete Structures},
+  journal      = {Journal of Engineering Mechanics},
+  year         = {1998},
+  volume       = {124},
+  number       = {8},
+  pages        = {892--900},
+  doi          = {10.1061/(ASCE)0733-9399(1998)124:8(892)},
+  verification = {crossref:2026-12-24},
+}
+
+@article{cusatis_pelessone_mencarelli_2011,
+  author       = {Cusatis, Gianluca and Pelessone, Daniele and Mencarelli, Andrea},
+  title        = {{Lattice Discrete Particle Model} ({LDPM}) for failure behavior of concrete. {I}: Theory},
+  journal      = {Cement and Concrete Composites},
+  year         = {2011},
+  volume       = {33},
+  number       = {9},
+  pages        = {881--890},
+  doi          = {10.1016/j.cemconcomp.2011.02.011},
+  verification = {crossref:2026-12-24},
+}
+
+% ---------------------------------------------------------------------------
+% Verification, validation and calibration of computational models
+% ---------------------------------------------------------------------------
+
+@article{oberkampf_trucano_hirsch_2004,
+  author       = {Oberkampf, William L. and Trucano, Timothy G. and Hirsch, Charles},
+  title        = {Verification, validation, and predictive capability in computational engineering and physics},
+  journal      = {Applied Mechanics Reviews},
+  year         = {2004},
+  volume       = {57},
+  number       = {5},
+  pages        = {345--384},
+  doi          = {10.1115/1.1767847},
+  verification = {crossref:2026-12-24},
+}
+
+@article{schwer_2007,
+  author       = {Schwer, L. E.},
+  title        = {An overview of the {PTC} 60/{V\&V} 10: guide for verification and validation in computational solid mechanics},
+  journal      = {Engineering with Computers},
+  year         = {2007},
+  volume       = {23},
+  number       = {4},
+  pages        = {245--252},
+  doi          = {10.1007/s00366-007-0072-z},
+  verification = {crossref:2026-12-24},
+}
+
+@article{kennedy_ohagan_2001,
+  author       = {Kennedy, Marc C. and O'Hagan, Anthony},
+  title        = {{B}ayesian Calibration of Computer Models},
+  journal      = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  year         = {2001},
+  volume       = {63},
+  number       = {3},
+  pages        = {425--464},
+  doi          = {10.1111/1467-9868.00294},
+  verification = {crossref:2026-12-24},
+}
+
+% ---------------------------------------------------------------------------
+% Reproducibility, provenance and research data
+% ---------------------------------------------------------------------------
+
+@article{peng_2011,
+  author       = {Peng, Roger D.},
+  title        = {Reproducible Research in Computational Science},
+  journal      = {Science},
+  year         = {2011},
+  volume       = {334},
+  number       = {6060},
+  pages        = {1226--1227},
+  doi          = {10.1126/science.1213847},
+  verification = {crossref:2026-12-24},
+}
+
+@article{stodden_etal_2016,
+  author       = {Stodden, Victoria and McNutt, Marcia and Bailey, David H. and Deelman, Ewa and Gil, Yolanda and Hanson, Brooks and Heroux, Michael A. and Ioannidis, John P. A. and Taufer, Michela},
+  title        = {Enhancing reproducibility for computational methods},
+  journal      = {Science},
+  year         = {2016},
+  volume       = {354},
+  number       = {6317},
+  pages        = {1240--1241},
+  doi          = {10.1126/science.aah6168},
+  verification = {crossref:2026-12-24},
+}
+
+% Crossref lists the last author as given name "Jan Van", family name "den
+% Bussche"; the published author name is Jan Van den Bussche.
+@article{moreau_etal_2011,
+  author       = {Moreau, Luc and Clifford, Ben and Freire, Juliana and Futrelle, Joe and Gil, Yolanda and Groth, Paul and Kwasnikowska, Natalia and Miles, Simon and Missier, Paolo and Myers, Jim and Plale, Beth and Simmhan, Yogesh and Stephan, Eric and {Van den Bussche}, Jan},
+  title        = {The {Open Provenance Model} core specification (v1.1)},
+  journal      = {Future Generation Computer Systems},
+  year         = {2011},
+  volume       = {27},
+  number       = {6},
+  pages        = {743--756},
+  doi          = {10.1016/j.future.2010.07.005},
+  verification = {crossref:2026-12-24},
+}
+
+@article{borgman_2012,
+  author       = {Borgman, Christine L.},
+  title        = {The conundrum of sharing research data},
+  journal      = {Journal of the American Society for Information Science and Technology},
+  year         = {2012},
+  volume       = {63},
+  number       = {6},
+  pages        = {1059--1078},
+  doi          = {10.1002/asi.22634},
+  verification = {crossref:2026-12-24},
+}
+
+@article{wang_strong_1996,
+  author       = {Wang, Richard Y. and Strong, Diane M.},
+  title        = {Beyond Accuracy: What Data Quality Means to Data Consumers},
+  journal      = {Journal of Management Information Systems},
+  year         = {1996},
+  volume       = {12},
+  number       = {4},
+  pages        = {5--33},
+  doi          = {10.1080/07421222.1996.11518099},
+  verification = {crossref:2026-12-24},
+}
+
+% ---------------------------------------------------------------------------
+% Experimental testing and measurement
+% ---------------------------------------------------------------------------
+
+@article{kotsovos_1983,
+  author       = {Kotsovos, M. D.},
+  title        = {Effect of testing techniques on the post-ultimate behaviour of concrete in compression},
+  journal      = {Mat{\'e}riaux et Constructions},
+  year         = {1983},
+  volume       = {16},
+  number       = {1},
+  pages        = {3--12},
+  doi          = {10.1007/BF02474861},
+  verification = {crossref:2026-12-24},
+}
+
+% Crossref records the short title; the article reports the RILEM TC 148-SSC
+% round robin test.
+@article{vanmier_etal_1997,
+  author       = {van Mier, J. G. M. and Shah, S. P. and Arnaud, M. and Balayssac, J. P. and Bascoul, A. and Choi, S. and Dasenbrock, D. and Ferrara, G. and French, C. and Gobbi, M. E. and Karihaloo, B. L. and K{\"o}nig, G. and Kotsovos, M. D. and Labuz, J. and Lange-Kornbak, D. and Markeset, G. and Pavlovic, M. N. and Simsch, G. and Thienel, K.-C. and Turatsinze, A. and Ulmer, M. and van Geel, H. J. G. M. and van Vliet, M. R. A. and Zissopoulos, D.},
+  title        = {Strain-softening of concrete in uniaxial compression},
+  journal      = {Materials and Structures},
+  year         = {1997},
+  volume       = {30},
+  number       = {4},
+  pages        = {195--209},
+  doi          = {10.1007/BF02486177},
+  verification = {crossref:2026-12-24},
+}
+
+@article{pan_etal_2009,
+  author       = {Pan, Bing and Qian, Kemao and Xie, Huimin and Asundi, Anand},
+  title        = {Two-dimensional digital image correlation for in-plane displacement and strain measurement: a review},
+  journal      = {Measurement Science and Technology},
+  year         = {2009},
+  volume       = {20},
+  number       = {6},
+  pages        = {062001},
+  doi          = {10.1088/0957-0233/20/6/062001},
+  verification = {crossref:2026-12-24},
+}
+
+% ---------------------------------------------------------------------------
+% Additive manufacturing of concrete
+% ---------------------------------------------------------------------------
+
+@article{buswell_etal_2018,
+  author       = {Buswell, R. A. and {Leal de Silva}, W. R. and Jones, S. Z. and Dirrenberger, J.},
+  title        = {{3D} printing using concrete extrusion: A roadmap for research},
+  journal      = {Cement and Concrete Research},
+  year         = {2018},
+  volume       = {112},
+  pages        = {37--49},
+  doi          = {10.1016/j.cemconres.2018.05.006},
+  verification = {crossref:2026-12-24},
+}
+
+@article{wolfs_bos_salet_2019,
+  author       = {Wolfs, R. J. M. and Bos, F. P. and Salet, T. A. M.},
+  title        = {Hardened properties of {3D} printed concrete: The influence of process parameters on interlayer adhesion},
+  journal      = {Cement and Concrete Research},
+  year         = {2019},
+  volume       = {119},
+  pages        = {132--140},
+  doi          = {10.1016/j.cemconres.2019.02.017},
+  verification = {crossref:2026-12-24},
+}

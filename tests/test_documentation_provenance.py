@@ -245,6 +245,27 @@ class SourceCompletenessTests(ProvenanceTestCase):
         self.assertNotIn("cat/item.tex", manifest["manual_content"]["tex"])
         self.assertEqual(run(self.fx.docs, "check")[0], 0)
 
+    def test_bibliography_is_authored_content(self):
+        main = self.fx.docs / "main.tex"
+        main.write_text(main.read_text().replace("\\end{document}", "\\bibliography{references}\n\\end{document}", 1))
+        self.assertFails(["generate"], "bibliography database references.bib (named in main.tex) does not exist")
+        write(self.fx.docs, "references.bib", "@article{a_2000, title = {T}}\n")
+        manifest = self.fx.generate()
+        self.assertEqual(manifest["manual_content"]["bibliography"], ["references.bib"])
+        self.assertNotIn("references.bib", manifest["manual_content"]["tex"])
+        self.assertIn("references.bib", (self.fx.docs / dp.TEX_FILE).read_text())
+        # Editing the authored bibliography needs no regeneration, like any narrative edit.
+        write(self.fx.docs, "references.bib", "@article{a_2000, title = {Revised}}\n")
+        code, output = run(self.fx.docs, "check")
+        self.assertEqual(code, 0, output)
+
+    def test_single_bibliography(self):
+        write(self.fx.docs, "references.bib", "")
+        main = self.fx.docs / "main.tex"
+        main.write_text(main.read_text().replace(
+            "\\end{document}", "\\bibliography{references}\n\\bibliography{references}\n\\end{document}", 1))
+        self.assertFails(["generate"], "single \\bibliography")
+
     def test_missing_component_manifest(self):
         self.fx.generate()
         (self.fx.docs / "sch/catalog_manifest.json").unlink()
@@ -546,6 +567,28 @@ class BuildIntegrityTests(ProvenanceTestCase):
         code, output = run(self.fx.docs, "build-record")
         self.assertEqual(code, 1)
         self.assertIn("did not read: figs/sync.pdf", output)
+
+    def test_build_record_requires_bibtex_to_read_the_bibliography(self):
+        main = self.fx.docs / "main.tex"
+        main.write_text(main.read_text().replace("\\end{document}", "\\bibliography{references}\n\\end{document}", 1))
+        write(self.fx.docs, "references.bib", "@article{a_2000, title = {T}}\n")
+        self.fx.generate()
+        commit(self.fx.docs, {}, "add bibliography")
+        run(self.fx.docs, "build-identity")
+        self.fake_build()
+        code, output = run(self.fx.docs, "build-record")
+        self.assertEqual(code, 1)
+        self.assertIn("BibTeX log main.blg is missing", output)
+        write(self.fx.docs, "main.blg", "Database file #1: other.bib\n")
+        code, output = run(self.fx.docs, "build-record")
+        self.assertEqual(code, 1)
+        self.assertIn("BibTeX did not read the bibliography database references.bib", output)
+        write(self.fx.docs, "main.blg", "The style file: unsrtnat.bst\nDatabase file #1: references.bib\n")
+        code, output = run(self.fx.docs, "build-record")
+        self.assertEqual(code, 0, output)
+        record = json.loads((self.fx.docs / "main.pdf.build.json").read_text())
+        self.assertEqual(record["build"]["bibtex_databases"], ["references.bib"])
+        self.assertNotIn("references.bib", record["build"]["latex_inputs"])
 
     def test_missing_build_record_is_a_warning_not_an_assertion(self):
         code, output = run(self.fx.docs, "verify")

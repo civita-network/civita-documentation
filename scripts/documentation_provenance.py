@@ -42,7 +42,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 
 FORMAT_VERSION = "1"
-GENERATOR_VERSION = "1"
+GENERATOR_VERSION = "2"
 GENERATOR_SCRIPT = "scripts/documentation_provenance.py"
 MANIFEST_FILE = "documentation_provenance.json"
 DECLARATIONS_FILE = "provenance/declarations.json"
@@ -194,6 +194,7 @@ INPUT_RE = re.compile(r"\\(?:input|include)\s*\{([^}]*)\}")
 GRAPHICS_RE = re.compile(r"\\includegraphics\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}")
 LABEL_RE = re.compile(r"\\label\s*\{([^}]*)\}")
 END_DOCUMENT_RE = re.compile(r"\\end\s*\{document\}")
+BIBLIOGRAPHY_RE = re.compile(r"\\bibliography\s*\{([^}]*)\}")
 
 
 def strip_comments(text: str) -> str:
@@ -205,9 +206,11 @@ def latex_inventory(docs_dir: Path, entry: str) -> dict:
 
     Follows \\input and \\include from the entry point up to \\end{document};
     returns the ordered TeX inputs, the included graphics with the files that
-    include them, and the labels defined in each file.
+    include them, the labels defined in each file, and the BibTeX databases
+    named by \\bibliography (read by BibTeX, not by the LaTeX run).
     """
     tex_files: list[str] = []
+    bibliography: list[str] = []
     graphics: dict[str, list[str]] = {}
     labels: dict[str, str] = {}
 
@@ -234,6 +237,14 @@ def latex_inventory(docs_dir: Path, entry: str) -> dict:
                         + [(m.start(), "graphic", m.group(1)) for m in GRAPHICS_RE.finditer(text)])
         for match in LABEL_RE.finditer(text):
             labels.setdefault(match.group(1).strip(), path)
+        for match in BIBLIOGRAPHY_RE.finditer(text):
+            if bibliography:
+                raise ProvenanceError(f"{path}: the document must have a single \\bibliography")
+            for name in (n.strip() for n in match.group(1).split(",")):
+                bib = rel(name if PurePosixPath(name).suffix == ".bib" else name + ".bib")
+                if not (docs_dir / bib).is_file():
+                    raise ProvenanceError(f"bibliography database {bib} (named in {path}) does not exist")
+                bibliography.append(bib)
         for _, kind, target in events:
             target = rel(target.strip())
             if kind == "input":
@@ -247,7 +258,7 @@ def latex_inventory(docs_dir: Path, entry: str) -> dict:
                     users.append(path)
 
     visit(rel(entry), ())
-    return {"tex": tex_files, "graphics": graphics, "labels": labels}
+    return {"tex": tex_files, "graphics": graphics, "labels": labels, "bibliography": bibliography}
 
 
 # --------------------------------------------------------------------------
@@ -629,6 +640,11 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             "category": "C",
             "tex": manual_tex,
             "figures": sorted(f["path"] for f in figures if f["category"] == "manual"),
+            "bibliography": inventory["bibliography"],
+            "bibliography_basis": "Authored BibTeX database of external peer-reviewed literature cited in the "
+                                  "narrative. It is not a CIVITA scientific specification and is not generated "
+                                  "from one; bibliographic consistency is checked by "
+                                  "scripts/validate_bibliography.py, which does not assess scientific relevance.",
             "tracking": "Manually authored. Tracked only through the documentation source revision; not "
                         "generated from, or automatically verified against, machine-readable specifications.",
         },
@@ -791,6 +807,13 @@ def render_tex(manifest: dict) -> str:
     lines.append(" ".join(mechanism) + " The narrative chapters, the appendix introductions, and the manual "
                  "figures are tracked only through the documentation source revision; they are neither generated "
                  "from nor automatically verified against the machine-readable specifications.")
+    bibliography = manifest["manual_content"].get("bibliography") or []
+    if bibliography:
+        files = human_join([r"\texttt{" + tex_escape(b) + "}" for b in bibliography])
+        lines.append(f"The bibliography ({files}) is likewise authored in the documentation repository. It "
+                     "cites external peer-reviewed literature, which supports scientific statements of the "
+                     "narrative, and is distinct from the CIVITA specifications listed in "
+                     r"Table~\ref{tab:scientific-provenance}, which define the CIVITA scientific objects.")
     lines.append("")
     statuses = {v.get("status") for c in components for v in c["source_versions"]}
     statuses |= {r.get("status") for repo in manifest["source_repositories"]
@@ -923,6 +946,25 @@ def latex_reads(docs_dir: Path, fls: Path) -> set[str]:
     return reads
 
 
+def bibtex_databases(docs_dir: Path, blg: Path) -> list[str]:
+    """Repository BibTeX databases read during the build, from the BibTeX log (.blg)."""
+    if not blg.is_file():
+        raise ProvenanceError(f"BibTeX log {blg.name} is missing; the bibliography was not processed")
+    found = []
+    for match in re.finditer(r"^Database file #\d+: (.+)$", blg.read_text(encoding="utf-8", errors="replace"),
+                             re.MULTILINE):
+        name = match.group(1).strip()
+        if name.startswith("/"):
+            try:
+                name = Path(name).resolve().relative_to(docs_dir.resolve()).as_posix()
+            except ValueError:
+                continue
+        name = rel(name)
+        if name not in found:
+            found.append(name)
+    return found
+
+
 def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allow_dirty: bool) -> dict:
     declarations = load_json(docs_dir / DECLARATIONS_FILE, "provenance declarations")
     doc = declarations["documentation"]
@@ -955,6 +997,14 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
     if unaccounted:
         raise ProvenanceError("the LaTeX build read files that the provenance inventory does not account "
                               "for: " + ", ".join(unaccounted))
+    databases = bibtex_databases(docs_dir, fls.with_suffix(".blg")) if inventory["bibliography"] else []
+    missing_bib = sorted(set(inventory["bibliography"]) - set(databases))
+    if missing_bib:
+        raise ProvenanceError("BibTeX did not read the bibliography database " + ", ".join(missing_bib)
+                              + f" (from {fls.with_suffix('.blg').name}); the references may be stale")
+    untracked_bib = [p for p in databases if p not in tracked]
+    if untracked_bib:
+        raise ProvenanceError("BibTeX read databases that are not tracked in Git: " + ", ".join(untracked_bib))
     banner = log.read_text(encoding="utf-8", errors="replace").splitlines()[0].strip() if log.is_file() else None
     if banner:  # drop the time of the run, which the log appends to the engine banner
         banner = re.sub(r"\s+\d{1,2} [A-Z]{3} \d{4} \d{2}:\d{2}$", "", banner)
@@ -981,7 +1031,7 @@ def build_record(docs_dir: Path, fls: Path, log: Path, run_url: str | None, allo
                                 "consumers": rev["consumers"]}
                                for repo in manifest["source_repositories"] for rev in repo["revisions"]],
         "build": {**doc["build"], "entry_point": doc["entry_point"], "tex_engine_banner": banner,
-                  "latex_inputs": sources_read},
+                  "latex_inputs": sources_read, "bibtex_databases": databases},
         "outputs": outputs,
         "publication": {
             "commit": None,

@@ -17,11 +17,13 @@ on:
       - main
     paths:
       - '**/*.tex'
+      - '**/*.bib'
       - '**/*.sty'
       - '**/*.cls'
       - 'figs/**'
       - 'provenance/**'
       - 'documentation_provenance.json'
+      - 'scripts/validate_bibliography.py'
       - '.github/workflows/compile-documentation.yml'
 
   workflow_dispatch:
@@ -45,6 +47,10 @@ jobs:
       - name: Check the consolidated scientific provenance
         run: python3 scripts/documentation_provenance.py check
 
+      # Bibliographic consistency of references.bib against the active citations.
+      - name: Check the bibliography
+        run: python3 scripts/validate_bibliography.py
+
       - name: Record the documentation source revision
         run: python3 scripts/documentation_provenance.py build-identity --source-commit "$GITHUB_SHA"
 
@@ -57,6 +63,10 @@ jobs:
 
       - name: Verify PDF exists
         run: test -s main.pdf
+
+      # Every citation resolves and BibTeX processed references.bib cleanly.
+      - name: Verify citations and bibliography of the compiled document
+        run: python3 scripts/validate_bibliography.py --log main.log --blg main.blg --bbl main.bbl
 
       - name: Write the build record
         run: |

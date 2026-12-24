@@ -1,0 +1,216 @@
+# A-06 scientific citation review: items requiring project-leader judgment
+
+| Field | Value |
+| --- | --- |
+| Audit finding | A-06, insufficient scientific literature citations |
+| Date | 2026-12-24 |
+| Prepared for | CIVITA project leader |
+| Basis | [Citation audit](A-06_citation_audit.md) of the active Parts I to III |
+| Status | Open. The bibliography compiles and every citation resolves, but A-06 is not scientifically approved until the items below are decided. |
+
+The implementation added 18 verified references at 11 locations without
+changing the scientific meaning of any sentence; only `\cite` commands were
+inserted. The statements below were deliberately left unchanged. Each item
+gives the issue, the evidence found, and a proposed resolution. Proposed
+wording is a suggestion for review, not an implemented change.
+
+## Substantive statements (scientific judgment required)
+
+### R-1. Limited adoption of computational concrete models in practice
+
+*Location.* Part I, Ch. 1, Sec. 1.1, para. 1 ("have achieved only limited
+adoption in engineering practice") and para. 2 ("not been matched by a
+comparable increase in practical confidence, standardization, or routine use in
+engineering design").
+
+*Issue.* These are the central premises of the Grand Challenge. No
+peer-reviewed study quantifying the adoption of computational concrete models
+in engineering practice was identified, and the citations [1–5] after "several
+decades of research" document the research history only, not limited adoption.
+
+*Proposed resolution.* Either supply evidence (for example a survey of design
+practice or code provisions for nonlinear analysis), or state the premise as
+the assessment of the Working Group, for example: "In the assessment of the
+Grand Challenge Working Group, computational models for concrete have not yet
+achieved an adoption in engineering practice commensurate with several decades
+of research." The argument keeps its force while its status becomes explicit.
+
+### R-2. Incremental model development without rigorous validation
+
+*Location.* Part I, Ch. 1, Sec. 1.1, para. 2, sentences 2 and 3.
+
+*Issue.* "Many of these efforts remain incremental and are often not
+accompanied by rigorous validation, transparent comparison against experimental
+evidence, or systematic benchmarking" is a claim about the prevalence of a
+practice (Category D). No systematic review of validation practice in
+concrete modeling was identified. The preceding statement on the resources
+invested is unquantified.
+
+*Proposed resolution.* Retain if supported by a systematic review known to the
+project leader; otherwise qualify, for example: "Yet many of these efforts are
+reported without systematic validation against independent experimental
+evidence or comparison with competing approaches, which limits the
+cumulative assessment of their predictive capability."
+
+### R-3. "Lack of a broadly accepted framework" for model assessment
+
+*Location.* Part I, Ch. 1, Sec. 1.1, para. 3, sentence 1.
+
+*Issue.* General verification and validation frameworks for computational
+mechanics exist and are now cited elsewhere in the manual: Oberkampf, Trucano
+and Hirsch (2004) and the ASME guide for computational solid mechanics
+summarized by Schwer (2007). Read literally, the sentence could be contested.
+The defensible gap is the absence of a concrete-specific, community-accepted
+framework with curated experimental data, standardized protocols, and
+comparative assessments.
+
+*Proposed resolution.* "The central problem is the lack of a broadly accepted,
+concrete-specific framework, building on general verification and validation
+methodology (Oberkampf et al. 2004; Schwer 2007), for assessing whether such models are reliable,
+predictive, and useful for practical applications."
+
+### R-4. Publication volume and practical engineering impact
+
+*Location.* Part I, Ch. 1, Sec. 1.1, paras. 1 to 3.
+
+*Issue.* The argument contrasts growth in publication counts with stagnant
+practical adoption. Absolute counts of Scopus-indexed publications grow in
+nearly every field, partly because the indexed literature itself grows, so the
+curve alone does not show disproportionate activity in concrete modeling. No
+unrelated bibliometric study was cited to justify the values.
+
+*Proposed resolution.* Either present the data as absolute counts and avoid
+implying disproportion ("the number of publications ... has grown
+substantially"), or normalize by the total number of Scopus-indexed
+engineering publications for the same years once the original data are
+available (R-5).
+
+### R-5. Scopus publication-growth figure (Figure 1.1): provenance assessment
+
+| Requirement | Finding |
+| --- | --- |
+| Original source of the data | Not recorded. `figs/scopus.png` was added in commit `d6d0db5` (2026-11-12, "update chapters on CIVITA") with no data file, script, or description. |
+| Database | Scopus, according to the figure title and caption only. |
+| Exact search query | Not recorded. The figure title, "Computational modeling of concrete (Scopus)", is not a query and was not used to infer one. |
+| Search fields | Not recorded (for example TITLE-ABS-KEY or TITLE). |
+| Covered years | Read from the plot: about 1975 to 2025. |
+| Search or extraction date | Not recorded. If extracted during 2025, the last point may be a partial year; if early 2026, the 2025 value may still be incomplete because of indexing delays. |
+| Document types included | Not recorded. |
+| Plotted values versus stated counts | Consistent to the precision of a visual reading, with one imprecision: the plot shows about 1,400 to 1,500 publications around 2000 and reaches about 2,000 only around 2003, while the text states "about 1,500–2,000 papers per year around 2000". The other statements agree with the curve: a few hundred per year in the late 1970s and early 1980s; about 6,900 to 7,700 in 2012 to 2015 ("roughly 7,000–8,000"); about 20,800 at the last point ("more than 20,000"). |
+| Independent reproducibility | Not possible from the repository. |
+| A-04 provenance declaration | Category manual. The declaration basis now states that the bibliometric provenance is unresolved under A-06 and lists the missing information; the consolidated manifest was regenerated with the documented workflow. |
+| Rights | `LICENSING.md` already records `figs/scopus.png` as retaining its original terms pending confirmation of rights. |
+
+*Proposed resolution.* The figure and its narrative were preserved unchanged.
+Author-supplied information is required: the exact Scopus query string and
+fields, document-type and subject-area filters, covered years, extraction
+date, and the exported yearly counts (CSV). With these, the counts can be
+committed with a small plotting script, the declaration can be upgraded, and a
+sentence or footnote can state the query and extraction date. Optionally
+correct "about 1,500–2,000 papers per year around 2000" to "about 1,500 papers
+per year around 2000". The figure label `fig:scopus-concrete-nodeling`
+contains a typographical error; it was kept because the provenance
+declarations reference it.
+
+### R-6. FAIR Guiding Principles: literature-selection exception
+
+*Location.* Part III, Ch. 7, Sec. 7.3, para. 1 ("conceived in accordance with
+the FAIR data principles"); also relevant to Part I, Ch. 2, Sec. 2.1, para. 4.
+
+*Issue.* The foundational reference is Wilkinson, M. D., et al. (2016), "The
+FAIR Guiding Principles for scientific data management and stewardship",
+*Scientific Data* 3, 160018, DOI 10.1038/sdata.2016.18 (metadata verified in
+Crossref; 53 authors; peer-reviewed Comment). *Scientific Data* is an
+article-processing-charge open-access journal, not Diamond Open Access, so the
+reference falls outside the CIVITA literature-selection policy. It was not
+added.
+
+*Proposed resolution.* Approve an explicit exception for this foundational
+definition, which the manual names directly, or retain the statement without
+a citation. If approved, add the entry with key `wilkinson_etal_2016` and cite
+it after "FAIR data principles".
+
+### R-7. Heterogeneous and incomplete reporting of concrete experiments
+
+*Location.* Part III, Ch. 7, Sec. 7.1, para. 2 (heterogeneous terminology,
+incomplete metadata, inconsistent formats) and Sec. 7.5, para. 3 ("A
+substantial fraction of experimental knowledge ... is available only through
+published figures, tables, and descriptive information").
+
+*Issue.* These describe the state of the concrete literature (Category D). No
+peer-reviewed study quantifying them was verified. A possible illustration is
+the assembly and screening of published shear tests in the ACI-DAfStb
+databases (Reineck et al., *ACI Structural Journal* 110(5), 2013, DOI
+10.14359/51685839), but its Crossref record lacks authors and pages, and it
+concerns code-type design models rather than computational models.
+
+*Proposed resolution.* Supply a reference known to the project leader, or
+qualify the quantitative wording, for example "Much of the experimental
+knowledge ... is available only through ...".
+
+### R-8. Selection of the representative modeling references [1–5]
+
+*Location.* Part I, Ch. 1, Sec. 1.1, para. 1.
+
+*Issue.* The citations after "several decades of research" illustrate distinct
+approaches: the fictitious crack model (Hillerborg et al. 1976), the crack band
+model (Bažant and Oh 1983), lattice modeling (Schlangen and van Mier 1992),
+continuum plastic-damage modeling (Lee and Fenves 1998), and the Lattice
+Discrete Particle Model (Cusatis et al. 2011). The last is co-authored by the
+project leader. Because CIVITA is model-agnostic, the selection should be
+balanced and is a matter of scientific judgment. The citation follows
+"research" so that it is not read as evidence of limited adoption.
+
+*Proposed resolution.* Confirm or adjust the selection (for example add or
+substitute microplane, smeared-crack, or phase-field formulations).
+
+## Qualified support (confirmation requested)
+
+### R-9. Borgman (2012) for the distribution of experimental information
+
+Borgman discusses the availability and sharing of research data across fields
+in general, not concrete research specifically (Part III, Sec. 7.1). Confirm
+that general support is acceptable or replace it with a domain-specific
+reference.
+
+### R-10. Optimization-based parameter identification
+
+Only probabilistic calibration is cited (Kennedy and O'Hagan 2001; Part I,
+Sec. 2.5). The project leader may supply a preferred reference for
+optimization-based identification of concrete model parameters, or accept the
+asymmetry in this draft module description.
+
+### R-11. Wang and Strong (1996) for data-quality dimensions
+
+The reference establishes data quality as a multidimensional concept from the
+information-systems literature. The CIVITA dimensions (completeness,
+consistency, traceability, scientific plausibility) are a CIVITA definition and
+are not attributed to the reference (Part III, Sec. 7.4). Confirm.
+
+## Policy questions
+
+### R-12. Technical standards
+
+The SI (Part II, Sec. 5.2) and the JSON, CSV and HDF5 formats (Sec. 5.3) are
+defined by standards bodies (BIPM, ECMA/IETF, The HDF Group), not peer-reviewed
+literature. They were not cited. Decide whether standards may be cited in the
+bibliography or in a separate list of normative references.
+
+### R-13. Further optional citations
+
+Optional locations without citations: AI-assisted data extraction (Part III,
+Sec. 7.5), support and bearing-pad effects (Sec. 8.9), and feedback-controlled
+testing (Sec. 8.11). They were left uncited to avoid citation inflation.
+
+## Verification limits
+
+- Bibliographic metadata of all 18 references were verified against Crossref
+  on 2026-12-24.
+- Relevance was assessed from the Crossref abstract for Oberkampf et al. 2004,
+  Peng 2011, Stodden et al. 2016, Borgman 2012, and Kennedy and O'Hagan 2001,
+  from a partial abstract for Kotsovos 1983, and otherwise from the title and
+  the established content of each work. Full texts were not accessed. The
+  project leader's confirmation of citation relevance is requested.
+- The open-access screen was applied at journal level: all journals are
+  subscription or hybrid. Individual articles in hybrid journals may be openly
+  licensed; confirm that the policy concerns the journal model.

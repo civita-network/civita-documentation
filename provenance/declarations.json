@@ -148,7 +148,7 @@
       "path": "figs/scopus.png",
       "label": "fig:scopus-concrete-nodeling",
       "category": "manual",
-      "basis": "Manually maintained in this repository; no machine-readable CIVITA source."
+      "basis": "Manually maintained in this repository; no machine-readable CIVITA source. Bibliometric provenance unresolved (A-06): the database export, search query and fields, document types, covered years, and extraction date are not recorded in the repository, so the plotted counts cannot be independently reproduced; author-supplied information is required."
     },
     {
       "id": "civita-architecture",

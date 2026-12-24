@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - '**/*.tex'
+      - '**/*.bib'
       - 'figs/**'
       - 'geometries/**'
       - 'schemas/**'
@@ -31,6 +32,7 @@ on:
     branches: [main]
     paths:
       - '**/*.tex'
+      - '**/*.bib'
       - 'figs/**'
       - 'geometries/**'
       - 'schemas/**'
