@@ -101,6 +101,8 @@ Type: **D** = objectively identifiable defect; **F** = fragile implementation li
 - **Pagination.** None.
 - **Priority.** High. Objective defect.
 
+**Project-leader decision (2026-12-24): Option C approved.** Adopt minimal running headers: chapter number only (e.g. Chapter 1), appendix letter only (e.g. Appendix A), and concise identifying titles for unnumbered front matter and bibliography. Centralize the header definition, reserve separation from page numbers, and suppress running headers on chapter-opening and intentional blank pages. Preserve full titles in headings, table of contents and PDF bookmarks. Implementation pending consolidated A-07 corrections.
+
 ### A-07.03 Blank pages carry running heads and page numbers
 
 - **Pages.** 20, 30, 38, 58, 60, 62, 64, 126. See `evidence/E1_pp28-30_widow_and_blank_verso.png`.
