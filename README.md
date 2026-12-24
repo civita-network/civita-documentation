@@ -1,6 +1,6 @@
 # CIVITA Scientific Documentation
 
-This repository contains the [CIVITA manual](main.pdf), its [LaTeX source](main.tex), and [parametrization reference material](parametrization-libraries/).
+This repository contains the [CIVITA manual](main.pdf), its [LaTeX source](main.tex), and [navigation to the authoritative parametrization libraries](parametrization-libraries/README.md).
 
 ## Experimental Database hierarchy figure
 
@@ -383,11 +383,12 @@ correctness, scientific approval, or formal release.
 ## Archived legacy material
 
 `main.tex` ends at its only `\end{document}`. The inactive legacy text that
-formerly followed it (never typeset) is preserved byte for byte, with its
-source commit and checksums, in
+formerly followed it (never typeset) and the five figures that only it
+referenced are preserved byte for byte, with their source commits and
+checksums, in
 [`archive/legacy-main-tex-inactive-material`](archive/legacy-main-tex-inactive-material/README.md).
-It is obsolete and not authoritative; do not restore it into the manuscript
-(A-10).
+They are historical and not authoritative; do not restore them into the
+manuscript (A-10, decisions D-5 and D-6).
 
 ## License and Copyright
 

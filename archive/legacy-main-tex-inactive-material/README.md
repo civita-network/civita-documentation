@@ -68,8 +68,55 @@ approved decisions, the archived text is superseded.
 The file is not compiled. Its `\includegraphics` paths, `\label`s, and
 `\ref`s refer to the repository as it was when the text was written and are
 not maintained: `figs/geometries/double_notched_prism.pdf` does not exist,
-and five figures in `figs/` are now referenced only by this archived text
-(`figs/reinforcements/external_reinforcement.png`,
-`figs/supports/pad_support.png`, `figs/tests/3pbt.png`, `figs/tests/4pbt.png`,
-`figs/tests/axial_test.png`). Those figures were left in place; their
-retention is a separate decision recorded in the A-10 report.
+and the five figures listed below, which only this text referenced, are now
+kept in this archive. The archived LaTeX was not edited to point to them.
+
+## Archived legacy-only figures (A-10, decision D-5)
+
+Under decision D-5 (Option B, approved by the project leader on 2026-12-24),
+the five figures referenced exclusively by the archived text were moved from
+`figs/` into [`figs/`](figs/) of this archive directory, keeping their
+original relative paths and their exact bytes. Before the move, no active
+LaTeX source, generated file, generator, manifest, provenance declaration,
+build or publication workflow, regression test, or other CIVITA repository
+(including `civita-website` and `civita-browser`) depended on their paths.
+They are historical, are not part of the compiled documents, and must not be
+restored into the active manuscript.
+
+Source commit (`main` before the move):
+[`3f408202dfdb0c840602a8ad6ed77efb07d10164`](https://github.com/civita-network/civita-documentation/tree/3f408202dfdb0c840602a8ad6ed77efb07d10164/figs).
+All five were added in
+[`be1a9f3`](https://github.com/civita-network/civita-documentation/commit/be1a9f308d43ef897f13663892b2c70b0f1e3815)
+and never changed afterwards. Archival date: 2026-12-24.
+
+| Original path | Archived path (in this directory) | Line of the archived `.tex` | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `figs/reinforcements/external_reinforcement.png` | `figs/reinforcements/external_reinforcement.png` | 2560 | 111,088 | `cb25b8c378710ea511f8b0313827ce16954c2fb72f54e8b2bd33ccbf81c8dec3` |
+| `figs/supports/pad_support.png` | `figs/supports/pad_support.png` | 2687 | 30,172 | `84c6af2de3ed29512c80c62fb886ae66c0695faeb27887c15ccf69ed15b17bae` |
+| `figs/tests/3pbt.png` | `figs/tests/3pbt.png` | 2613 | 9,415 | `7be9279dc03aab874fa56fb2801332da934d04d5e593fff9643a267fc8f2f5e6` |
+| `figs/tests/4pbt.png` | `figs/tests/4pbt.png` | 2630 | 11,697 | `d3e4f64f72b12d22677148bc710841cd48cef2ca8e2a2af54f2ac9699234c9a8` |
+| `figs/tests/axial_test.png` | `figs/tests/axial_test.png` | 2646 | 10,348 | `bb2f7a04efbbd975f8204eba87c255304b6fdc69434d7061140ebe371d3b4edb` |
+
+`archive_record.json` (`archived_figures`) records the same values with the
+Git blob of each file and the dependency-verification result, and
+`tests/test_legacy_archive.py` checks them. Check a figure against its
+original from a checkout with history:
+
+```sh
+git show 3f408202dfdb0c840602a8ad6ed77efb07d10164:figs/tests/3pbt.png \
+  | cmp - archive/legacy-main-tex-inactive-material/figs/tests/3pbt.png
+```
+
+## Preservation policy (A-10, decision D-6)
+
+Under decision D-6 (Option A, approved by the project leader on 2026-12-24):
+
+- The archived material, text and figures, is historical and
+  non-authoritative.
+- Relevant portions may be reviewed selectively during future development of
+  the corresponding CIVITA components. No comprehensive review is planned.
+- Any reuse requires verification against the current authoritative
+  scientific resources on GitHub and the approved decisions (ADRs).
+- Archived material never supersedes current approved specifications.
+
+Preserve this directory unchanged; do not correct its historical references.

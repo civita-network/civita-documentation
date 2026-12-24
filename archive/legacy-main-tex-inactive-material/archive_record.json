@@ -27,5 +27,68 @@
     "line_count": 6456,
     "bytes": 263032,
     "sha256": "d85377530a5d256ddddccde556d6385f77aa7f1771226c42426ed9fc6824982a"
+  },
+  "archived_figures": {
+    "decision": "A-10 D-5, Option B, approved by the project leader on 2026-12-24",
+    "description": "Figures referenced exclusively by the archived legacy text, moved byte for byte from their original paths, preserving the relative directory hierarchy under this archive directory",
+    "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+    "archival_date": "2026-12-24",
+    "files": [
+      {
+        "original_path": "figs/reinforcements/external_reinforcement.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/reinforcements/external_reinforcement.png",
+        "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "cff4de275019007759799ff89cd069f4ec95ecf4",
+        "bytes": 111088,
+        "sha256": "cb25b8c378710ea511f8b0313827ce16954c2fb72f54e8b2bd33ccbf81c8dec3",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2560 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/supports/pad_support.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/supports/pad_support.png",
+        "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "5921ed3de9a77e13c2a2e4b528e4c5e516ce5020",
+        "bytes": 30172,
+        "sha256": "84c6af2de3ed29512c80c62fb886ae66c0695faeb27887c15ccf69ed15b17bae",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2687 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/tests/3pbt.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/tests/3pbt.png",
+        "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "66efb8f4b842f1a985c134e5af3cfd6d4125f499",
+        "bytes": 9415,
+        "sha256": "7be9279dc03aab874fa56fb2801332da934d04d5e593fff9643a267fc8f2f5e6",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2613 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/tests/4pbt.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/tests/4pbt.png",
+        "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "e0835ce5cd9d704714499b05e06c9b3f363672ec",
+        "bytes": 11697,
+        "sha256": "d3e4f64f72b12d22677148bc710841cd48cef2ca8e2a2af54f2ac9699234c9a8",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2630 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      },
+      {
+        "original_path": "figs/tests/axial_test.png",
+        "archived_path": "archive/legacy-main-tex-inactive-material/figs/tests/axial_test.png",
+        "source_commit": "3f408202dfdb0c840602a8ad6ed77efb07d10164",
+        "added_in_commit": "be1a9f308d43ef897f13663892b2c70b0f1e3815",
+        "git_blob": "c9f574af21880c786cbcdc5c5e9160e8b73d3a82",
+        "bytes": 10348,
+        "sha256": "bb2f7a04efbbd975f8204eba87c255304b6fdc69434d7061140ebe371d3b4edb",
+        "archival_date": "2026-12-24",
+        "dependency_verification": "No active dependency. Referenced only by line 2646 of the archived main_tex_inactive_material.tex; no reference in active LaTeX, generated files, generators, manifests, provenance declarations, workflows, tests, or the other CIVITA repositories (including civita-website and civita-browser)."
+      }
+    ]
   }
 }
