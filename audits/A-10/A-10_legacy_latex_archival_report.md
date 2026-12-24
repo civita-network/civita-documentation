@@ -91,7 +91,17 @@ The typeset document is therefore unchanged by A-10, as expected. Publication an
 
 ## 7. Publication
 
-Recorded after publication; see the addendum below.
+| Item | Value |
+| --- | --- |
+| Source commit (A-09 and A-10) | [`50d78a74d985b271f1ee8e39eb478bcfb8febb85`](https://github.com/civita-network/civita-documentation/commit/50d78a74d985b271f1ee8e39eb478bcfb8febb85), pushed to `main` on 2026-12-24 |
+| Publication commit | [`8657eda`](https://github.com/civita-network/civita-documentation/commit/8657eda), parent `50d78a7`, changes only the two PDFs and their build records |
+| Compile run | [51588618302](https://github.com/civita-network/civita-documentation/actions/runs/51588618302), success (TeX Live 2025, pdfTeX 1.40.28) |
+| `main.pdf` | 147 pages, 2,210,448 bytes, SHA-256 `1b357dfe3abc05bb180c4c4075ac9b589b959bef1ade5b337e4843e7cb5f136d` |
+| `reinforcement_catalog.pdf` | 22 pages, 550,911 bytes, SHA-256 `a32ba3f93a6b4050ae6569140ef7b89f6ff1f91952b7e372583a0d282de1ffd0` |
+
+Workflows run for the source commit, all successful: Documentation provenance ([51588618199](https://github.com/civita-network/civita-documentation/actions/runs/51588618199), including `verify --run-component-checks`), Bibliography ([51588618200](https://github.com/civita-network/civita-documentation/actions/runs/51588618200)), Geometry catalog ([51588618249](https://github.com/civita-network/civita-documentation/actions/runs/51588618249), full test suite), Reinforcement catalog ([51588618144](https://github.com/civita-network/civita-documentation/actions/runs/51588618144), full test suite), and Compile CIVITA documentation (above; PDF text check, citation check and build records). The Schema reference and Vocabulary catalog workflows are path-filtered and were not triggered: none of their inputs changed, and their last runs (at `1d96d2e`) succeeded. The compile log has no overfull box; the undefined-reference warnings it contains occur only in the intermediate latexmk passes.
+
+**Published PDFs before and after.** The published PDFs of `3018b38` (source `1d96d2e`) and `8657eda` (source `50d78a7`) have the same page counts and byte sizes, identical extracted text and pixel-identical rendered pages. Their bytes differ only in the PDF Keywords, which name the source commit and source tree digest by design, and in `/ID`. The build records differ only in the source commit, source tree digest, workflow run and PDF checksums. The scientific source revisions are unchanged: `civita-schema@92e94f0` and `civita-experimental-database-schema@ba9d3f7` and `@4be59a0`.
 
 ## 8. Outstanding decisions
 
