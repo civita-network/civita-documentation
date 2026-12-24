@@ -383,12 +383,14 @@ correctness, scientific approval, or formal release.
 ## Archived legacy material
 
 `main.tex` ends at its only `\end{document}`. The inactive legacy text that
-formerly followed it (never typeset) and the eight figures that only it
-referenced are preserved byte for byte, with their source commits and
-checksums, in
+formerly followed it (never typeset), the eight figures that only it
+referenced, and the 18 historical assets (15 PNG figures and three PowerPoint
+sources) formerly kept in the legacy subfolders of `parametrization-libraries/`
+are preserved byte for byte, with their source commits and checksums, in
 [`archive/legacy-main-tex-inactive-material`](archive/legacy-main-tex-inactive-material/README.md).
 They are historical and not authoritative; do not restore them into the
-manuscript (A-10, decisions D-5, D-5.1 and D-6).
+manuscript or the active repository (A-10, decisions D-5, D-5.1, D-5.2 and
+D-6).
 
 ## License and Copyright
 

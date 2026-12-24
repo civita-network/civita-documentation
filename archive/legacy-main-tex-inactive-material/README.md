@@ -144,6 +144,78 @@ git show 948f88af7c23c4676f949bccdfca8c189c0391b4:figs/supports/roller_support.p
 The archive now holds eight legacy figures: five under D-5 and three under
 D-5.1.
 
+### Historical parametrization assets (A-10, decision D-5.2)
+
+Under decision D-5.2 (Option A, approved by the project leader on
+2026-12-24), the 18 historical assets of the four legacy subdirectories of
+`parametrization-libraries/` (15 PNG figures and three PowerPoint figure
+sources) were moved into [`parametrization-libraries/`](parametrization-libraries/)
+of this archive directory, keeping their original relative paths, file names
+and exact bytes. Before the move, no active LaTeX source, generated file,
+generator, manifest, provenance declaration, build or publication workflow,
+regression test, website or browser resource, other CIVITA repository listed
+in the repository inventory, or the archived legacy text referred to their
+paths. They were superseded by the authoritative Geometry and Reinforcement
+Libraries of `civita-schema`, to which the active
+[`parametrization-libraries/README.md`](../../parametrization-libraries/README.md)
+navigation page links. The eight D-5 and D-5.1 figures and the archived LaTeX
+were not changed.
+
+Source commit (`main` before the move):
+[`6f112c0baf90a4f42344866dd6bbc653092bf74b`](https://github.com/civita-network/civita-documentation/tree/6f112c0baf90a4f42344866dd6bbc653092bf74b/parametrization-libraries).
+All 18 were added at these paths in
+[`be1a9f3`](https://github.com/civita-network/civita-documentation/commit/be1a9f308d43ef897f13663892b2c70b0f1e3815)
+and never changed afterwards. Archival date: 2026-12-24.
+
+**Two groups of figures.** The eight figures under [`figs/`](figs/) of this
+archive (D-5 and D-5.1) come from the manuscript figure folder `figs/` and
+are the files the archived LaTeX referred to. The D-5.2 assets under
+[`parametrization-libraries/`](parametrization-libraries/) come from the
+former parametrization library folders and were never referenced by the
+archived LaTeX or the active manuscript. Eight D-5.2 PNG figures are
+byte-identical copies (same Git blob and SHA-256) of the eight `figs/`
+figures; they are kept as separate copies, not deduplicated, because their
+location in the parametrization library folders is part of the historical
+record. The other seven PNG figures (geometry illustrations) and the three
+PowerPoint sources have no other copy in the repository.
+
+| Original path | Archived path (in this directory) | Bytes | SHA-256 | Byte-identical copy of (in this directory) |
+| --- | --- | --- | --- | --- |
+| `parametrization-libraries/devices_and_supports_parametrization/devices_and_supports_parametrization_library.pptx` | `parametrization-libraries/devices_and_supports_parametrization/devices_and_supports_parametrization_library.pptx` | 41,071 | `277362193070a0236eea44983db07f11b0cafcf9bdcd767f467a716cccb44a70` | — |
+| `parametrization-libraries/devices_and_supports_parametrization/pad_support.png` | `parametrization-libraries/devices_and_supports_parametrization/pad_support.png` | 30,172 | `84c6af2de3ed29512c80c62fb886ae66c0695faeb27887c15ccf69ed15b17bae` | `figs/supports/pad_support.png` |
+| `parametrization-libraries/devices_and_supports_parametrization/roller_support.png` | `parametrization-libraries/devices_and_supports_parametrization/roller_support.png` | 85,841 | `917468b219062751ad8fe373182b823f3bc1a0cc55a5038eb0542efaca2923e9` | `figs/supports/roller_support.png` |
+| `parametrization-libraries/geometry_parametrization/cube.png` | `parametrization-libraries/geometry_parametrization/cube.png` | 8,903 | `6b43ada10352756c8d4c54b316984bb7043d07f43dff980fd6fb090b72ca8386` | — |
+| `parametrization-libraries/geometry_parametrization/cylinder.png` | `parametrization-libraries/geometry_parametrization/cylinder.png` | 29,647 | `df8617aabe1103354520f8e789adc6ef372330b939a265e9fd6444b8256ede63` | — |
+| `parametrization-libraries/geometry_parametrization/dogbone.png` | `parametrization-libraries/geometry_parametrization/dogbone.png` | 95,542 | `20e38b930964edacadd58477f457c6e431502d3214bb4a2cbe916b97cee63011` | — |
+| `parametrization-libraries/geometry_parametrization/ell_shape.png` | `parametrization-libraries/geometry_parametrization/ell_shape.png` | 29,957 | `d6dec6216dba36b03d12e7bb147bdcaead5c669bac78c3c4daadeaa789c93836` | — |
+| `parametrization-libraries/geometry_parametrization/notched_cylinder.png` | `parametrization-libraries/geometry_parametrization/notched_cylinder.png` | 90,511 | `383481835cd965cc6efb84a1edc6b0bbbea8450feba2392a561545f754b63901` | — |
+| `parametrization-libraries/geometry_parametrization/notched_prism.png` | `parametrization-libraries/geometry_parametrization/notched_prism.png` | 29,127 | `70d5c84bc10ab9051bd3c817dd44f5a7c62157c477e3dfbb9e1d411ea56feebc` | — |
+| `parametrization-libraries/geometry_parametrization/prism.png` | `parametrization-libraries/geometry_parametrization/prism.png` | 17,226 | `48450e27c4db185a3063c4f538d5210a4b44b34d3943dc488f95272036f4f927` | — |
+| `parametrization-libraries/reinforcement_parametrization/external_reinforcement.png` | `parametrization-libraries/reinforcement_parametrization/external_reinforcement.png` | 111,088 | `cb25b8c378710ea511f8b0313827ce16954c2fb72f54e8b2bd33ccbf81c8dec3` | `figs/reinforcements/external_reinforcement.png` |
+| `parametrization-libraries/reinforcement_parametrization/longitudinal.png` | `parametrization-libraries/reinforcement_parametrization/longitudinal.png` | 81,880 | `b3f155c5d945f0a08bbecf9af63d7247e70571337224fe81cc3e63b442a31934` | `figs/reinforcements/longitudinal.png` |
+| `parametrization-libraries/reinforcement_parametrization/stirrups.png` | `parametrization-libraries/reinforcement_parametrization/stirrups.png` | 58,493 | `3b47ccf0f9070f109aa40dee10f148f550ca82e7b668563e5e97e0e6280218d8` | `figs/reinforcements/stirrups.png` |
+| `parametrization-libraries/reinforcement_parametrization/reinforcement_parametrization_library.pptx` | `parametrization-libraries/reinforcement_parametrization/reinforcement_parametrization_library.pptx` | 43,965 | `342d75c42b063a6c9d50875b612d4bf0e38bcebf07d2e13372888005782fab4a` | — |
+| `parametrization-libraries/tests_parametrization/3pbt.png` | `parametrization-libraries/tests_parametrization/3pbt.png` | 9,415 | `7be9279dc03aab874fa56fb2801332da934d04d5e593fff9643a267fc8f2f5e6` | `figs/tests/3pbt.png` |
+| `parametrization-libraries/tests_parametrization/4pbt.png` | `parametrization-libraries/tests_parametrization/4pbt.png` | 11,697 | `d3e4f64f72b12d22677148bc710841cd48cef2ca8e2a2af54f2ac9699234c9a8` | `figs/tests/4pbt.png` |
+| `parametrization-libraries/tests_parametrization/axial_test.png` | `parametrization-libraries/tests_parametrization/axial_test.png` | 10,348 | `bb2f7a04efbbd975f8204eba87c255304b6fdc69434d7061140ebe371d3b4edb` | `figs/tests/axial_test.png` |
+| `parametrization-libraries/tests_parametrization/tests_parametrization_library.pptx` | `parametrization-libraries/tests_parametrization/tests_parametrization_library.pptx` | 38,513 | `ddfd5d244f9f7b7616b5e96754a91d272f76b85f818d2ed270e9c3125ad28774` | — |
+
+`archive_record.json` records them in `archived_figures.files` with
+`"decision": "A-10 D-5.2"`, their asset type, source commit, Git blob,
+size, checksum, dependency result and, for the eight copies, `duplicate_of`;
+`archived_figures.extensions` summarizes the extension. Check an asset
+against its original from a checkout with history:
+
+```sh
+git show 6f112c0baf90a4f42344866dd6bbc653092bf74b:parametrization-libraries/geometry_parametrization/cube.png \
+  | cmp - archive/legacy-main-tex-inactive-material/parametrization-libraries/geometry_parametrization/cube.png
+```
+
+The archive now holds 26 visual and figure-source assets: 23 PNG figures
+(eight under D-5 and D-5.1 and 15 under D-5.2, of which eight are duplicate
+copies) and three PowerPoint sources. The archived LaTeX and this metadata
+are additional contents.
+
 ## Preservation policy (A-10, decision D-6)
 
 Under decision D-6 (Option A, approved by the project leader on 2026-12-24):

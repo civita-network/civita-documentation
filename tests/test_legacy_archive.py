@@ -7,11 +7,14 @@ file matches its extraction record, and, when the source commit is available
 in the local Git history, that the retained and archived parts reproduce the
 original main.tex exactly. They also check the figures that were referenced
 only by the archived text and were moved into the archive (decisions D-5 and
-D-5.1).
+D-5.1), and the historical parametrization assets moved from the legacy
+subfolders of parametrization-libraries/ (decision D-5.2), including their
+byte-identical copies of the D-5 and D-5.1 figures.
 """
 
 import hashlib
 import json
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -100,10 +103,43 @@ D5_1_FIGURES = [
     "figs/reinforcements/stirrups.png",
     "figs/supports/roller_support.png",
 ]
+D5_2_ASSETS = ["parametrization-libraries/" + path for path in [
+    "devices_and_supports_parametrization/devices_and_supports_parametrization_library.pptx",
+    "devices_and_supports_parametrization/pad_support.png",
+    "devices_and_supports_parametrization/roller_support.png",
+    "geometry_parametrization/cube.png",
+    "geometry_parametrization/cylinder.png",
+    "geometry_parametrization/dogbone.png",
+    "geometry_parametrization/ell_shape.png",
+    "geometry_parametrization/notched_cylinder.png",
+    "geometry_parametrization/notched_prism.png",
+    "geometry_parametrization/prism.png",
+    "reinforcement_parametrization/external_reinforcement.png",
+    "reinforcement_parametrization/longitudinal.png",
+    "reinforcement_parametrization/stirrups.png",
+    "reinforcement_parametrization/reinforcement_parametrization_library.pptx",
+    "tests_parametrization/3pbt.png",
+    "tests_parametrization/4pbt.png",
+    "tests_parametrization/axial_test.png",
+    "tests_parametrization/tests_parametrization_library.pptx",
+]]
+# D-5.2 copies that are byte-identical to a figure archived under D-5 or D-5.1.
+D5_2_DUPLICATES = {
+    "parametrization-libraries/devices_and_supports_parametrization/pad_support.png": "figs/supports/pad_support.png",
+    "parametrization-libraries/devices_and_supports_parametrization/roller_support.png": "figs/supports/roller_support.png",
+    "parametrization-libraries/reinforcement_parametrization/external_reinforcement.png":
+        "figs/reinforcements/external_reinforcement.png",
+    "parametrization-libraries/reinforcement_parametrization/longitudinal.png": "figs/reinforcements/longitudinal.png",
+    "parametrization-libraries/reinforcement_parametrization/stirrups.png": "figs/reinforcements/stirrups.png",
+    "parametrization-libraries/tests_parametrization/3pbt.png": "figs/tests/3pbt.png",
+    "parametrization-libraries/tests_parametrization/4pbt.png": "figs/tests/4pbt.png",
+    "parametrization-libraries/tests_parametrization/axial_test.png": "figs/tests/axial_test.png",
+}
+ACTIVE_LIBRARIES = ROOT / "parametrization-libraries"
 
 
 class ArchivedLegacyFigureTests(unittest.TestCase):
-    """A-10 decisions D-5 and D-5.1: figures used only by the archived text are archived byte for byte."""
+    """A-10 decisions D-5, D-5.1 and D-5.2: legacy figures and figure sources are archived byte for byte."""
 
     @classmethod
     def setUpClass(cls):
@@ -121,8 +157,8 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
 
     def test_record_lists_the_approved_figures(self):
         self.assertEqual(sorted(entry["original_path"] for entry in self.files),
-                         sorted(D5_FIGURES + D5_1_FIGURES))
-        self.assertEqual(len(self.files), 8, "five figures under D-5 and three under D-5.1")
+                         sorted(D5_FIGURES + D5_1_FIGURES + D5_2_ASSETS))
+        self.assertEqual(len(self.files), 26, "five figures under D-5, three under D-5.1 and 18 assets under D-5.2")
         for entry in self.files:
             self.assertEqual(entry["archived_path"],
                              ARCHIVE.relative_to(ROOT).as_posix() + "/" + entry["original_path"],
@@ -141,6 +177,64 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
         # The five D-5 entries keep their original record.
         d5 = [entry for entry in self.files if "decision" not in entry]
         self.assertEqual(sorted(entry["original_path"] for entry in d5), D5_FIGURES)
+
+    def test_d5_2_extension_is_recorded(self):
+        extension = self.extensions["A-10 D-5.2"]
+        self.assertEqual(extension["original_paths"], D5_2_ASSETS)
+        self.assertRegex(extension["source_commit"], r"^[0-9a-f]{40}$")
+        d5_2 = [entry for entry in self.files if entry.get("decision") == "A-10 D-5.2"]
+        self.assertEqual([entry["original_path"] for entry in d5_2], D5_2_ASSETS)
+        self.assertEqual(sum(entry["original_path"].endswith(".png") for entry in d5_2), 15)
+        self.assertEqual(sum(entry["original_path"].endswith(".pptx") for entry in d5_2), 3)
+        for entry in d5_2:
+            self.assertEqual(entry["archival_date"], extension["archival_date"])
+            self.assertEqual(entry["asset_type"], "PowerPoint figure source"
+                             if entry["original_path"].endswith(".pptx") else "PNG figure")
+        # The eight D-5 and D-5.1 entries keep their original record.
+        earlier = [entry for entry in self.files if entry.get("decision", "A-10 D-5") in ("A-10 D-5", "A-10 D-5.1")]
+        self.assertEqual(sorted(entry["original_path"] for entry in earlier), sorted(D5_FIGURES + D5_1_FIGURES))
+        for entry in earlier:
+            self.assertNotIn("duplicate_of", entry)
+            self.assertNotIn("asset_type", entry)
+
+    def test_duplicate_relationships_are_consistent(self):
+        by_original = {entry["original_path"]: entry for entry in self.files}
+        recorded = {entry["original_path"]: entry["duplicate_of"] for entry in self.files if "duplicate_of" in entry}
+        prefix = ARCHIVE.relative_to(ROOT).as_posix() + "/"
+        self.assertEqual(recorded, {copy: prefix + original for copy, original in D5_2_DUPLICATES.items()})
+        for copy, original in D5_2_DUPLICATES.items():
+            copy_entry, original_entry = by_original[copy], by_original[original]
+            for field in ("git_blob", "bytes", "sha256"):
+                self.assertEqual(copy_entry[field], original_entry[field], f"{copy}: {field}")
+            self.assertEqual((ROOT / copy_entry["archived_path"]).read_bytes(),
+                             (ROOT / original_entry["archived_path"]).read_bytes(), copy)
+            self.assertIn(original_entry["archived_path"], copy_entry["dependency_verification"])
+        # No other two archived assets share content.
+        unique = {entry["sha256"] for entry in self.files}
+        self.assertEqual(len(unique), len(self.files) - len(D5_2_DUPLICATES))
+
+    def test_archive_holds_exactly_the_recorded_assets(self):
+        assets = sorted(path.relative_to(ROOT).as_posix() for path in ARCHIVE.rglob("*")
+                        if path.is_file() and path.suffix in (".png", ".pptx"))
+        self.assertEqual(assets, sorted(entry["archived_path"] for entry in self.files))
+        self.assertEqual(sum(path.endswith(".png") for path in assets), 23)
+        self.assertEqual(sum(path.endswith(".pptx") for path in assets), 3)
+
+    def test_active_parametrization_libraries_hold_only_the_navigation_readme(self):
+        self.assertEqual(sorted(path.relative_to(ACTIVE_LIBRARIES).as_posix()
+                                for path in ACTIVE_LIBRARIES.rglob("*") if path.is_file()), ["README.md"])
+        result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", "parametrization-libraries"],
+                                capture_output=True, check=False, text=True)
+        if result.returncode == 0:
+            self.assertEqual(result.stdout.split(), ["parametrization-libraries/README.md"])
+        readme = (ACTIVE_LIBRARIES / "README.md").read_text(encoding="utf-8")
+        self.assertIn("This folder is a navigation page.", readme)
+        for library in ("libraries/geometry/geometry_library.json", "libraries/reinforcements/reinforcement_library.json"):
+            self.assertIn(f"https://github.com/civita-network/civita-schema/blob/main/{library}", readme)
+        links = re.findall(r"\]\((?!https?://)([^)#]+)\)", readme)
+        self.assertTrue(links)
+        for link in links:
+            self.assertTrue((ACTIVE_LIBRARIES / link).resolve().exists(), f"broken navigation link {link}")
 
     def test_archived_figures_exist_and_match_their_checksums(self):
         for entry in self.files:
