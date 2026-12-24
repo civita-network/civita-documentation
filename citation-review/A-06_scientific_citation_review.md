@@ -213,6 +213,8 @@ Sec. 2.5). The project leader may supply a preferred reference for
 optimization-based identification of concrete model parameters, or accept the
 asymmetry in this draft module description.
 
+**Project-leader decision: R-10 Option B approved.** Remove the Kennedy and O'Hagan (2001) reference from this draft section and replace the sentence with: “The module is intended to accommodate a broad range of parameter identification methodologies, including deterministic and probabilistic formulations, while preserving the information necessary to reproduce the calibration process.” Remove the bibliography entry only if it is otherwise unused. Defer detailed classification and support for specific methods to development of the Parameter Identification Module. **General editorial guidance from the project leader:** Several CIVITA component sections are preliminary and will be substantively revised when their respective components are developed. For the present documentation it is acceptable for appropriately identified preliminary or contextual statements to remain qualitative or anecdotal, provided they do not claim quantitative prevalence or established evidence without support and do not misrepresent sources. Avoid premature citation expansion or treating every qualitative observation as a literature-supported finding. Record this guidance for the remaining A-06 review items. Manuscript changes await the consolidated editorial revision.
+
 ### R-11. Wang and Strong (1996) for data-quality dimensions
 
 The reference establishes data quality as a multidimensional concept from the
