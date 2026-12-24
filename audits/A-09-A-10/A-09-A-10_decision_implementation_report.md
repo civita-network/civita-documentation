@@ -573,3 +573,7 @@ After D-5.1, every image file in the repository was checked against the active s
 D-5.1 is submitted for independent review together with Section 16. Suggested scope: the three renames in `576a514` are content-preserving (checksums above; `tests/test_legacy_archive.py`); the dependency audit is complete; the five D-5 entries and the archived LaTeX are unchanged; `5d32451` was produced by the compile workflow from `576a514` with unchanged typeset content.
 
 A-09 and A-10 are **not closed**. Formal closure requires independent review and explicit project-leader approval.
+
+## Additional project-leader decision: D-5.2
+
+**D-5.2: Option A approved (2026-12-24).** Archive all 18 historical assets (15 PNGs and three PowerPoint sources) in the four legacy parametrization subdirectories under `parametrization-libraries/`, preserving exact bytes, original relative hierarchy and duplicate copies in the existing historical archive. Verify absence of active dependencies across CIVITA before moving each asset; record original and archival paths, source revisions and checksums, extend archive regression tests, and leave the active navigation README in place. Preserve archived LaTeX and previously archived assets unchanged. Implementation pending. D-4 remains deferred; A-09 and A-10 remain open pending explicit closure approval.
