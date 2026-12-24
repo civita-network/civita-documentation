@@ -547,7 +547,7 @@ class CommittedCatalogTests(unittest.TestCase):
     def test_appendix_organization_is_unchanged(self):
         main = strip_comments((ROOT / "main.tex").read_text()).split(r"\end{document}")[0]
         appendix = main.split(r"\appendix", 1)[1]
-        self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix), ["Appendix-A", "Appendix-B", "Appendix-C"])
+        self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix), ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D"])
         self.assertNotIn("Reinforcement-Library-Catalog", main)
         self.assertNotIn("reinforcements/", main)
 

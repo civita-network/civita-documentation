@@ -3,7 +3,8 @@
 Most tests build a small synthetic documentation repository and two synthetic
 source repositories (Git), so no network access is needed. The tests at the
 end check the real repository; the source-dependent one runs when
-CIVITA_SCHEMA_DIR and CIVITA_EDB_SCHEMA_DIR point to full checkouts.
+CIVITA_SCHEMA_DIR, CIVITA_EDB_SCHEMA_DIR and CIVITA_BENCHMARKING_DIR point to
+full checkouts.
 """
 import contextlib
 import hashlib
@@ -23,6 +24,7 @@ import documentation_provenance as dp  # noqa: E402
 
 SCHEMA = "https://github.com/civita-network/civita-schema"
 EDB = "https://github.com/civita-network/civita-experimental-database-schema"
+BENCHMARKING = "https://github.com/civita-network/civita-benchmarking"
 GIT_ENV = {**os.environ, "GIT_AUTHOR_NAME": "CIVITA test", "GIT_AUTHOR_EMAIL": "test@example.invalid",
            "GIT_COMMITTER_NAME": "CIVITA test", "GIT_COMMITTER_EMAIL": "test@example.invalid",
            "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
@@ -677,7 +679,8 @@ class RepositoryTests(unittest.TestCase):
         manifest = json.loads((ROOT / dp.MANIFEST_FILE).read_text())
         self.assertEqual({c["manifest"] for c in manifest["components"]},
                          {"geometries/catalog_manifest.json", "vocabularies/catalog_manifest.json",
-                          "schemas/catalog_manifest.json", "reinforcements/catalog_manifest.json"})
+                          "schemas/catalog_manifest.json", "reinforcements/catalog_manifest.json",
+                          "benchmark-specifications/catalog_manifest.json"})
         reinforcement = next(c for c in manifest["components"] if c["id"] == "reinforcement-catalog")
         self.assertEqual(reinforcement["document"], "reinforcement_catalog.tex")
         self.assertEqual(manifest["documentation"]["provenance_text_printed_in"], [])
@@ -685,17 +688,20 @@ class RepositoryTests(unittest.TestCase):
                          ["main.pdf", "reinforcement_catalog.pdf"])
         self.assertIn("figs/database_hierarchy.pdf", {f["path"] for f in manifest["figures"]})
 
-    @unittest.skipUnless(os.environ.get("CIVITA_SCHEMA_DIR") and os.environ.get("CIVITA_EDB_SCHEMA_DIR"),
-                         "CIVITA_SCHEMA_DIR and CIVITA_EDB_SCHEMA_DIR are not set")
+    @unittest.skipUnless(os.environ.get("CIVITA_SCHEMA_DIR") and os.environ.get("CIVITA_EDB_SCHEMA_DIR")
+                         and os.environ.get("CIVITA_BENCHMARKING_DIR"),
+                         "CIVITA_SCHEMA_DIR, CIVITA_EDB_SCHEMA_DIR and CIVITA_BENCHMARKING_DIR are not set")
     def test_repository_sources(self):
         schema, edb = os.environ["CIVITA_SCHEMA_DIR"], os.environ["CIVITA_EDB_SCHEMA_DIR"]
-        if any(git(d, "rev-parse", "--is-shallow-repository") == "true" for d in (schema, edb)):
+        benchmarking = os.environ["CIVITA_BENCHMARKING_DIR"]
+        if any(git(d, "rev-parse", "--is-shallow-repository") == "true" for d in (schema, edb, benchmarking)):
             self.skipTest("source checkouts are shallow")
         out, err = io.StringIO(), io.StringIO()
         report = dp.Report()
         manifest = json.loads((ROOT / dp.MANIFEST_FILE).read_text())
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            dp.verify_sources(ROOT, manifest, {SCHEMA: Path(schema), EDB: Path(edb)}, report, False)
+            dp.verify_sources(ROOT, manifest, {SCHEMA: Path(schema), EDB: Path(edb),
+                                               BENCHMARKING: Path(benchmarking)}, report, False)
         self.assertEqual(report.errors, [])
 
 

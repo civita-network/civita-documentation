@@ -22,6 +22,8 @@ on:
       - 'schemas/**'
       - 'vocabularies/**'
       - 'reinforcements/**'
+      - 'benchmarks/**'
+      - 'benchmark-specifications/**'
       - 'catalog-notes/**'
       - 'provenance/**'
       - 'documentation_provenance.json'
@@ -42,6 +44,8 @@ on:
       - 'schemas/**'
       - 'vocabularies/**'
       - 'reinforcements/**'
+      - 'benchmarks/**'
+      - 'benchmark-specifications/**'
       - 'catalog-notes/**'
       - 'provenance/**'
       - 'documentation_provenance.json'
@@ -88,15 +92,27 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Check out CIVITA Benchmarking
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-benchmarking
+          ref: main
+          path: benchmarking
+          fetch-depth: 0
+          persist-credentials: false
+
       - name: Run provenance tests
         working-directory: documentation
         env:
           CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
           CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
+          CIVITA_BENCHMARKING_DIR: ${{ github.workspace }}/benchmarking
         run: python3 -m unittest tests.test_documentation_provenance -v
 
       - name: Verify the consolidated provenance against the sources
         working-directory: documentation
         run: |
           python3 scripts/documentation_provenance.py verify \
-            --schema-dir ../schema --edb-dir ../edb --run-component-checks
+            --schema-dir ../schema --edb-dir ../edb \
+            --repo-dir https://github.com/civita-network/civita-benchmarking=../benchmarking \
+            --run-component-checks

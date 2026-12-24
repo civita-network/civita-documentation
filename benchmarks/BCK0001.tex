@@ -1,0 +1,399 @@
+% ======================================================================
+% CIVITA Benchmark Catalog (Appendix D): benchmark family BCK0001
+%
+% Authored scientific documentation. Adapted from the original scientific
+% description of the family (gianlucacusatis-web/LDPM-Benchmarks,
+% unconfined-compression.tex at commit 11e284f), with the corrections
+% approved in the BCK0001 scientific audit. The specification reference of
+% each variant is generated into benchmark-specifications/ by
+% scripts/generate_benchmark_catalog.py, which also checks the local
+% identifiers named in this file and every %@json statement below against
+% the authoritative definitions in civita-network/civita-benchmarking.
+% A %@json line declares the value of the definition on which the adjacent
+% text relies: %@json <benchmark id> <path> = <JSON value>.
+% ======================================================================
+
+\section{BCK0001: Unconfined Compression}
+\label{sec:bck0001}
+%@json BCK0001-1 /metadata/benchmark_family_id = "BCK0001"
+%@json BCK0001-1 /metadata/benchmark_family = "unconfined_compression"
+
+The benchmark family \texttt{BCK0001}, designated \texttt{unconfined\_\allowbreak compression} in its definitions, comprises computational problems of unconfined compression of concrete specimens. Sections~\ref{subsec:bck0001-scope} to~\ref{subsec:bck0001-outputs} describe the family: its scientific objectives, the configurations it encompasses, and the geometry, loading histories, interaction conditions, and measurement definitions on which its variants are based. These family-level descriptions explain the benchmark definitions; the prescriptions of a benchmark are those of its variant definition. Every quantitative element described at the family level is used by the variant \texttt{BCK0001-1} and is checked against its definition. Section~\ref{subsec:bck0001-1} documents the variant itself, including its specification reference tables.
+
+%----------------------------------------------------------------------
+\subsection{Scope and Scientific Objectives}
+\label{subsec:bck0001-scope}
+
+The unconfined compression family assesses the capability of computational concrete models to predict the response under nominally uniaxial compression: compressive strength, postpeak softening, lateral dilation, and the development of deformation localization. These quantities depend on the specimen geometry, on the boundary restraint, and on the behavior of the specimen--platen interface~\cite{kotsovos_1983,vanmier_etal_1997}, which are therefore specified explicitly in every benchmark of the family. The benchmarks prescribe the mechanical problem and the required responses. Constitutive models, discretizations, algorithms, and solver settings are characteristics of each simulation and are documented in the simulation submission (Chapter~\ref{chap:benchmark-submissions}).
+
+Configurations within the family may differ in the specimen shape (prismatic or cylindrical), the idealization of the loading platens (rigid or deformable), the specimen--platen interface (tied or frictional), the use of boundary conditions applied directly to the specimen without platens, and the loading history (monotonic or cyclic). Each configuration for which a benchmark is defined is an independently specified benchmark variant, with its own benchmark identifier of the form \texttt{BCK0001-}$n$ and its own self-contained machine-readable definition (Section~\ref{sec:benchmark-self-contained}). One configuration has been defined to date (Section~\ref{subsec:bck0001-variants}). The other configurations indicate possible directions for the development of the family. Each would require scientific approval and a definition of its own before it could become a benchmark.
+
+The original description of the family adopts the following common features, which the definition of \texttt{BCK0001-1} states explicitly: no natural boundary conditions are prescribed; the kinematics are first order, with infinitesimal strains, small rotations, no geometric nonlinearity, and the undeformed configuration as reference configuration; the initial displacements, velocities, and boundary reactions are zero; and gravity and other body forces are absent. Any further variant states its own conventions in its definition, which governs.
+%@json BCK0001-1 /benchmark_description/boundary_conditions/natural = []
+%@json BCK0001-1 /benchmark_description/kinematic_assumptions = {"theory": "first_order", "geometric_nonlinearity": false, "strain_measure": "infinitesimal", "rotation_assumption": "small_rotations", "reference_configuration": "undeformed"}
+%@json BCK0001-1 /benchmark_description/initial_conditions = {"initial_displacement": "zero", "initial_velocity": "zero", "initial_boundary_reactions": "zero"}
+%@json BCK0001-1 /benchmark_description/body_forces = {"gravity": false, "other_body_forces": false}
+
+%----------------------------------------------------------------------
+\subsection{Available Benchmark Variants}
+\label{subsec:bck0001-variants}
+
+The benchmark variants defined in the family are listed in Table~\ref{tab:bck0001-variants}.
+%@json BCK0001-1 /benchmark_description/specimen/geometry/geometry_type_id = "GLOB-GEO0001"
+%@json BCK0001-1 /benchmark_description/additional_bodies/*/mechanical_behavior = ["rigid", "rigid"]
+%@json BCK0001-1 /benchmark_description/interactions/*/type = ["tied", "tied"]
+%@json BCK0001-1 /benchmark_description/loading_protocols/*/history/points = [[[0, 0], [0.002, -5.0], [0.401, -5.0]]]
+
+\begin{table}[!ht]
+    \centering
+    \small
+    \begin{tabular}{@{}lllll@{}}
+        \toprule
+        Benchmark & Specimen geometry & Platens & Interfaces & Loading \\
+        \midrule
+        \texttt{BCK0001-1} & Prismatic & Rigid & Tied & Monotonic \\
+        \bottomrule
+    \end{tabular}
+    \caption{Benchmark variants of the family \texttt{BCK0001}.}
+    \label{tab:bck0001-variants}
+\end{table}
+
+The configurations of Section~\ref{subsec:bck0001-scope} that do not appear in Table~\ref{tab:bck0001-variants}, namely cylindrical specimens, deformable platens, frictional interfaces, boundary conditions applied without platens, and cyclic loading, are not available as benchmarks, and no benchmark identifiers have been assigned to them. The following subsections mention them only where this is needed to delimit the configuration that is defined.
+
+%----------------------------------------------------------------------
+\subsection{Specimen Geometry and Loading Platens}
+\label{subsec:bck0001-geometry}
+
+\paragraph{Reference geometry and coordinate system.} The prismatic configuration uses the reusable prism geometry of the CIVITA Geometry Library, \texttt{GLOB-GEO0001}, version \texttt{1.0.0} (Appendix~\ref{app:geometry-library}, Section~\ref{subsec:geometry_prism} and Fig.~\ref{fig:prism}). The prism definition establishes the parametrization of the specimen by its length, thickness, and depth, and the right-handed Cartesian reference system that the benchmark adopts as its global coordinate system $(x, y, z)$: the origin $O$ is the corner indicated in the prism reference figure, and the $x$, $y$, and $z$ axes are directed along the length, thickness, and depth of the prism, respectively. The $x$ axis is therefore the longitudinal axis of the specimen and the loading direction. The Geometry Library defines only the reusable specimen shape. The platens, the interfaces, the points at which the platen constraints are applied, and the measurement patches shown in Fig.~\ref{fig:bck0001-geometry} are specific to the benchmark and are defined in the benchmark definition, in the coordinate system established by the specimen geometry (Section~\ref{sec:benchmark-geometry}).
+%@json BCK0001-1 /benchmark_description/specimen/geometry/geometry_type_version = "1.0.0"
+%@json BCK0001-1 /conventions/coordinate_system/type = "right_handed_cartesian"
+
+The definition records the locations of the Geometry Library and of the prism reference figure as historical references, pinned to commit \texttt{9849c8b8019e} of \texttt{civita-schema}, whose files have since moved. The authoritative prism definition is now maintained in \texttt{libraries/\allowbreak geometry/\allowbreak geometry\_\allowbreak library.json} of the same repository and is documented in Appendix~\ref{app:geometry-library} at the revision recorded there. At both revisions, the prism definition has the same geometry identifier, version, parameters, origin, and axis directions, and the reference figure is byte for byte identical; only its location in the repository differs. The specimen geometry is identified by the geometry type identifier and version, which do not depend on file locations.
+%@json BCK0001-1 /conventions/geometry_library/url = "https://github.com/civita-network/civita-schema/blob/9849c8b8019ec69039544accc6714a0d173eeb7a/geometry_library.json"
+%@json BCK0001-1 /conventions/reference_figure = "https://github.com/civita-network/civita-schema/blob/9849c8b8019ec69039544accc6714a0d173eeb7a/figures/geometries/generated/prism.svg"
+
+\paragraph{Prismatic specimen and platens.} The prismatic specimen measures $200\times100\times100$\,mm, with its length along $x$, and occupies the region $0\le x\le200$\,mm, $0\le y\le100$\,mm, $0\le z\le100$\,mm. Two platens of $20\times110\times110$\,mm are centered on the specimen axis, the fixed platen at $(-10,50,50)$\,mm and the loading platen at $(210,50,50)$\,mm. Each platen is in contact with one end face of the specimen and overhangs the specimen by 5\,mm on every transverse side (Fig.~\ref{fig:bck0001-geometry}a). Four $10\times10$\,mm measurement patches, defined in the undeformed configuration, are centered at $x=100$\,mm and at the center of the face in the other transverse direction ($50$\,mm) on the faces $y=0$, $y=100$, $z=0$, and $z=100$\,mm (Fig.~\ref{fig:bck0001-geometry}b). They are used for the averaging of lateral displacements (Section~\ref{subsec:bck0001-measurements}). For the prismatic geometry, the initial cross-sectional area is $A_0=100\times100=10^{4}$\,mm$^2$, the initial length is $L_0=200$\,mm, the initial transverse dimensions are $B_0=D_0=100$\,mm in the $y$ and $z$ directions, and the initial volume is $V_0=2\times10^{6}$\,mm$^3$.
+%@json BCK0001-1 /benchmark_description/specimen/geometry/parameters = {"length": 200, "thickness": 100, "depth": 100}
+%@json BCK0001-1 /benchmark_description/additional_bodies/body_id=fixed_platen/geometry = {"type": "rectangular_prism", "dimensions": {"length_x": 20, "length_y": 110, "length_z": 110}, "center": [-10, 50, 50]}
+%@json BCK0001-1 /benchmark_description/additional_bodies/body_id=loading_platen/geometry = {"type": "rectangular_prism", "dimensions": {"length_x": 20, "length_y": 110, "length_z": 110}, "center": [210, 50, 50]}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0010/calculation/cross_sectional_area = {"value": 10000, "unit": "mm^2"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0011/calculation/specimen_length = {"value": 200, "unit": "mm"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0017/calculation/initial_transverse_dimension = {"value": 100, "unit": "mm"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0018/calculation/initial_transverse_dimension = {"value": 100, "unit": "mm"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0012/calculation/initial_volume = {"value": 2000000, "unit": "mm^3"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0013/measurement_region = {"plane": "y", "coordinate": 0, "bounds": {"x": [95, 105], "z": [45, 55]}}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0014/measurement_region = {"plane": "y", "coordinate": 100, "bounds": {"x": [95, 105], "z": [45, 55]}}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0015/measurement_region = {"plane": "z", "coordinate": 0, "bounds": {"x": [95, 105], "y": [45, 55]}}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0016/measurement_region = {"plane": "z", "coordinate": 100, "bounds": {"x": [95, 105], "y": [45, 55]}}
+
+% Figure: benchmark-specific geometry, constraints, and measurement patches.
+% The TikZ source is preserved from the original description; only the
+% output identifiers of the patches (OUT0013 to OUT0016) and the statement
+% of the rotational constraints were corrected. Locations and dimensions
+% are unchanged.
+\begin{figure}[!ht]
+\centering
+\begin{tabular}{@{}c@{\hspace{12pt}}c@{}}
+\scalebox{0.85}{\begin{tikzpicture}[baseline=(O),x={(0cm,0.031cm)},y={(0.0124cm,-0.0124cm)},z={(0.031cm,0cm)},>=Stealth,font=\footnotesize,line join=round]
+\coordinate (O) at (0,0,0);
+% box: x0 x1 y0 y1 z0 z1 colour ; visible faces: front (y1), top (x1), left (z0)
+\newcommand{\bckbox}[7]{%
+ \filldraw[thick,fill=#7!35] (#1,#4,#5)--(#2,#4,#5)--(#2,#4,#6)--(#1,#4,#6)--cycle;
+ \filldraw[thick,fill=#7!18] (#2,#3,#5)--(#2,#4,#5)--(#2,#4,#6)--(#2,#3,#6)--cycle;
+ \filldraw[thick,fill=#7!55] (#1,#3,#5)--(#2,#3,#5)--(#2,#4,#5)--(#1,#4,#5)--cycle;}
+\bckbox{-20}{0}{-5}{105}{-5}{105}{blue}
+\bckbox{0}{200}{0}{100}{0}{100}{gray}
+\bckbox{200}{220}{-5}{105}{-5}{105}{orange}
+\draw[red!70!black,very thick,dashed] (0,0,0)--(0,100,0)--(0,100,100)--(0,0,100)--cycle;
+\draw[red!70!black,very thick,dashed] (200,0,0)--(200,100,0)--(200,100,100)--(200,0,100)--cycle;
+\draw[black,thin,dashed] (0,0,100)--(200,0,100);
+\node at (100,100,50) {specimen};
+\node[font=\scriptsize,fill=blue!35,inner sep=1pt] at (-10,105,50) {fixed platen (BC0001)};
+\node[font=\scriptsize,fill=orange!35,inner sep=1pt] at (210,105,50) {loading platen (BC0002)};
+\foreach \px in {-10,210}{\draw[thick] (\px,50,47)--(\px,50,53) (\px-3,50,50)--(\px+3,50,50);}
+\node[red!70!black,font=\scriptsize,anchor=east,align=right] at (0,0,-14) {INT0001, BC0003\\ $x=0$ mm};
+\node[red!70!black,font=\scriptsize,anchor=east,align=right] at (200,0,-14) {INT0002, BC0004\\ $x=200$ mm};
+\draw[ultra thick,red!70!black,->] (270,50,50)--(224,50,50);
+\node[red!70!black,font=\scriptsize,align=left,anchor=east] at (255,50,50) {$v_x(t)\le 0$, LDG0001};
+% global axes drawn from the origin O
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(60,0,0) node[right=8pt,fill=white, inner sep=1pt, xshift=-5pt]{$x$};
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(0,50,0) node[right=2pt,fill=white,inner sep=1pt]{$y$};
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(0,0,50) node[below right=0pt,fill=white,inner sep=1pt]{$z$};
+\fill[blue!70!black] (0,0,0) circle (1.6pt); \node[above left=0pt,font=\footnotesize] at (0,0,0) {$O$};
+% dimensions
+\draw[<->] (0,100,120)--(200,100,120) node[midway,fill=white,rotate=90]{200 mm};
+\draw (0,100,108)--(0,100,124) (200,100,108)--(200,100,124);
+\draw[<->] (-20,105,145)--(0,105,145) node[midway,right=1pt,font=\scriptsize]{20 mm};
+\draw[<->] (200,105,145)--(220,105,145) node[midway,right=1pt,font=\scriptsize]{20 mm};
+\draw (-20,105,108)--(-20,105,149) (0,105,125)--(0,105,149) (200,105,125)--(200,105,149) (220,105,108)--(220,105,149);
+\draw[<->] (-45,105,-5)--(-45,105,0);
+\draw[<->] (-45,105,0)--(-45,105,100) node[midway,fill=white]{100 mm};
+\draw[<->] (-45,105,100)--(-45,105,105);
+\node[font=\scriptsize,anchor=east] at (-45,105,-7) {5 mm};
+\node[font=\scriptsize,anchor=west] at (-45,105,107) {5 mm};
+\draw (-47,105,-5)--(-22,105,-5) (-47,105,0)--(-22,105,0) (-47,105,100)--(-22,105,100) (-47,105,105)--(-22,105,105);
+\draw[<->] (-72,105,-5)--(-72,105,105) node[midway,fill=white]{110 mm};
+\draw (-74,105,-5)--(-47,105,-5) (-74,105,105)--(-47,105,105);
+\draw[<->] (240,0,100)--(240,100,100) node[midway,right=3pt]{100 mm};
+\draw (222,0,100)--(244,0,100) (222,100,100)--(244,100,100);
+\end{tikzpicture}} &
+\scalebox{0.85}{\begin{tikzpicture}[baseline=(O),x={(0cm,0.031cm)},y={(0.0124cm,-0.0124cm)},z={(0.031cm,0cm)},>=Stealth,font=\footnotesize,line join=round]
+\coordinate (O) at (0,0,0);
+% specimen (transparent faces), visible edges solid, hidden edges dashed
+\filldraw[thick,fill=gray!12,fill opacity=0.55] (0,100,0)--(200,100,0)--(200,100,100)--(0,100,100)--cycle;
+\filldraw[thick,fill=gray!6,fill opacity=0.55] (200,0,0)--(200,100,0)--(200,100,100)--(200,0,100)--cycle;
+\filldraw[thick,fill=gray!20,fill opacity=0.55] (0,0,0)--(200,0,0)--(200,100,0)--(0,100,0)--cycle;
+\draw[black,thin,dashed] (0,0,100)--(200,0,100) (0,0,100)--(0,100,100) (0,0,100)--(0,0,0);
+% patch centres: y = 0 (OUT0013), y = 100 (OUT0014), z = 0 (OUT0015), z = 100 (OUT0016)
+\coordinate (cym) at (100,0,50);   \coordinate (cyp) at (100,100,50);
+\coordinate (czm) at (100,50,0);   \coordinate (czp) at (100,50,100);
+% y-patches (orange) and z-patches (teal): visible filled, hidden dashed
+\filldraw[red!70!black,fill=orange!60,thick] (95,100,45)--(105,100,45)--(105,100,55)--(95,100,55)--cycle;
+\draw[red!70!black,thick,dashed] (95,0,45)--(105,0,45)--(105,0,55)--(95,0,55)--cycle;
+\filldraw[teal!60!black,fill=teal!45,thick] (95,45,0)--(105,45,0)--(105,55,0)--(95,55,0)--cycle;
+\draw[teal!60!black,thick,dashed] (95,45,100)--(105,45,100)--(105,55,100)--(95,55,100)--cycle;
+% axes at O
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(60,0,0) node[right=8pt,fill=white, inner sep=1pt, xshift=-5pt]{$x$};
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(0,50,0) node[right=2pt,fill=white,inner sep=1pt]{$y$};
+\draw[->,line width=1.4pt,blue!70!black] (0,0,0)--(0,0,50) node[below right=0pt,fill=white,inner sep=1pt]{$z$};
+\fill[blue!70!black] (0,0,0) circle (1.6pt); \node[above left=0pt,font=\footnotesize] at (0,0,0) {$O$};
+% labels in screen coordinates (1 cm units)
+\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)}]
+\draw[teal!60!black] (czm)--(-0.6,2.48);
+\node[teal!60!black,font=\scriptsize,anchor=east,align=right] at (-0.6,2.48) {OUT0015\\ $\overline{u}_z^{-}$, $z=0$};
+\draw[red!70!black,dashed] (cym)--(-0.6,3.5);
+\node[red!70!black,font=\scriptsize,anchor=east,align=right] at (-0.6,3.5) {OUT0013\\ $\overline{u}_y^{-}$, $y=0$};
+\draw[red!70!black] (cyp)--(4.7,1.5);
+\node[red!70!black,font=\scriptsize,anchor=west,align=left] at (4.7,1.5) {OUT0014\\ $\overline{u}_y^{+}$, $y=100$};
+\draw[teal!60!black,dashed] (czp)--(4.7,2.5);
+\node[teal!60!black,font=\scriptsize,anchor=west,align=left] at (4.7,2.5) {OUT0016\\ $\overline{u}_z^{+}$, $z=100$};
+\end{scope}
+\end{tikzpicture}} \\[1mm]
+{\footnotesize (a)} & {\footnotesize (b)}
+\end{tabular}
+\caption{Prismatic configuration of the family \texttt{BCK0001}, as defined in \texttt{BCK0001-1}. (a) Geometry and boundary conditions. Dashed red: specimen--platen interfaces; $+$: platen reference points (geometric centers), at which \texttt{BC0001} and \texttt{BC0002} are applied. \texttt{BC0003} and \texttt{BC0004} set $r_y=r_z=0$ on the specimen end surfaces, for formulations with rotational degrees of freedom; $r_x$ remains free. (b) Lateral measurement patches of $10\times10$\,mm at $x=100$\,mm in the undeformed configuration (visible patches filled, hidden patches dashed), with the averaged displacements \texttt{OUT0013} to \texttt{OUT0016}. Opposite-face pairs give $\varepsilon_y$ and $\varepsilon_z$.}
+\label{fig:bck0001-geometry}
+\end{figure}
+
+\paragraph{Prescribed mass densities.} The mass density of the specimen is $2.4\times10^{-9}$\,t/mm$^3$ (2400\,kg/m$^3$), and the mass density of both platens is $7.85\times10^{-9}$\,t/mm$^3$ (7850\,kg/m$^3$), in the consistent units of the definition (Section~\ref{subsec:benchmark-conventions}). The densities are part of the problem statement. They determine the inertia of the specimen and of the platens and therefore enter the kinetic energy, the inertial contribution to the platen reactions, and the energy balance of analyses that account for inertia. A simulation that accounts for inertia must use the prescribed densities for the corresponding bodies. Where the mass density is also a parameter of the material model or of the computational framework, the value used in the simulation must equal the value prescribed by the benchmark. Any departure, for example through mass scaling, modifies the problem and must be documented in the simulation submission (Section~\ref{sec:submission-separation}). Apart from the densities and the idealization of the platens, the benchmark prescribes no material properties: the constitutive behavior of the specimen and its parameters are characteristics of the computational framework.
+%@json BCK0001-1 /benchmark_description/specimen/mass_density = {"value": 2.4e-09, "unit": "t/mm^3"}
+%@json BCK0001-1 /benchmark_description/additional_bodies/*/mass_density = [{"value": 7.85e-09, "unit": "t/mm^3"}, {"value": 7.85e-09, "unit": "t/mm^3"}]
+%@json BCK0001-1 /conventions/units = {"length": "mm", "time": "s", "force": "N", "stress": "MPa", "energy": "N mm", "mass": "t", "density": "t/mm^3"}
+
+\paragraph{Platen idealization.} In the defined configuration both platens are rigid. The original description of the family also contemplates deformable steel platens, linear elastic with Young's modulus $E=200$\,GPa and Poisson's ratio $\nu=0.3$. No variant with deformable platens has been defined, and these values are not part of any benchmark definition.
+
+%----------------------------------------------------------------------
+\subsection{Loading Histories}
+\label{subsec:bck0001-loading}
+
+\paragraph{Monotonic loading.} The velocity of the loading platen in the $x$ direction, $v_L(t)$ in mm/s, is prescribed as a piecewise linear function of time through the points $(0,\,0)$, $(0.002~\mathrm{s},\,-5~\mathrm{mm/s})$, and $(0.401~\mathrm{s},\,-5~\mathrm{mm/s})$, with linear interpolation. Integration with the initial condition $u_L(0)=0$ gives the displacement of the loading platen, $u_L(t)$ in mm (Fig.~\ref{fig:bck0001-history}):
+%@json BCK0001-1 /benchmark_description/loading_protocols/loading_protocol_id=LDG0001/type = "prescribed_velocity"
+%@json BCK0001-1 /benchmark_description/loading_protocols/loading_protocol_id=LDG0001/degree_of_freedom = "ux"
+%@json BCK0001-1 /benchmark_description/loading_protocols/loading_protocol_id=LDG0001/history = {"type": "piecewise_linear", "time_unit": "s", "value_unit": "mm/s", "points": [[0, 0], [0.002, -5.0], [0.401, -5.0]], "interpolation": "linear"}
+\begin{align}
+    v_L &= \begin{cases} -2500\,t, & 0\le t\le0.002\\ -5, & 0.002\le t\le0.401 \end{cases} &
+    u_L &= \begin{cases} -1250\,t^{2}, & 0\le t\le0.002\\ -5\,t+0.005, & 0.002\le t\le0.401 \end{cases}
+    \label{eq:bck0001-history}
+\end{align}
+with $t$ in s. Thus $u_L(0.002~\mathrm{s})=-0.005$\,mm and $u_L(0.401~\mathrm{s})=-2.000$\,mm, which corresponds to a final average axial strain of $-0.01$ over the specimen length, with an average axial strain rate of $-0.025$\,s$^{-1}$ during the constant-velocity stage. The negative sign denotes shortening of the specimen. Because of the initial ramp, the prescribed velocity is a continuous function of time that starts from zero, consistently with the zero initial velocity. The prescribed quantity is the velocity; the displacement follows from it and is given for interpretation (cf.\ Eqs.~\eqref{eq:bck0001-1-velocity} and~\eqref{eq:bck0001-1-displacement}).
+
+\begin{figure}[!ht]
+\centering
+\begin{minipage}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\textwidth,height=3.6cm,xlabel={$t$ [s]},ylabel={$v_L$ [mm/s]},xmin=0,xmax=0.401,ymin=-6,ymax=1,
+ xtick={0,0.1,0.2,0.3,0.4},grid=both,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small},
+ /pgf/number format/fixed,/pgf/number format/precision=1,scaled x ticks=false]
+\addplot[thick,blue!70!black,mark=*,mark size=1.4pt] coordinates {(0,0)(0.002,-5)(0.401,-5)};
+\draw[dashed,red!70!black] (axis cs:0.002,-6)--(axis cs:0.002,1);
+\node[font=\scriptsize,red!70!black,rotate=90] at (axis cs:0.014,-2.4) {$0.002$ s};
+\node[font=\scriptsize,anchor=south] at (axis cs:0.2,-4.8) {$-5$ mm/s};
+\node[font=\scriptsize,anchor=north east] at (axis cs:0.4,0.8) {$t_f=0.401$ s};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.98\textwidth,height=3.6cm,xlabel={$t$ [s]},ylabel={$u_L$ [mm]},xmin=0,xmax=0.401,ymin=-2.3,ymax=0.2,
+ xtick={0,0.1,0.2,0.3,0.4},grid=both,grid style={gray!25},tick label style={font=\footnotesize},label style={font=\small},
+ /pgf/number format/fixed,/pgf/number format/precision=1,scaled x ticks=false]
+\addplot[thick,blue!70!black,domain=0:0.002,samples=10] {-1250*x^2};
+\addplot[thick,blue!70!black,domain=0.002:0.401,samples=2] {-5*x+0.005};
+\draw[dashed,red!70!black] (axis cs:0.002,-2.3)--(axis cs:0.002,0.2);
+\node[font=\scriptsize,red!70!black,rotate=90] at (axis cs:0.014,-1.15) {$0.002$ s};
+\draw[dashed,gray] (axis cs:0,-2)--(axis cs:0.401,-2);
+\fill (axis cs:0.401,-2) circle (1.5pt);
+\node[font=\scriptsize,anchor=south west] at (axis cs:0.02,-1.98) {$u_L(t_f)=-2$ mm, $t_f=0.401$ s};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Prescribed velocity of the loading platen (left) and the displacement obtained by integration (right), Eq.~\eqref{eq:bck0001-history}. The initial ramp ends at $0.002$\,s (dashed), after which the velocity is constant until $t_f=0.401$\,s.}
+\label{fig:bck0001-history}
+\end{figure}
+
+\paragraph{Other loading histories.} Cyclic loading histories are encompassed by the scope of the family but have not been defined for any variant.
+
+%----------------------------------------------------------------------
+\subsection{Specimen--Platen Interaction Conditions}
+\label{subsec:bck0001-interfaces}
+
+\paragraph{Tied interfaces.} The interactions \texttt{INT0001}, at $x=0$ with the fixed platen, and \texttt{INT0002}, at $x=200$\,mm with the loading platen, impose displacement compatibility of the translational components $u_x$, $u_y$, and $u_z$ over the entire specimen end face. Normal separation and tangential slip are excluded.
+%@json BCK0001-1 /benchmark_description/interactions/interaction_id=INT0001/body_2 = "fixed_platen"
+%@json BCK0001-1 /benchmark_description/interactions/interaction_id=INT0001/surface_1 = {"plane": "x", "coordinate": 0}
+%@json BCK0001-1 /benchmark_description/interactions/interaction_id=INT0002/body_2 = "loading_platen"
+%@json BCK0001-1 /benchmark_description/interactions/interaction_id=INT0002/surface_1 = {"plane": "x", "coordinate": 200}
+%@json BCK0001-1 /benchmark_description/interactions/*/constraints = [{"type": "displacement_compatibility", "components": ["ux", "uy", "uz"], "enforcement": "entire_interface", "normal_separation": false, "tangential_slip": false}, {"type": "displacement_compatibility", "components": ["ux", "uy", "uz"], "enforcement": "entire_interface", "normal_separation": false, "tangential_slip": false}]
+
+\paragraph{Rotational restraint of the specimen end faces.} Separately from the interactions, the boundary conditions \texttt{BC0003} and \texttt{BC0004} restrain the rotational degrees of freedom of the specimen on its end surfaces at $x=0$ and $x=200$\,mm, respectively. For every specimen node or discrete cell located on either specimen--platen interface,
+\begin{equation}
+    r_y = r_z = 0
+    \qquad \text{on } x = 0 \text{ and on } x = 200~\mathrm{mm}
+    \label{eq:bck0001-end-rotations}
+\end{equation}
+while the rotation $r_x$ about the global $x$ axis, the specimen axis, remains free. The constraints act on the rotational degrees of freedom of the specimen itself and apply only to computational formulations with independent rotational degrees of freedom; for formulations without such degrees of freedom they do not apply, and the tied interfaces alone define the end conditions. They are imposed independently on the specimen, not through an explicit rotational coupling of the specimen to the platens. They are distinct from the boundary conditions \texttt{BC0001} and \texttt{BC0002}, which prescribe the motion of the rigid platens (Section~\ref{subsec:bck0001-1}).
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0003/body_id = "specimen"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0003/location = {"surface": {"plane": "x", "coordinate": 0}}
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0003/degrees_of_freedom = {"ry": 0, "rz": 0}
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0003/applicability = "formulations_with_rotational_degrees_of_freedom"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0004/body_id = "specimen"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0004/location = {"surface": {"plane": "x", "coordinate": 200}}
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0004/degrees_of_freedom = {"ry": 0, "rz": 0}
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0004/applicability = "formulations_with_rotational_degrees_of_freedom"
+
+\paragraph{Other interaction conditions.} Frictional specimen--platen interfaces are encompassed by the scope of the family but have not been defined for any variant.
+
+%----------------------------------------------------------------------
+\subsection{Measurement Definitions}
+\label{subsec:bck0001-measurements}
+
+\paragraph{Average stress and strains.} The macroscopic responses are defined by
+\begin{align}
+    \sigma_x &= \frac{R_L-R_F}{2A_0}, &
+    \varepsilon_x &= \frac{u_L-u_F}{L_0},
+    \label{eq:bck0001-axial}\\
+    \varepsilon_y &= \frac{\overline{u}_y^{+}-\overline{u}_y^{-}}{B_0}, &
+    \varepsilon_z &= \frac{\overline{u}_z^{+}-\overline{u}_z^{-}}{D_0},
+    \label{eq:bck0001-lateral}\\
+    \varepsilon_V &= \frac{V-V_0}{3V_0}, &
+    \varepsilon_m &= \frac{\varepsilon_x+\varepsilon_y+\varepsilon_z}{3}
+    \label{eq:bck0001-volume}
+\end{align}
+Here $\sigma_x$ (\texttt{OUT0010}) is the average axial stress, calculated from the reactions $R_L$ (\texttt{OUT0004}) and $R_F$ (\texttt{OUT0003}) at the loading and fixed platens, and $A_0$ is the initial cross-sectional area of the specimen. The average axial strain $\varepsilon_x$ (\texttt{OUT0011}) is calculated from the displacements $u_L$ (\texttt{OUT0001}) and $u_F$ of the loading and fixed platens, with $u_F=0$ because the fixed platen is restrained, and $L_0$ is the initial length of the specimen in the direction of the applied load. The average lateral strains $\varepsilon_y$ (\texttt{OUT0017}) and $\varepsilon_z$ (\texttt{OUT0018}) are computed at mid-length of the specimen from the patch-averaged displacements, and $B_0$ and $D_0$ are the initial transverse dimensions of the specimen in the $y$ and $z$ directions. The volume-based strain $\varepsilon_V$ (\texttt{OUT0012}) and the mean normal strain $\varepsilon_m$ (\texttt{OUT0019}) are discussed below. All strains are positive in extension, the stress is positive in tension, and the volume-based strain is positive in dilatation.
+%@json BCK0001-1 /conventions/sign_conventions = {"normal_stress": "positive_in_tension", "normal_strain": "positive_in_extension", "volumetric_strain": "positive_in_dilatation", "displacement": "global_cartesian", "velocity": "global_cartesian", "force": "global_cartesian", "reaction": "global_cartesian"}
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0010/calculation/formula = "(R_loading - R_fixed) / (2 * A)"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0011/calculation/formula = "(u_loading - u_fixed) / L"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0011/calculation/displacement_fixed = 0
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0017/calculation/formula = "(u_y_plus - u_y_minus) / B"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0018/calculation/formula = "(u_z_plus - u_z_minus) / D"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0012/calculation/formula = "(V - V0) / (3 * V0)"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0019/calculation/formula = "(epsilon_x + epsilon_y + epsilon_z) / 3"
+
+\paragraph{Platen reactions.} The reactions $R_F$ and $R_L$ are the forces exerted by the support constraint on the fixed platen and by the prescribed-motion constraint on the loading platen, respectively, expressed in the global $x$ direction. With the adopted sign conventions, $R_F>0$ and $R_L<0$ in compression, so that $\sigma_x<0$. In analyses that account for inertia, the magnitudes of the two reactions differ, and Eq.~\eqref{eq:bck0001-axial} averages $R_L$ and $-R_F$.
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0003/definition = "Force exerted by the fixed support constraint on the fixed platen, expressed in the global x direction."
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0004/definition = "Force exerted by the prescribed-motion constraint on the loading platen, expressed in the global x direction."
+
+\paragraph{Lateral displacements.} The lateral displacement components are averaged over the four $10\times10$\,mm patches centered on the lateral specimen faces at mid-length ($x=100$\,mm), defined in the undeformed configuration (Fig.~\ref{fig:bck0001-geometry}b). Each average is weighted by the reference area: it is the integral of the displacement component over the patch in the initial configuration, divided by the initial patch area $A_p=100$\,mm$^2$,
+\begin{equation}
+    \overline{u}_y^{\pm} = \frac{1}{A_p} \int_{\Gamma_y^{\pm}} u_y \, \mathrm{d}A,
+    \qquad
+    \overline{u}_z^{\pm} = \frac{1}{A_p} \int_{\Gamma_z^{\pm}} u_z \, \mathrm{d}A
+    \label{eq:bck0001-patch-average}
+\end{equation}
+where $\Gamma_y^{-}$, $\Gamma_y^{+}$, $\Gamma_z^{-}$, and $\Gamma_z^{+}$ are the patches on the faces $y=0$, $y=100$, $z=0$, and $z=100$\,mm in the undeformed configuration. The four averages are reported as the outputs \texttt{OUT0013} ($\overline{u}_y^{-}$), \texttt{OUT0014} ($\overline{u}_y^{+}$), \texttt{OUT0015} ($\overline{u}_z^{-}$), and \texttt{OUT0016} ($\overline{u}_z^{+}$). The differences between the averages on opposite faces determine the average lateral strains of Eq.~\eqref{eq:bck0001-lateral}.
+%@json BCK0001-1 /required_simulation_results/outputs/*/averaging_definition = [null, null, null, null, null, null, null, null, null, null, null, null, "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.", "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.", "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.", "Integral of the displacement component over the specified measurement patch in the initial configuration, divided by its initial area of 100 mm^2.", null, null, null]
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0013/symbol = "\\overline{u}_y^-"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0014/symbol = "\\overline{u}_y^+"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0015/symbol = "\\overline{u}_z^-"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0016/symbol = "\\overline{u}_z^+"
+
+\paragraph{Volume-based strain.} The volume-based strain $\varepsilon_V$ of Eq.~\eqref{eq:bck0001-volume} is a mandatory output. $V(t)$ is the volume enclosed by the external envelope of the deformed specimen, including internal cracks and voids and excluding the platens, and $V_0=2\times10^{6}$\,mm$^3$ is the initial volume of the specimen. The volume $V(t)$ must be determined geometrically, from the deformed external boundary of the specimen, independently of the macroscopic strain measurements; it is not computed from $\varepsilon_x$, $\varepsilon_y$, and $\varepsilon_z$. The numerical procedure used to evaluate $V(t)$ must be documented in the simulation submission (Section~\ref{sec:submission-information}). The volume-based strain is distinct from the mean normal strain $\varepsilon_m$, which combines the average axial strain obtained from the platen displacements with the lateral strains measured on the patches at mid-length. For a homogeneous deformation with infinitesimal strains, the two measures coincide to first order. They differ when the deformation is not uniform, for example when lateral dilation develops away from the measurement patches or is restrained near the specimen end faces, and their comparison therefore characterizes the nonuniformity of the dilatant response.
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0012/requirement = "mandatory"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0012/calculation/current_volume = "volume_enclosed_by_external_envelope_of_deformed_specimen"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0012/calculation/definition = "One-third of the relative change in the volume enclosed by the external envelope of the deformed specimen, including internal cracks and voids and excluding the platens."
+
+\paragraph{Energy quantities.} The energy outputs describe the mechanical energy balance of the simulation. The kinetic energy $W_{kin}$ (\texttt{OUT0005}) is the total kinetic energy of the entire system, the specimen and both rigid platens, including translational and rotational contributions; it is reported as zero by quasi-static formulations that neglect inertia. The internal energy $W_{int}$ (\texttt{OUT0006}) is the cumulative mechanical stress work associated with the deformation of the specimen, including recoverable and dissipated contributions; for discrete formulations, it is the equivalent accumulated work of the internal interactions through their work-conjugate kinematic quantities. The external work $W_{ext}$ (\texttt{OUT0007}) is the cumulative mechanical work performed by the prescribed-motion constraint on the loading platen, calculated from the signed axial reaction $R_L$ (\texttt{OUT0004}) and the signed axial velocity $v_L$ (\texttt{OUT0002}). The energy balance residual $\Delta W$ (\texttt{OUT0008}) is the external work minus the internal energy and the change of the kinetic energy:
+\begin{align}
+    W_{int}(t) &= \int_0^t \int_{V_0} \boldsymbol{\sigma} : \dot{\boldsymbol{\varepsilon}} \; \mathrm{d}V \, \mathrm{d}\tau,
+    \label{eq:bck0001-internal-energy}\\
+    W_{ext}(t) &= \int_0^t R_L(\tau)\, v_L(\tau) \, \mathrm{d}\tau,
+    \label{eq:bck0001-external-work}\\
+    \Delta W(t) &= W_{ext}(t) - W_{int}(t) - \bigl[ W_{kin}(t) - W_{kin}(0) \bigr]
+    \label{eq:bck0001-energy-residual}
+\end{align}
+where $\boldsymbol{\sigma}$ is the stress tensor, $\dot{\boldsymbol{\varepsilon}}$ the strain-rate tensor, and $V_0$ the initial volume of the specimen. During compression, both $R_L$ and $v_L$ are negative, so that the external work is positive. For quasi-static formulations that neglect inertia, $W_{kin}$ is reported as zero and the kinetic-energy change in Eq.~\eqref{eq:bck0001-energy-residual} is taken as zero. The energy balance residual is mandatory. The scopes of the energy quantities are those of the definition: the internal energy refers to the specimen, and the kinetic energy, the external work, and the energy balance residual refer to the entire system. Because the platens are rigid and the interfaces are tied, the specimen is the only body that can store or dissipate energy in the idealized problem; energy absorbed or introduced by numerical procedures, such as damping or penalty enforcement of constraints, therefore appears in $\Delta W$ (Section~\ref{sec:assessment-consistency}). The dissipated energy $W_{dis}$ (\texttt{OUT0009}) is the irreversible mechanical energy dissipated within the specimen. It is optional, is reported separately when available, and is already included in the internal energy.
+%@json BCK0001-1 /required_simulation_results/outputs/*/scope = [null, null, null, null, "entire_system", "specimen", "entire_system", "entire_system", "specimen", null, null, null, null, null, null, null, null, null, null]
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0006/formula = "integral_0^t integral_V0 sigma : strain_rate dV dt"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0007/formula = "integral_0^t R_loading(tau) * v_loading(tau) dtau"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0008/formula = "W_ext(t) - W_int(t) - (W_kin(t) - W_kin(0))"
+%@json BCK0001-1 /required_simulation_results/outputs/output_id=OUT0005/definition = "Total kinetic energy of the specimen and both rigid platens, including translational and rotational contributions. Report zero for quasi-static formulations that neglect inertia."
+
+%----------------------------------------------------------------------
+\subsection{Required Simulation Outputs}
+\label{subsec:bck0001-outputs}
+
+Table~\ref{tab:bck0001-outputs} lists the 19 required time histories, \texttt{OUT0001} to \texttt{OUT0019}, with their symbols, units, and requirement status. Eighteen outputs are mandatory, and the dissipated energy \texttt{OUT0009} is optional. All outputs are reported at $N=1000$ uniformly distributed times on $0\le t\le0.401$\,s, including both end points:
+\begin{equation}
+    t_k = \frac{0.401\,k}{999}~\mathrm{s}, \qquad k=0,1,\ldots,999
+    \label{eq:bck0001-sampling}
+\end{equation}
+Numerical solvers may use their own integration time steps. Results may be interpolated to the prescribed output times, provided that the interpolation method is documented in the simulation submission (Section~\ref{sec:bck0001-1-reporting}).
+%@json BCK0001-1 /required_simulation_results/output_format = "time_history"
+%@json BCK0001-1 /required_simulation_results/output_sampling = {"independent_variable": "time", "time_unit": "s", "start": 0, "end": 0.401, "number_of_output_points": 1000, "distribution": "uniform", "include_endpoints": true}
+%@json BCK0001-1 /required_simulation_results/outputs/*/output_id = ["OUT0001", "OUT0002", "OUT0003", "OUT0004", "OUT0005", "OUT0006", "OUT0007", "OUT0008", "OUT0009", "OUT0010", "OUT0011", "OUT0012", "OUT0013", "OUT0014", "OUT0015", "OUT0016", "OUT0017", "OUT0018", "OUT0019"]
+%@json BCK0001-1 /required_simulation_results/outputs/*/symbol = ["u_L", "v_L", "R_F", "R_L", "W_{kin}", "W_{int}", "W_{ext}", "\\Delta W", "W_{dis}", "\\sigma_x", "\\varepsilon_x", "\\varepsilon_V", "\\overline{u}_y^-", "\\overline{u}_y^+", "\\overline{u}_z^-", "\\overline{u}_z^+", "\\varepsilon_y", "\\varepsilon_z", "\\varepsilon_m"]
+%@json BCK0001-1 /required_simulation_results/outputs/*/unit = ["mm", "mm/s", "N", "N", "N mm", "N mm", "N mm", "N mm", "N mm", "MPa", "dimensionless", "dimensionless", "mm", "mm", "mm", "mm", "dimensionless", "dimensionless", "dimensionless"]
+%@json BCK0001-1 /required_simulation_results/outputs/*/requirement = ["mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "optional", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory", "mandatory"]
+
+\begin{table}[!ht]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}l l l l@{\hspace{7mm}}l l l l@{}}
+        \toprule
+        ID & Quantity & Unit & Req. & ID & Quantity & Unit & Req. \\
+        \midrule
+        \texttt{OUT0001} & loading-platen displacement $u_L$ & mm & M & \texttt{OUT0011} & average axial strain $\varepsilon_x$ & -- & M \\
+        \texttt{OUT0002} & loading-platen velocity $v_L$ & mm/s & M & \texttt{OUT0012} & volume-based strain $\varepsilon_V$ & -- & M \\
+        \texttt{OUT0003} & fixed-platen reaction $R_F$ & N & M & \texttt{OUT0013} & $\overline{u}_y^{-}$, patch at $y=0$ & mm & M \\
+        \texttt{OUT0004} & loading-platen reaction $R_L$ & N & M & \texttt{OUT0014} & $\overline{u}_y^{+}$, patch at $y=100$ & mm & M \\
+        \texttt{OUT0005} & kinetic energy $W_{kin}$ & N\,mm & M & \texttt{OUT0015} & $\overline{u}_z^{-}$, patch at $z=0$ & mm & M \\
+        \texttt{OUT0006} & internal energy $W_{int}$ & N\,mm & M & \texttt{OUT0016} & $\overline{u}_z^{+}$, patch at $z=100$ & mm & M \\
+        \texttt{OUT0007} & external work $W_{ext}$ & N\,mm & M & \texttt{OUT0017} & average lateral strain $\varepsilon_y$ & -- & M \\
+        \texttt{OUT0008} & energy balance residual $\Delta W$ & N\,mm & M & \texttt{OUT0018} & average lateral strain $\varepsilon_z$ & -- & M \\
+        \texttt{OUT0009} & dissipated energy $W_{dis}$ & N\,mm & O & \texttt{OUT0019} & mean normal strain $\varepsilon_m$ & -- & M \\
+        \texttt{OUT0010} & average axial stress $\sigma_x$ & MPa & M & & & & \\
+        \bottomrule
+    \end{tabular}
+    \caption{Required simulation results of the prismatic configuration, as defined in \texttt{BCK0001-1}. M: mandatory; O: optional; --: dimensionless. For quasi-static formulations that neglect inertia, \texttt{OUT0005} is reported as zero.}
+    \label{tab:bck0001-outputs}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{BCK0001-1: Rigid Platens, Tied Interfaces, Monotonic Loading}
+\label{subsec:bck0001-1}
+%@json BCK0001-1 /metadata/benchmark_id = "BCK0001-1"
+%@json BCK0001-1 /metadata/benchmark_version = "1.0.0"
+%@json BCK0001-1 /metadata/benchmark_name = "Unconfined Compression - Rigid Platens - Tied Interfaces"
+
+\paragraph{Identification.} The benchmark \texttt{BCK0001-1}, version \texttt{1.0.0}, named \emph{Unconfined Compression - Rigid Platens - Tied Interfaces}, is the first variant of the family \texttt{BCK0001}. Its definition is the file \texttt{benchmarks/\allowbreak BCK0001/\allowbreak BCK0001-1.json} of the \texttt{civita-benchmarking} repository, licensed under the Creative Commons Attribution 4.0 International license. The definition has not been formally released. The revision documented here is identified in the specification reference at the end of this subsection, and simulations that require exact reproducibility record that revision (Section~\ref{sec:benchmark-provenance-versioning}).
+
+\paragraph{Configuration.} With reference to Table~\ref{tab:bck0001-variants}, the specimen is prismatic, the platens are rigid, the interfaces are tied, and the loading is monotonic. The geometry, the measurement patches, and the prescribed densities are those of Section~\ref{subsec:bck0001-geometry}; the loading history is that of Section~\ref{subsec:bck0001-loading}; and the interaction conditions are those of Section~\ref{subsec:bck0001-interfaces}. The definition comprises three bodies, the deformable \texttt{specimen} and the rigid \texttt{loading\_\allowbreak platen} and \texttt{fixed\_\allowbreak platen}, and it prescribes no constitutive behavior of the specimen. The initial conditions, body forces, and kinematic assumptions are those listed in Section~\ref{subsec:bck0001-scope}.
+%@json BCK0001-1 /benchmark_description/specimen/body_id = "specimen"
+%@json BCK0001-1 /benchmark_description/additional_bodies/*/body_id = ["loading_platen", "fixed_platen"]
+
+\paragraph{Boundary conditions.} Four essential boundary conditions are prescribed, and no natural boundary conditions. The boundary condition \texttt{BC0001} fixes all six degrees of freedom of the fixed platen at its geometric center: $u_x=u_y=u_z=0$ and $r_x=r_y=r_z=0$. The boundary condition \texttt{BC0002} prescribes the axial velocity $v_x$ of the loading platen at its geometric center through the loading protocol \texttt{LDG0001}, $v_x=v_L(t)$ of Eq.~\eqref{eq:bck0001-history}, and fixes its remaining degrees of freedom, $u_y=u_z=0$ and $r_x=r_y=r_z=0$. The boundary conditions \texttt{BC0003} and \texttt{BC0004} set $r_y=r_z=0$ on the specimen end surfaces $x=0$ and $x=200$\,mm, leave $r_x$ free, and apply only to formulations with independent rotational degrees of freedom (Eq.~\eqref{eq:bck0001-end-rotations}).
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/*/bc_id = ["BC0001", "BC0002", "BC0003", "BC0004"]
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0001/body_id = "fixed_platen"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0001/location = "geometric_center"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0001/degrees_of_freedom = {"ux": 0, "uy": 0, "uz": 0, "rx": 0, "ry": 0, "rz": 0}
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0002/body_id = "loading_platen"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0002/location = "geometric_center"
+%@json BCK0001-1 /benchmark_description/boundary_conditions/essential/bc_id=BC0002/degrees_of_freedom = {"ux": {"prescribed_quantity": "velocity", "loading_protocol_id": "LDG0001"}, "uy": 0, "uz": 0, "rx": 0, "ry": 0, "rz": 0}
+
+\paragraph{Required results.} The definition requires the 19 time histories of Table~\ref{tab:bck0001-outputs}, defined in Section~\ref{subsec:bck0001-measurements}: 18 mandatory outputs and the optional dissipated energy \texttt{OUT0009}. They are reported at the 1000 output times of Eq.~\eqref{eq:bck0001-sampling}. Kinetic energy, internal energy, external work, and the energy balance residual are mandatory for every formulation. The quantities and the interpretation of the sampling are discussed further in Sections~\ref{subsec:benchmark-required-results} and~\ref{sec:bck0001-1-reporting}.
+
+\paragraph{Pre-release correction.} The present revision of the definition incorporates the approved correction of the specimen-end rotational constraints. Earlier revisions of \texttt{BCK0001-1}, like the original description of the family, also set $r_x=0$ in \texttt{BC0003} and \texttt{BC0004}. In accordance with the pre-release versioning policy, the version identifier \texttt{1.0.0} was retained, so that the version identifier alone does not distinguish the two revisions; the repository revision does.
+
+% Specification reference tables, generated by scripts/generate_benchmark_catalog.py.
+\input{benchmark-specifications/BCK0001-1}

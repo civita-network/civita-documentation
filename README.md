@@ -153,6 +153,66 @@ proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
+## Benchmark Catalog (Appendix D)
+
+Appendix D documents the benchmark definitions of the CIVITA Benchmark Library.
+The authoritative, machine-readable definitions are maintained in
+[`civita-network/civita-benchmarking`](https://github.com/civita-network/civita-benchmarking),
+one JSON file per benchmark variant at `benchmarks/<family id>/<benchmark id>.json`.
+The appendix combines authored and generated content:
+
+| Content | Files | Maintained |
+| --- | --- | --- |
+| Appendix introduction and conventions | [`Appendix-D.tex`](Appendix-D.tex) | manually |
+| Scientific description of each family: objectives, geometry, loading, interactions, measurement definitions, required outputs, variant subsections, TikZ/pgfplots figures | `benchmarks/<family id>.tex`, for example [`benchmarks/BCK0001.tex`](benchmarks/BCK0001.tex) | manually, checked against the definitions |
+| Catalog overview table and the specification reference tables of each variant | `benchmark-specifications/catalog.tex`, `benchmark-specifications/<benchmark id>.tex` | generated |
+| Source commit and checksums of every definition and generated file, and the number of verified statements | [`benchmark-specifications/catalog_manifest.json`](benchmark-specifications/catalog_manifest.json) | generated |
+
+[`scripts/generate_benchmark_catalog.py`](scripts/generate_benchmark_catalog.py)
+(Python standard library only) writes the generated files and checks the
+authored ones. It refuses fields, symbols, or structures that it cannot render
+faithfully, natural boundary conditions, and dangling local references. Its
+checks of the authored documentation are deliberately limited to consistency:
+
+- every family of the source has an authored file that `Appendix-D.tex`
+  inputs, and every authored family file has a source family; a benchmark
+  identifier that the source does not define must not be named outside
+  comments (no hypothetical benchmarks);
+- each family file defines the label `subsec:<benchmark id>` of every variant
+  and inputs its generated specification reference;
+- every interaction, boundary condition, loading protocol, and output
+  identifier of the variants is named in the family file, and no other local
+  identifier is named there;
+- every numerical value or setting stated in the authored text is declared next
+  to the statement with a line comment
+  `%@json <benchmark id> <path> = <JSON value>`, which must equal the
+  definition. Paths use object keys, array indices, `key=value` selectors, and
+  `*` to map over an array (a missing field maps to `null`).
+
+These checks do not establish scientific correctness, which remains subject to
+scientific review. Prose, equations, and figures are authored; when a
+definition changes, the generator fails until the family section has been
+revised. To regenerate and check:
+
+```sh
+python3 scripts/generate_benchmark_catalog.py --benchmarking-dir ../civita-benchmarking
+python3 scripts/generate_benchmark_catalog.py --benchmarking-dir ../civita-benchmarking --check
+CIVITA_BENCHMARKING_DIR=../civita-benchmarking python3 -m unittest tests.test_benchmark_catalog -v
+```
+
+The generator records the commit of the benchmarking checkout and refuses
+uncommitted definitions. Benchmark definitions follow the pre-release
+versioning policy (CIVITA-ADR-0004): a definition may be corrected before its
+formal release without a version change, so the catalog records the Git
+revision. The [Benchmark catalog workflow](.github/workflows/benchmark-catalog.yml)
+checks every relevant push and pull request against the pinned revision. Daily,
+and on demand, it regenerates the catalog from the latest `civita-benchmarking`
+`main` and opens a pull request when a definition has changed; it fails instead
+when the change contradicts the authored family documentation. A new family is
+added by authoring `benchmarks/<family id>.tex` and inputting it in
+`Appendix-D.tex` in the order of the family identifiers; a new variant by a
+variant subsection in its family file.
+
 ## Reinforcement Library Catalog (separate document)
 
 The complete definitions of the reinforcement types (`longitudinal_bar_layer`,
@@ -201,8 +261,8 @@ changed. The compile workflow publishes `reinforcement_catalog.pdf` with its
 build record together with `main.pdf`.
 
 Appendix organization: Appendices A (Geometry Library), B (Controlled
-Vocabulary) and C (Experimental Database Schema Reference) are in `main.tex`;
-Appendix D is reserved for the Benchmark Catalog. The reinforcement catalog is
+Vocabulary), C (Experimental Database Schema Reference) and D (Benchmark
+Catalog) are in `main.tex`. The reinforcement catalog is
 not an appendix. If it is later included, it becomes Appendix E: add
 `\chapter{Reinforcement Library Catalog}\label{app:reinforcement-library}` and
 `\input{Reinforcement-Library-Catalog}` after Appendix D, and replace the
@@ -211,12 +271,14 @@ in `provenance/declarations.json` by `appendix_source`.
 
 ## Bibliography
 
-The narrative chapters of Parts I to III and VII cite external peer-reviewed literature
+The narrative chapters of Parts I to III and VII, and the authored benchmark family
+sections of Appendix D (`benchmarks/`), cite external peer-reviewed literature
 from the authored BibTeX database [`references.bib`](references.bib). The
 manual uses `natbib` with numbered, citation-ordered references
 (`\bibliographystyle{unsrtnat}`); a single Bibliography follows the
 appendices, immediately before the `\end{document}` of `main.tex`. DOIs are printed
-as links. The generated appendices never cite the bibliography.
+as links. The generated appendices, including the generated reference tables of
+Appendix D (`benchmark-specifications/`), never cite the bibliography.
 
 The bibliography is not a CIVITA scientific specification. CIVITA schemas,
 libraries, vocabularies, and decisions are referenced through the consolidated
@@ -292,11 +354,11 @@ and the companion `reinforcement_catalog.pdf`):
 
 | Category | Content | Provenance record |
 | --- | --- | --- |
-| A, generated | Appendices A, B and C; the Reinforcement Library Catalog | their `*/catalog_manifest.json` |
+| A, generated | Appendices A, B and C; the reference tables of Appendix D; the Reinforcement Library Catalog | their `*/catalog_manifest.json` |
 | B, synchronized | Geometry reference figures | `geometries/catalog_manifest.json` |
 | B, synchronized | Reinforcement reference figures | `reinforcements/catalog_manifest.json` |
 | B, generated here | Experimental Database hierarchy figure | `provenance/declarations.json` |
-| C, manual | Narrative chapters, appendix and catalog introductions, catalog documentation notes, manual figures, bibliography | documentation Git revision only |
+| C, manual | Narrative chapters, appendix and catalog introductions, catalog documentation notes, benchmark family documentation of Appendix D, manual figures, bibliography | documentation Git revision; the benchmark family documentation is also checked by `scripts/generate_benchmark_catalog.py` (identifiers and declared values) |
 
 [`provenance/declarations.json`](provenance/declarations.json) is the reviewed
 input: it registers the components and declares the source repository, commit,
@@ -321,7 +383,9 @@ LaTeX, by hand:
 python3 scripts/documentation_provenance.py generate
 python3 scripts/documentation_provenance.py check
 python3 scripts/documentation_provenance.py verify --schema-dir ../civita-schema \
-  --edb-dir ../civita-experimental-database-schema --run-component-checks
+  --edb-dir ../civita-experimental-database-schema \
+  --repo-dir https://github.com/civita-network/civita-benchmarking=../civita-benchmarking \
+  --run-component-checks
 python3 -m unittest tests.test_documentation_provenance -v
 ```
 

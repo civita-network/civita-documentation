@@ -1,0 +1,189 @@
+name: Benchmark catalog
+
+# Appendix D (Benchmark Catalog) combines authored family documentation
+# (Appendix-D.tex, benchmarks/<family id>.tex) with reference tables generated
+# by scripts/generate_benchmark_catalog.py from the authoritative benchmark
+# definitions in civita-network/civita-benchmarking.
+#
+# check: on pushes and pull requests that affect the catalog, checks out
+#   civita-benchmarking at the revision pinned in
+#   benchmark-specifications/catalog_manifest.json, runs the tests, verifies
+#   that the committed generated files equal the regenerated ones, and checks
+#   the authored documentation against the definitions (identifiers and
+#   declared %@json value statements).
+# sync: on a schedule or on demand, regenerates the catalog from the latest
+#   civita-benchmarking main and proposes any change as a pull request for
+#   scientific review. It never pushes to main. If a definition changed in a
+#   way that contradicts the authored documentation, the job fails: the
+#   authored family section must be revised, after scientific review, first.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Appendix-D.tex
+      - benchmarks/**
+      - benchmark-specifications/**
+      - scripts/generate_benchmark_catalog.py
+      - tests/test_benchmark_catalog.py
+      - .github/workflows/benchmark-catalog.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - Appendix-D.tex
+      - benchmarks/**
+      - benchmark-specifications/**
+      - scripts/generate_benchmark_catalog.py
+      - tests/test_benchmark_catalog.py
+      - .github/workflows/benchmark-catalog.yml
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          path: documentation
+          persist-credentials: false
+
+      - name: Read the pinned source revision
+        id: source
+        working-directory: documentation
+        run: |
+          commit=$(python3 -c "import json; print(json.load(open('benchmark-specifications/catalog_manifest.json'))['source']['commit'])")
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid source commit: $commit" >&2; exit 1; }
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check out CIVITA Benchmarking at the pinned revision
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-benchmarking
+          ref: ${{ steps.source.outputs.commit }}
+          path: benchmarking
+          persist-credentials: false
+
+      - name: Run catalog tests
+        working-directory: documentation
+        env:
+          CIVITA_BENCHMARKING_DIR: ${{ github.workspace }}/benchmarking
+        run: python3 -m unittest tests.test_benchmark_catalog -v
+
+      - name: Verify the committed catalog and the authored documentation
+        working-directory: documentation
+        run: |
+          python3 scripts/generate_benchmark_catalog.py --benchmarking-dir ../benchmarking \
+            --source-commit "${{ steps.source.outputs.commit }}" --check
+
+  sync:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: civita-benchmark-catalog-sync
+      cancel-in-progress: false
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+
+      - name: Check out CIVITA Benchmarking
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-benchmarking
+          ref: main
+          path: benchmarking
+          persist-credentials: false
+
+      - name: Regenerate the catalog
+        id: generate
+        working-directory: documentation
+        run: |
+          commit=$(git -C ../benchmarking rev-parse HEAD)
+          pinned=$(python3 -c "import json; print(json.load(open('benchmark-specifications/catalog_manifest.json'))['source']['commit'])")
+          if [[ "$commit" == "$pinned" ]]; then
+            echo "The catalog is pinned to the current civita-benchmarking main."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          read_fingerprint() { python3 -c "import json; print(json.load(open('benchmark-specifications/catalog_manifest.json'))['input_fingerprint'])"; }
+          previous=$(read_fingerprint)
+          python3 scripts/generate_benchmark_catalog.py --benchmarking-dir ../benchmarking
+          fingerprint=$(read_fingerprint)
+          # Commits that change no benchmark definition (for example README
+          # edits) leave the input fingerprint unchanged and propose nothing.
+          if [[ "$fingerprint" == "$previous" ]]; then
+            git checkout -- benchmark-specifications
+            echo "No benchmark definition changed since the pinned revision."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          fingerprint=${fingerprint:0:12}
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/benchmark-catalog-$fingerprint" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check for an existing proposal
+        id: existing
+        if: steps.generate.outputs.changed == 'true'
+        working-directory: documentation
+        run: |
+          if git ls-remote --exit-code --heads origin "${{ steps.generate.outputs.branch }}" > /dev/null; then
+            echo "A proposal for these inputs already exists on ${{ steps.generate.outputs.branch }}."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run catalog tests and update the consolidated provenance
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          CIVITA_BENCHMARKING_DIR: ${{ github.workspace }}/benchmarking
+        run: |
+          python3 -m unittest tests.test_benchmark_catalog -v
+          python3 scripts/generate_benchmark_catalog.py --benchmarking-dir ../benchmarking --check
+          python3 scripts/documentation_provenance.py generate
+          python3 scripts/documentation_provenance.py check
+
+      - name: Propose the update as a pull request
+        if: steps.generate.outputs.changed == 'true' && steps.existing.outputs.exists == 'false'
+        working-directory: documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.generate.outputs.branch }}
+          SOURCE_COMMIT: ${{ steps.generate.outputs.commit }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add -- benchmark-specifications documentation_provenance.json provenance
+          git commit -m "docs: synchronize benchmark catalog with civita-benchmarking ${SOURCE_COMMIT:0:12}"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          {
+            echo "Automated regeneration of the reference tables of Appendix D (Benchmark Catalog) from \`benchmarks/\` at civita-network/civita-benchmarking@${SOURCE_COMMIT}."
+            echo
+            echo "The catalog tests passed, the committed files match the regenerated output, the authored family documentation is consistent with the definitions (identifiers and declared value statements), and the consolidated provenance was updated and checked."
+            echo
+            echo '```'
+            git diff --stat HEAD~1 HEAD
+            echo '```'
+            echo
+            echo "This change is mechanical. Review the rendered tables and confirm that the authored family sections in benchmarks/ still describe the definitions correctly before merging. Earlier proposals for older inputs can be closed."
+          } > "$RUNNER_TEMP/body.md"
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="docs: synchronize benchmark catalog with civita-benchmarking ${SOURCE_COMMIT:0:12}" \
+              -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/body.md"; then
+            echo "::error::The branch $BRANCH was pushed, but the pull request could not be opened. Allow GitHub Actions to create pull requests in the repository settings, or open it manually: https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH"
+            exit 1
+          fi

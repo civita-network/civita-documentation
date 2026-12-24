@@ -1,0 +1,107 @@
+{
+  "generator": {
+    "script": "scripts/generate_benchmark_catalog.py",
+    "version": "1"
+  },
+  "source": {
+    "repository": "https://github.com/civita-network/civita-benchmarking",
+    "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
+    "benchmark_directory": "benchmarks/"
+  },
+  "input_fingerprint": "6c0e5ab4cc3e561e1fc74ccbe51132948e8a982f10b3db9eea869a0083879ac8",
+  "family_count": 1,
+  "benchmark_count": 1,
+  "authored_documentation": [
+    {
+      "file": "benchmarks/BCK0001.tex",
+      "verified_statements": 86
+    }
+  ],
+  "catalog": "benchmark-specifications/catalog.tex",
+  "catalog_sha256": "f023c3ae88b7bfe56a5570abc9419e8060171e7add832844c3460101832f3b13",
+  "benchmarks": [
+    {
+      "benchmark_id": "BCK0001-1",
+      "benchmark_family_id": "BCK0001",
+      "benchmark_version": "1.0.0",
+      "specification_path": "benchmarks/BCK0001/BCK0001-1.json",
+      "specification_sha256": "c974245a02012f982a154cd87263951569b799d6adf132db91020eba4d514e5f",
+      "specification_version": "1.0.0",
+      "local_identifiers": {
+        "bodies": [
+          "specimen",
+          "loading_platen",
+          "fixed_platen"
+        ],
+        "interactions": [
+          "INT0001",
+          "INT0002"
+        ],
+        "boundary_conditions": [
+          "BC0001",
+          "BC0002",
+          "BC0003",
+          "BC0004"
+        ],
+        "loading_protocols": [
+          "LDG0001"
+        ],
+        "outputs": [
+          "OUT0001",
+          "OUT0002",
+          "OUT0003",
+          "OUT0004",
+          "OUT0005",
+          "OUT0006",
+          "OUT0007",
+          "OUT0008",
+          "OUT0009",
+          "OUT0010",
+          "OUT0011",
+          "OUT0012",
+          "OUT0013",
+          "OUT0014",
+          "OUT0015",
+          "OUT0016",
+          "OUT0017",
+          "OUT0018",
+          "OUT0019"
+        ]
+      },
+      "mandatory_outputs": [
+        "OUT0001",
+        "OUT0002",
+        "OUT0003",
+        "OUT0004",
+        "OUT0005",
+        "OUT0006",
+        "OUT0007",
+        "OUT0008",
+        "OUT0010",
+        "OUT0011",
+        "OUT0012",
+        "OUT0013",
+        "OUT0014",
+        "OUT0015",
+        "OUT0016",
+        "OUT0017",
+        "OUT0018",
+        "OUT0019"
+      ],
+      "optional_outputs": [
+        "OUT0009"
+      ],
+      "latex": "benchmark-specifications/BCK0001-1.tex",
+      "latex_sha256": "89d1a7191071f849f71fc1bfbc983cbbcb0297b9013d1ac881383093cba2d4e3",
+      "labels": [
+        "subsec:bck0001-1",
+        "tab:bck0001-1-conventions",
+        "tab:bck0001-1-bodies",
+        "tab:bck0001-1-interactions",
+        "tab:bck0001-1-boundary-conditions",
+        "tab:bck0001-1-loading",
+        "tab:bck0001-1-outputs"
+      ]
+    }
+  ]
+}

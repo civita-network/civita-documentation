@@ -69,7 +69,7 @@
       "id": "appendix-b",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "8d90c01db7373479da07d7a4ef270c9d8a0cf90aa8a829368c6ee180ca813221",
+      "manifest_canonical_sha256": "18c01cb09d90a187aace7d79dcd5f011499b7c09992986c6ad5646c6c102ccab",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -163,6 +163,40 @@
       }
     },
     {
+      "appendix_source": "Appendix-D.tex",
+      "category": "A",
+      "counts": {
+        "benchmark_count": 1,
+        "family_count": 1
+      },
+      "generator": {
+        "script": "scripts/generate_benchmark_catalog.py",
+        "version": "1"
+      },
+      "id": "appendix-d",
+      "label": "app:benchmark-catalog",
+      "manifest": "benchmark-specifications/catalog_manifest.json",
+      "manifest_canonical_sha256": "541bb8abc91877a18bacc2ccea1bf772ef0270200a59175bfce5f47ebb26f343",
+      "outputs": [
+        "benchmark-specifications/BCK0001-1.tex",
+        "benchmark-specifications/catalog.tex"
+      ],
+      "short_title": "Benchmark Catalog",
+      "source_versions": [],
+      "sources": [
+        {
+          "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
+          "repository": "https://github.com/civita-network/civita-benchmarking"
+        }
+      ],
+      "title": "Appendix D: Benchmark Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_benchmark_catalog.py --benchmarking-dir {dir:civita-benchmarking} --source-commit {commit:civita-benchmarking} --check",
+        "workflow": ".github/workflows/benchmark-catalog.yml"
+      }
+    },
+    {
       "catalog_source": "Reinforcement-Library-Catalog.tex",
       "category": "A",
       "counts": {
@@ -246,7 +280,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "26ef633c65af6e189aabac6a370992c95be2da1e9089da985daa6728decbde00",
+    "canonical_sha256": "f9a02a0cdd5798e6f42a0df08a3d3e859bfb7abb059b42e8d0ddc8333f9056e9",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -537,12 +571,35 @@
       "Appendix-A.tex",
       "Appendix-B.tex",
       "Appendix-C.tex",
+      "Appendix-D.tex",
+      "benchmarks/BCK0001.tex",
       "reinforcement_catalog.tex",
       "Reinforcement-Library-Catalog.tex"
     ],
     "tracking": "Manually authored. Tracked only through the documentation source revision; not generated from, or automatically verified against, machine-readable specifications."
   },
   "source_repositories": [
+    {
+      "repository": "https://github.com/civita-network/civita-benchmarking",
+      "revisions": [
+        {
+          "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
+          "consumers": [
+            "appendix-d"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "appendix-d"
+              ],
+              "path": "benchmarks/BCK0001/BCK0001-1.json",
+              "sha256": "c974245a02012f982a154cd87263951569b799d6adf132db91020eba4d514e5f",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      ]
+    },
     {
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [

@@ -20,6 +20,11 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{graphicx}
+% Vector figures drawn in the source (Benchmark Catalog, Appendix D).
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage{listings}
 \usepackage{amsmath}
 \usepackage{authblk}
@@ -185,7 +190,8 @@
 %    ├── A. Geometry Library Catalog
 %    ├── B. Controlled Vocabulary Catalog
 %    ├── C. Experimental Database Schema Reference
-%    ├── D. Reserved for the Benchmark Catalog
+%    ├── D. Benchmark Catalog (authored family sections in benchmarks/,
+%    │      generated reference tables in benchmark-specifications/)
 %    │
 %    └── The Reinforcement Library Catalog is a separately compiled companion
 %        document (reinforcement_catalog.tex). It can later be included here
@@ -196,6 +202,7 @@
 \input{Appendix-A}
 \input{Appendix-B}
 \input{Appendix-C}
+\input{Appendix-D}
 
 %└── Bibliography
 %    External peer-reviewed literature cited in the narrative (references.bib).

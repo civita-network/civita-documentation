@@ -26,7 +26,8 @@
   },
   "repositories": {
     "civita-schema": "https://github.com/civita-network/civita-schema",
-    "civita-experimental-database-schema": "https://github.com/civita-network/civita-experimental-database-schema"
+    "civita-experimental-database-schema": "https://github.com/civita-network/civita-experimental-database-schema",
+    "civita-benchmarking": "https://github.com/civita-network/civita-benchmarking"
   },
   "components": [
     {
@@ -58,6 +59,16 @@
       "manifest": "schemas/catalog_manifest.json",
       "workflow": ".github/workflows/schema-reference.yml",
       "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
+    },
+    {
+      "id": "appendix-d",
+      "title": "Appendix D: Benchmark Catalog",
+      "short_title": "Benchmark Catalog",
+      "appendix_source": "Appendix-D.tex",
+      "label": "app:benchmark-catalog",
+      "manifest": "benchmark-specifications/catalog_manifest.json",
+      "workflow": ".github/workflows/benchmark-catalog.yml",
+      "check_command": "python3 scripts/generate_benchmark_catalog.py --benchmarking-dir {dir:civita-benchmarking} --source-commit {commit:civita-benchmarking} --check"
     },
     {
       "id": "reinforcement-catalog",
