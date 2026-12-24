@@ -9,7 +9,10 @@ original main.tex exactly. They also check the figures that were referenced
 only by the archived text and were moved into the archive (decisions D-5 and
 D-5.1), and the historical parametrization assets moved from the legacy
 subfolders of parametrization-libraries/ (decision D-5.2), including their
-byte-identical copies of the D-5 and D-5.1 figures.
+byte-identical copies of the D-5 and D-5.1 figures, and the historical
+PowerPoint source of the database hierarchy figure moved from the repository
+root (decision D-8), while the active, programmatically generated hierarchy
+figure and its generation infrastructure remain in place.
 """
 
 import hashlib
@@ -135,7 +138,19 @@ D5_2_DUPLICATES = {
     "parametrization-libraries/tests_parametrization/4pbt.png": "figs/tests/4pbt.png",
     "parametrization-libraries/tests_parametrization/axial_test.png": "figs/tests/axial_test.png",
 }
+D8_ASSETS = ["database_hierarchy.pptx"]
+D8_SOURCE_COMMIT = "9e73990d481218fc8a5b2a302b2e49ad4eabf36e"
 ACTIVE_LIBRARIES = ROOT / "parametrization-libraries"
+# Canonical SHA-256 (sorted keys, compact separators) of the records that
+# preceded D-8: the 26 D-5, D-5.1 and D-5.2 file entries and their two
+# extensions, and of the archived LaTeX. D-8 only appends to the record.
+PRE_D8_FILES_DIGEST = "5713293aecbc8bff6d579f75f9f10a088d642003b0c54e5f88907e27bd1788b9"
+PRE_D8_EXTENSIONS_DIGEST = "338f24f281aaf051e9d7a5e0dec6bdfc16f91e0bd279611bb600cd5f853bd901"
+ARCHIVED_LATEX_SHA256 = "d85377530a5d256ddddccde556d6385f77aa7f1771226c42426ed9fc6824982a"
+
+
+def canonical_digest(value) -> str:
+    return sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode())
 
 
 class ArchivedLegacyFigureTests(unittest.TestCase):
@@ -157,8 +172,9 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
 
     def test_record_lists_the_approved_figures(self):
         self.assertEqual(sorted(entry["original_path"] for entry in self.files),
-                         sorted(D5_FIGURES + D5_1_FIGURES + D5_2_ASSETS))
-        self.assertEqual(len(self.files), 26, "five figures under D-5, three under D-5.1 and 18 assets under D-5.2")
+                         sorted(D5_FIGURES + D5_1_FIGURES + D5_2_ASSETS + D8_ASSETS))
+        self.assertEqual(len(self.files), 27, "five figures under D-5, three under D-5.1, 18 assets under D-5.2 "
+                                              "and one under D-8")
         for entry in self.files:
             self.assertEqual(entry["archived_path"],
                              ARCHIVE.relative_to(ROOT).as_posix() + "/" + entry["original_path"],
@@ -197,6 +213,50 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
             self.assertNotIn("duplicate_of", entry)
             self.assertNotIn("asset_type", entry)
 
+    def test_d8_extension_is_recorded(self):
+        extension = self.extensions["A-10 D-8"]
+        self.assertEqual(extension["original_paths"], D8_ASSETS)
+        self.assertEqual(extension["source_commit"], D8_SOURCE_COMMIT)
+        self.assertEqual(extension["archival_date"], "2026-12-24")
+        d8 = [entry for entry in self.files if entry.get("decision") == "A-10 D-8"]
+        self.assertEqual([entry["original_path"] for entry in d8], D8_ASSETS)
+        entry = d8[0]
+        self.assertEqual(entry["archived_path"], "archive/legacy-main-tex-inactive-material/database_hierarchy.pptx")
+        self.assertEqual(entry["asset_type"], "PowerPoint figure source")
+        self.assertEqual(entry["source_commit"], D8_SOURCE_COMMIT)
+        self.assertEqual(entry["added_in_commit"], "be1a9f308d43ef897f13663892b2c70b0f1e3815")
+        self.assertEqual(entry["git_blob"], "5b5bc5c39da1cb08f0d1792ae3257cd80edf08d8")
+        self.assertEqual(entry["bytes"], 814332)
+        self.assertEqual(entry["sha256"], "765e09df48460459d54fbf0ffb8f2760fe374b7381ff1755ccd315f58ca0e812")
+        self.assertEqual(entry["archival_date"], extension["archival_date"])
+        self.assertNotIn("duplicate_of", entry)
+        self.assertIn("figs/build_database_hierarchy.py", entry["historical_purpose"])
+        self.assertIn("non-authoritative", entry["historical_purpose"])
+        # D-8 is appended last; the archived file keeps its original name.
+        self.assertIs(self.files[-1], entry)
+        self.assertEqual(self.figures["extensions"][-1], extension)
+        self.assertEqual(Path(entry["archived_path"]).name, Path(entry["original_path"]).name)
+
+    def test_earlier_archival_records_are_unchanged_by_d8(self):
+        self.assertEqual(canonical_digest(self.files[:26]), PRE_D8_FILES_DIGEST)
+        self.assertEqual(canonical_digest(self.figures["extensions"][:2]), PRE_D8_EXTENSIONS_DIGEST)
+        self.assertEqual([entry["original_path"] for entry in self.files[:26]],
+                         D5_FIGURES + D5_1_FIGURES + D5_2_ASSETS)
+        archived_latex = ROOT / self.record["archived"]["path"]
+        self.assertEqual(sha256(archived_latex.read_bytes()), ARCHIVED_LATEX_SHA256)
+        self.assertEqual(self.record["archived"]["sha256"], ARCHIVED_LATEX_SHA256)
+
+    def test_d8_original_location_is_no_longer_tracked(self):
+        self.assertFalse((ROOT / "database_hierarchy.pptx").exists())
+        result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", "*.pptx"],
+                                capture_output=True, check=False, text=True)
+        if result.returncode != 0:
+            self.skipTest("git not available")
+        tracked = sorted(result.stdout.split())
+        self.assertEqual(tracked, sorted(entry["archived_path"] for entry in self.files
+                                         if entry["original_path"].endswith(".pptx")),
+                         "every tracked PowerPoint file is an archived historical asset")
+
     def test_duplicate_relationships_are_consistent(self):
         by_original = {entry["original_path"]: entry for entry in self.files}
         recorded = {entry["original_path"]: entry["duplicate_of"] for entry in self.files if "duplicate_of" in entry}
@@ -217,8 +277,9 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
         assets = sorted(path.relative_to(ROOT).as_posix() for path in ARCHIVE.rglob("*")
                         if path.is_file() and path.suffix in (".png", ".pptx"))
         self.assertEqual(assets, sorted(entry["archived_path"] for entry in self.files))
+        self.assertEqual(len(assets), 27, "27 visual and figure-source assets")
         self.assertEqual(sum(path.endswith(".png") for path in assets), 23)
-        self.assertEqual(sum(path.endswith(".pptx") for path in assets), 3)
+        self.assertEqual(sum(path.endswith(".pptx") for path in assets), 4)
 
     def test_active_parametrization_libraries_hold_only_the_navigation_readme(self):
         self.assertEqual(sorted(path.relative_to(ACTIVE_LIBRARIES).as_posix()
@@ -276,6 +337,7 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
         if result.returncode != 0:
             self.skipTest("git not available")
         paths = [entry["original_path"] for entry in self.files]
+        archived_paths = sorted((entry["archived_path"] for entry in self.files), key=len, reverse=True)
         for relative in result.stdout.decode("utf-8").split("\0"):
             # The archive, the audit records and this test name the original paths by design.
             if not relative or relative.startswith(("archive/", "audits/")) or relative == THIS_TEST:
@@ -287,6 +349,9 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
             if b"\0" in data:
                 continue  # binary file
             text = data.decode("utf-8", errors="replace")
+            # A link to the archived location is not a reference to the original path.
+            for archived in archived_paths:
+                text = text.replace(archived, "")
             for original in paths:
                 self.assertNotIn(original, text, f"{relative} references the archived figure {original}")
 
@@ -295,6 +360,57 @@ class ArchivedLegacyFigureTests(unittest.TestCase):
         for entry in self.files:
             self.assertIn(entry["original_path"], readme)
             self.assertIn(entry["sha256"], readme)
+
+
+HIERARCHY_FIGURE_ID = "database-hierarchy"
+
+
+class ActiveHierarchyFigureTests(unittest.TestCase):
+    """D-8 archived only the historical PowerPoint source; the generated hierarchy figure stays active."""
+
+    @classmethod
+    def setUpClass(cls):
+        declarations = json.loads((ROOT / "provenance" / "declarations.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "documentation_provenance.json").read_text(encoding="utf-8"))
+        cls.declared = next(f for f in declarations["figures"] if f["id"] == HIERARCHY_FIGURE_ID)
+        cls.recorded = next(f for f in manifest["figures"] if f["id"] == HIERARCHY_FIGURE_ID)
+
+    def recorded_files(self):
+        record = self.recorded
+        files = [(record["path"], record["sha256"]), (record["generator"]["path"], record["generator"]["sha256"]),
+                 (record["generated_source"]["path"], record["generated_source"]["sha256"])]
+        files += [(item["path"], item["sha256"]) for item in record["supporting_sources"] + record["derived_files"]]
+        return files
+
+    def test_figure_is_generated_from_the_authoritative_json(self):
+        declared = self.declared
+        self.assertEqual(declared["path"], "figs/database_hierarchy.pdf")
+        self.assertEqual(declared["generator"], "figs/build_database_hierarchy.py")
+        self.assertEqual(declared["generated_source"], "figs/database_hierarchy.tex")
+        self.assertEqual(declared["source"]["path"], "database_hierarchy.json")
+        self.assertEqual(self.recorded["category"], "generated")
+        self.assertEqual(self.recorded["source"]["repository"],
+                         "https://github.com/civita-network/civita-experimental-database-schema")
+
+    def test_generation_infrastructure_is_present_and_matches_the_provenance_record(self):
+        paths = [path for path, _ in self.recorded_files()]
+        self.assertEqual(sorted(paths), sorted(["figs/database_hierarchy.pdf", "figs/build_database_hierarchy.py",
+                                                "figs/database_hierarchy.tex", "figs/database_hierarchy_icons.tex",
+                                                "figs/database_hierarchy.png", "figs/database_hierarchy.svg"]))
+        result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", *paths],
+                                capture_output=True, check=False, text=True)
+        if result.returncode == 0:
+            self.assertEqual(sorted(result.stdout.split()), sorted(paths))
+        for path, checksum in self.recorded_files():
+            data = (ROOT / path).read_bytes()
+            self.assertEqual(sha256(data), checksum, path)
+            self.assertNotIn(b".pptx", data, f"{path} must not depend on the archived PowerPoint source")
+
+    def test_manual_includes_the_generated_figure(self):
+        for document in self.recorded["used_in"]:
+            text = (ROOT / document).read_text(encoding="utf-8")
+            self.assertIn("figs/database_hierarchy", text, document)
+            self.assertNotIn(".pptx", text, document)
 
 
 if __name__ == "__main__":

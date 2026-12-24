@@ -29,8 +29,11 @@ The Python generator checks all entity keys, scientific parent-child relationshi
 and the universal source association before producing the TikZ source. Changes
 to the hierarchy that require a new layout fail explicitly for review. The
 manual includes the vector PDF, while the Browser continues to load the PNG at
-its existing path. The earlier `database_hierarchy.pptx` is retained as a
-historical artifact; it is no longer the figure source. After regenerating,
+its existing path. The earlier PowerPoint source of the figure, formerly at
+the repository root, is retained as a historical artifact in
+[`archive/legacy-main-tex-inactive-material/database_hierarchy.pptx`](archive/legacy-main-tex-inactive-material/database_hierarchy.pptx)
+(A-10, decision D-8); it is not authoritative and is no longer the figure
+source. After regenerating,
 update the declared source commit of the figure in `provenance/declarations.json`
 and run `python3 scripts/documentation_provenance.py generate`.
 
@@ -384,13 +387,15 @@ correctness, scientific approval, or formal release.
 
 `main.tex` ends at its only `\end{document}`. The inactive legacy text that
 formerly followed it (never typeset), the eight figures that only it
-referenced, and the 18 historical assets (15 PNG figures and three PowerPoint
-sources) formerly kept in the legacy subfolders of `parametrization-libraries/`
-are preserved byte for byte, with their source commits and checksums, in
+referenced, the 18 historical assets (15 PNG figures and three PowerPoint
+sources) formerly kept in the legacy subfolders of `parametrization-libraries/`,
+and the historical PowerPoint source of the database hierarchy figure
+(formerly at the repository root) are preserved
+byte for byte, with their source commits and checksums, in
 [`archive/legacy-main-tex-inactive-material`](archive/legacy-main-tex-inactive-material/README.md).
 They are historical and not authoritative; do not restore them into the
-manuscript or the active repository (A-10, decisions D-5, D-5.1, D-5.2 and
-D-6).
+manuscript or the active repository (A-10, decisions D-5, D-5.1, D-5.2, D-6
+and D-8).
 
 ## License and Copyright
 
