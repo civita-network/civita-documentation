@@ -222,6 +222,8 @@ information-systems literature. The CIVITA dimensions (completeness,
 consistency, traceability, scientific plausibility) are a CIVITA definition and
 are not attributed to the reference (Part III, Sec. 7.4). Confirm.
 
+**Project-leader decision: R-11 Option B approved.** Remove the Wang and Strong (1996) citation and replace the opening sentence with: “CIVITA considers data quality through several complementary dimensions, including completeness, consistency, traceability, and scientific plausibility.” Retain the individual definitions. Remove the bibliography entry if unused elsewhere in active content. Implementation pending consolidated editorial revision.
+
 ## Policy questions
 
 ### R-12. Technical standards
