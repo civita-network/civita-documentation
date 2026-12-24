@@ -241,6 +241,8 @@ Optional locations without citations: AI-assisted data extraction (Part III,
 Sec. 7.5), support and bearing-pad effects (Sec. 8.9), and feedback-controlled
 testing (Sec. 8.11). They were left uncited to avoid citation inflation.
 
+**Project-leader decision: R-13 Option B approved.** Retain the existing descriptions without additional citations for AI-assisted extraction, support and bearing-pad effects, and feedback-controlled testing. Defer detailed literature support to development of the relevant CIVITA components. Scientific accuracy remains required. This completes the project-leader decisions on R-1 through R-13; consolidated editorial implementation remains pending, and the R-4/R-5 OpenAlex figure replacement remains conditional on documented precision validation.
+
 ## Verification limits
 
 - Bibliographic metadata of all 18 references were verified against Crossref
