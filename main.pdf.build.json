@@ -1,5 +1,8 @@
 {
   "build": {
+    "bibtex_databases": [
+      "references.bib"
+    ],
     "engine": "pdflatex",
     "entry_point": "main.tex",
     "latex_inputs": [
@@ -78,28 +81,28 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "27672c5442eb6a496896a422a66184f21e8879a371311d7455bf99aaa450a8d2",
+      "canonical_sha256": "8d03f941b8ff3f750c57fbed034eb7a5121e13e8fa9c29e5193adeed0af337a8",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "237947d6bce027d390dcdb08a7365fdcff9e7f58",
-    "source_tree_digest": "c53e01c762510a8eb72f4fab0027c29d22dc87a7e88ea67af583e72304cd6f34",
+    "source_commit": "6393a85b537283feed9b8ad3e3c89405eafcb1c2",
+    "source_tree_digest": "a19e3b8e7450c8c14da278b057a1dbef2675f9101da2f4e756621b6fa8e41082",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
   "generator": {
     "script": "scripts/documentation_provenance.py",
-    "version": "1"
+    "version": "2"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51492138235"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51495524669"
   },
   "outputs": [
     {
-      "bytes": 2070727,
+      "bytes": 2080220,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "10911bb7ac1522b71380c366097091de05a99fdfc61dadb5fe6cd5aab76f8bf3"
+      "sha256": "2168bb2e2b119e8cba398715b1dfc1b182f56ca5ea1f41e07cfba15333ff16f6"
     }
   ],
   "publication": {
