@@ -45,10 +45,31 @@ dependencies, attribution, and SHA-256 hashes (see, for example,
 [`figs/test_types/unconfined_compression/README.md`](figs/test_types/unconfined_compression/README.md)).
 They are scientific figures approved with the test type, included unchanged, and
 declared as manual figures in `provenance/declarations.json`; the manual
-includes the PDF and the CIVITA Browser shows the SVG. The scientific narrative
-of each test type is in Part III, Section "Experimental Tests"; its machine-readable
-definition stays in civita-experimental-database-schema and is documented in
-Appendices B and C.
+includes the PDF and the CIVITA Browser shows the SVG. Each approved test type
+is documented by its authored catalog entry in Appendix D (Experimental Test
+Types Catalog, `test-types/<test type>.tex`); its machine-readable definition
+stays in civita-experimental-database-schema, from which the parameter and
+standards tables of the entry are generated.
+
+## Manual organization (CIVITA-ADR-DOC-0001)
+
+Part III, Chapter 8 (Experimental Database: Data Model and Hierarchy,
+`Part-III.tex`) has one section per hierarchy entity, labeled
+`sec:entity-<entity key>`, in the authoritative order of
+`database_hierarchy.json`: the literature source entity followed by its
+`children` array. Each section combines authored scientific text with the
+generated property reference `schemas/<entity key>.tex`. The appendices are:
+
+| Appendix | Content | Sources |
+| --- | --- | --- |
+| A | Geometry Library Catalog | `Appendix-A.tex`, `geometries/` (generated) |
+| B | Reinforcement Library Catalog | `Appendix-B.tex`, shared source `Reinforcement-Library-Catalog.tex`, `reinforcements/` (generated) |
+| C | General Controlled Vocabulary Catalog | `Appendix-C.tex`, `vocabularies/` (generated) |
+| D | Experimental Test Types Catalog | `Appendix-D.tex`, `test-types/` (authored entries), `test-type-specifications/` and `vocabularies/test_types.tex` (generated) |
+| E | Benchmark Catalog | `Appendix-E.tex`, `benchmarks/` (authored), `benchmark-specifications/` (generated) |
+
+The former Experimental Database Schema Reference appendix was removed; its
+content is in the Chapter 8 entity sections and in Appendix D.
 
 ## Geometry Library catalog (Appendix A)
 
@@ -81,26 +102,41 @@ Generated catalog changes are therefore reviewed before they reach `main`. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-geometry-entries`](archive/manual-geometry-entries/README.md).
 
-## Experimental Database schema reference (Appendix C)
+## Experimental Database entity references (Chapter 8) and test type data (Appendix D)
 
-Appendix C is generated from the authoritative
+The entity property references of Chapter 8 and the test type data of Appendix D
+are generated from the authoritative
 [Experimental Database specifications](https://github.com/civita-network/civita-experimental-database-schema):
-`database_hierarchy.json` and the implemented `<entity>.schema.json` record
-schemas. Do not edit `schemas/*.tex` by hand: the
-[generator](scripts/generate_schema_reference.py) writes one entry per hierarchy
-entity, the ordered catalog `schemas/catalog.tex` with the hierarchy overview,
-and the provenance manifest `schemas/catalog_manifest.json`, which records the
-exact source commit, the hierarchy, schema, and vocabulary checksums, and the
-generated file checksums. `Appendix-C.tex` keeps the manually written
-introduction and conventions.
+`database_hierarchy.json`, the implemented `<entity>.schema.json` record
+schemas, and `concrete-experimental-database-vocab/test_types.json`. Do not edit
+`schemas/*.tex` or `test-type-specifications/*.tex` by hand: the
+[generator](scripts/generate_schema_reference.py) writes
 
-The entities and their order come from the hierarchy (parents before children).
-An entity with an implemented schema receives a complete field reference,
-including nested structures, conditional requirements, external dependencies,
-and validation responsibilities. An entity without a schema receives a
-hierarchy-only entry and is upgraded automatically when its schema appears.
-Unsupported JSON Schema constructs, unknown annotations, legacy or inconsistent
-schema files, and missing cross-reference labels stop generation with an error.
+- one property reference per hierarchy entity, `schemas/<entity key>.tex`,
+  input by the authored entity section `sec:entity-<entity key>` of
+  `Part-III.tex`; the hierarchy summary `schemas/catalog.tex`; and the manifest
+  `schemas/catalog_manifest.json`, which records the exact source commit, the
+  hierarchy, schema, and vocabulary checksums, and the generated file checksums;
+- for each approved test type definition of `tests.schema.json`,
+  `test-type-specifications/<term>_parameters.tex` and `<term>_standards.tex`,
+  input by the authored catalog entry `test-types/<term>.tex`; the overview and
+  standards catalogue `test-type-specifications/catalog.tex`; and the manifest
+  `test-type-specifications/catalog_manifest.json`.
+
+The entities and their order come from the hierarchy (the literature source
+entity followed by its `children` array, which must list every other entity
+exactly once). An entity with an implemented schema receives a complete property
+reference, including nested properties, conditional requirements, libraries and
+controlled vocabularies, type-dependent definitions, and implemented
+validation. An entity without a schema receives a hierarchy-only reference and
+is upgraded automatically when its schema appears. Type-specific definitions are
+summarized in the entity reference and documented in Appendix D. Generation
+stops with an error on unsupported JSON Schema constructs, unknown annotations,
+legacy or inconsistent schema files, missing cross-reference labels, a missing or
+misplaced authored entity section, and Appendix D entries that do not match the
+approved definitions (missing or orphan entry, entry not input by
+`Appendix-D.tex`, missing label or generated fragment, or an admissible standard
+not discussed in the entry).
 
 Regenerate and test from a clean checkout of the schema repository:
 
@@ -113,15 +149,16 @@ CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema python3 -m unittest
 The [Schema reference workflow](.github/workflows/schema-reference.yml) checks
 every relevant push and pull request against the pinned source revision, after
 running the source repository's own tests. Every six hours, and on demand, it
-regenerates Appendix C from the latest source `main` and opens a pull request
+regenerates the files from the latest source `main` and opens a pull request
 when the inputs have changed. A passing proposal does not imply scientific
-approval of a schema change. The former manual entries and their comparison
-with the JSON are kept in
+approval of a schema change. A newly approved test type also requires an
+authored catalog entry, without which generation fails. The former manual
+entries and their comparison with the JSON are kept in
 [`archive/manual-schema-entries`](archive/manual-schema-entries/README.md).
 
-## Experimental Database controlled vocabulary catalog (Appendix B)
+## General controlled vocabulary catalog (Appendix C)
 
-Appendix B is generated from the authoritative controlled vocabularies:
+Appendix C is generated from the authoritative controlled vocabularies:
 the component-specific vocabularies in
 [`concrete-experimental-database-vocab/`](https://github.com/civita-network/civita-experimental-database-schema/tree/main/concrete-experimental-database-vocab)
 of `civita-experimental-database-schema` and the global vocabularies under
@@ -131,7 +168,10 @@ authoritative vocabulary, the catalog `vocabularies/catalog.tex` with the
 resource inventory, and the provenance manifest
 `vocabularies/catalog_manifest.json`, which records both source commits, the
 input checksums, every documented term, and the generated file checksums.
-`Appendix-B.tex` keeps the manually written introduction and conventions.
+`Appendix-C.tex` keeps the manually written introduction and conventions. A
+scientifically complex vocabulary listed in `DEDICATED_CATALOGS` (at present
+Test Types) is still generated in `vocabularies/`, but is documented in its own
+appendix (Appendix D); Appendix C records only a reference to it.
 
 A vocabulary is documented with its terms only when an implemented entity
 schema references it (`x-civita-vocabulary`, or for a global vocabulary a
@@ -143,11 +183,11 @@ an unclassified file stops generation for scientific review. Planned
 vocabularies of the approved architecture whose files do not exist yet are
 listed in `PLANNED_VOCABULARIES` and are never presented as implemented. Empty
 authoritative vocabularies are documented without terms. Each vocabulary has
-the stable label `vocab:<file stem>`, which Appendix C cites.
+the stable label `vocab:<file stem>`, which the Chapter 8 entity references cite.
 
-Regenerate and test from clean checkouts of both source repositories. Appendix
-C cites the vocabulary labels, so regenerate it afterwards at its pinned
-revision:
+Regenerate and test from clean checkouts of both source repositories. The
+entity references cite the vocabulary labels, so regenerate them afterwards at
+their pinned revision:
 
 ```sh
 python3 scripts/generate_vocabulary_catalog.py --edb-dir ../civita-experimental-database-schema --schema-dir ../civita-schema
@@ -159,16 +199,16 @@ CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema CIVITA_SCHEMA_DIR=.
 The [Vocabulary catalog workflow](.github/workflows/vocabulary-catalog.yml)
 checks every relevant push and pull request against the pinned source
 revisions, after running the source repositories' own validators and tests,
-and verifies that Appendix C agrees with the vocabulary labels. Every six
-hours, and on demand, it regenerates Appendix B from the latest source `main`
+and verifies that the entity references agree with the vocabulary labels. Every
+six hours, and on demand, it regenerates Appendix C from the latest source `main`
 branches and opens a pull request when the inputs have changed. A passing
 proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
-## Benchmark Catalog (Appendix D)
+## Benchmark Catalog (Appendix E)
 
-Appendix D documents the benchmark definitions of the CIVITA Benchmark Library.
+Appendix E documents the benchmark definitions of the CIVITA Benchmark Library.
 The authoritative, machine-readable definitions are maintained in
 [`civita-network/civita-benchmarking`](https://github.com/civita-network/civita-benchmarking),
 one JSON file per benchmark variant at `benchmarks/<family id>/<benchmark id>.json`.
@@ -176,7 +216,7 @@ The appendix combines authored and generated content:
 
 | Content | Files | Maintained |
 | --- | --- | --- |
-| Appendix introduction and conventions | [`Appendix-D.tex`](Appendix-D.tex) | manually |
+| Appendix introduction and conventions | [`Appendix-E.tex`](Appendix-E.tex) | manually |
 | Scientific description of each family: objectives, geometry, loading, interactions, measurement definitions, required outputs, variant subsections, TikZ/pgfplots figures | `benchmarks/<family id>.tex`, for example [`benchmarks/BCK0001.tex`](benchmarks/BCK0001.tex) | manually, checked against the definitions |
 | Catalog overview table and the specification reference tables of each variant | `benchmark-specifications/catalog.tex`, `benchmark-specifications/<benchmark id>.tex` | generated |
 | Source commit and checksums of every definition and generated file, and the number of verified statements | [`benchmark-specifications/catalog_manifest.json`](benchmark-specifications/catalog_manifest.json) | generated |
@@ -187,7 +227,7 @@ authored ones. It refuses fields, symbols, or structures that it cannot render
 faithfully, natural boundary conditions, and dangling local references. Its
 checks of the authored documentation are deliberately limited to consistency:
 
-- every family of the source has an authored file that `Appendix-D.tex`
+- every family of the source has an authored file that `Appendix-E.tex`
   inputs, and every authored family file has a source family; a benchmark
   identifier that the source does not define must not be named outside
   comments (no hypothetical benchmarks);
@@ -223,24 +263,28 @@ and on demand, it regenerates the catalog from the latest `civita-benchmarking`
 `main` and opens a pull request when a definition has changed; it fails instead
 when the change contradicts the authored family documentation. A new family is
 added by authoring `benchmarks/<family id>.tex` and inputting it in
-`Appendix-D.tex` in the order of the family identifiers; a new variant by a
+`Appendix-E.tex` in the order of the family identifiers; a new variant by a
 variant subsection in its family file.
 
-## Reinforcement Library Catalog (separate document)
+## Reinforcement Library Catalog (Appendix B)
 
 The complete definitions of the reinforcement types (`longitudinal_bar_layer`,
-`stirrup_set`, `crosstie_set`) are published in a companion document, the CIVITA
-Reinforcement Library Catalog
-([`reinforcement_catalog.pdf`](reinforcement_catalog.pdf)), generated from the
-authoritative
+`stirrup_set`, `crosstie_set`) are documented in Appendix B, the Reinforcement
+Library Catalog, generated from the authoritative
 [`reinforcement_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/reinforcements/reinforcement_library.json)
 in `civita-schema`. Section 6.3 of the manual (Reinforcement Parametrization
-Library, `sec:reinforcement-library`) introduces the library and links to it.
+Library, `sec:reinforcement-library`) introduces the library and refers to
+Appendix B. The same content is also published as a standalone edition,
+[`reinforcement_catalog.pdf`](reinforcement_catalog.pdf), a derived publication
+without separately maintained content.
 
-- `reinforcement_catalog.tex` is the standalone driver (title page, contents);
-- `Reinforcement-Library-Catalog.tex` is the manually written body: the
+- `Appendix-B.tex` is the appendix heading (`app:reinforcement-library`) and
+  inputs the shared source;
+- `Reinforcement-Library-Catalog.tex` is the single manually written body: the
   introduction and the `\input` of the generated catalog. It uses sections
-  only, so it can later be included in `main.tex` as an appendix;
+  only, so that `main.tex` and the standalone driver include it unchanged;
+- `reinforcement_catalog.tex` is the standalone driver (title page, contents)
+  of `reinforcement_catalog.pdf`;
 - `reinforcements/*.tex` and `reinforcements/catalog_manifest.json` are written
   by the [generator](scripts/generate_reinforcement_catalog.py). Do not edit
   them by hand. The manifest records the source commit and the checksums of the
@@ -273,25 +317,19 @@ latest `civita-schema` `main` and opens a pull request when the inputs have
 changed. The compile workflow publishes `reinforcement_catalog.pdf` with its
 build record together with `main.pdf`.
 
-Appendix organization: Appendices A (Geometry Library), B (Controlled
-Vocabulary), C (Experimental Database Schema Reference) and D (Benchmark
-Catalog) are in `main.tex`. The reinforcement catalog is
-not an appendix. If it is later included, it becomes Appendix E: add
-`\chapter{Reinforcement Library Catalog}\label{app:reinforcement-library}` and
-`\input{Reinforcement-Library-Catalog}` after Appendix D, and replace the
-`document`/`catalog_source` declaration of the `reinforcement-catalog` component
-in `provenance/declarations.json` by `appendix_source`.
-
 ## Bibliography
 
 The narrative chapters of Parts I to III and VII, and the authored benchmark family
-sections of Appendix D (`benchmarks/`), cite external peer-reviewed literature
+sections of Appendix E (`benchmarks/`) and the authored test type entries of
+Appendix D (`test-types/`), cite external peer-reviewed literature
 from the authored BibTeX database [`references.bib`](references.bib). The
 manual uses `natbib` with numbered, citation-ordered references
 (`\bibliographystyle{unsrtnat}`); a single Bibliography follows the
 appendices, immediately before the `\end{document}` of `main.tex`. DOIs are printed
-as links. The generated appendices, including the generated reference tables of
-Appendix D (`benchmark-specifications/`), never cite the bibliography.
+as links. Generated content, including the Chapter 8 entity references
+(`schemas/`), the generated test type data of Appendix D
+(`test-type-specifications/`), and the generated reference tables of Appendix E
+(`benchmark-specifications/`), never cites the bibliography.
 
 The bibliography is not a CIVITA scientific specification. CIVITA schemas,
 libraries, vocabularies, and decisions are referenced through the consolidated
@@ -357,21 +395,21 @@ and recall were not assessed (A-06, R-5).
 The document has one consolidated, machine-readable provenance record,
 [`documentation_provenance.json`](documentation_provenance.json), generated by
 [`scripts/documentation_provenance.py`](scripts/documentation_provenance.py).
-It does not replace the appendix manifests, which remain authoritative for
+It does not replace the component manifests, which remain authoritative for
 their generated components. It registers each of them (path, canonical
 checksum, generator and version, pinned source revisions, generated outputs,
 and the reproduction command), lists every scientific source repository with
 each pinned revision, its consumers, and the checksums of the resources used,
 and accounts for every figure included in the compiled documents (`main.pdf`
-and the companion `reinforcement_catalog.pdf`):
+and the standalone `reinforcement_catalog.pdf`):
 
 | Category | Content | Provenance record |
 | --- | --- | --- |
-| A, generated | Appendices A, B and C; the reference tables of Appendix D; the Reinforcement Library Catalog | their `*/catalog_manifest.json` |
+| A, generated | The Chapter 8 entity references; Appendices A, B and C; the generated test type data of Appendix D; the reference tables of Appendix E | their `*/catalog_manifest.json` |
 | B, synchronized | Geometry reference figures | `geometries/catalog_manifest.json` |
 | B, synchronized | Reinforcement reference figures | `reinforcements/catalog_manifest.json` |
 | B, generated here | Experimental Database hierarchy figure | `provenance/declarations.json` |
-| C, manual | Narrative chapters, appendix and catalog introductions, catalog documentation notes, benchmark family documentation of Appendix D, manual figures, bibliography | documentation Git revision; the benchmark family documentation is also checked by `scripts/generate_benchmark_catalog.py` (identifiers and declared values) |
+| C, manual | Narrative chapters, appendix and catalog introductions, catalog documentation notes, authored test type entries of Appendix D, benchmark family documentation of Appendix E, manual figures, bibliography | documentation Git revision; the benchmark family documentation is also checked by `scripts/generate_benchmark_catalog.py` (identifiers and declared values) |
 
 [`provenance/declarations.json`](provenance/declarations.json) is the reviewed
 input: it registers the components and declares the source repository, commit,
@@ -379,7 +417,7 @@ and path of every figure that has no component manifest. Each repository
 revision is recorded separately with its consumers; the same repository may be
 pinned at different commits by different consumers. A resource used at several
 revisions (for example `database_hierarchy.json`, used by the hierarchy figure
-and by Appendix C) is compared by checksum, and a difference fails validation as
+and by the Chapter 8 entity references) is compared by checksum, and a difference fails validation as
 a scientific/documentation consistency issue unless it is recorded under
 `acknowledged_divergences`.
 

@@ -20,7 +20,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{graphicx}
-% Vector figures drawn in the source (Benchmark Catalog, Appendix D).
+% Vector figures drawn in the source (Benchmark Catalog, Appendix E).
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{pgfplots}
@@ -185,29 +185,29 @@
 \input{Part-VII}
 
 
-%└── Appendices
+%└── Appendices (CIVITA-ADR-DOC-0001, EDD-06)
 %    │
 %    ├── A. Geometry Library Catalog
-%    ├── B. Controlled Vocabulary Catalog
-%    ├── C. Experimental Database Schema Reference
-%    ├── D. Benchmark Catalog (authored family sections in benchmarks/,
-%    │      generated reference tables in benchmark-specifications/)
-%    │
-%    └── The Reinforcement Library Catalog is a separately compiled companion
-%        document (reinforcement_catalog.tex). It can later be included here
-%        as Appendix E, after Appendix D, with a \chapter heading labeled
-%        app:reinforcement-library followed by \input{Reinforcement-Library-Catalog}.
+%    ├── B. Reinforcement Library Catalog (shared source
+%    │      Reinforcement-Library-Catalog.tex; reinforcement_catalog.tex
+%    │      compiles the same source as a derived standalone publication)
+%    ├── C. General Controlled Vocabulary Catalog
+%    ├── D. Experimental Test Types Catalog (authored entries in test-types/,
+%    │      generated data in test-type-specifications/)
+%    └── E. Benchmark Catalog (authored family sections in benchmarks/,
+%           generated reference tables in benchmark-specifications/)
 %
 \appendix
 \input{Appendix-A}
 \input{Appendix-B}
 \input{Appendix-C}
 \input{Appendix-D}
+\input{Appendix-E}
 
 %└── Bibliography
 %    External peer-reviewed literature cited in the narrative (references.bib).
-%    CIVITA specifications are referenced through the generated appendices,
-%    the Reinforcement Library Catalog, and the consolidated provenance record
+%    CIVITA specifications are referenced through the generated chapter
+%    content and appendices and the consolidated provenance record
 %    (documentation_provenance.json), not through this bibliography.
 \clearpage
 \phantomsection

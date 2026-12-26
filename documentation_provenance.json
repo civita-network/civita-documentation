@@ -1,6 +1,59 @@
 {
   "components": [
     {
+      "category": "A",
+      "chapter_source": "Part-III.tex",
+      "counts": {
+        "entity_count": 14,
+        "implemented_schema_count": 11
+      },
+      "generator": {
+        "script": "scripts/generate_schema_reference.py",
+        "version": "4"
+      },
+      "id": "chapter-8",
+      "label": "chap:experimental-data-model",
+      "manifest": "schemas/catalog_manifest.json",
+      "manifest_canonical_sha256": "de39add010dd9a021d82956df6137e2d62cc59c9e3f2aaa941e5cf945f370f10",
+      "outputs": [
+        "schemas/boundary_interfaces.tex",
+        "schemas/catalog.tex",
+        "schemas/data.tex",
+        "schemas/geometries.tex",
+        "schemas/keywords.tex",
+        "schemas/literature_sources.tex",
+        "schemas/loading_histories.tex",
+        "schemas/material_batches.tex",
+        "schemas/measurement_devices.tex",
+        "schemas/printing_variables.tex",
+        "schemas/reinforcement_components.tex",
+        "schemas/reinforcement_layouts.tex",
+        "schemas/reinforcement_materials.tex",
+        "schemas/specimens.tex",
+        "schemas/tests.tex"
+      ],
+      "short_title": "Experimental Database entities",
+      "source_versions": [
+        {
+          "path": "database_hierarchy.json",
+          "status": "draft",
+          "version": "1.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+        }
+      ],
+      "title": "Chapter 8: Experimental Database: Data Model and Hierarchy (entity property references)",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check",
+        "workflow": ".github/workflows/schema-reference.yml"
+      }
+    },
+    {
       "appendix_source": "Appendix-A.tex",
       "category": "A",
       "counts": {
@@ -58,159 +111,15 @@
       "appendix_source": "Appendix-B.tex",
       "category": "A",
       "counts": {
-        "empty_vocabulary_count": 2,
-        "term_count": 256,
-        "vocabulary_count": 18
-      },
-      "generator": {
-        "script": "scripts/generate_vocabulary_catalog.py",
-        "version": "1"
-      },
-      "id": "appendix-b",
-      "label": "app:experimental-vocabularies",
-      "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "5b67650ae014f8f8de2b65b566c56c65e6e24c50a7d8640f313ec93109814730",
-      "outputs": [
-        "vocabularies/aggregate_types.tex",
-        "vocabularies/air_entrainment_types.tex",
-        "vocabularies/bar_designations.tex",
-        "vocabularies/boundary_interface_types.tex",
-        "vocabularies/catalog.tex",
-        "vocabularies/cement_types.tex",
-        "vocabularies/conditioning_types.tex",
-        "vocabularies/fiber_types.tex",
-        "vocabularies/fly_ash_classes.tex",
-        "vocabularies/geometry_standards.tex",
-        "vocabularies/hydration_accelerator_types.tex",
-        "vocabularies/materials_class.tex",
-        "vocabularies/reinforcement_material_types.tex",
-        "vocabularies/rheology_modifier_types.tex",
-        "vocabularies/source_types.tex",
-        "vocabularies/structural_form_types.tex",
-        "vocabularies/superplasticizer_types.tex",
-        "vocabularies/test_types.tex",
-        "vocabularies/water_reducer_types.tex"
-      ],
-      "short_title": "Controlled vocabularies",
-      "source_versions": [],
-      "sources": [
-        {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
-          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
-        },
-        {
-          "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
-          "repository": "https://github.com/civita-network/civita-schema"
-        }
-      ],
-      "title": "Appendix B: Experimental Database Controlled Vocabulary Catalog",
-      "verification": {
-        "local": "python3 scripts/documentation_provenance.py check",
-        "reproduction": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check",
-        "workflow": ".github/workflows/vocabulary-catalog.yml"
-      }
-    },
-    {
-      "appendix_source": "Appendix-C.tex",
-      "category": "A",
-      "counts": {
-        "entity_count": 14,
-        "implemented_schema_count": 11
-      },
-      "generator": {
-        "script": "scripts/generate_schema_reference.py",
-        "version": "3"
-      },
-      "id": "appendix-c",
-      "label": "app:experimental-schema",
-      "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "ca7201536d2c58dfec331866cdc3f7ab9e79098f3ee80bc1c60357e2ce8188bb",
-      "outputs": [
-        "schemas/boundary_interfaces.tex",
-        "schemas/catalog.tex",
-        "schemas/data.tex",
-        "schemas/geometries.tex",
-        "schemas/keywords.tex",
-        "schemas/literature_sources.tex",
-        "schemas/loading_histories.tex",
-        "schemas/material_batches.tex",
-        "schemas/measurement_devices.tex",
-        "schemas/printing_variables.tex",
-        "schemas/reinforcement_components.tex",
-        "schemas/reinforcement_layouts.tex",
-        "schemas/reinforcement_materials.tex",
-        "schemas/specimens.tex",
-        "schemas/tests.tex"
-      ],
-      "short_title": "Experimental Database schemas",
-      "source_versions": [
-        {
-          "path": "database_hierarchy.json",
-          "status": "draft",
-          "version": "1.0.0"
-        }
-      ],
-      "sources": [
-        {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
-          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
-        }
-      ],
-      "title": "Appendix C: Experimental Database Schema Reference",
-      "verification": {
-        "local": "python3 scripts/documentation_provenance.py check",
-        "reproduction": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check",
-        "workflow": ".github/workflows/schema-reference.yml"
-      }
-    },
-    {
-      "appendix_source": "Appendix-D.tex",
-      "category": "A",
-      "counts": {
-        "benchmark_count": 1,
-        "family_count": 1
-      },
-      "generator": {
-        "script": "scripts/generate_benchmark_catalog.py",
-        "version": "1"
-      },
-      "id": "appendix-d",
-      "label": "app:benchmark-catalog",
-      "manifest": "benchmark-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "541bb8abc91877a18bacc2ccea1bf772ef0270200a59175bfce5f47ebb26f343",
-      "outputs": [
-        "benchmark-specifications/BCK0001-1.tex",
-        "benchmark-specifications/catalog.tex"
-      ],
-      "short_title": "Benchmark Catalog",
-      "source_versions": [],
-      "sources": [
-        {
-          "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
-          "repository": "https://github.com/civita-network/civita-benchmarking"
-        }
-      ],
-      "title": "Appendix D: Benchmark Catalog",
-      "verification": {
-        "local": "python3 scripts/documentation_provenance.py check",
-        "reproduction": "python3 scripts/generate_benchmark_catalog.py --benchmarking-dir {dir:civita-benchmarking} --source-commit {commit:civita-benchmarking} --check",
-        "workflow": ".github/workflows/benchmark-catalog.yml"
-      }
-    },
-    {
-      "catalog_source": "Reinforcement-Library-Catalog.tex",
-      "category": "A",
-      "counts": {
         "figure_count": 7,
         "reinforcement_count": 3
       },
-      "document": "reinforcement_catalog.tex",
       "generator": {
         "script": "scripts/generate_reinforcement_catalog.py",
         "version": "1"
       },
-      "id": "reinforcement-catalog",
-      "label": "sec:reinforcement-definitions",
+      "id": "appendix-b",
+      "label": "app:reinforcement-library",
       "manifest": "reinforcements/catalog_manifest.json",
       "manifest_canonical_sha256": "1f3e4da31a2ec6f6392756a5bae19bdae24ae6d9d91c9c5d136cf42a70bf579c",
       "outputs": [
@@ -245,11 +154,147 @@
           "repository": "https://github.com/civita-network/civita-schema"
         }
       ],
-      "title": "Reinforcement Library Catalog",
+      "title": "Appendix B: Reinforcement Library Catalog",
       "verification": {
         "local": "python3 scripts/documentation_provenance.py check",
         "reproduction": "python3 scripts/generate_reinforcement_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check",
         "workflow": ".github/workflows/reinforcement-catalog.yml"
+      }
+    },
+    {
+      "appendix_source": "Appendix-C.tex",
+      "category": "A",
+      "counts": {
+        "empty_vocabulary_count": 2,
+        "term_count": 256,
+        "vocabulary_count": 18
+      },
+      "generator": {
+        "script": "scripts/generate_vocabulary_catalog.py",
+        "version": "2"
+      },
+      "id": "appendix-c",
+      "label": "app:experimental-vocabularies",
+      "manifest": "vocabularies/catalog_manifest.json",
+      "manifest_canonical_sha256": "dda3367dd64ce1901808295f41d39b41c7907d87f62e39ebd1a4c81d79db1f4c",
+      "outputs": [
+        "vocabularies/aggregate_types.tex",
+        "vocabularies/air_entrainment_types.tex",
+        "vocabularies/bar_designations.tex",
+        "vocabularies/boundary_interface_types.tex",
+        "vocabularies/catalog.tex",
+        "vocabularies/cement_types.tex",
+        "vocabularies/conditioning_types.tex",
+        "vocabularies/fiber_types.tex",
+        "vocabularies/fly_ash_classes.tex",
+        "vocabularies/geometry_standards.tex",
+        "vocabularies/hydration_accelerator_types.tex",
+        "vocabularies/materials_class.tex",
+        "vocabularies/reinforcement_material_types.tex",
+        "vocabularies/rheology_modifier_types.tex",
+        "vocabularies/source_types.tex",
+        "vocabularies/structural_form_types.tex",
+        "vocabularies/superplasticizer_types.tex",
+        "vocabularies/test_types.tex",
+        "vocabularies/water_reducer_types.tex"
+      ],
+      "short_title": "Controlled vocabularies",
+      "source_versions": [],
+      "sources": [
+        {
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+        },
+        {
+          "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
+          "repository": "https://github.com/civita-network/civita-schema"
+        }
+      ],
+      "title": "Appendix C: General Controlled Vocabulary Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check",
+        "workflow": ".github/workflows/vocabulary-catalog.yml"
+      }
+    },
+    {
+      "appendix_source": "Appendix-D.tex",
+      "category": "A",
+      "counts": {
+        "standard_count": 17,
+        "test_type_count": 1
+      },
+      "generator": {
+        "script": "scripts/generate_schema_reference.py",
+        "version": "4"
+      },
+      "id": "appendix-d",
+      "label": "app:test-types",
+      "manifest": "test-type-specifications/catalog_manifest.json",
+      "manifest_canonical_sha256": "5411f2dfa6a1d0510c2457c65970c91e874873b4fb5cf7c586708a01605050c0",
+      "outputs": [
+        "test-type-specifications/catalog.tex",
+        "test-type-specifications/unconfined_compression_parameters.tex",
+        "test-type-specifications/unconfined_compression_standards.tex"
+      ],
+      "short_title": "Experimental test types",
+      "source_versions": [
+        {
+          "path": "tests.schema.json",
+          "status": "draft",
+          "version": "1.0.0"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/test_types.json",
+          "status": "draft",
+          "version": "1.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+        }
+      ],
+      "title": "Appendix D: Experimental Test Types Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check",
+        "workflow": ".github/workflows/schema-reference.yml"
+      }
+    },
+    {
+      "appendix_source": "Appendix-E.tex",
+      "category": "A",
+      "counts": {
+        "benchmark_count": 1,
+        "family_count": 1
+      },
+      "generator": {
+        "script": "scripts/generate_benchmark_catalog.py",
+        "version": "1"
+      },
+      "id": "appendix-e",
+      "label": "app:benchmark-catalog",
+      "manifest": "benchmark-specifications/catalog_manifest.json",
+      "manifest_canonical_sha256": "541bb8abc91877a18bacc2ccea1bf772ef0270200a59175bfce5f47ebb26f343",
+      "outputs": [
+        "benchmark-specifications/BCK0001-1.tex",
+        "benchmark-specifications/catalog.tex"
+      ],
+      "short_title": "Benchmark Catalog",
+      "source_versions": [],
+      "sources": [
+        {
+          "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
+          "repository": "https://github.com/civita-network/civita-benchmarking"
+        }
+      ],
+      "title": "Appendix E: Benchmark Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_benchmark_catalog.py --benchmarking-dir {dir:civita-benchmarking} --source-commit {commit:civita-benchmarking} --check",
+        "workflow": ".github/workflows/benchmark-catalog.yml"
       }
     }
   ],
@@ -258,7 +303,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "0b6eeeb3643df8bc598dfa54387ead2cc6c7b1804a21773ba874c6c9d84c3828",
+    "canonical_sha256": "b937aedd18b1fc55fe6c51dee769fe747b906e01093d37f924b231a1752f9172",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -367,19 +412,6 @@
       ]
     },
     {
-      "basis": "Approved four-panel illustration of the test type unconfined_compression (CIVITA-ADR-EDB-0015, decision UC-13, 2026-12-26), included unchanged from the approved candidate cusatis_2026_12_26_3_unconfined_compression.zip (SHA-256 bc5ebddcf352db6b371e63649fd7f4286eecdc50cc6e8ac2fdfe4f80125fd6cd). The TikZ source, SVG, style dependencies, attribution and the SHA-256 of every file are recorded in figs/test_types/unconfined_compression/README.md. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
-      "category": "manual",
-      "id": "test-unconfined-compression-configuration",
-      "label": "fig:test-unconfined-compression-configuration",
-      "path": "figs/test_types/unconfined_compression/configuration.pdf",
-      "provenance_record": "provenance/declarations.json",
-      "sha256": "0cac5393e2811838925b708ec59ff1f66c4377f8f124e573a7913b7f1abe467f",
-      "title": "Unconfined compression test type: illustrative configuration",
-      "used_in": [
-        "Part-III.tex"
-      ]
-    },
-    {
       "category": "synchronized",
       "component": "appendix-a",
       "path": "figs/geometries/prism.pdf",
@@ -461,7 +493,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92",
@@ -471,7 +503,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9",
@@ -481,7 +513,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18",
@@ -491,7 +523,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414",
@@ -501,7 +533,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "64dccf9fedefe6e6bf2425f7da48154cff701d2c1285a770393a2c692d4bee42",
@@ -511,7 +543,7 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/stirrup_set_open_u.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "857413b6fd27968728b73c4d158c84188e452a7d32662175f51089d882201bc4",
@@ -521,12 +553,25 @@
     },
     {
       "category": "synchronized",
-      "component": "reinforcement-catalog",
+      "component": "appendix-b",
       "path": "figs/reinforcements/crosstie_set.pdf",
       "provenance_record": "reinforcements/catalog_manifest.json",
       "sha256": "48e0bb4b1c548d5566fae5a9dd96a4bf1e0f84f4134ad81236640ef0cc4baf22",
       "used_in": [
         "reinforcements/crosstie_set.tex"
+      ]
+    },
+    {
+      "basis": "Approved four-panel illustration of the test type unconfined_compression (CIVITA-ADR-EDB-0015, decision UC-13, 2026-12-26), included unchanged from the approved candidate cusatis_2026_12_26_3_unconfined_compression.zip (SHA-256 bc5ebddcf352db6b371e63649fd7f4286eecdc50cc6e8ac2fdfe4f80125fd6cd). The TikZ source, SVG, style dependencies, attribution and the SHA-256 of every file are recorded in figs/test_types/unconfined_compression/README.md. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "category": "manual",
+      "id": "test-unconfined-compression-configuration",
+      "label": "fig:test-unconfined-compression-configuration",
+      "path": "figs/test_types/unconfined_compression/configuration.pdf",
+      "provenance_record": "provenance/declarations.json",
+      "sha256": "0cac5393e2811838925b708ec59ff1f66c4377f8f124e573a7913b7f1abe467f",
+      "title": "Unconfined compression test type: illustrative configuration",
+      "used_in": [
+        "test-types/unconfined_compression.tex"
       ]
     }
   ],
@@ -562,11 +607,13 @@
       "Part-VII.tex",
       "Appendix-A.tex",
       "Appendix-B.tex",
+      "Reinforcement-Library-Catalog.tex",
       "Appendix-C.tex",
       "Appendix-D.tex",
+      "test-types/unconfined_compression.tex",
+      "Appendix-E.tex",
       "benchmarks/BCK0001.tex",
-      "reinforcement_catalog.tex",
-      "Reinforcement-Library-Catalog.tex"
+      "reinforcement_catalog.tex"
     ],
     "tracking": "Manually authored. Tracked only through the documentation source revision; not generated from, or automatically verified against, machine-readable specifications."
   },
@@ -577,12 +624,12 @@
         {
           "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
           "consumers": [
-            "appendix-d"
+            "appendix-e"
           ],
           "resources": [
             {
               "consumers": [
-                "appendix-d"
+                "appendix-e"
               ],
               "path": "benchmarks/BCK0001/BCK0001-1.json",
               "sha256": "c974245a02012f982a154cd87263951569b799d6adf132db91020eba4d514e5f",
@@ -598,15 +645,16 @@
         {
           "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
           "consumers": [
-            "appendix-b",
             "appendix-c",
+            "appendix-d",
+            "chapter-8",
             "figure:database-hierarchy"
           ],
           "resources": [
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "boundary_interfaces.schema.json",
               "sha256": "7546c67a68408b6636f81508f0bdc30a0467c4498fc41723fe47787668aa0fd9",
@@ -615,29 +663,29 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/OLD/devices_and_supports_parametrization_library-OLD.json",
               "sha256": "9d24d8f8043cad782cbaeaa7e04dd3b5718edd2efd4e9a803cb5d49f25b1cfe8"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/OLD/devices_and_supports_types-OLD.json",
               "sha256": "e611062415e793b92d437c23b8811e1594f84f04b0dc34d91fd29c75ac159cc2"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/OLD/tests_types-OLD.json",
               "sha256": "f3f4d414c9a4489ad85197fb614f9fa5db0acf481541431c976cda784dacd76b"
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/aggregate_types.json",
               "sha256": "32af9688ccaf49645d41fcbb7111c999e4ca0dc953a7ceb77aa4f94fcd9768b5",
@@ -645,8 +693,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/air_entrainment_types.json",
               "sha256": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
@@ -654,8 +702,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
               "sha256": "a294c6f0c53a2f810fb1c19ae3d5443fecf0edeee83c489e8eb230a880a0c282",
@@ -664,8 +712,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/cement_types.json",
               "sha256": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee",
@@ -673,8 +721,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/conditioning_types.json",
               "sha256": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
@@ -683,36 +731,36 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/curing_conditions.json",
               "sha256": "b2c86d7ca1b390e2cc22ed01f1f3627ba89aaf39d415973fe6fa2a3fe6265f2b"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/data_types.json",
               "sha256": "73ac59110c4938569f7adfd9d6abe05a12007be2f4a233f133305c624f728d16"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/devices_and_supports_library.json",
               "sha256": "cd4990d20aa4d29382103eb5e0d0f62a063af631e60bbe49d156b298adefeea1"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/extraction_method_types.json",
               "sha256": "9dad11f29867f1bea7a87d7763e4e6b2bbd8be2f26d743ab5202364ce932a021"
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/fiber_types.json",
               "sha256": "aa099330d4b69a2ea1b269a7dad866210de1ee3150d6a8ee31ba20e60472c5e9",
@@ -720,8 +768,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/fly_ash_classes.json",
               "sha256": "5fd177929af13c1c8d5b34b71ebbb08c9c6440975460fb20b636f4e0372cb729",
@@ -729,8 +777,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/hydration_accelerator_types.json",
               "sha256": "70ac33d18ca7b9566192745482856eca2c597774834faba9c6b078157c6c7d33",
@@ -738,22 +786,22 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/hygral_boundary_conditions.json",
               "sha256": "da6e01e66c1782362b5a8b9579df320cfdf779d6cbb03633108ca73a9e5b9b12"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/loading_mode_types.json",
               "sha256": "751128c9e26d5b8392636d8d1005be8a9637dba8b8c1f4f8a6823a6566e883f5"
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/materials_class.json",
               "sha256": "4d446830350b221d34caf18372a59656880051687220febc2adbd2be26ecf2bf",
@@ -761,29 +809,29 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/observed_mechanisms.json",
               "sha256": "bc3bc6e4d9b9df354b2a09469c179cbd202dc929f7a57e236a514fae4143d41a"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/quantity_reported.json",
               "sha256": "5498fe1984b72336cbd5855724e56a594f0721313158e8e95a58b0401ff259a4"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/quantity_reported_types.json",
               "sha256": "031698bf23ffaf6634667a2af574fe9f299504b13a057c4c882c9e3656817d4c"
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/reinforcement_material_types.json",
               "sha256": "01dfd5c54f097580b142284d9dfe3491633a4ac6a9c9e282cc25fd0d9b363e1a",
@@ -792,8 +840,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/rheology_modifier_types.json",
               "sha256": "632078e823eaf63ff9ef422213f4eae19ed6205a49118dd74dc277eedf6507da",
@@ -801,8 +849,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/source_types.json",
               "sha256": "ae292e49a1f6f821795089c17e1886436efff76b0c27ee1acd0fe14d9ebd6114",
@@ -811,8 +859,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/structural_form_types.json",
               "sha256": "2a994f32af62be0de408bfa66ac72e46941c97a4a4fb8c07a65edd925261615c",
@@ -821,8 +869,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/superplasticizer_types.json",
               "sha256": "6273b6bc72442b2d2d6d0f61186b2ac22e03f1e535fd3f228ea5670ef9606361",
@@ -830,8 +878,9 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "appendix-d",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/test_types.json",
               "sha256": "72ae80427319d443addcb41da5971421bf5dac996f318284045611a3774c36c2",
@@ -840,29 +889,29 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/test_types_library.json",
               "sha256": "03d51c689f0f83e4e138104eb17246d190608332ec710a0189a9c976d4474b40"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/thermal_boundary_conditions.json",
               "sha256": "43e37a72db7c393d2d81c8b76af44fb95124c6ae9f394a13c80bfa4f0716adac"
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/units_types.json",
               "sha256": "a132c6d71fac98cb696b85910e5931967ee12824b820ce2c97e8a27c555a1a90"
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/water_reducer_types.json",
               "sha256": "1460d42f6bae0c57f9cc3b3e19e56c3b6878324797d01ab873797a4f4c045e25",
@@ -870,8 +919,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
                 "appendix-c",
+                "chapter-8",
                 "figure:database-hierarchy"
               ],
               "path": "database_hierarchy.json",
@@ -881,8 +930,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "geometries.schema.json",
               "sha256": "59b78b26e37c387cb9e36bf5ed4f90526234e124d1ab10844119b6b6fe70b765",
@@ -891,8 +940,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "keywords.schema.json",
               "sha256": "e5baed999db8e47ba5f231d10f4b2208f142b000df1b68547eafdff55899ef4b",
@@ -901,8 +950,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "literature_sources.schema.json",
               "sha256": "e48031d569ed4192005b54c3efb9a4abd55469e7700397cc6a08db708bf9df8f",
@@ -911,8 +960,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "material_batches.schema.json",
               "sha256": "c344afcaa4e405f985ced4ce5120465a6d04c9c70eb844fc6cc7c8c7346b4b42",
@@ -921,8 +970,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "printing_variables.schema.json",
               "sha256": "0f2407dc71bc324adcec7c39645bf6ad2c273a3e28f2ef82e99c79de45e91d56",
@@ -931,8 +980,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "reinforcement_components.schema.json",
               "sha256": "e65205dba40c373bed7a00f7b0a0d4cd31b71a86ca78c4b403fb709d0294bf6b",
@@ -941,8 +990,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "reinforcement_layouts.schema.json",
               "sha256": "6f42a885e32bc723b49ca50386e99c851ae23d50bf08ae6e966177fdf1437d71",
@@ -951,8 +1000,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "reinforcement_materials.schema.json",
               "sha256": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
@@ -961,8 +1010,8 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "chapter-8"
               ],
               "path": "specimens.schema.json",
               "sha256": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
@@ -971,8 +1020,9 @@
             },
             {
               "consumers": [
-                "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "appendix-d",
+                "chapter-8"
               ],
               "path": "tests.schema.json",
               "sha256": "492121c9b40dac1e00f3c2999b15dd063a0f510ec39574f48565f82e2fbe1537",
@@ -991,7 +1041,7 @@
           "consumers": [
             "appendix-a",
             "appendix-b",
-            "reinforcement-catalog"
+            "appendix-c"
           ],
           "resources": [
             {
@@ -1053,7 +1103,7 @@
             {
               "consumers": [
                 "appendix-a",
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "libraries/geometry/geometry_library.json",
               "sha256": "7ac370b86468583ea472d9a0423cf897e30c8428bd02bf97066f141ada549807",
@@ -1062,7 +1112,7 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "libraries/geometry/geometry_standards.json",
               "sha256": "29ec0d3250b137b7f00e3c854406bc3a7d731b86fa9ea94cce3ebe6bade480db",
@@ -1071,7 +1121,7 @@
             },
             {
               "consumers": [
-                "appendix-b"
+                "appendix-c"
               ],
               "path": "libraries/reinforcements/bar_designations.json",
               "sha256": "69b7db3f0455ab32a4e4629f0975b1d9fec5c0e4e544d2894a17059634557f0f",
@@ -1080,63 +1130,63 @@
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/crosstie_set.pdf",
               "sha256": "48e0bb4b1c548d5566fae5a9dd96a4bf1e0f84f4134ad81236640ef0cc4baf22"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_bent_layer.pdf",
               "sha256": "508d6dccac805b0458b016c5f6837586b19592973d8ef57b1d9d6eb12a23ff18"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_bend_layer.pdf",
               "sha256": "6c7ff9bcd1ac705f5816010e07db7a4a198ba793277652acfddca9c6c1ef5414"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_single_straight.pdf",
               "sha256": "b3810203c757f16199c7a01e951b553ea199a619fec70f2ca8be6017fb892e92"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/longitudinal_bar_layer_straight_layer.pdf",
               "sha256": "ce717669358b803eedb34c2f7267c38d6ed32c94d2b331efd4ca842736690bb9"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/stirrup_set_closed_rectangular.pdf",
               "sha256": "64dccf9fedefe6e6bf2425f7da48154cff701d2c1285a770393a2c692d4bee42"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/generated/stirrup_set_open_u.pdf",
               "sha256": "857413b6fd27968728b73c4d158c84188e452a7d32662175f51089d882201bc4"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/figures/integrity.json",
               "sha256": "739f272b8643a40d10e4b47bd331fa32db37f5af5cfd6e50befebd70565ff5ae"
             },
             {
               "consumers": [
-                "reinforcement-catalog"
+                "appendix-b"
               ],
               "path": "libraries/reinforcements/reinforcement_figure_design_standard.json",
               "sha256": "bf41e674f40d13b1ebf3f0c2016e6aed274ef5140627fad3a755d06e62525c33",
@@ -1146,7 +1196,7 @@
             {
               "consumers": [
                 "appendix-b",
-                "reinforcement-catalog"
+                "appendix-c"
               ],
               "path": "libraries/reinforcements/reinforcement_library.json",
               "sha256": "721c483a55036dc797ef34ba1c7a77814f19e98f3c5d96b1848f6e3f4e458722",

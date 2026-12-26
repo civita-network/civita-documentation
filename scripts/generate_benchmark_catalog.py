@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the reference tables of the Benchmark Catalog (Appendix D) and check its documentation.
+"""Generate the reference tables of the Benchmark Catalog (Appendix E) and check its documentation.
 
 The authoritative benchmark definitions are maintained in
 civita-network/civita-benchmarking, one JSON file per benchmark variant at
-benchmarks/<family id>/<benchmark id>.json. Appendix D combines two kinds of
+benchmarks/<family id>/<benchmark id>.json. Appendix E combines two kinds of
 content:
 
-* manually authored scientific documentation: Appendix-D.tex (introduction)
+* manually authored scientific documentation: Appendix-E.tex (introduction)
   and one file per benchmark family, benchmarks/<family id>.tex, with the
   scientific explanations, equations and TikZ figures;
 * generated reference content, written by this script to
@@ -19,7 +19,7 @@ The script also checks the authored family documentation against the
 definitions, so that a change of either is detected:
 
 * every benchmark family of the source has an authored file that
-  Appendix-D.tex inputs, and every authored family file has a source family;
+  Appendix-E.tex inputs, and every authored family file has a source family;
   a benchmark identifier that the source does not define must not be named;
 * each family file defines the label subsec:<benchmark id> of every variant
   and inputs its generated specification reference;
@@ -65,7 +65,7 @@ CATALOG_DIR = "benchmark-specifications"
 CATALOG_FILE = f"{CATALOG_DIR}/catalog.tex"
 MANIFEST_FILE = f"{CATALOG_DIR}/catalog_manifest.json"
 FAMILY_DOC_DIR = "benchmarks"
-APPENDIX_FILE = "Appendix-D.tex"
+APPENDIX_FILE = "Appendix-E.tex"
 APPENDIX_LABEL = "app:benchmark-catalog"
 
 FAMILY_ID_RE = re.compile(r"BCK\d{4}")
@@ -648,7 +648,7 @@ def resolve_path(spec, path: str, context: str):
 
 
 def check_documentation(docs_dir: Path, families: dict[str, list[dict]], local_ids: dict[str, dict]) -> dict:
-    """Check the authored Appendix D files against the definitions; return per-family check counts."""
+    """Check the authored Appendix E files against the definitions; return per-family check counts."""
     appendix_path = docs_dir / APPENDIX_FILE
     if not appendix_path.is_file():
         raise GenerationError(f"{APPENDIX_FILE} is missing")

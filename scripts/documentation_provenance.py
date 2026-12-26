@@ -406,14 +406,25 @@ def document_inventories(docs_dir: Path, declarations: dict) -> dict[str, dict]:
     return inventories
 
 
+SOURCE_KINDS = ("appendix_source", "chapter_source", "document")
+
+
 def component_document(entry: dict, doc: dict) -> tuple[str, str]:
-    """(entry point, manually written source file) of a generated component."""
-    if "appendix_source" in entry and "document" not in entry:
+    """(entry point, manually written source file) of a generated component.
+
+    A component is documented in an appendix of the main document
+    (appendix_source), in a chapter of the main document (chapter_source), or
+    in a separately compiled document (document and catalog_source).
+    """
+    kinds = [k for k in SOURCE_KINDS if k in entry]
+    if kinds == ["appendix_source"]:
         return doc["entry_point"], entry["appendix_source"]
-    if "document" in entry and "catalog_source" in entry and "appendix_source" not in entry:
+    if kinds == ["chapter_source"]:
+        return doc["entry_point"], entry["chapter_source"]
+    if kinds == ["document"] and "catalog_source" in entry:
         return entry["document"], entry["catalog_source"]
     raise ProvenanceError(f"{DECLARATIONS_FILE}: component {entry.get('id')} must declare either appendix_source, "
-                          "or document and catalog_source")
+                          "chapter_source, or document and catalog_source")
 
 
 def merged_graphics(inventories: dict[str, dict], main_entry: str) -> tuple[dict, dict]:
@@ -433,6 +444,8 @@ def component_reference(comp: dict) -> str:
     """How the Scientific Provenance text refers to a generated component."""
     if "document" in comp:
         return "the separately published " + tex_escape(comp["title"])
+    if "chapter_source" in comp:
+        return rf"Chapter~\ref{{{comp['label']}}}"
     return rf"Appendix~\ref{{{comp['label']}}}"
 
 
@@ -529,7 +542,7 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
             "category": "A",
         }
         if document == doc["entry_point"]:
-            record["appendix_source"] = source_file
+            record["chapter_source" if "chapter_source" in entry else "appendix_source"] = source_file
         else:
             record["document"] = document
             record["catalog_source"] = source_file

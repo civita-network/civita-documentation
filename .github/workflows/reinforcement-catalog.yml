@@ -1,7 +1,9 @@
 name: Reinforcement catalog
 
-# The CIVITA Reinforcement Library Catalog (reinforcement_catalog.pdf, a
-# companion document of the manual) is generated from the authoritative
+# The CIVITA Reinforcement Library Catalog, Appendix B of the manual
+# (Appendix-B.tex) and its standalone edition reinforcement_catalog.pdf, both
+# compiled from the shared source Reinforcement-Library-Catalog.tex
+# (CIVITA-ADR-DOC-0001, EDD-06), is generated from the authoritative
 # Reinforcement Library in civita-network/civita-schema by
 # scripts/generate_reinforcement_catalog.py.
 #
@@ -17,6 +19,7 @@ on:
   push:
     branches: [main]
     paths:
+      - Appendix-B.tex
       - Reinforcement-Library-Catalog.tex
       - reinforcement_catalog.tex
       - reinforcements/**
@@ -28,6 +31,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - Appendix-B.tex
       - Reinforcement-Library-Catalog.tex
       - reinforcement_catalog.tex
       - reinforcements/**

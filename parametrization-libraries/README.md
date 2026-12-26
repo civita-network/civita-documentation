@@ -11,7 +11,7 @@ which is authoritative for them:
 | Library | Authoritative definition | Documentation |
 | --- | --- | --- |
 | Geometry Library | [`libraries/geometry/geometry_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/geometry/geometry_library.json) ([folder](https://github.com/civita-network/civita-schema/tree/main/libraries/geometry)) | Appendix A of the [CIVITA manual](../main.pdf), *CIVITA Geometry Library Catalog* ([`Appendix-A.tex`](../Appendix-A.tex)) |
-| Reinforcement Library | [`libraries/reinforcements/reinforcement_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/reinforcements/reinforcement_library.json) ([folder](https://github.com/civita-network/civita-schema/tree/main/libraries/reinforcements)) | The separately published [CIVITA Reinforcement Library Catalog](../reinforcement_catalog.pdf) ([`reinforcement_catalog.tex`](../reinforcement_catalog.tex)) |
+| Reinforcement Library | [`libraries/reinforcements/reinforcement_library.json`](https://github.com/civita-network/civita-schema/blob/main/libraries/reinforcements/reinforcement_library.json) ([folder](https://github.com/civita-network/civita-schema/tree/main/libraries/reinforcements)) | Appendix B of the [CIVITA manual](../main.pdf), *Reinforcement Library Catalog* ([`Appendix-B.tex`](../Appendix-B.tex), shared source [`Reinforcement-Library-Catalog.tex`](../Reinforcement-Library-Catalog.tex)); also published as the standalone edition [`reinforcement_catalog.pdf`](../reinforcement_catalog.pdf) |
 
 ## How the documentation reproduces the libraries
 

@@ -155,10 +155,10 @@ class SyntheticRepository:
         for folder in (self.edb / VOCAB / "OLD", self.common / "libraries" / "geometry",
                        self.common / "libraries" / "reinforcements", self.docs / "vocabularies"):
             folder.mkdir(parents=True)
-        (self.docs / "Appendix-B.tex").write_text("\\chapter{B}\n\\label{app:experimental-vocabularies}\n"
+        (self.docs / "Appendix-C.tex").write_text("\\chapter{C}\n\\label{app:experimental-vocabularies}\n"
                                                   "\\input{vocabularies/catalog}\n")
-        (self.docs / "Appendix-C.tex").write_text("\\section{A}\\label{sec:schema_alpha_sources}\n"
-                                                  "\\label{app:geometry-library}\n")
+        (self.docs / "Part-III.tex").write_text("\\section{A}\\label{sec:entity-alpha_sources}\n"
+                                                "\\label{app:geometry-library}\n")
         self.write_edb(gen.HIERARCHY_PATH, hierarchy())
         self.write_edb("alpha_sources.schema.json", schema("alpha_sources", {
             "kind": {"type": "string", "x-civita-vocabulary": f"{VOCAB}/kinds.json"}}))
@@ -428,8 +428,24 @@ class SyntheticTests(unittest.TestCase):
 
     def test_cross_references_only_to_existing_labels(self):
         outputs, _ = self.repo.build()
-        self.assertIn("\\ref{sec:schema_alpha_sources}", outputs["vocabularies/kinds.tex"].decode())
-        self.assertNotIn("sec:schema_beta_items", outputs["vocabularies/materials.tex"].decode())
+        self.assertIn("\\ref{sec:entity-alpha_sources}", outputs["vocabularies/kinds.tex"].decode())
+        self.assertNotIn("sec:entity-beta_items", outputs["vocabularies/materials.tex"].decode())
+
+    def test_dedicated_catalog(self):
+        """A complex vocabulary is generated but documented in its own appendix (CIVITA-ADR-DOC-0001, EDD-03)."""
+        config = dict(SYNTHETIC_CONFIG, dedicated={"kinds": {"label": "app:kinds", "title": "Kinds Catalog"}})
+        with self.assertRaisesRegex(gen.GenerationError, "app:kinds"):
+            self.repo.build(config=config)
+        (self.repo.docs / "Appendix-D.tex").write_text("\\chapter{D}\\label{app:kinds}\n")
+        outputs, manifest = self.repo.build(config=config)
+        catalog = outputs["vocabularies/catalog.tex"].decode()
+        self.assertNotIn("\\input{vocabularies/kinds}", catalog)
+        self.assertIn("\\input{vocabularies/materials}", catalog)
+        self.assertIn("Appendix~\\ref{app:kinds}", catalog)
+        self.assertIn("vocabularies/kinds.tex", outputs)
+        documented = {v["latex"]: v["documented_in"] for v in manifest["vocabularies"]}
+        self.assertEqual(documented["vocabularies/kinds.tex"], "app:kinds")
+        self.assertEqual(documented["vocabularies/materials.tex"], gen.APPENDIX_LABEL)
 
     def test_no_em_dashes(self):
         outputs, _ = self.repo.build()

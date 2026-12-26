@@ -1,7 +1,8 @@
 
 name: Compile CIVITA documentation
 
-# Compiles main.tex and the companion reinforcement_catalog.tex, and publishes
+# Compiles main.tex and reinforcement_catalog.tex (the standalone edition of
+# Appendix B, compiled from the same source), and publishes
 # main.pdf and reinforcement_catalog.pdf with their build records.
 #
 # Source commit and publication commit are distinct. Each PDF is compiled from

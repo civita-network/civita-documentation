@@ -424,6 +424,13 @@ tools for concrete materials and structures.
 \chapter{Experimental Database: Data Model and Hierarchy}
 \label{chap:experimental-data-model}
 %============================================================
+% Organization (CIVITA-ADR-DOC-0001, EDD-01, EDD-02, EDD-04, EDD-05): one
+% section per hierarchy entity, in the authoritative order of
+% database_hierarchy.json (the literature source entity followed by its
+% children array). Each entity section combines authored scientific text with
+% the property reference schemas/<entity key>.tex generated from the
+% authoritative schemas by scripts/generate_schema_reference.py. Type-specific
+% definitions are documented in the catalogs of the appendices.
 
 \section{Overall Database Organization}
 
@@ -511,9 +518,11 @@ described in this chapter are independent of
 the applications used for data submission,
 curation, storage, or retrieval. The corresponding
 machine-readable specifications are maintained
-in the CIVITA Experimental Database Schema repository,
-while detailed field definitions are documented
-in Appendix~\ref{app:experimental-schema}.
+in the CIVITA Experimental Database Schema repository.
+Sections~\ref{sec:entity-literature_sources}
+to~\ref{sec:entity-data} document each entity,
+including its properties, in the order of the
+authoritative hierarchy.
 
 
 \section{Scientific Entities and Their Relationships}
@@ -576,7 +585,83 @@ principal relationships are described in the
 following sections.
 
 
-\section{Literature Sources and Keywords}
+\section{Entity Summary and Documentation Conventions}
+\label{sec:entity-conventions}
+
+Each of the fourteen entities of the hierarchy is documented in its own
+section, in the authoritative order of the hierarchy: the literature source
+entity followed by the entities listed in its \texttt{children} array
+(CIVITA-ADR-DOC-0001, EDD-01). Every entity section has the same organization.
+An authored subsection states the scientific definition, purpose, and scope
+of the entity. The subsections that follow are generated automatically from
+the authoritative machine-readable specifications: identification and
+implementation status, relationships and cardinalities, properties, nested
+properties, conditional requirements, libraries and controlled vocabularies,
+type-dependent definitions, implemented validation, and schema examples, as
+applicable. A final authored subsection records the scientific conventions,
+the approved requirements that are not, or not yet, implemented, and the
+limitations of the current development state. For an entity whose record
+depends on a type, such as Tests and Boundary Interfaces, this chapter
+documents the common record; the individual types are documented once, in the
+catalogs of the appendices.
+
+\paragraph{Authoritative sources.} The entity hierarchy
+(\texttt{database\_hierarchy.json}) and the entity record schemas
+(\texttt{<entity key>.schema.json}, JSON Schema Draft 2020-12) are maintained in
+the CIVITA Experimental Database Schema repository
+(\texttt{civita-experimental-database-schema}). An entity whose schema does not
+yet exist is defined by the hierarchy only, and this is stated in its section.
+In case of discrepancies, the identified revision of the authoritative JSON
+files governs.
+
+An entity whose schema is implemented receives a complete property
+reference; an entity defined only by the hierarchy receives its identifier,
+relationships, and hierarchy validation rules, and its property reference will
+be generated once its authoritative schema becomes available. The lifecycle
+status of an implemented schema, such as \texttt{draft}, is reported separately
+from this implementation status. The following conventions apply to every
+entity section.
+
+\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt]
+    \item[Property names.] Property names, set in typewriter type, are the exact JSON property names. Nested properties are identified by their path; \texttt{[]} denotes the items of an array. Each property table lists the identifier, the source association, and the references to the parent entities first, followed by the required, conditional, and optional properties, each in alphabetical order.
+    \item[Requirement.] \emph{Required} properties must be present in every record. \emph{Conditional} properties are required or prohibited only under the numbered rules (C1, C2, \ldots) of the subsection on conditional requirements, which also identify the controlling schema expressions. All other properties are \emph{optional}; their omission alone produces no validation error or warning.
+    \item[Descriptions.] Descriptions are reproduced from the schemas. Where a schema provides no description, this is stated explicitly.
+    \item[Units.] Units are shown only where declared explicitly by a unit annotation (\texttt{x-civita-unit}). Units stated in a description or implied by a property name are reproduced as written and are not reinterpreted.
+    \item[Ranges and defaults.] Numerical bounds are written as intervals: a square bracket denotes an inclusive bound (\texttt{minimum}, \texttt{maximum}) and a parenthesis an exclusive bound (\texttt{exclusiveMinimum}, \texttt{exclusiveMaximum}). A default is listed only where the schema declares one with the \texttt{default} keyword.
+    \item[Annotations.] Properties prefixed with \texttt{x-civita-} are CIVITA annotations, for example references to controlled vocabularies, shared libraries, or catalogues of external standards. A generic JSON Schema validator does not enforce them.
+    \item[Controlled vocabularies.] The referenced vocabularies are identified in each entity section and documented in Appendix~\ref{app:experimental-vocabularies} or, for the Test Types vocabulary, in Appendix~\ref{app:test-types}.
+    \item[Validation.] Each entity section distinguishes the constraints of the JSON Schema, the executable validation components of the source repository, and the dataset-level rules of the hierarchy that involve several records.
+\end{description}
+
+\paragraph{Approved requirements and implemented validation.} The
+implemented validation subsection of each entity reports what the source
+repository validates at the identified revision: structural validation by JSON
+Schema, the executable validation components, and the dataset-level rules of
+the hierarchy, which involve several records. Approved scientific requirements
+that are not yet implemented, in particular dataset-level validation, are
+identified in the authored subsections. Neither the generated documentation
+nor successful validation constitutes scientific approval of a definition.
+
+\paragraph{Generation and provenance.} The generated subsections are produced
+by \texttt{scripts/\allowbreak generate\_\allowbreak schema\_\allowbreak
+reference.py} of the documentation repository without manual transcription.
+Each identifies the exact source commit, and the manifest
+\texttt{schemas/catalog\_manifest.json} records the input and output
+checksums. Publication in this manual is not a formal release; formal releases
+follow CIVITA-ADR-0004.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/catalog}
+
+% The entity sections are numbered but their subsections are kept out of the
+% table of contents.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+
+
+\section{Literature Sources}
+\label{sec:entity-literature_sources}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{literature\_sources} collection
 constitutes the highest organizational level
@@ -605,6 +690,27 @@ A single source may nevertheless contain
 multiple material batches, specimen configurations,
 experimental tests, and associated observations.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/literature_sources}
+
+\subsection{Scientific Conventions and Limitations}
+
+Source-level metadata complement the more detailed scientific
+descriptors contained in the associated entity records; their
+role is to support discovery and attribution without replacing
+the structured representation of the underlying experimental
+information. The single-source submission contract and the
+universal source association of every other entity are stated by
+the hierarchy (Section~\ref{sec:entity-identifiers}). Their
+verification across the records of a submission is dataset-level
+validation, which is not yet implemented.
+
+
+\section{Keywords}
+\label{sec:entity-keywords}
+
+\subsection{Scientific Definition and Scope}
+
 The \texttt{keywords} collection provides
 searchable descriptors associated with the
 source or dataset. Keywords facilitate the
@@ -616,16 +722,23 @@ Unlike most other entity collections, individual
 keyword records are identified by their keyword
 values rather than by a numerical identifier
 with a dedicated prefix.
-Source-level metadata and keywords complement
-the more detailed scientific descriptors
-contained in the associated entity records.
-Their role is to support discovery and
-attribution without replacing the structured
-representation of the underlying experimental
-information.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/keywords}
+
+\subsection{Scientific Conventions and Limitations}
+
+Keywords complement the structured scientific descriptors of the
+other entities and support discovery; they do not replace or
+qualify the structured representation of the experimental
+information. As stated in the generated subsections, the schema
+validates the keywords of a source as a collection of records.
 
 
 \section{Material Batches}
+\label{sec:entity-material_batches}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{material\_batches} collection
 describes the material systems investigated
@@ -671,6 +784,11 @@ associated with changes in material
 composition while preserving the
 corresponding experimental context.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/material_batches}
+
+\subsection{Scientific Conventions and Limitations}
+
 The material batch definition may include
 information originally reported by the
 investigators as well as documented
@@ -678,9 +796,16 @@ information recovered during subsequent
 data extraction or curation. The distinction
 between reported and subsequently inferred
 quantities should remain traceable.
+A specimen references exactly one material batch; multi-material
+specimens and spatial distributions of materials are deferred
+(CIVITA-ADR-EDB-0010, SPC-03). Reinforcement materials are recorded
+separately (Section~\ref{sec:entity-reinforcement_materials}).
 
 
-\section{Geometries and Specimens}
+\section{Geometries}
+\label{sec:entity-geometries}
+
+\subsection{Scientific Definition and Scope}
 
 The database distinguishes specimen geometry
 definitions from the specimen configurations
@@ -711,104 +836,43 @@ The shared geometry definitions are
 introduced in Chapter 6 and documented
 in Appendix~\ref{app:geometry-library}.
 
-The \texttt{specimens} collection represents
-physical specimens or specimen families
-defined through associations with the
-corresponding material and geometric records.
-At a minimum, a specimen configuration
-references a material batch and a geometry.
-Additional relationships may identify a
-reinforcement layout or additive manufacturing
-variables when relevant.
-The specimen entity therefore provides
-the connection between the material
-characteristics and the physical
-configuration of the experimental object.
-For example, several specimens may share
-the same material batch while having
-different dimensions. Conversely, specimens
-with identical geometries may be manufactured
-using different material mixtures or
-reinforcement configurations.
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/geometries}
 
-A specimen record can be associated with
-one or more experimental tests. This
-allows a common specimen configuration
-to be reused in the representation of
-different testing procedures or experimental
-conditions.
+\subsection{Scientific Conventions and Limitations}
 
-The specimen entity may represent an
-individual physical specimen or a family
-of specimens sharing a common definition.
-The interpretation depends on the
-information available from the source
-and the manner in which the associated
-experimental observations are reported.
-This distinction is particularly important
-when experimental results are provided
-as averages or statistical summaries
-of repeated tests.
+The coordinate system of a geometry is that of its geometry type
+in the Geometry Library. It is the common spatial reference of
+the records that depend on the geometry: reinforcement components
+and layouts, and, through the specimen, the positions and
+directions of tests and boundary interfaces
+(CIVITA-ADR-EDB-0012, TST-14; CIVITA-ADR-EDB-0014, BI-05). The
+geometry architecture is governed by CIVITA-ADR-EDB-0001 and
+CIVITA-ADR-EDB-0003; standard geometries are identified through the
+global Geometry Standards vocabulary, documented in
+Appendix~\ref{app:experimental-vocabularies}
+(CIVITA-ADR-EDB-0013). Generic geometry types are global
+parametrizations and are not reproduced in this chapter.
 
 
-\section{Reinforcement Materials, Components, and Layouts}
+\section{Reinforcement Layouts}
+\label{sec:entity-reinforcement_layouts}
+
+\subsection{Scientific Definition and Scope}
 
 The database represents reinforcement
 configurations through three interconnected
-collections:
-\texttt{reinforcement\_materials},
-\texttt{reinforcement\_components}, and
-\texttt{reinforcement\_layouts}.
+collections, documented in this and the
+two following sections:
+\texttt{reinforcement\_\allowbreak layouts},
+\texttt{reinforcement\_\allowbreak materials}, and
+\texttt{reinforcement\_\allowbreak components}.
 The separation of these entities allows
 reinforcement material properties,
 individual reinforcing elements, and
 complete reinforcement configurations
 to be described independently and reused
 across related experimental records.
-
-\paragraph{Reinforcement materials.}
-
-The \texttt{reinforcement\_materials}
-collection defines the material
-characteristics associated with reinforcing
-systems.
-Depending on the reinforcement type,
-the corresponding records may describe
-material classification, mechanical
-properties, strength characteristics,
-elastic moduli, and other relevant
-constitutive or physical properties.
-A reinforcement material definition may
-be referenced by multiple reinforcement
-components, allowing consistent use of
-material properties across different
-reinforcement arrangements.
-
-\paragraph{Reinforcement components.}
-
-The \texttt{reinforcement\_components}
-collection represents individual
-reinforcement elements or groups of
-elements forming part of a complete
-reinforcement configuration.
-Examples include longitudinal reinforcing
-bar layers, stirrup sets, transverse
-ties, and externally applied reinforcement
-systems.
-
-Each reinforcement component is associated
-with a reinforcement material definition
-and a reinforcement layout.
-A component combines material information
-with the geometric and spatial descriptors
-necessary to characterize its contribution
-to the reinforcement configuration.
-Such descriptors may include reinforcement
-dimensions, locations, orientations,
-spacings, and other parameters relevant
-to the particular reinforcement type.
-
-\paragraph{Reinforcement layouts.}
 
 The \texttt{reinforcement\_layouts}
 collection represents complete
@@ -834,6 +898,11 @@ by multiple specimen records sharing
 the same geometric and reinforcement
 configuration.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/reinforcement_layouts}
+
+\subsection{Scientific Conventions and Limitations}
+
 The separation among reinforcement
 materials, components, and layouts
 facilitates the representation of
@@ -841,9 +910,100 @@ complex reinforcement systems while
 minimizing duplication and supporting
 future extensions of the reinforcement
 parametrization libraries.
+The layout entity is governed by CIVITA-ADR-EDB-0009 and the
+reinforcement hierarchy by CIVITA-ADR-EDB-0004. Checks that require
+the resolved host geometry and the assembled components, such as
+containment in the host solid including its voids, clear cover, and
+interference between components, are dataset-level validation, to
+be complemented by graphical reconstruction and human visual
+acceptance at ingestion (CIVITA-ADR-EDB-0009, RL-05). These
+capabilities are not yet implemented.
 
 
-\section{Additive Manufacturing Variables}
+\section{Reinforcement Materials}
+\label{sec:entity-reinforcement_materials}
+
+\subsection{Scientific Definition and Scope}
+
+The \texttt{reinforcement\_materials}
+collection defines the material
+characteristics associated with reinforcing
+systems.
+Depending on the reinforcement type,
+the corresponding records may describe
+material classification, mechanical
+properties, strength characteristics,
+elastic moduli, and other relevant
+constitutive or physical properties.
+A reinforcement material definition may
+be referenced by multiple reinforcement
+components, allowing consistent use of
+material properties across different
+reinforcement arrangements.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/reinforcement_materials}
+
+\subsection{Scientific Conventions and Limitations}
+
+Reinforcement materials remain associated with reinforcement
+components and are not referenced by specimens
+(CIVITA-ADR-EDB-0010, SPC-03). The Reinforcement Library is purely
+geometric and does not describe the mechanical behavior of the
+reinforcing material (Section~\ref{sec:reinforcement-library}).
+
+
+\section{Reinforcement Components}
+\label{sec:entity-reinforcement_components}
+
+\subsection{Scientific Definition and Scope}
+
+The \texttt{reinforcement\_components}
+collection represents individual
+reinforcement elements or groups of
+elements forming part of a complete
+reinforcement configuration.
+Examples include longitudinal reinforcing
+bar layers, stirrup sets, transverse
+ties, and externally applied reinforcement
+systems.
+
+Each reinforcement component is associated
+with a reinforcement material definition
+and a reinforcement layout.
+A component combines material information
+with the geometric and spatial descriptors
+necessary to characterize its contribution
+to the reinforcement configuration.
+Such descriptors may include reinforcement
+dimensions, locations, orientations,
+spacings, and other parameters relevant
+to the particular reinforcement type.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/reinforcement_components}
+
+\subsection{Scientific Conventions and Limitations}
+
+A component references a reinforcement type and version of the
+global Reinforcement Library, whose parametrizations are documented
+in Appendix~\ref{app:reinforcement-library} and are not reproduced
+here. The component is defined in the coordinate system of its host
+geometry; the library introduces no independent coordinate system.
+The entity is governed by CIVITA-ADR-EDB-0007; the cross section of
+a bar is defined by exactly one submitted input, a standard bar
+designation, a nominal diameter, or a nominal area
+(CIVITA-ADR-EDB-0008). The library establishes the intrinsic
+validity of a single component; containment in the host geometry,
+cover, and interactions with other components are evaluated by
+cross-record validation of the assembled layout, which is not yet
+implemented.
+
+
+\section{Printing Variables}
+\label{sec:entity-printing_variables}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{printing\_variables} collection
 provides a structured representation of
@@ -878,6 +1038,11 @@ printing variables are not applicable
 to conventionally cast or otherwise
 manufactured specimens.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/printing_variables}
+
+\subsection{Scientific Conventions and Limitations}
+
 The separation of printing variables
 from the remaining specimen descriptors
 supports systematic investigations
@@ -885,12 +1050,84 @@ of manufacturing effects and facilitates
 the comparison of additively manufactured
 specimens with conventional material
 and structural configurations.
-The corresponding scientific descriptors
-and field definitions are documented
-in Appendix~\ref{app:experimental-schema}.
+The association is optional at the hierarchy level and
+conditionally mandatory at the record level: a printed specimen
+must reference a printing variables record, and a cast specimen
+must not (CIVITA-ADR-EDB-0010, SPC-04 and SPC-05;
+Section~\ref{sec:entity-specimens}). The directional anchoring of
+printing directions to the geometry coordinate system is a
+deferred requirement (CIVITA-ADR-EDB-0015, UC-11).
 
 
-\section{Experimental Tests}
+\section{Specimens}
+\label{sec:entity-specimens}
+
+\subsection{Scientific Definition and Scope}
+
+The \texttt{specimens} collection represents
+physical specimen configurations
+defined through associations with the
+corresponding material and geometric records.
+At a minimum, a specimen configuration
+references a material batch and a geometry.
+Additional relationships may identify a
+reinforcement layout or additive manufacturing
+variables when relevant.
+The specimen entity therefore provides
+the connection between the material
+characteristics and the physical
+configuration of the experimental object.
+For example, several specimens may share
+the same material batch while having
+different dimensions. Conversely, specimens
+with identical geometries may be manufactured
+using different material mixtures or
+reinforcement configurations.
+
+A specimen record can be associated with
+one or more experimental tests. This
+allows a common specimen configuration
+to be reused in the representation of
+different testing procedures or experimental
+conditions.
+
+A specimen record defines a scientifically distinct physical
+specimen configuration and may represent one or multiple nominally
+identical physical specimens (CIVITA-ADR-EDB-0010, SPC-01).
+Individual specimens of the same configuration are distinguished
+through the repetition information of tests and data, not through
+specimen-level counts or identifiers. This distinction is
+particularly important when experimental results are provided as
+averages or statistical summaries of repeated tests. Meaningful
+differences in physical configuration require distinct specimen
+records.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/specimens}
+
+\subsection{Scientific Conventions and Limitations}
+
+The entity is governed by CIVITA-ADR-EDB-0010. A specimen references
+exactly one material batch. An unreinforced specimen omits the
+reinforcement layout; a reinforced specimen and its layout must
+reference the same geometry identifier, geometric equivalence being
+insufficient (SPC-04). The manufacturing method distinguishes cast
+and printed specimens and governs the printing reference (SPC-05).
+The optional structural form describes the intended structural form
+independently of the geometric parametrization and of the loading
+conditions and is omitted when not applicable (SPC-06). Derived and
+independently measured quantities are excluded from the specimen
+record (SPC-08). Local validation is structural; identifier
+uniqueness, reference resolution, same-source consistency, the exact
+geometry agreement with the layout, and the resolved reinforcement
+checks are dataset-level validation, which is not yet implemented
+(SPC-07).
+
+
+\section{Tests}
+\label{sec:entity-tests}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{tests} collection represents
 experimental testing configurations
@@ -901,16 +1138,16 @@ configuration and the experimental
 procedure used to investigate its
 behavior.
 
-A test defines a nominal experimental
-configuration associated with exactly
-one specimen configuration. Its
-description identifies the canonical
-test type, which expresses the general
-scientific purpose of the test, together
-with the applicable test parameters and
-prescribed conditions, such as the
-specimen age at testing and the pretest
-conditioning history.
+A test defines a nominal experimental configuration associated with
+exactly one specimen configuration, one canonical test type and its
+applicable parameters, prescribed conditions, and the boundary
+interfaces, measurement devices, and loading histories of the
+configuration (CIVITA-ADR-EDB-0012, TST-01). The canonical test type
+expresses the general scientific purpose of the test; purpose is
+intrinsic to the type, and no separate objective classification is
+introduced (TST-03 and TST-04). The prescribed conditions recorded by
+the test are the specimen age at the commencement of testing and the
+pretest conditioning history.
 Information that belongs to other
 entities is not duplicated in the test
 record. Physical interactions between
@@ -920,13 +1157,17 @@ instrumentation by measurement devices,
 prescribed mechanical and environmental
 actions by loading histories, and
 measured values and observed physical
-mechanisms by experimental data.
-Examples of experimental tests include
-uniaxial compression,
+mechanisms by experimental data
+(TST-07 and TST-09).
+Examples of experimental investigations include
+unconfined compression,
 direct tension, bending, shear,
 torsion, multiaxial loading, and
 tests involving coupled mechanical,
-thermal, hygral, or chemical processes.
+thermal, hygral, or chemical processes;
+only the canonical test types approved and
+integrated in the authoritative vocabulary
+are admissible in records (TST-12).
 
 The test entity occupies a central
 position in the database hierarchy
@@ -940,15 +1181,20 @@ may be associated with multiple
 test records representing different
 experimental procedures or conditions.
 
-The current data model also allows
-a test definition to represent a
+\paragraph{Repetitions.}
+A test definition represents a
 configuration subjected to repeated
 experimental execution.
+A repetition is an independent experimental execution, not a
+loading cycle or a repeated measurement; the optional number of
+repetitions is a positive integer, and its omission means that the
+number is unknown or unreported (TST-02).
 Individual repetition results,
 as well as aggregate quantities
 obtained from multiple repetitions,
-may be represented through
-associated data records.
+are represented through
+associated data records, and individual repetition identifiers
+belong to data.
 Repetitions share the nominal
 configuration of the test, including
 its boundary interfaces, measurement
@@ -980,229 +1226,115 @@ of computational boundary-value
 problems corresponding to the
 experimental investigations.
 
-\subsection{Unconfined Compression}
-\label{sec:test-unconfined-compression}
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/tests}
 
-The canonical test type \texttt{unconfined\_compression} is the
-first test type with an approved scientific definition. Its
-vocabulary entry is listed in Appendix~\ref{app:experimental-vocabularies}
-and its validation definition, including the standards
-catalogue with titles and lifecycle statuses, in
-Appendix~\ref{app:experimental-schema}. The approved definition reads:
-characterization of the mechanical behavior of concrete and
-other cementitious materials subjected to nominally uniaxial
-compressive loading without deliberately applied external
-lateral confinement, including elastic and nonlinear response,
-strength, failure, post-peak behavior, sustained-load creep,
-and cyclic or fatigue response; intentionally eccentric
-compression is excluded.
+\subsection{Scientific Conventions and Limitations}
 
-\paragraph{Scientific purpose and scope.}
-Local restraint due to platen contact and friction is
-admissible. Neither a uniform uniaxial stress state nor
-frictionless end conditions are assumed, and intentionally
-imposed active or passive lateral confinement is excluded.
-Strength, modulus, failure, the complete stress-strain response,
-creep deformation, and compressive fatigue outcomes are typical
-outputs, not required measured outputs. Softening can localize,
-and the nominal postpeak stress-strain response depends on the
-specimen and measurement configuration, including platen
-friction, specimen geometry, and the feedback control of the
-test~\cite{vanmier_etal_1997,jansen_shah_1997}; it is therefore
-not necessarily an intrinsic material property.
-Sustained-load, cyclic, fatigue, partially loaded, and
-high-rate dynamic compression remain within the scope when the
-loading is nominally uniaxial and no external confinement is
-deliberately applied. Radial inertia and incidental eccentricity
-do not alone change the test identity.
-
-\paragraph{Identifier and terminology.}
-Records use the canonical identifier \texttt{unconfined\_compression}.
-The alias \texttt{uniaxial\_compression} is recorded as ambiguous.
-The term is used for the compression and softening of the
-material without confinement~\cite{vanmier_etal_1997}, but also
-for compression tests of deliberately confined
-cylinders performed to investigate the effectiveness of
-confinement~\cite{shin_andrawes_2010}. These are different
-scientific purposes: \emph{uniaxial} describes the nominal axial
-loading and does not establish the lateral boundary conditions.
-The alias serves search and disambiguation only and is not
-admissible as the test type of a record. Confined and
-quasi-uniaxial-strain tests are outside this test type; no
-canonical identifier is defined for them.
-
-\paragraph{Specimen applicability.}
-The test type applies to concrete and other cementitious
-materials, cast or printed, and to cubes, cylinders, prisms, and
-other compatible geometries. No universal dimensional or
-slenderness restriction is imposed. Discrete structural
-reinforcement is excluded; dispersed fibers belong to the mix
-design of the material batch. Portions of prisms broken in
-flexure are admissible: the record describes the actual specimen
-geometry and any known preparation or prior loading. Specimen
-age and pretest conditioning remain common fields of the test
-record. Distinct nominal configurations are separate test
-records, whereas independent repetitions share one configuration.
-
-\paragraph{Experimental configuration.}
-Figure~\ref{fig:test-unconfined-compression-configuration}
-illustrates the configuration for a representative cylinder of
-the Geometry Library (\texttt{GLOB-GEO0003}) loaded along its
-local $z$ axis. The coordinate axes and the projected origin are
-those of the geometry. The platen dimensions, the axial and
-circumferential gauges, and the loading motion are illustrative
-and not prescribed by the test type; the circumferential gauge is
-a measurement instrument, not a confining ring, and a separate
-force transducer is omitted for clarity. $F$ and $R$ denote
-schematic actions; equal instantaneous magnitudes are not
-asserted.
-
-\begin{figure}[tb]
-    \centering
-    \includegraphics[width=0.96\linewidth]
-    {./figs/test_types/unconfined_compression/configuration.pdf}
-    \caption{Illustrative configuration of the test type
-    \texttt{unconfined\_compression} for a representative
-    cylinder (\texttt{GLOB-GEO0003}) with
-    \texttt{compression\_axis}~$=z$: (a)~three-dimensional view;
-    (b)~projection on the $x$-$y$ plane; (c)~projection on the
-    $x$-$z$ plane, with the mandatory parameter linked to the
-    nominal loading line; (d)~projection on the $y$-$z$ plane.
-    Platens, gauges, and loading motion are illustrative, not
-    normative.}
-    \label{fig:test-unconfined-compression-configuration}
-\end{figure}
-
-\paragraph{Mandatory parametrization.}
-The test parameters consist of one mandatory string parameter,
-\texttt{compression\_\allowbreak{}axis}: the unoriented axis of nominal
-compressive loading in the coordinate system of the associated
-geometry. Its admissible values are \texttt{x}, \texttt{y}, and
-\texttt{z}; there is no default. The parameters object is
-mandatory, nonempty, and closed, and no independent test
-reference frame is introduced. Arbitrary loading directions are
-not admissible. Geometry dimensions, platen and interface
-properties, instrumentation, and loading histories belong to
-their respective entities and are not test parameters.
-
-\paragraph{Geometry compatibility.}
-For cubes and rectangular prisms, \texttt{x}, \texttt{y}, or
-\texttt{z} is admissible, subject to physical compatibility with
-the loaded faces. For circular cylinders, \texttt{z} is the
-admissible axis; diametral loading is excluded. Other geometries
-require physical compatibility with nominal axial compression.
-
-\paragraph{Incomplete legacy information.}
-When the loading orientation of a legacy record is unknown, a
-documented convention in the geometry coordinate system is
-admissible only if the axes are interchangeable and no known
-directional information is contradicted. For example, the local
-$z$ axis of an otherwise unoriented cube may be assigned by
-convention to its known loading direction, while its casting
-orientation remains unknown. If neither a reported direction nor
-an admissible convention can be established, the record is
-rejected; physical directional information is never invented.
-Incomplete apparatus records do not prevent the reporting of the
-axis.
+\paragraph{Common and type-dependent properties.}
+The common record is closed (TST-11). Its type-dependent part is the
+\texttt{parameters} object, whose admissible content is established
+by the definition of each canonical test type; an approved definition
+may require no specific parameter, and \texttt{parameters} is omitted
+when no parameter is required or supplied (TST-18). Arbitrary
+user-defined parameters are rejected (TST-12). The approved test
+types, their parametrizations, the standards admissible for each of
+them, and their illustrations are documented in the Experimental
+Test Types Catalog, Appendix~\ref{app:test-types}, and are not
+repeated here. Test Types are a controlled vocabulary of the
+Experimental Database, not a global library, and no separate Test
+Library exists (TST-03). Aliases are maintained only in the Test
+Types vocabulary; an ambiguous alias requires disambiguation before
+submission and is never admissible as the test type of a record
+(TST-05, TST-05a, and TST-20).
 
 \paragraph{Standards.}
-A record names at most one standard in
-\texttt{test\_standard}; the edition reported by the source is
-recorded separately, and the compliance statement is required if
-and only if a standard is named. Only the compression portions of
-multi-method standards apply, and no standard-specific apparatus
-or geometry limit is imposed on the test type.
-Table~\ref{tab:test-unconfined-compression-standards} lists the
-17 approved designations with the edition evidence and the
-applicable scope; their official titles and lifecycle statuses
-are given in Appendix~\ref{app:experimental-schema}. Withdrawn
-designations (BS~1881-116 and BS~1881-121) remain admissible for
-legacy data. The catalogue is intentionally non-exhaustive and
-rests on publisher catalogue and scope information, not on an
-inspection of the full normative texts; it does not certify
-current compliance. An unlisted designation is omitted from
-\texttt{test\_standard} and documented in the notes until the
-vocabulary is extended after verification and authorization. For
-AASHTO T~24M/T~24, the designation is active while the edition
-metadata of the publisher catalogue are inconsistent. The
-recommendation of RILEM TC~148-SSC~\cite{rilem_tc148ssc_2000} is a
-scientific reference, not a registered standard.
+A record names at most one standard, which must be admissible for its
+test type. The edition reported by the source may be recorded only
+when a standard is named, and a compliance statement (\texttt{compliant},
+\texttt{modified}, or \texttt{unknown}) is required if and only if a
+standard is named. Active and withdrawn standards are both admissible;
+the status describes the external standard, not the CIVITA definition,
+and CIVITA does not certify external compliance (TST-06 and TST-06a).
 
-\begin{table}[tb]
-    \centering
-    \small
-    \caption{Standards associated with the test type
-    \texttt{unconfined\_compression}: edition evidence and
-    applicable scope.}
-    \label{tab:test-unconfined-compression-standards}
-    \begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
-        \toprule
-        Designation & Edition evidence & Applicable scope \\
-        \midrule
-        ASTM C39/C39M & 2026 & Cylinders and cores \\
-        ASTM C469/C469M & 2022 & Elastic modulus and Poisson's ratio \\
-        ASTM C42/C42M & 2020 & Core compression only \\
-        ASTM C873/C873M & 2023 & Cylinders cast in place \\
-        ASTM C1604/C1604M & 2005 (2019) & Shotcrete cores; compression only \\
-        ASTM C109/C109M & 2026a & Mortar cube compression \\
-        ASTM C349 & 2024 & Compression of mortar prism portions \\
-        ASTM C512/C512M & 2024 & Sustained-load compression (creep) \\
-        EN 12390-3 & 2019 & Compressive strength of concrete \\
-        EN 12390-13 & 2021 & Secant modulus in compression \\
-        EN 12504-1 & 2019 & Compressive strength of cores \\
-        EN 196-1 & 2016 & Mortar compression only \\
-        EN 1015-11 & 2019 & Hardened mortar compression only \\
-        AASHTO T 22M/T 22 & 2026 & Cylinder and core strength \\
-        AASHTO T 24M/T 24 & 2022; 2025--2026 & Core compression only; edition metadata inconsistent \\
-        BS 1881-116 & 1983 & Historical cube compression (withdrawn) \\
-        BS 1881-121 & 1983 & Historical static modulus (withdrawn) \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+\paragraph{Age and conditioning.}
+Age zero is the initial contact between the cementitious binder and
+the mixing water, for cast and printed concrete alike, and all
+age-related properties share this origin (TST-08). The conditioning
+history is a chronological array of pretest conditioning stages;
+curing is a form of conditioning. Temperature and relative humidity
+are nominal conditions of a stage. Partial histories and unknown
+endpoints are admissible, gaps represent unreported information, and
+unknown conditions or ages are never imputed. Every stage must admit a
+strictly positive duration, and the complete sequence must admit a
+realization $0 \le s_1 < e_1 \le s_2 < e_2 \le \dots \le s_n < e_n$,
+bounded by the age at testing when it is known (TST-17). The
+conditioning types are taken from the Conditioning Types vocabulary,
+whose terms are subject to collective scientific approval; it contains
+no term at the documented schema revision, so no conditioning stage is
+currently admissible. CIVITA-ADR-EDB-0016 (December 26, 2026) has
+approved the scientific design of the Conditioning Types and
+Conditioning Purposes vocabularies and of a revised conditioning stage,
+superseding the original stage definition of TST-08. That design is not
+yet implemented in the schema or the vocabularies; it will be
+documented in this section and in Appendix~\ref{app:experimental-vocabularies}
+once it is implemented.
 
-\paragraph{Entity responsibilities.}
-The test record holds the canonical test type, the compression
-axis, and the optional standard and compliance statement.
-Contact with platens, friction-reducing layers, and partial-area
-loading are described by boundary interfaces; instrumentation by
-measurement devices; prescribed actions, rates, durations,
-cyclic histories, and feedback by loading histories; and measured
-or derived outcomes, including creep and fatigue results, by
-experimental data. The test type introduces no direct
-relationship with other entities.
+\paragraph{Coordinate system.}
+All geometric positions, directions, and orientations of a test inherit
+the coordinate system of the geometry associated with the specimen; no
+independent test coordinate system exists (TST-14).
 
-\paragraph{Validation requirements and limitations.}
-Local validation of a test record is structural: the canonical
-identifier, the mandatory and closed parameters, the admissible
-axis values, and the optional standard from the approved
-catalogue, with its compliance statement. No additional semantic
-validator is required. Alias values, a missing axis, additional
-parameters such as loading rates, and unlisted standards are
-rejected. Checks that need other records are performed at the
-dataset level, which is not yet implemented: references to the
-same source, compatibility of the actual geometry with the axis,
-the absence of discrete structural reinforcement and of
-deliberate confinement, and consistency with boundary interface,
-measurement device, and loading history records. The directional
-anchoring of casting and printing directions, the stiffness and
-compliance of the testing machine, whose ownership is unresolved,
-feedback control, and thermal and hygral boundary interactions are
-deferred requirements of other entities.
+\paragraph{Supporting documentation and incomplete information.}
+Setup and protocol files complement, and do not replace, the mandatory
+structured information; each array, when present, is nonempty and
+contains unique references (TST-10 and TST-19). The database-wide limits
+on supporting file sizes are administrative parameters verified at
+ingestion, and no storage implementation is approved. Omitting optional
+properties, including optional conditioning endpoints, produces no
+validation error, warning, or missing-information notification (TST-21).
+
+\paragraph{Local and dataset-level validation.}
+Local validation comprises the structural validation of the schema and
+the executable semantic validation of intrinsic parameter relationships
+and conditioning chronology (TST-13). Checks that require other records
+are dataset-level validation, which is not yet implemented: identifier
+uniqueness, reference resolution and same-source consistency, specimen
+applicability, consistency of the test parameters with the apparatus,
+consistency of control and measurement, repetition counts and
+identifiers, file existence, and storage limits. Human scientific
+acceptance belongs to ingestion development, and automated checks do not
+establish complete scientific validity.
+
+\paragraph{Development status.}
+The common Tests infrastructure is implemented as a draft. At this
+revision one canonical test type, \texttt{unconfined\_compression}
+(CIVITA-ADR-EDB-0015), is approved and integrated; the other initial
+test definitions of TST-14 remain under separate scientific development,
+and their provisional identifiers are not vocabulary terms. Lifecycle
+status and versioning of individual test definitions are not introduced
+(TST-15). The transition of the Tests entity is not complete.
 
 
 \section{Boundary Interfaces}
+\label{sec:entity-boundary_interfaces}
 
-The \texttt{boundary\_interfaces} collection
-represents the physical components of an
-experimental configuration through which
+\subsection{Scientific Definition and Scope}
+
+A boundary interface represents a physical interface through which
+interactions between an experimental specimen and its external
+environment are established, controlled, or restricted during testing.
+It may involve a distinct physical component, a surrounding medium, or a
+treated or exposed specimen surface. Its interface function does not
+provide measurements (CIVITA-ADR-EDB-0014, BI-01).
+The interactions may be
 mechanical, thermal, hygral, hydraulic,
-electrical, chemical, or other physical
-interactions between the specimen and its
-external environment are established or
-controlled.
+electrical, chemical, or of another physical nature.
 Representative examples include loading
 platens, grips, bearing pads, rollers,
-and thermal contact plates.
+and thermal contact plates; an interface may
+also consist of a surrounding medium or of a
+treated or exposed specimen surface.
 Each boundary interface record belongs
 to exactly one experimental test, which
 constitutes its scientific parent, and
@@ -1212,21 +1344,30 @@ boundary interfaces, for example the
 supports and loading rollers of a
 bending configuration or the upper and
 lower platens of a compression test.
+Boundary interfaces describe reported physical experimental
+configurations; computational boundary idealizations and unreported
+interactions are not inferred.
 
-The defining characteristic of a boundary
-interface is its function of transmitting
-or constraining physical actions at the
-specimen boundary. This interface function
-does not provide measurements.
-Boundary interfaces therefore describe how
+\paragraph{Interfaces and the other entities.}
+Boundary interfaces describe how
 the specimen is supported, restrained,
 loaded, or exposed to its environment,
 including the physical means through which
 thermal and hygral interactions are
-established, whereas the prescribed actions
-themselves are described by loading
-histories and the measured responses by
-experimental data.
+established. The prescribed actions,
+including prescribed environmental actions, are described by
+loading histories; the instruments by measurement devices; the
+measured responses by experimental data; and the pretest
+conditioning by the test (BI-01; CIVITA-ADR-EDB-0012, TST-08 and
+TST-09).
+Boundary interfaces are classified by
+their scientific function rather than
+by the physical object alone. An apparatus
+that both establishes a boundary interaction
+and measures a physical quantity is
+therefore represented through separate
+boundary interface and measurement device
+records (CIVITA-ADR-EDB-0011, EDB-LIB-05).
 The explicit representation of boundary
 interfaces is particularly important when
 their characteristics influence the
@@ -1240,30 +1381,97 @@ and determine the boundary conditions of
 the corresponding computational
 boundary-value problem.
 
-Boundary interfaces are classified by
-their scientific function rather than
-by the physical object alone. An apparatus
-that both establishes a boundary interaction
-and measures a physical quantity may
-therefore be represented through separate
-boundary interface and measurement device
-records. The admissible boundary interface
-types are to be defined in a
-component-specific controlled vocabulary,
-and the corresponding common and
-type-specific parameters in the entity
-schema. These detailed definitions remain
-under development.
+\paragraph{Record granularity.}
+One record represents one scientifically identifiable physical interface
+configuration. Physically distinct interfaces, including nominally
+identical apparatus components such as the two platens of a compression
+test, require separate records and identifiers. A distributed interface
+may encompass several specimen surfaces without requiring a separate
+record for each surface (BI-03). A record may characterize several
+physical phenomena originating from the same interface; distinct
+interfaces receive separate records even if their regions overlap, and
+geometrical overlap alone is not a validation failure (BI-07).
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/boundary_interfaces}
+
+\subsection{Scientific Conventions and Limitations}
+
+\paragraph{Common and type-dependent properties.}
+The common record is minimal and closed (BI-04). Each record refers to
+exactly one parent test, which resolves the associated specimen and
+geometry; specimen, geometry, and coordinate-system references are not
+duplicated. The geometrical and physical characterization of an
+interface, including its position, orientation, dimensions, and extent,
+is entirely type-specific and is established in the scientific
+definition of each canonical type (BI-06 and BI-08); no universal
+geometrical descriptor or classification of physical phenomena is
+introduced. Supplementary physical information is optional, and
+unreported properties are not inferred from names, customary practice,
+or computational modeling assumptions. Interface-specific photographs,
+drawings, and technical documents may be referenced as supporting
+files; the documentation of the overall setup remains with the test
+(BI-11b).
+
+\paragraph{Coordinate system.}
+Boundary interfaces inherit the coordinate system of the geometry
+associated with the specimen as their sole common spatial reference.
+Type-specific local conventions may be defined when their relationship
+to that system is unambiguous; no independent coordinate definitions or
+transformation matrices are introduced (BI-05).
+
+\paragraph{Types and vocabulary.}
+The admissible boundary interface types are defined in the
+component-specific Boundary Interface Types controlled vocabulary of the
+Experimental Database and in the type-dependent entity schema; no global
+Boundary Interface Library is established (BI-11a). Canonical types are
+distinguished by scientifically meaningful physical interface
+configurations, independently of particular test uses and of
+computational boundary conditions (BI-02). Aliases follow the
+architecture of the Test Types vocabulary (BI-12). At this revision no
+boundary interface type is approved: the vocabulary is empty, and no
+record is admissible until a type definition is approved and integrated.
+The four pilot discussions (platen, roller, bearing pad, and moisture
+sealing) do not approve canonical names, aliases, parameters, or
+definitions (BI-16). The approved types will be documented in the
+catalogs of this manual when they exist.
+
+\paragraph{Incomplete information.}
+Partial records are admissible when all mandatory requirements of the
+approved type are satisfied; unreported optional properties are omitted
+without warnings or errors, missing mandatory information is blocking,
+and information is never fabricated, inferred, or imputed (BI-09).
+Unknown or unreported thermal and hygral conditions are omitted rather
+than modeled as an unknown physical condition (BI-13). Independently
+reported test parameters and interface characteristics are preserved in
+their respective entities (BI-10).
+
+\paragraph{Local and dataset-level validation.}
+Local validation is structural, supplemented by executable intrinsic
+semantic validation where justified for a type, and is fail-closed:
+unapproved types, unauthorized properties, and inadmissible combinations
+are rejected, and submitted values are never modified or normalized
+(BI-14). Identifier uniqueness, parent test resolution, same-source
+consistency, compatibility with the specimen geometry, physical
+compatibility between interfaces, and consistency with the test
+parameters are dataset-level validation, supplemented by graphical
+reconstruction and human scientific inspection at ingestion (BI-15);
+these capabilities are not yet implemented. The entity schema and
+vocabulary are drafts (BI-17).
 
 
 \section{Measurement Devices}
+\label{sec:entity-measurement_devices}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{measurement\_devices} collection
 represents the instrumentation components
 of an experimental configuration used to
 measure physical quantities associated
 with the specimen, the experimental
-apparatus, or the external environment.
+apparatus, or the external environment
+(CIVITA-ADR-EDB-0011).
 Representative examples include load cells,
 displacement transducers, extensometers,
 thermocouples, and balances.
@@ -1298,20 +1506,30 @@ separation between the description of
 the instrumentation and the measured
 response.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/measurement_devices}
+
+\subsection{Scientific Conventions and Limitations}
+
 As for boundary interfaces, a
-multifunctional apparatus may require
-separate records describing its
+multifunctional apparatus
+requires separate records describing its
 boundary-interaction and measurement
-functions. The admissible measurement
-device types are to be defined in a
-component-specific controlled vocabulary,
-and the corresponding common and
-type-specific parameters in the entity
-schema. These detailed definitions remain
-under development.
+functions (EDB-LIB-05). The approved resource naming provides the
+identifier \texttt{measurement\_device\_id}, the controlled
+vocabulary \texttt{measurement\_device\_types.json}, and the type
+property \texttt{measurement\_device\_type}; the admissible
+measurement device types and the corresponding common and
+type-specific parameters remain to be defined in the entity schema and
+vocabulary. These detailed definitions are under development: no
+entity schema exists at this revision, and the entity is defined by the
+hierarchy only.
 
 
 \section{Loading Histories}
+\label{sec:entity-loading_histories}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{loading\_histories}
 collection describes the
@@ -1328,7 +1546,8 @@ in addition to its literature
 source. No direct relationship
 between loading histories and
 boundary interfaces or
-measurement devices is defined.
+measurement devices is defined
+(CIVITA-ADR-EDB-0011, EDB-LIB-07).
 Feedback-controlled experiments
 illustrate why such an
 association cannot be reduced
@@ -1340,14 +1559,6 @@ opening displacement, while
 an actuator applies the
 corresponding physical action
 through a boundary interface.
-The distinction between control
-and measurement quantities,
-the roles of actuators and
-interfaces, and the associated
-feedback relationships are
-reserved for the subsequent
-development of the relevant
-entities.
 
 Loading histories may
 describe force-controlled,
@@ -1380,6 +1591,11 @@ rates, amplitudes,
 durations, or other
 parameters governing
 the experimental procedure.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/loading_histories}
+
+\subsection{Scientific Conventions and Limitations}
 
 The distinction between
 loading histories and
@@ -1418,9 +1634,21 @@ conditions and the
 comparison of computational
 predictions with measured
 responses.
+The distinction between control
+and measurement quantities,
+the roles of actuators and
+interfaces, and the associated
+feedback relationships are
+reserved for the subsequent
+development of the relevant
+entities. No entity schema exists at this revision, and the entity
+is defined by the hierarchy only.
 
 
-\section{Experimental Data}
+\section{Data}
+\label{sec:entity-data}
+
+\subsection{Scientific Definition and Scope}
 
 The \texttt{data} collection
 contains the experimental
@@ -1495,6 +1723,11 @@ thermal imaging,
 or other experimental
 techniques.
 
+% Generated by scripts/generate_schema_reference.py.
+\input{schemas/data}
+
+\subsection{Scientific Conventions and Limitations}
+
 Individual data records
 may describe observations
 from a particular
@@ -1518,7 +1751,8 @@ with individual
 repetitions or aggregate
 observations as
 appropriate, rather than
-to the test definition.
+to the test definition
+(CIVITA-ADR-EDB-0012, TST-02 and TST-07).
 
 Experimental data
 must be interpreted
@@ -1553,9 +1787,15 @@ associated files,
 units, and measurement
 conventions is discussed
 in Chapter~\ref{chap:experimental-data-standards}.
+No entity schema exists at this revision, and the entity is defined
+by the hierarchy only.
+
+% Restore the table of contents depth after the entity sections.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 
 
 \section{Identifiers and Referential Integrity}
+\label{sec:entity-identifiers}
 
 The CIVITA Experimental
 Database adopts standardized
@@ -1732,11 +1972,13 @@ the submitted
 scientific information.
 
 The detailed identifier
-formats, field definitions,
+formats, property definitions,
 and validation
 requirements are
-provided in
-Appendix~\ref{app:experimental-schema},
+provided in the entity sections
+of this chapter
+(Sections~\ref{sec:entity-literature_sources}
+to~\ref{sec:entity-data}),
 while the procedures
 governing data ingestion
 and identifier management

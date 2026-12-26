@@ -1,28 +1,34 @@
 name: Schema reference
 
-# Appendix C is generated from the authoritative Experimental Database
-# specifications in civita-network/civita-experimental-database-schema by
-# scripts/generate_schema_reference.py.
+# The entity property references of Chapter 8 (Part-III.tex, schemas/) and the
+# test type data of Appendix D (Appendix-D.tex, test-type-specifications/) are
+# generated from the authoritative Experimental Database specifications in
+# civita-network/civita-experimental-database-schema by
+# scripts/generate_schema_reference.py (CIVITA-ADR-DOC-0001). The authored
+# Appendix D catalog entries are in test-types/.
 #
-# check: on pushes and pull requests that affect Appendix C, validates the
+# check: on pushes and pull requests that affect these files, validates the
 #   pinned source revision recorded in schemas/catalog_manifest.json with the
 #   source repository's own tests, runs the documentation tests, and verifies
 #   that the committed files equal the regenerated ones.
-# sync: on a schedule or on demand, regenerates Appendix C from the latest
+# sync: on a schedule or on demand, regenerates the files from the latest
 #   source main and proposes any change as a pull request for review. It never
 #   pushes to main, so it cannot cause a commit loop, and a passing proposal
 #   does not imply scientific approval of the underlying schema change.
 #
-# Appendix C cites the vocabulary labels of Appendix B, so changes to
-# vocabularies/ also trigger the check. The Geometry catalog workflow and the
-# Vocabulary catalog workflow remain independent.
+# The entity references cite the vocabulary labels of Appendices C and D, so
+# changes to vocabularies/ also trigger the check. The Geometry catalog
+# workflow and the Vocabulary catalog workflow remain independent.
 
 on:
   push:
     branches: [main]
     paths:
-      - Appendix-C.tex
+      - Part-III.tex
+      - Appendix-D.tex
       - schemas/**
+      - test-type-specifications/**
+      - test-types/**
       - vocabularies/**
       - scripts/generate_schema_reference.py
       - tests/test_schema_reference.py
@@ -30,8 +36,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - Appendix-C.tex
+      - Part-III.tex
+      - Appendix-D.tex
       - schemas/**
+      - test-type-specifications/**
+      - test-types/**
       - vocabularies/**
       - scripts/generate_schema_reference.py
       - tests/test_schema_reference.py
@@ -163,7 +172,7 @@ jobs:
         working-directory: documentation
         run: |
           python3 scripts/generate_schema_reference.py --schema-dir ../edb --preserve-unchanged-provenance
-          if [[ -z "$(git status --porcelain -- schemas)" ]]; then
+          if [[ -z "$(git status --porcelain -- schemas test-type-specifications)" ]]; then
             echo "Schema reference is already up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -223,11 +232,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add -- schemas documentation_provenance.json provenance
+          git add -- schemas test-type-specifications documentation_provenance.json provenance
           git commit -m "docs: synchronize schema reference with experimental database schemas ${SOURCE_COMMIT:0:12}"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
-            echo "Automated regeneration of Appendix C from civita-network/civita-experimental-database-schema@${SOURCE_COMMIT}."
+            echo "Automated regeneration of the Chapter 8 entity references and the Appendix D test type data from civita-network/civita-experimental-database-schema@${SOURCE_COMMIT}."
             echo
             echo "The source repository's tests passed, the documentation tests passed, the committed files match the regenerated output, the consolidated provenance was updated and checked, and \`main.tex\` compiled."
             echo

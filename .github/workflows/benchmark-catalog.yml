@@ -1,7 +1,7 @@
 name: Benchmark catalog
 
-# Appendix D (Benchmark Catalog) combines authored family documentation
-# (Appendix-D.tex, benchmarks/<family id>.tex) with reference tables generated
+# Appendix E (Benchmark Catalog) combines authored family documentation
+# (Appendix-E.tex, benchmarks/<family id>.tex) with reference tables generated
 # by scripts/generate_benchmark_catalog.py from the authoritative benchmark
 # definitions in civita-network/civita-benchmarking.
 #
@@ -21,7 +21,7 @@ on:
   push:
     branches: [main]
     paths:
-      - Appendix-D.tex
+      - Appendix-E.tex
       - benchmarks/**
       - benchmark-specifications/**
       - scripts/generate_benchmark_catalog.py
@@ -30,7 +30,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - Appendix-D.tex
+      - Appendix-E.tex
       - benchmarks/**
       - benchmark-specifications/**
       - scripts/generate_benchmark_catalog.py
@@ -172,7 +172,7 @@ jobs:
           git commit -m "docs: synchronize benchmark catalog with civita-benchmarking ${SOURCE_COMMIT:0:12}"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
-            echo "Automated regeneration of the reference tables of Appendix D (Benchmark Catalog) from \`benchmarks/\` at civita-network/civita-benchmarking@${SOURCE_COMMIT}."
+            echo "Automated regeneration of the reference tables of Appendix E (Benchmark Catalog) from \`benchmarks/\` at civita-network/civita-benchmarking@${SOURCE_COMMIT}."
             echo
             echo "The catalog tests passed, the committed files match the regenerated output, the authored family documentation is consistent with the definitions (identifiers and declared value statements), and the consolidated provenance was updated and checked."
             echo

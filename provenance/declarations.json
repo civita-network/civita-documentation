@@ -1,6 +1,6 @@
 {
   "format_version": "1",
-  "description": "Reviewed provenance declarations for the CIVITA documentation. Consumed by scripts/documentation_provenance.py to generate documentation_provenance.json. Generated components, appendices of main.tex or separately compiled companion documents, keep their own catalog manifests; this file only registers them and declares the provenance of figures that have no component manifest.",
+  "description": "Reviewed provenance declarations for the CIVITA documentation. Consumed by scripts/documentation_provenance.py to generate documentation_provenance.json. Generated components (chapter content or appendices of main.tex, or separately compiled companion documents) keep their own catalog manifests; this file only registers them and declares the provenance of figures that have no component manifest.",
   "documentation": {
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation",
     "repository": "https://github.com/civita-network/civita-documentation",
@@ -31,6 +31,16 @@
   },
   "components": [
     {
+      "id": "chapter-8",
+      "title": "Chapter 8: Experimental Database: Data Model and Hierarchy (entity property references)",
+      "short_title": "Experimental Database entities",
+      "chapter_source": "Part-III.tex",
+      "label": "chap:experimental-data-model",
+      "manifest": "schemas/catalog_manifest.json",
+      "workflow": ".github/workflows/schema-reference.yml",
+      "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
+    },
+    {
       "id": "appendix-a",
       "title": "Appendix A: Geometry Library Catalog",
       "short_title": "Geometry Library",
@@ -42,44 +52,43 @@
     },
     {
       "id": "appendix-b",
-      "title": "Appendix B: Experimental Database Controlled Vocabulary Catalog",
-      "short_title": "Controlled vocabularies",
+      "title": "Appendix B: Reinforcement Library Catalog",
+      "short_title": "Reinforcement Library",
       "appendix_source": "Appendix-B.tex",
+      "label": "app:reinforcement-library",
+      "manifest": "reinforcements/catalog_manifest.json",
+      "workflow": ".github/workflows/reinforcement-catalog.yml",
+      "check_command": "python3 scripts/generate_reinforcement_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check"
+    },
+    {
+      "id": "appendix-c",
+      "title": "Appendix C: General Controlled Vocabulary Catalog",
+      "short_title": "Controlled vocabularies",
+      "appendix_source": "Appendix-C.tex",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
       "workflow": ".github/workflows/vocabulary-catalog.yml",
       "check_command": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check"
     },
     {
-      "id": "appendix-c",
-      "title": "Appendix C: Experimental Database Schema Reference",
-      "short_title": "Experimental Database schemas",
-      "appendix_source": "Appendix-C.tex",
-      "label": "app:experimental-schema",
-      "manifest": "schemas/catalog_manifest.json",
+      "id": "appendix-d",
+      "title": "Appendix D: Experimental Test Types Catalog",
+      "short_title": "Experimental test types",
+      "appendix_source": "Appendix-D.tex",
+      "label": "app:test-types",
+      "manifest": "test-type-specifications/catalog_manifest.json",
       "workflow": ".github/workflows/schema-reference.yml",
       "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
     },
     {
-      "id": "appendix-d",
-      "title": "Appendix D: Benchmark Catalog",
+      "id": "appendix-e",
+      "title": "Appendix E: Benchmark Catalog",
       "short_title": "Benchmark Catalog",
-      "appendix_source": "Appendix-D.tex",
+      "appendix_source": "Appendix-E.tex",
       "label": "app:benchmark-catalog",
       "manifest": "benchmark-specifications/catalog_manifest.json",
       "workflow": ".github/workflows/benchmark-catalog.yml",
       "check_command": "python3 scripts/generate_benchmark_catalog.py --benchmarking-dir {dir:civita-benchmarking} --source-commit {commit:civita-benchmarking} --check"
-    },
-    {
-      "id": "reinforcement-catalog",
-      "title": "Reinforcement Library Catalog",
-      "short_title": "Reinforcement Library",
-      "document": "reinforcement_catalog.tex",
-      "catalog_source": "Reinforcement-Library-Catalog.tex",
-      "label": "sec:reinforcement-definitions",
-      "manifest": "reinforcements/catalog_manifest.json",
-      "workflow": ".github/workflows/reinforcement-catalog.yml",
-      "check_command": "python3 scripts/generate_reinforcement_catalog.py --schema-dir {dir:civita-schema} --source-commit {commit:civita-schema} --check"
     }
   ],
   "figures": [

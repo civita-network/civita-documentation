@@ -1,30 +1,80 @@
 %============================================================
-\chapter{Benchmark Catalog}
-\label{app:benchmark-catalog}
+\chapter{Experimental Test Types Catalog}
+\label{app:test-types}
 %============================================================
+% Appendix D (CIVITA-ADR-DOC-0001, EDD-03, EDD-06, EDD-07). Authored catalog
+% entries, one file per approved test type in test-types/, combined with data
+% generated from tests.schema.json and test_types.json by
+% scripts/generate_schema_reference.py (test-type-specifications/) and
+% scripts/generate_vocabulary_catalog.py (vocabularies/test_types.tex).
 
 \section{Introduction and Conventions}
-\label{sec:benchmark-catalog-introduction}
+\label{sec:test-type-conventions}
 
-This appendix is the catalog of the benchmark definitions of the CIVITA Benchmark Library. Part~\ref{part:benchmarking} establishes the methodology of CIVITA Benchmarking: the principles on which benchmark definitions rest (Chapter~\ref{chap:benchmarking-principles}), the organization and structure of the machine-readable definitions (Chapter~\ref{chap:benchmark-definitions}), the information required to record a simulation (Chapter~\ref{chap:benchmark-submissions}), and the methods available for comparing and interpreting results (Chapter~\ref{chap:benchmark-assessment}). The catalog applies that methodology to the individual benchmarks, and the methodology is not repeated here. For each benchmark, the catalog provides a complete human-readable scientific description of the computational problem: the geometric configuration, the prescribed properties, the interaction and boundary conditions, the loading history, the definitions of the measured quantities, and the required simulation results, illustrated with figures and tables.
+This catalog documents the canonical test types of the Tests entity of the
+Experimental Database (Section~\ref{sec:entity-tests}). A canonical test type
+expresses a specific general scientific purpose of an experimental test; its
+definition establishes the canonical identifier, the aliases and their
+ambiguity, the scope, the parameters recorded by a test of that type, and the
+external standards admissible for it (CIVITA-ADR-EDB-0012, TST-03 and TST-14).
+Chapter~\ref{chap:experimental-data-model} documents the common Test record;
+this appendix documents the individual types, without repeating the common
+record.
 
-\paragraph{Benchmark families and variants.} Benchmarks are organized in families and variants (Section~\ref{sec:benchmark-identifiers}). Each benchmark family occupies one section of this appendix. A family section begins with a family-level description: the scientific objectives of the family, the configurations that it encompasses, and the geometric configurations, loading histories, interaction conditions, and measurement definitions on which its variants are based. Family-level descriptions explain the benchmark definitions. They do not themselves prescribe a computational problem, and the description of a configuration at the family level does not establish that a benchmark exists for it. A variant subsection follows for each benchmark definition of the family. It identifies the configuration selected by the variant, states the prescriptions of the definition, and concludes with specification reference tables that reproduce the definition. Only benchmark definitions published in the authoritative repository are documented as benchmarks, and only these carry benchmark identifiers.
+\paragraph{Classification.} Test Types are a component-specific controlled
+vocabulary of the Experimental Database, not a global library, and no separate
+Test Library exists (CIVITA-ADR-EDB-0012, TST-03). Because each type requires an
+extended scientific definition, illustrations, a parametrization, and
+standards, the vocabulary is documented in this dedicated catalog rather than
+in the General Controlled Vocabulary Catalog of
+Appendix~\ref{app:experimental-vocabularies} (CIVITA-ADR-DOC-0001, EDD-03).
 
-\paragraph{Documentation and authoritative definitions.} The authoritative machine-readable definitions are maintained in the \texttt{civita-benchmarking} repository, with one self-contained JSON file for each variant (Sections~\ref{sec:benchmark-library} and~\ref{sec:benchmark-self-contained}). The catalog documents these definitions and does not replace them. Each variant subsection identifies its definition and the exact repository commit from which its reference tables were generated. In case of a discrepancy between this catalog and a definition, the definition at that revision governs.
+\paragraph{Authoritative sources.} The canonical terms, definitions, and
+aliases are maintained in the Test Types vocabulary
+(\texttt{test\_types.json}), and the parametrization and admissible standards of
+each type in its definition in the Tests record schema
+(\texttt{tests.schema.json}, under \texttt{\$defs/test\_types/\$defs}), in the
+CIVITA Experimental Database Schema repository. They are the single
+machine-readable sources of this catalog. Section~\ref{sec:test-types-vocabulary},
+Section~\ref{sec:test-type-definitions}, and the parameter and standards tables
+of each entry are generated from them without manual transcription and
+identify the exact source revision; the manifest
+\texttt{test-type-specifications/catalog\_manifest.json} records the input and
+output checksums. In case of discrepancies, the identified revision of the
+authoritative JSON files governs.
 
-\paragraph{Identifiers, revisions, and provenance.} A benchmark is identified by its benchmark identifier, for example \texttt{BCK0001-1}, and by its version identifier. Local identifiers, such as those of boundary conditions and outputs, designate elements within one definition only (Section~\ref{sec:benchmark-identifiers}). Benchmark definitions follow the CIVITA pre-release versioning policy (CIVITA-ADR-0004, Section~\ref{sec:benchmark-provenance-versioning}): before its formal release, a definition may be corrected without a change of its version identifier, so that the version identifier does not by itself designate an immutable definition. The catalog therefore records the Git revision of \texttt{civita-benchmarking} from which each definition was taken, and simulations and comparisons that require exact reproducibility record that revision as well. The documentation of a definition in this catalog is not a formal release of the definition.
+\paragraph{Structure of an entry.} Each approved test type has one authored
+entry, which contains, as applicable: definition, purpose, scope, and
+exclusions; terminology, identifier, aliases, and ambiguity; reference
+configuration and illustrations; parametrization; derived quantities;
+compatibility with geometries and other entities; standards and their
+lifecycle status; validation; assumptions and limitations; and references
+(CIVITA-ADR-DOC-0001, EDD-07). Items that do not apply to a type are omitted.
 
-\paragraph{Authored and generated content.} Each family section is authored scientific documentation, maintained manually in the documentation repository in the file \texttt{benchmarks/\allowbreak<family identifier>.tex}, together with its equations and figures. The overview in Table~\ref{tab:benchmark-catalog} and the specification reference tables of each variant are generated automatically from the definitions, without manual transcription, by the script \texttt{scripts/\allowbreak generate\_\allowbreak benchmark\_\allowbreak catalog.py}. The manifest \texttt{benchmark-\allowbreak specifications/\allowbreak catalog\_\allowbreak manifest.json} records the source commit and the checksums of every definition and generated file. The same script checks the authored documentation against the definitions. Every benchmark family of the repository must be documented, and every benchmark identifier named in the catalog must be defined. Every interaction, boundary condition, loading protocol, and output identifier of a definition must be documented in its family section, and no other local identifier may be named there. The numerical values and settings stated by the authored text are declared, next to each statement, in the source of the documentation, and each must equal the corresponding value of the definition. These checks establish the consistency of identifiers and stated values with the definitions. They do not establish scientific correctness or approval, which remain subject to scientific review.
+\paragraph{Normative and illustrative content.} The definition, scope,
+parametrization, compatibility rules, admissible standards, and validation
+requirements are normative and reproduce the approved scientific decision.
+Reference configurations and figures are illustrative: their dimensions,
+apparatus, instrumentation, and loading motions are not prescribed by the test
+type unless the normative text states otherwise.
 
-\paragraph{Extension of the catalog.} The catalog grows as additional benchmark definitions are approved and published in the authoritative repository. A new variant of an existing family adds a variant subsection to the family section. A new family adds a section, authored in a new file and included in this appendix in the order of the family identifiers. Neither addition changes the general structure of the appendix, and the generated tables of a new definition are produced by the same procedure. The generator refuses definitions that use fields it cannot reproduce faithfully, so that new kinds of content are reviewed before they enter the catalog.
+\paragraph{Admissibility and lifecycle.} Only fully approved and authoritatively
+integrated canonical types are admissible in records and documented here; the
+provisional identifiers of test types under scientific development are not
+vocabulary terms (TST-12 and TST-14). Individual test type definitions carry no
+separate lifecycle status or version; the status of a standard describes the
+external standard, not the CIVITA definition (TST-06 and TST-15). Publication in
+this manual is not a formal release; formal releases follow CIVITA-ADR-0004.
 
-\paragraph{Notation.} The notation follows Chapter~\ref{chap:benchmark-definitions} and the symbols recorded in the definitions. Each quantity is expressed in the units of its definition, and the sign conventions are those of the definition. Identifiers, field names, and stored values are set in typewriter type.
+\section{Test Types Vocabulary}
+\label{sec:test-types-vocabulary}
 
-\paragraph{Available benchmark definitions.}
-% The overview table is generated by scripts/generate_benchmark_catalog.py.
-\input{benchmark-specifications/catalog}
+% Generated by scripts/generate_vocabulary_catalog.py.
+\input{vocabularies/test_types}
 
-% Benchmark families, one authored file each, in the order of their family
-% identifiers. Each family file inputs the generated specification reference
-% of each of its variants.
-\input{benchmarks/BCK0001}
+% Generated by scripts/generate_schema_reference.py.
+\input{test-type-specifications/catalog}
+
+% Authored catalog entries, one per approved test type, in alphabetical order
+% of the canonical identifiers.
+\input{test-types/unconfined_compression}

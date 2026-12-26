@@ -1,4 +1,4 @@
-"""Tests for scripts/generate_benchmark_catalog.py and the committed Benchmark Catalog (Appendix D).
+"""Tests for scripts/generate_benchmark_catalog.py and the committed Benchmark Catalog (Appendix E).
 
 Run from the repository root:
 
@@ -119,7 +119,7 @@ class Fixture:
         (self.source / "benchmarks" / "BCK9001").mkdir(parents=True)
         (self.docs / "benchmarks").mkdir(parents=True)
         self.write_spec(spec if spec is not None else copy.deepcopy(SYNTHETIC))
-        (self.docs / "Appendix-D.tex").write_text(appendix, encoding="utf-8")
+        (self.docs / "Appendix-E.tex").write_text(appendix, encoding="utf-8")
         (self.docs / "benchmarks" / "BCK9001.tex").write_text(family, encoding="utf-8")
 
     def write_spec(self, spec, name="BCK9001-1"):

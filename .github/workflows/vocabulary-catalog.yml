@@ -1,22 +1,24 @@
 name: Vocabulary catalog
 
-# Appendix B is generated from the authoritative controlled vocabularies by
+# Appendix C is generated from the authoritative controlled vocabularies by
 # scripts/generate_vocabulary_catalog.py. Its inputs are two repositories:
 # civita-network/civita-experimental-database-schema (entity schemas and
 # component-specific vocabularies) and civita-network/civita-schema (global
 # vocabularies and libraries). Both source commits are pinned in
 # vocabularies/catalog_manifest.json.
 #
-# Appendix C (scripts/generate_schema_reference.py) cites the vocabulary labels
-# of Appendix B, so its committed output depends on vocabularies/. This
-# workflow therefore also verifies Appendix C at its own pinned revision and,
-# when proposing an update, regenerates Appendix C at that same revision.
+# The Chapter 8 entity references and the Appendix D test type data
+# (scripts/generate_schema_reference.py) cite the vocabulary labels, so their
+# committed output depends on vocabularies/. This workflow therefore also
+# verifies them at their own pinned revision and, when proposing an update,
+# regenerates them at that same revision. The Test Types vocabulary is
+# generated here but documented in Appendix D (CIVITA-ADR-DOC-0001, EDD-03).
 #
-# check: on pushes and pull requests that affect Appendix B, validates the
+# check: on pushes and pull requests that affect Appendix C, validates the
 #   pinned source revisions with the source repositories' own validators and
 #   tests, runs the documentation tests, and verifies that the committed files
-#   of Appendices B and C equal the regenerated ones.
-# sync: on a schedule or on demand, regenerates Appendix B from the latest
+#   of Appendix C and of the entity references equal the regenerated ones.
+# sync: on a schedule or on demand, regenerates Appendix C from the latest
 #   source main branches and proposes any change as a pull request for review.
 #   It never pushes to main, so it cannot cause a commit loop, and a passing
 #   proposal does not imply scientific approval of any vocabulary term.
@@ -27,9 +29,11 @@ on:
   push:
     branches: [main]
     paths:
-      - Appendix-B.tex
+      - Appendix-C.tex
+      - Appendix-D.tex
       - vocabularies/**
       - schemas/**
+      - test-type-specifications/**
       - scripts/generate_vocabulary_catalog.py
       - scripts/generate_schema_reference.py
       - tests/test_vocabulary_catalog.py
@@ -37,9 +41,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - Appendix-B.tex
+      - Appendix-C.tex
+      - Appendix-D.tex
       - vocabularies/**
       - schemas/**
+      - test-type-specifications/**
       - scripts/generate_vocabulary_catalog.py
       - scripts/generate_schema_reference.py
       - tests/test_vocabulary_catalog.py
@@ -94,7 +100,7 @@ jobs:
           path: schema
           persist-credentials: false
 
-      - name: Check out the Experimental Database schemas at the Appendix C revision
+      - name: Check out the Experimental Database schemas at the entity reference revision
         uses: actions/checkout@v6
         with:
           repository: civita-network/civita-experimental-database-schema
@@ -132,7 +138,7 @@ jobs:
         working-directory: documentation
         run: python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --check
 
-      - name: Verify that Appendix C agrees with the vocabulary labels
+      - name: Verify that the entity references agree with the vocabulary labels
         working-directory: documentation
         run: python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --check
 
@@ -161,7 +167,7 @@ jobs:
           ref: main
           path: documentation
 
-      - name: Read the Appendix C revision
+      - name: Read the entity reference revision
         id: appendix_c
         working-directory: documentation
         run: |
@@ -185,7 +191,7 @@ jobs:
           path: schema
           persist-credentials: false
 
-      - name: Check out the Experimental Database schemas at the Appendix C revision
+      - name: Check out the Experimental Database schemas at the entity reference revision
         uses: actions/checkout@v6
         with:
           repository: civita-network/civita-experimental-database-schema
@@ -217,9 +223,9 @@ jobs:
         working-directory: documentation
         run: |
           python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --preserve-unchanged-provenance
-          # Appendix C cites the vocabulary labels; keep it consistent at its own pinned revision.
+          # The entity references cite the vocabulary labels; keep it consistent at its own pinned revision.
           python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --preserve-unchanged-provenance
-          if [[ -z "$(git status --porcelain -- vocabularies schemas)" ]]; then
+          if [[ -z "$(git status --porcelain -- vocabularies schemas test-type-specifications)" ]]; then
             echo "Vocabulary catalog is already up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -283,12 +289,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$BRANCH"
-          git add -- vocabularies schemas documentation_provenance.json provenance
+          git add -- vocabularies schemas test-type-specifications documentation_provenance.json provenance
           title="docs: synchronize vocabulary catalog with ${EDB_COMMIT:0:12} and ${COMMON_COMMIT:0:12}"
           git commit -m "$title"
           git push origin "HEAD:refs/heads/$BRANCH"
           {
-            echo "Automated regeneration of Appendix B from civita-network/civita-experimental-database-schema@${EDB_COMMIT} and civita-network/civita-schema@${COMMON_COMMIT}."
+            echo "Automated regeneration of Appendix C from civita-network/civita-experimental-database-schema@${EDB_COMMIT} and civita-network/civita-schema@${COMMON_COMMIT}."
             echo
             echo "The source validators and tests passed, the documentation tests passed, the committed files of Appendices B and C match the regenerated output, the consolidated provenance was updated and checked, and \`main.tex\` compiled."
             echo

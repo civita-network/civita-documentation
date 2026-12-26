@@ -544,11 +544,15 @@ class CommittedCatalogTests(unittest.TestCase):
         self.assertNotIn(r"\chapter", body)
         self.assertNotIn(r"\appendix", body)
 
-    def test_appendix_organization_is_unchanged(self):
+    def test_appendix_organization(self):
+        """Appendix B includes the shared catalog source (CIVITA-ADR-DOC-0001, EDD-06)."""
         main = strip_comments((ROOT / "main.tex").read_text()).split(r"\end{document}")[0]
         appendix = main.split(r"\appendix", 1)[1]
-        self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix), ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D"])
-        self.assertNotIn("Reinforcement-Library-Catalog", main)
+        self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix),
+                         ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D", "Appendix-E"])
+        appendix_b = strip_comments((ROOT / "Appendix-B.tex").read_text())
+        self.assertIn(r"\label{app:reinforcement-library}", appendix_b)
+        self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix_b), ["Reinforcement-Library-Catalog"])
         self.assertNotIn("reinforcements/", main)
 
     def test_scientific_provenance_section_is_not_printed(self):
@@ -565,17 +569,19 @@ class CommittedCatalogTests(unittest.TestCase):
         self.assertEqual(re.findall(r"\\subsection\{([^}]*)\}", section),
                          ["Scope and Applications", "Reinforcement Definition Structure",
                           "Coordinate Systems and Geometric Conventions", "Extensibility and Versioning"])
-        self.assertIn(rf"\href{{{CATALOG_URL}}}", section)
+        self.assertIn(r"Appendix~\ref{app:reinforcement-library}", section)
+        self.assertIn(rf"\href{{{CATALOG_URL}}}", section)  # standalone edition
         self.assertNotIn(r"\includegraphics", section)
         self.assertNotIn("figs/reinforcements", part)
 
     def test_catalog_labels_do_not_collide_with_the_manual(self):
         labels = set()
         for path in ROOT.glob("*.tex"):
-            if path.name in ("reinforcement_catalog.tex", "Reinforcement-Library-Catalog.tex"):
+            if path.name in ("reinforcement_catalog.tex", "Reinforcement-Library-Catalog.tex", "Appendix-B.tex"):
                 continue
             labels |= set(re.findall(r"\\label\{([^}]+)\}", strip_comments(path.read_text(encoding="utf-8"))))
-        for folder in ("geometries", "vocabularies", "schemas"):
+        for folder in ("geometries", "vocabularies", "schemas", "test-types", "test-type-specifications",
+                       "benchmarks", "benchmark-specifications"):
             for path in (ROOT / folder).glob("*.tex"):
                 labels |= set(re.findall(r"\\label\{([^}]+)\}", path.read_text(encoding="utf-8")))
         catalog_labels = {"sec:reinforcement-definitions", "sec:reinforcement-catalog"}

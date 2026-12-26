@@ -1,4 +1,7 @@
-"""Regression tests for the Appendix C generator (scripts/generate_schema_reference.py).
+"""Regression tests for the entity reference generator (scripts/generate_schema_reference.py).
+
+The generator renders the property references of the Chapter 8 entity sections
+and the test type data of Appendix D (CIVITA-ADR-DOC-0001).
 
 The authoritative-source tests need a clean checkout of
 civita-network/civita-experimental-database-schema named by the environment
@@ -171,6 +174,15 @@ def delta_schema():
     return schema
 
 
+def chapter_source(keys) -> str:
+    """A minimal Chapter 8 with one authored section per entity, in the given order."""
+    lines = ["\\chapter{Data model}\\label{chap:experimental-data-model}", "\\section{Summary}",
+             "\\input{schemas/catalog}"]
+    for key in keys:
+        lines += [f"\\section{{{key}}}\\label{{sec:entity-{key}}}", f"\\input{{schemas/{key}}}"]
+    return "\n".join(lines) + "\n"
+
+
 class SyntheticRepository:
     """A temporary schema repository and documentation tree."""
 
@@ -180,15 +192,21 @@ class SyntheticRepository:
         self.docs_dir = self.root / "docs"
         (self.schema_dir / "vocab").mkdir(parents=True)
         (self.docs_dir / OUTPUT).mkdir(parents=True)
-        (self.docs_dir / "Appendix-B.tex").write_text("\\chapter{B}\\label{app:experimental-vocabularies}\n")
+        (self.docs_dir / "Appendix-C.tex").write_text("\\chapter{C}\\label{app:experimental-vocabularies}\n")
         transform = transform or (lambda value: value)
-        self.write("database_hierarchy.json", transform(hierarchy or synthetic_hierarchy()))
+        hierarchy = hierarchy or synthetic_hierarchy()
+        entities = hierarchy["database_hierarchy"]
+        self.write_chapter(["alpha_sources"] + entities["alpha_sources"].get("children", []))
+        self.write("database_hierarchy.json", transform(hierarchy))
         self.write("vocab/kinds.json", transform({"metadata": {"version": "1.0.0", "status": "draft"},
                                                   "entries": [{"term": "synthetic_a"}, {"term": "synthetic_b"}]}))
         for key, schema in (schemas if schemas is not None else
                             {"alpha_sources": alpha_schema(), "beta_items": beta_schema(),
                              "gamma_records": gamma_schema()}).items():
             self.write(f"{key}.schema.json", transform(schema))
+
+    def write_chapter(self, keys):
+        (self.docs_dir / gen.CHAPTER_SOURCE).write_text(chapter_source(keys))
 
     def write(self, relative, value):
         path = self.schema_dir / relative
@@ -233,25 +251,53 @@ class SyntheticTests(unittest.TestCase):
     def test_completeness_and_order(self):
         outputs, manifest = self.repo.build()
         catalog = outputs[gen.CATALOG_FILE].decode()
-        inputs = re.findall(r"\\input\{schemas/([a-z_]+)\}", catalog)
-        self.assertEqual(inputs, ["alpha_sources", "beta_items", "gamma_records", "delta_pending"])
+        order = [entry["entity"] for entry in manifest["entities"]]
+        self.assertEqual(order, ["alpha_sources", "beta_items", "gamma_records", "delta_pending"])
+        self.assertNotIn("\\input", catalog)
+        self.assertIn(r"\subsection{Entity Hierarchy Summary}", catalog)
+        rows = re.findall(r"\\ref\{sec:entity-([a-z_]+)\}", catalog)
+        self.assertEqual(rows, order)
         self.assertEqual(manifest["entity_count"], 4)
         self.assertEqual(manifest["implemented_schema_count"], 3)
         self.assertEqual(sorted(outputs), sorted([gen.CATALOG_FILE, gen.MANIFEST_FILE] +
-                                                 [f"schemas/{k}.tex" for k in inputs]))
+                                                 [f"schemas/{k}.tex" for k in order]))
+        for key in order:
+            tex = outputs[f"schemas/{key}.tex"].decode()
+            self.assertNotIn("\\section{", tex)
+            self.assertNotIn("\\label{sec:entity-", tex)
 
-    def test_parents_precede_children(self):
+    def test_order_follows_children_array(self):
+        """The order is the source entity followed by its children array (BR-ORG-12, EDD-01)."""
         hierarchy = synthetic_hierarchy()
         children = hierarchy["database_hierarchy"]["alpha_sources"]["children"]
-        children.reverse()  # gamma_records would come first without dependency ordering
+        children.reverse()
         repo = SyntheticRepository(hierarchy=hierarchy)
         try:
             _, manifest = repo.build()
             order = [entry["entity"] for entry in manifest["entities"]]
-            self.assertLess(order.index("beta_items"), order.index("gamma_records"))
-            self.assertEqual(order[0], "alpha_sources")
+            self.assertEqual(order, ["alpha_sources", "delta_pending", "gamma_records", "beta_items"])
         finally:
             repo.cleanup()
+
+    def test_incomplete_children_array_fails(self):
+        hierarchy = synthetic_hierarchy()
+        hierarchy["database_hierarchy"]["alpha_sources"]["children"].remove("delta_pending")
+        repo = SyntheticRepository(hierarchy=hierarchy)
+        try:
+            with self.assertRaisesRegex(gen.GenerationError, "exactly once; missing \\['delta_pending'\\]"):
+                repo.build()
+        finally:
+            repo.cleanup()
+
+    def test_missing_entity_section_fails(self):
+        self.repo.write_chapter(["alpha_sources", "beta_items", "gamma_records"])
+        with self.assertRaisesRegex(gen.GenerationError, "sec:entity-delta_pending"):
+            self.repo.build()
+
+    def test_chapter_order_must_follow_hierarchy(self):
+        self.repo.write_chapter(["alpha_sources", "gamma_records", "beta_items", "delta_pending"])
+        with self.assertRaisesRegex(gen.GenerationError, "not in the authoritative hierarchy order"):
+            self.repo.build()
 
     def test_requirement_classification(self):
         outputs, _ = self.repo.build()
@@ -300,7 +346,7 @@ class SyntheticTests(unittest.TestCase):
 
     def test_nested_ref_and_arrays(self):
         tex = self.repo.build()[0]["schemas/beta_items.tex"].decode()
-        self.assertIn(r"\subsection{Nested Structures}", tex)
+        self.assertIn(r"\subsection{Nested Properties}", tex)
         self.assertIn(r"\paragraph{\texttt{curve}}", tex)
         self.assertIn(r"\paragraph{\texttt{stages[\allowbreak{}]}}", tex)
         self.assertIn(r"Defined by \texttt{\char35{}/\allowbreak{}\char36{}defs/\allowbreak{}curve}", tex)
@@ -319,8 +365,9 @@ class SyntheticTests(unittest.TestCase):
     def test_hierarchy_only_entry(self):
         tex = self.repo.build()[0]["schemas/delta_pending.tex"].decode()
         self.assertIn("Hierarchy only.", tex)
-        self.assertIn(r"\textit{Detailed field-level documentation will be generated when the corresponding "
+        self.assertIn(r"\textit{Detailed property-level documentation will be generated when the corresponding "
                       r"authoritative entity schema becomes available.}", tex)
+        self.assertIn(r"\subsection{Properties}", tex)
         self.assertNotIn(r"\begin{longtable}{" + gen.TABLE_SPEC, tex)
         self.assertIn(r"\texttt{DLT0001}", tex)
 
@@ -338,6 +385,7 @@ class SyntheticTests(unittest.TestCase):
         hierarchy = synthetic_hierarchy({"epsilon_new": {
             "identifier": "epsilon_id", "format": "EPS0001", "parent": "gamma_records",
             "relationship": "many_to_one", "description": "Synthetic newly added entity."}})
+        hierarchy["database_hierarchy"]["alpha_sources"]["children"].append("epsilon_new")
         repo = SyntheticRepository(hierarchy=hierarchy)
         try:
             outputs, manifest = repo.build()
@@ -398,7 +446,7 @@ class SyntheticTests(unittest.TestCase):
             self.repo.build()
 
     def test_missing_cross_reference_label_fails(self):
-        (self.repo.docs_dir / "Appendix-B.tex").write_text("\\chapter{B}\n")
+        (self.repo.docs_dir / "Appendix-C.tex").write_text("\\chapter{C}\n")
         with self.assertRaisesRegex(gen.GenerationError, "app:experimental-vocabularies"):
             self.repo.build()
 
@@ -462,6 +510,119 @@ class SyntheticTests(unittest.TestCase):
         self.assertEqual(kept["source"]["commit"], "f" * 40)
 
 
+def tests_schema():
+    schema = schema_header("tests", "Tests schema")
+    schema.update({
+        "type": "object", "additionalProperties": False, "required": ["test_id", "source_id", "test_type"],
+        "x-civita-test-standards": {"STD 1": {"status": "active", "title": "Synthetic standard one"},
+                                    "STD 2": {"status": "withdrawn", "title": "Synthetic standard two"},
+                                    "STD 3": {"status": "unknown"}},
+        "properties": {
+            "test_id": {"type": "string", "description": "Synthetic test.", "pattern": "^TST[0-9]{4}$"},
+            "source_id": {"type": "string", "description": "Synthetic source.", "pattern": "^SRC[0-9]{4}$"},
+            "test_type": {"type": "string", "description": "Synthetic type.",
+                          "x-civita-vocabulary": "concrete-experimental-database-vocab/test_types.json"},
+            "parameters": {"type": "object", "description": "Synthetic parameters."},
+            "test_standard": {"type": "string", "description": "Synthetic standard."},
+        },
+        "$defs": {"test_types": {"$comment": "Synthetic definitions.", "$defs": {
+            "synthetic_press": {"type": "object", "description": "Synthetic approved definition.",
+                                "properties": {
+                                    "parameters": {"type": "object", "additionalProperties": False,
+                                                   "required": ["axis"],
+                                                   "properties": {"axis": {"type": "string",
+                                                                           "description": "Synthetic axis.",
+                                                                           "enum": ["x", "z"]}}},
+                                    "test_standard": {"enum": ["STD 2", "STD 1"]}},
+                                "required": ["parameters"]}}}},
+    })
+    return schema
+
+
+class TestTypeCatalogTests(unittest.TestCase):
+    """Appendix D data and the checks of the authored catalog entries."""
+
+    ENTRY = ("\\section{Synthetic press}\\label{sec:test-type-synthetic_press}\n"
+             "Standards STD 1 and STD 2.\n"
+             "\\input{test-type-specifications/synthetic_press_parameters}\n"
+             "\\input{test-type-specifications/synthetic_press_standards}\n")
+
+    def setUp(self):
+        hierarchy = synthetic_hierarchy({"tests": {
+            "identifier": "test_id", "format": "TST0001", "parent": "source", "relationship": "many_to_one",
+            "description": "Synthetic tests entity."}})
+        hierarchy["database_hierarchy"]["alpha_sources"]["children"].append("tests")
+        self.repo = SyntheticRepository(hierarchy=hierarchy)
+        self.repo.write("tests.schema.json", tests_schema())
+        self.repo.write("concrete-experimental-database-vocab/test_types.json", {
+            "metadata": {"version": "1.0.0", "status": "draft"},
+            "entries": [{"term": "synthetic_press", "definition": "Synthetic."}]})
+        docs = self.repo.docs_dir
+        (docs / gen.TEST_TYPE_APPENDIX_FILE).write_text(
+            "\\chapter{D}\\label{app:test-types}\n\\input{test-type-specifications/catalog}\n"
+            "\\input{test-types/synthetic_press}\n")
+        (docs / gen.TEST_TYPE_ENTRY_DIR).mkdir()
+        self.entry = docs / gen.TEST_TYPE_ENTRY_DIR / "synthetic_press.tex"
+        self.entry.write_text(self.ENTRY)
+
+    def tearDown(self):
+        self.repo.cleanup()
+
+    def test_outputs_and_manifest(self):
+        outputs, _ = self.repo.build()
+        catalog = outputs[gen.TEST_TYPE_CATALOG_FILE].decode()
+        self.assertIn(r"\label{sec:test-type-definitions}", catalog)
+        self.assertIn(r"Sec.~\ref{sec:test-type-synthetic_press}", catalog)
+        self.assertIn("STD 3 & \\texttt{unknown} & \\textit{not recorded} & none", catalog)
+        standards = outputs["test-type-specifications/synthetic_press_standards.tex"].decode()
+        self.assertLess(standards.index("STD 2"), standards.index("STD 1"))  # definition order
+        self.assertIn("STD 2 & \\texttt{withdrawn} & Synthetic standard two", standards)
+        parameters = outputs["test-type-specifications/synthetic_press_parameters.tex"].decode()
+        self.assertEqual(field_rows(parameters)["axis"], "Required")
+        self.assertIn("closed: no other parameter is admissible", parameters)
+        tests_tex = outputs["schemas/tests.tex"].decode()
+        self.assertIn(r"\subsection{Type-Dependent Definitions}", tests_tex)
+        self.assertIn(r"Appendix~\ref{app:test-types}", tests_tex)
+        self.assertNotIn("Synthetic standard one", tests_tex)  # type-specific content is in Appendix D
+        manifest = json.loads(outputs[gen.TEST_TYPE_MANIFEST_FILE])
+        self.assertEqual(manifest["source"]["commit"], FAKE_COMMIT)
+        entry = manifest["test_types"][0]
+        self.assertEqual(entry["test_standards"], ["STD 2", "STD 1"])
+        self.assertEqual(entry["parameters_latex_sha256"],
+                         gen.sha256(outputs["test-type-specifications/synthetic_press_parameters.tex"]))
+        self.assertEqual(manifest["catalog_sha256"], gen.sha256(outputs[gen.TEST_TYPE_CATALOG_FILE]))
+
+    def test_missing_entry_fails(self):
+        self.entry.unlink()
+        with self.assertRaisesRegex(gen.GenerationError, "catalog entry"):
+            self.repo.build()
+
+    def test_orphan_entry_fails(self):
+        (self.entry.parent / "unapproved.tex").write_text("\\section{X}\n")
+        with self.assertRaisesRegex(gen.GenerationError, "have no approved test type definition"):
+            self.repo.build()
+
+    def test_entry_must_input_fragments_and_name_standards(self):
+        self.entry.write_text(self.ENTRY.replace("\\input{test-type-specifications/synthetic_press_standards}\n", ""))
+        with self.assertRaisesRegex(gen.GenerationError, "must input"):
+            self.repo.build()
+        self.entry.write_text(self.ENTRY.replace("STD 1 and ", ""))
+        with self.assertRaisesRegex(gen.GenerationError, "does not discuss the admissible standard 'STD 1'"):
+            self.repo.build()
+
+    def test_appendix_must_input_entry(self):
+        appendix = self.repo.docs_dir / gen.TEST_TYPE_APPENDIX_FILE
+        appendix.write_text(appendix.read_text().replace("\\input{test-types/synthetic_press}\n", ""))
+        with self.assertRaisesRegex(gen.GenerationError, "must input the catalog entry"):
+            self.repo.build()
+
+    def test_vocabulary_must_match_definitions(self):
+        self.repo.write("concrete-experimental-database-vocab/test_types.json", {
+            "metadata": {"version": "1.0.0", "status": "draft"}, "entries": []})
+        with self.assertRaisesRegex(gen.GenerationError, "differ from the approved test type definitions"):
+            self.repo.build()
+
+
 @unittest.skipUnless(EDB_DIR, "CIVITA_EDB_SCHEMA_DIR is not set")
 class AuthoritativeSourceTests(unittest.TestCase):
     @classmethod
@@ -474,11 +635,18 @@ class AuthoritativeSourceTests(unittest.TestCase):
 
     def test_every_hierarchy_entity_once(self):
         keys = set(self.hierarchy["database_hierarchy"])
-        catalog = self.outputs[gen.CATALOG_FILE].decode()
-        inputs = re.findall(r"\\input\{schemas/([a-z_]+)\}", catalog)
+        chapter = (DOCS / gen.CHAPTER_SOURCE).read_text()
+        inputs = re.findall(r"\\input\{schemas/([a-z_]+)\}", chapter)
+        inputs = [key for key in inputs if key != "catalog"]
         self.assertEqual(sorted(inputs), sorted(keys))
         self.assertEqual(len(inputs), len(set(inputs)))
         self.assertEqual(self.manifest["entity_count"], len(keys))
+        source = self.hierarchy["source_association"]["source_entity"]
+        expected = [source] + self.hierarchy["database_hierarchy"][source]["children"]
+        self.assertEqual([e["entity"] for e in self.manifest["entities"]], expected)
+        self.assertEqual(inputs, expected)
+        for key in keys:
+            self.assertIn("\\label{sec:entity-" + key + "}", chapter)
 
     def test_implementation_status_matches_files(self):
         for entry in self.manifest["entities"]:
@@ -488,7 +656,7 @@ class AuthoritativeSourceTests(unittest.TestCase):
             if exists:
                 self.assertIn("Implemented entity schema", tex)
             else:
-                self.assertIn("Detailed field-level documentation will be generated", tex)
+                self.assertIn("Detailed property-level documentation will be generated", tex)
 
     def test_identifiers_and_metadata(self):
         for entry in self.manifest["entities"]:
@@ -534,33 +702,38 @@ class AuthoritativeSourceTests(unittest.TestCase):
                     self.assertTrue(rows[name].startswith("Conditional"), f"{key}.{name}: {rows[name]}")
 
     def test_test_type_definitions(self):
-        """Every approved test type is documented with its parameters and standards and their status."""
+        """Every approved test type has an Appendix D entry with its parameters and standards and their status."""
         tests_schema = self.schema_dir / "tests.schema.json"
         if not tests_schema.is_file():
             self.skipTest("tests.schema.json is not in the checkout")
         schema = json.loads(tests_schema.read_text())
         definitions = schema["$defs"]["test_types"].get("$defs", {})
         tex = self.outputs["schemas/tests.tex"].decode()
-        if not definitions:
-            self.assertNotIn(r"\subsection{Test Type Definitions}", tex)
-            return
-        self.assertIn(r"\subsection{Test Type Definitions}", tex)
+        self.assertNotIn(r"\subsection{Test Type Definitions}", tex)
+        self.assertIn(r"\subsection{Type-Dependent Definitions}", tex)
         catalogue = schema.get("x-civita-test-standards", {})
+        appendix = (DOCS / gen.TEST_TYPE_APPENDIX_FILE).read_text()
+        catalog = self.outputs[gen.TEST_TYPE_CATALOG_FILE].decode()
+        for designation in catalogue:
+            self.assertIn(gen.escape(designation), catalog)
         for name, definition in definitions.items():
-            heading = r"\subsubsection*{Test type " + gen.tt(name) + "}"
-            self.assertIn(heading, tex)
-            section = tex.split(heading, 1)[1]
-            section = re.split(r"\\subsubsection\*\{|\\subsection\{", section, maxsplit=1)[0]
+            self.assertIn(r"\ref{sec:test-type-" + name + "}", tex)
+            entry = (DOCS / gen.TEST_TYPE_ENTRY_DIR / f"{name}.tex").read_text()
+            self.assertIn(r"\input{test-types/" + name + "}", appendix)
+            self.assertIn(r"\label{sec:test-type-" + name + "}", entry)
+            parameters_tex = self.outputs[f"test-type-specifications/{name}_parameters.tex"].decode()
             parameters = definition["properties"]["parameters"]
-            rows = field_rows(section)
+            rows = field_rows(parameters_tex)
             for parameter in parameters["properties"]:
                 self.assertIn(parameter, rows, f"{name}.{parameter}")
-                expected = "Required" if parameter in parameters.get("required", []) else None
-                if expected:
-                    self.assertEqual(rows[parameter], expected, f"{name}.{parameter}")
+                if parameter in parameters.get("required", []):
+                    self.assertEqual(rows[parameter], "Required", f"{name}.{parameter}")
+            standards_tex = self.outputs[f"test-type-specifications/{name}_standards.tex"].decode()
             for designation in definition["properties"].get("test_standard", {}).get("enum", []):
                 status = catalogue[designation]["status"]
-                self.assertIn(f"\\item {designation} (\\texttt{{{status}}})", section, f"{name}: {designation}")
+                self.assertIn(f"{gen.escape(designation)} & \\texttt{{{status}}} &", standards_tex,
+                              f"{name}: {designation}")
+                self.assertIn(gen.escape(designation), entry)
 
     def test_committed_output_is_current(self):
         manifest = json.loads((DOCS / gen.MANIFEST_FILE).read_text())

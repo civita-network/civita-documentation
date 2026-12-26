@@ -1,28 +1,33 @@
 %============================================================
-\chapter{Experimental Database Schema Reference}
-\label{app:experimental-schema}
+\chapter{General Controlled Vocabulary Catalog}
+\label{app:experimental-vocabularies}
 %============================================================
 
 \section{Introduction and Conventions}
-\label{sec:schema-conventions}
+\label{sec:vocab-conventions}
 
-This appendix is the technical reference for the machine-readable data structures of the CIVITA Experimental Database. Chapter~\ref{chap:experimental-data-model} explains the scientific meaning of the entities and their relationships; this appendix documents their authoritative specifications without repeating that discussion. The authoritative definitions are maintained in the CIVITA Experimental Database Schema repository (\texttt{civita-experimental-database-schema}): the entity hierarchy in \texttt{database\_hierarchy.json}, illustrated in Fig.~\ref{fig:database_hierarchy}, and one JSON Schema (Draft 2020-12) per implemented entity. In case of discrepancies, the corresponding revision of the authoritative JSON definitions governs.
+A controlled vocabulary is a collection of standardized admissible scientific terms. Where an Experimental Database property is restricted to such terms, contributors, laboratories, and publications that describe the same concept with different wording are represented by one canonical term. Controlled vocabularies therefore support consistent data acquisition, automated validation, search, and long-term interoperability.
 
-Section~\ref{sec:schema-hierarchy} and the entity sections that follow are generated automatically from those definitions, without manual transcription, and identify the exact source revision from which they were produced. The number and order of the entities follow the hierarchy. An entity whose schema is implemented receives a complete field reference; an entity defined only by the hierarchy receives an entry with its identifier and relationships, and its field reference will be generated once its authoritative schema becomes available. The lifecycle status of an implemented schema, such as \texttt{draft}, is reported separately from this implementation status.
+\paragraph{Vocabularies and parametrization libraries.} A controlled vocabulary defines which terms are admissible and what they mean. A parametrization library defines reusable scientific parametrizations, such as the parameters, units, constraints, and derived quantities of a geometry type or of a reinforcement component. The global Geometry Library (Appendix~\ref{app:geometry-library}) and the global Reinforcement Library (Appendix~\ref{app:reinforcement-library}) are libraries and are not reproduced here. Some vocabularies carry structured attributes of their terms, for example the nominal dimensions of a standard bar designation or the standard-defined parameters of a standard geometry; these attributes are documented with the term.
 
-The following conventions apply to every entity section.
+\paragraph{Scope and ownership.} Scientific resources are defined within each CIVITA component by default; global classification requires established global applicability (CIVITA-ADR-0006). Component-specific vocabularies of the Experimental Database are maintained in the CIVITA Experimental Database Schema repository (\texttt{civita-experimental-database-schema}, directory \texttt{concrete-experimental-database-vocab}). Global controlled vocabularies, such as the Geometry Standards and the standard bar designations, are maintained once in the CIVITA common specifications repository (\texttt{civita-schema}) and are referenced by the Experimental Database without duplication. Each vocabulary entry states its scope and source repository.
 
-\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt]
-    \item[Field names.] Field names are the exact JSON property names. Nested fields are identified by their path; \texttt{[]} denotes the items of an array.
-    \item[Requirement.] \emph{Required} fields must be present in every record. \emph{Conditional} fields are required or prohibited only under the numbered rules of the subsection on conditional requirements, which also identify the controlling schema expressions. All other fields are \emph{optional}.
-    \item[Descriptions.] Descriptions are reproduced from the schemas. Where a schema provides no description, this is stated explicitly.
-    \item[Units.] The units column shows only units declared explicitly by a unit annotation (\texttt{x-civita-unit}). Units stated in a description or implied by a property name are reproduced as written and are not reinterpreted.
-    \item[Ranges.] Numerical bounds are written as intervals: a square bracket denotes an inclusive bound (\texttt{minimum}, \texttt{maximum}) and a parenthesis an exclusive bound (\texttt{exclusiveMinimum}, \texttt{exclusiveMaximum}).
-    \item[Annotations.] Properties prefixed with \texttt{x-civita-} are CIVITA annotations, for example references to controlled vocabularies or shared libraries. A generic JSON Schema validator does not enforce them.
-    \item[Controlled vocabularies.] The referenced vocabularies are identified here and documented in Appendix~\ref{app:experimental-vocabularies}.
-    \item[Validation.] Each entity section distinguishes the constraints of the JSON Schema, the executable validation components of the source repository, and the dataset-level rules of the hierarchy that involve several records.
-\end{description}
+\paragraph{Authoritative vocabularies.} A vocabulary is documented with its terms only when an implemented entity schema of the Experimental Database references it: through the \texttt{x-civita-vocabulary} annotation of a property or, for a global vocabulary, through a schema-level annotation or a global library identified by one. The entity sections of Chapter~\ref{chap:experimental-data-model} identify the referencing properties, and each vocabulary entry links back to the corresponding entity section. The existence of a JSON file does not by itself establish an authoritative vocabulary. Superseded, legacy, preliminary, and archived resources, and vocabularies of the approved architecture whose files do not exist yet, are identified in the inventory of Section~\ref{sec:vocab-inventory} and in notes at the end of each section. Their terms are not admissible and are not reproduced. These notes are historical and compatibility information, not scientific definitions.
 
-% Section "Database Hierarchy and Entity Relationships" and the entity
-% sections are generated by scripts/generate_schema_reference.py.
-\input{schemas/catalog}
+\paragraph{General and dedicated catalogs.} This appendix is the general catalog of the conventional controlled vocabularies, which are documented as tables of terms. A scientifically complex vocabulary, whose terms require an extended scientific definition, illustrations, parametrization, or standards, is documented in a dedicated appendix and is only referenced here (CIVITA-ADR-DOC-0001, EDD-03). At this revision the Test Types vocabulary of the Experimental Database is documented in the Experimental Test Types Catalog, Appendix~\ref{app:test-types}; it remains a controlled vocabulary of the Experimental Database, not a global library. The Boundary Interface Types vocabulary contains no approved term and is documented here.
+
+\paragraph{Canonical terms and definitions.} The canonical term, set in typewriter type, is the exact value admitted by validation. Terms are reproduced exactly, including letter case, and are listed in the order defined by the vocabulary. Definitions, display names, categories, aliases, units, numerical attributes, and source provenance are reproduced from the vocabulary files without reinterpretation. The attributes shown depend on the structure of each vocabulary.
+
+\paragraph{Aliases and ambiguity.} Aliases are alternative designations recorded by a vocabulary; they are not canonical terms. In the Test Types vocabulary, each alias carries a mandatory Boolean \texttt{ambiguous} flag determined by the Working Group from the scientific literature and standards, and an ambiguous alias requires disambiguation before record submission (CIVITA-ADR-EDB-0012, TST-05 and TST-05a). Ambiguity is a scientific judgment recorded in the vocabulary; it is never inferred from spelling or overlapping terminology.
+
+\paragraph{Empty vocabularies.} A vocabulary whose infrastructure exists but whose scientific terms have not yet been approved is documented explicitly. No canonical term is admissible through it until terms are approved and added to the authoritative file. An empty implemented vocabulary is distinguished from a planned vocabulary whose JSON resource does not yet exist.
+
+\paragraph{Versioning and lifecycle status.} Each entry reports the version and lifecycle status declared by the vocabulary file, such as \texttt{draft}. Where a file declares no metadata, this is stated. Publication in this manual is not a formal release; formal releases follow CIVITA-ADR-0004.
+
+\paragraph{Scientific approval and technical implementation.} New terms require scientific justification, review, and approval. This appendix documents the vocabularies as implemented at the identified source revisions. Their generation, the automated tests, and the inclusion of a term here do not constitute scientific approval of that term.
+
+\paragraph{Generation and provenance.} The sections that follow are generated automatically from the authoritative JSON files, without manual transcription, by the generator \texttt{scripts/\allowbreak generate\_\allowbreak vocabulary\_\allowbreak catalog.py} of the documentation repository. Each entry identifies the exact source commit of its file, and the manifest \texttt{vocabularies/catalog\_manifest.json} records the input and output checksums. In case of discrepancies, the identified revision of the authoritative JSON file governs.
+
+% The inventory and the vocabulary sections are generated by
+% scripts/generate_vocabulary_catalog.py.
+\input{vocabularies/catalog}

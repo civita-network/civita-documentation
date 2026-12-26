@@ -1,7 +1,7 @@
 {
   "generator": {
     "script": "scripts/generate_vocabulary_catalog.py",
-    "version": "1"
+    "version": "2"
   },
   "sources": {
     "experimental_database": {
@@ -64,12 +64,12 @@
       }
     }
   },
-  "input_fingerprint": "ecfe57bf7d70cfb4c906e7e387b04bdfe4b7a60064c56b4c321bdd21e45cbe58",
+  "input_fingerprint": "b47bbe73ce594b9a768d9b0875588ea01d7ac6e0f38331b5ce6f4abd51127d9e",
   "vocabulary_count": 18,
   "empty_vocabulary_count": 2,
   "term_count": 256,
   "catalog": "vocabularies/catalog.tex",
-  "catalog_sha256": "0f471d36466c99a08ef37e93d60fc181d26c363c88b872714d4e18eef3d93110",
+  "catalog_sha256": "c512c2128bcc2ccc3a8535c9e2f9655da7873f12ebdfa33e9c69fff7dda781dd",
   "vocabularies": [
     {
       "key": "source_types",
@@ -102,7 +102,8 @@
         }
       ],
       "latex": "vocabularies/source_types.tex",
-      "latex_sha256": "11e362be4d00387c5ba58fe0a814bc5beb729a6e9b9dffd6d6c55036eede2edc"
+      "latex_sha256": "faae51495b1c38a0b65b53946c652a1a020db6fa6bb8865857250a402b736077",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "materials_class",
@@ -138,7 +139,8 @@
         }
       ],
       "latex": "vocabularies/materials_class.tex",
-      "latex_sha256": "a0f2a648669fbfe8c867e905ecefa7968ecb437633e5d0fa9b407a0091a646f6"
+      "latex_sha256": "400854d91d98f38602075dca0833bdb8c2f3636b16ce666318eea9f3c82c4347",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "cement_types",
@@ -204,7 +206,8 @@
         }
       ],
       "latex": "vocabularies/cement_types.tex",
-      "latex_sha256": "1a323af87847007100c03553b86e4280cce2f0304ebecbafb7c38e4016ec7112"
+      "latex_sha256": "095607a911554211712b2da4c4da6e866b0f2324babe73ac59f892784eda5000",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "fly_ash_classes",
@@ -236,7 +239,8 @@
         }
       ],
       "latex": "vocabularies/fly_ash_classes.tex",
-      "latex_sha256": "863e47402a6a220e2c7258528595dd1e8c0884f70671d60b184d1d2b102f5856"
+      "latex_sha256": "c7063ea92bde5005f836accbc430f6ca26b9dcee52da1bc9f1430869cb7539b1",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "aggregate_types",
@@ -284,7 +288,8 @@
         }
       ],
       "latex": "vocabularies/aggregate_types.tex",
-      "latex_sha256": "5048ad140eb7b427fedbcc0a0559a2e33aa304764e95c7844d939e9bce59e896"
+      "latex_sha256": "82cc2df44114947a923697b3d4f04b94941db9821850d3e6627b333796bf8b2d",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "superplasticizer_types",
@@ -317,7 +322,8 @@
         }
       ],
       "latex": "vocabularies/superplasticizer_types.tex",
-      "latex_sha256": "4e9962ef28cfc381ee3eb33ca57130b8ef54975edc3b5eeacfa7143c0da6fa59"
+      "latex_sha256": "9000e7ae97f552233b146e5a50f8236793e502d2fb231f7a5b53c4c198c8eb7c",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "water_reducer_types",
@@ -350,7 +356,8 @@
         }
       ],
       "latex": "vocabularies/water_reducer_types.tex",
-      "latex_sha256": "728b2e6600ce39b2e4ffa340efe2f3e86e0e907eee81b7ab149bc23f697b79f0"
+      "latex_sha256": "9d895c333ecda05303099053a2c1e92ba1eb2dec4634e6ecfcd09d01403e2aec",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "air_entrainment_types",
@@ -384,7 +391,8 @@
         }
       ],
       "latex": "vocabularies/air_entrainment_types.tex",
-      "latex_sha256": "af5242966a0661d783da2ea5cfbaa8be1ad79bfbe1aba6efd6ace5231cb0eca9"
+      "latex_sha256": "c85e005c0770520a1c645fd8044947073c86d8aebd58f82bd4feb69461d5279a",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "rheology_modifier_types",
@@ -423,7 +431,8 @@
         }
       ],
       "latex": "vocabularies/rheology_modifier_types.tex",
-      "latex_sha256": "d1f04bc87935618fd5157b18c8e966019b2e287a1265ad65a0e1b714e50f5c8d"
+      "latex_sha256": "4db65ed95a7a3ff71b98ecb6d56428680d0371ab1b3752326da027278116caa1",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "hydration_accelerator_types",
@@ -463,7 +472,8 @@
         }
       ],
       "latex": "vocabularies/hydration_accelerator_types.tex",
-      "latex_sha256": "4ffe01ee4f10409bb3a1a0c353be2ce279bc26140540e0c34eac410fbf4e6c12"
+      "latex_sha256": "f02fbe3f4e914b5bea27a7700cdf54955476c993fb25d15cd110c7c7b78a97de",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "fiber_types",
@@ -503,7 +513,8 @@
         }
       ],
       "latex": "vocabularies/fiber_types.tex",
-      "latex_sha256": "c3f62a2432f06e3d7e89b49dc7d55a46884806a87d2abf4c9b6a1de5f61436bb"
+      "latex_sha256": "b0cbeda7c45e9843fcd0d569d493d7afbc9829c766d829705bc088fec1365fe8",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "reinforcement_material_types",
@@ -535,7 +546,8 @@
         }
       ],
       "latex": "vocabularies/reinforcement_material_types.tex",
-      "latex_sha256": "ccd548c8838e2c3166ff6bb7a06fdb7ab356b736eb86ff6573b6261379e791ef"
+      "latex_sha256": "5a416a3af487355c6ae70c71829556a3e813f3655103a3fb938b1839a9570fe3",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "bar_designations",
@@ -651,7 +663,8 @@
         }
       ],
       "latex": "vocabularies/bar_designations.tex",
-      "latex_sha256": "aefbf46323e6ab933dd22dff5da09db42a28dc7cb4c51c59c8c56d99268c12ca"
+      "latex_sha256": "ec727c00abd4db0e2073d80259c540e425f46d9dbc36385f51f5b82a9633da0c",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "geometry_standards",
@@ -687,7 +700,8 @@
         }
       ],
       "latex": "vocabularies/geometry_standards.tex",
-      "latex_sha256": "b1fde5d9c68dd04295d7466ef227a2b952eb2536de578e293ec462b27440a076"
+      "latex_sha256": "cba927d79b6849f5c0f39730084a0b940459a9ea5cc37e94124759e0b61afc0c",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "structural_form_types",
@@ -722,7 +736,8 @@
         }
       ],
       "latex": "vocabularies/structural_form_types.tex",
-      "latex_sha256": "518da48cfc21c7647f6cc059f10067d2bcda94609329295fabf9cae2796f2b6d"
+      "latex_sha256": "d76a4f4ea38a92089f3c8f01939282defe6a43cd722a207dac1bcdc019d768dd",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "test_types",
@@ -749,7 +764,8 @@
         }
       ],
       "latex": "vocabularies/test_types.tex",
-      "latex_sha256": "aaa69146a8e5f2d6afd67a3a0708b0b82e351a5034f6b692e83023316b0f8fe1"
+      "latex_sha256": "8c371417e6900f20e8679146d0f2605aff1115a63652e7b96acdd6bd0b8e142d",
+      "documented_in": "app:test-types"
     },
     {
       "key": "conditioning_types",
@@ -774,7 +790,8 @@
         }
       ],
       "latex": "vocabularies/conditioning_types.tex",
-      "latex_sha256": "a67d41a021ee623fa9c2feae957b953245e07b350e64f72d5c65dca6e3fe8fd7"
+      "latex_sha256": "8f73ed8c1f5d8b4f4b59aed5c11a6cecc01dee98251dc41a01bed1ca95f8f4db",
+      "documented_in": "app:experimental-vocabularies"
     },
     {
       "key": "boundary_interface_types",
@@ -799,7 +816,8 @@
         }
       ],
       "latex": "vocabularies/boundary_interface_types.tex",
-      "latex_sha256": "9339003c39733b7650c1a81f181cab3797b3f8a52cdd4194ec0de485126d2202"
+      "latex_sha256": "de5764051812bcd6b7cfa8514c1d4d07c0edf4ffac9815cec5322b4bf20be686",
+      "documented_in": "app:experimental-vocabularies"
     }
   ],
   "planned": [
