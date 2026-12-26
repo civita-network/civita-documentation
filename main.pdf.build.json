@@ -40,7 +40,7 @@
       "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
       "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
       "figs/reinforcements/stirrup_set_open_u.pdf",
-      "figs/test_types/unconfined_compression/configuration.pdf",
+      "figs/test_types/unconfined_compression.pdf",
       "geometries/catalog.tex",
       "geometries/cube.tex",
       "geometries/cylinder.tex",
@@ -104,12 +104,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "cae23015b0b016815d7af4ebc8940b6554b43f86b27327d0803d69d2f775fc87",
+      "canonical_sha256": "0fea11995bc3750bd1172bb877510ddb279e08396ced882d4e46895cd3418c41",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "3ff8f5512b45f15f672e8c04d11a0a7f01c49963",
-    "source_tree_digest": "2684b7d18760aab2307e1930ed241cc7993e628f0ae001a88faaf5ef8243186b",
+    "source_commit": "2a8dc11b8bb9ea61e9a17456cf2c93bb88720608",
+    "source_tree_digest": "88cc2a582fef010d53ec7e97ae8cd884a9acf8b71a76cc5964817dc122512dad",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -118,14 +118,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52003145656"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52011332367"
   },
   "outputs": [
     {
-      "bytes": 2865337,
+      "bytes": 2870846,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "2bfebf90f62b1203d07d78a98116819e41300698fca4b1e51e51fe1ddf10c629"
+      "sha256": "a063d993ebd5fa035a82439321baaead35f5b8ed4f2f2601265ba9eab6360fac"
     }
   ],
   "publication": {
@@ -158,6 +158,13 @@
         "appendix-c",
         "appendix-d",
         "chapter-8"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
+      "consumers": [
+        "figure:test-unconfined-compression-configuration"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
