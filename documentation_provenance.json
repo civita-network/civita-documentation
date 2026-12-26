@@ -59,8 +59,8 @@
       "category": "A",
       "counts": {
         "empty_vocabulary_count": 2,
-        "term_count": 255,
-        "vocabulary_count": 17
+        "term_count": 256,
+        "vocabulary_count": 18
       },
       "generator": {
         "script": "scripts/generate_vocabulary_catalog.py",
@@ -69,11 +69,12 @@
       "id": "appendix-b",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "18c01cb09d90a187aace7d79dcd5f011499b7c09992986c6ad5646c6c102ccab",
+      "manifest_canonical_sha256": "5b67650ae014f8f8de2b65b566c56c65e6e24c50a7d8640f313ec93109814730",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
         "vocabularies/bar_designations.tex",
+        "vocabularies/boundary_interface_types.tex",
         "vocabularies/catalog.tex",
         "vocabularies/cement_types.tex",
         "vocabularies/conditioning_types.tex",
@@ -94,7 +95,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -114,7 +115,7 @@
       "category": "A",
       "counts": {
         "entity_count": 14,
-        "implemented_schema_count": 10
+        "implemented_schema_count": 11
       },
       "generator": {
         "script": "scripts/generate_schema_reference.py",
@@ -123,7 +124,7 @@
       "id": "appendix-c",
       "label": "app:experimental-schema",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "dbd83daa70be21ee9ba7fb350572996163f16f9ebd1f0a5f67b778dfbb1f6efa",
+      "manifest_canonical_sha256": "ca7201536d2c58dfec331866cdc3f7ab9e79098f3ee80bc1c60357e2ce8188bb",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -151,7 +152,7 @@
       ],
       "sources": [
         {
-          "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -253,34 +254,11 @@
     }
   ],
   "consistency": {
-    "cross_revision_resources": [
-      {
-        "path": "database_hierarchy.json",
-        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-        "revisions": [
-          {
-            "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
-            "consumers": [
-              "figure:database-hierarchy"
-            ],
-            "sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f"
-          },
-          {
-            "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
-            "consumers": [
-              "appendix-b",
-              "appendix-c"
-            ],
-            "sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f"
-          }
-        ],
-        "status": "identical"
-      }
-    ],
+    "cross_revision_resources": [],
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "f9a02a0cdd5798e6f42a0df08a3d3e859bfb7abb059b42e8d0ddc8333f9056e9",
+    "canonical_sha256": "0b6eeeb3643df8bc598dfa54387ead2cc6c7b1804a21773ba874c6c9d84c3828",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -315,7 +293,7 @@
     },
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation"
   },
-  "figure_inventory_size": 18,
+  "figure_inventory_size": 19,
   "figures": [
     {
       "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification.",
@@ -344,7 +322,7 @@
       ]
     },
     {
-      "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision.",
+      "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision. On December 26, 2026 the TikZ source was regenerated from the JSON at the pinned revision, which changes only the description of boundary_interfaces (CIVITA-ADR-EDB-0014); the regenerated source differs only in the embedded JSON SHA-256 comment, so the figure content and the committed PDF, SVG and PNG are unchanged.",
       "category": "generated",
       "derived_files": [
         {
@@ -358,7 +336,7 @@
       ],
       "generated_source": {
         "path": "figs/database_hierarchy.tex",
-        "sha256": "543d9854cd9614aea1595a7e45048e4ef10f5af832784caaa934e1b61018224b"
+        "sha256": "dcba4dc7274b782609476bc0931d91bb71154428519d1a71af41abfeb54f863b"
       },
       "generator": {
         "path": "figs/build_database_hierarchy.py",
@@ -372,10 +350,10 @@
       "reproducibility": "The TikZ source is regenerated byte for byte from the pinned source JSON. Compiling it into the PDF is not byte-reproducible across TeX versions; pdf_producer records the TeX engine that produced the committed PDF.",
       "sha256": "0d2e5b0a73e0b996c2691d8f034afe480fe1cd1874ee93e72612dcf9279df7c7",
       "source": {
-        "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+        "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
         "path": "database_hierarchy.json",
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-        "sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f"
+        "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
       },
       "supporting_sources": [
         {
@@ -384,6 +362,19 @@
         }
       ],
       "title": "Experimental Database hierarchy",
+      "used_in": [
+        "Part-III.tex"
+      ]
+    },
+    {
+      "basis": "Approved four-panel illustration of the test type unconfined_compression (CIVITA-ADR-EDB-0015, decision UC-13, 2026-12-26), included unchanged from the approved candidate cusatis_2026_12_26_3_unconfined_compression.zip (SHA-256 bc5ebddcf352db6b371e63649fd7f4286eecdc50cc6e8ac2fdfe4f80125fd6cd). The TikZ source, SVG, style dependencies, attribution and the SHA-256 of every file are recorded in figs/test_types/unconfined_compression/README.md. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "category": "manual",
+      "id": "test-unconfined-compression-configuration",
+      "label": "fig:test-unconfined-compression-configuration",
+      "path": "figs/test_types/unconfined_compression/configuration.pdf",
+      "provenance_record": "provenance/declarations.json",
+      "sha256": "0cac5393e2811838925b708ec59ff1f66c4377f8f124e573a7913b7f1abe467f",
+      "title": "Unconfined compression test type: illustrative configuration",
       "used_in": [
         "Part-III.tex"
       ]
@@ -556,7 +547,8 @@
     "category": "C",
     "figures": [
       "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
-      "figs/civita_scientific_architecture.png"
+      "figs/civita_scientific_architecture.png",
+      "figs/test_types/unconfined_compression/configuration.pdf"
     ],
     "tex": [
       "main.tex",
@@ -604,27 +596,23 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
           "consumers": [
+            "appendix-b",
+            "appendix-c",
             "figure:database-hierarchy"
           ],
           "resources": [
             {
               "consumers": [
-                "figure:database-hierarchy"
+                "appendix-b",
+                "appendix-c"
               ],
-              "path": "database_hierarchy.json",
-              "sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f"
-            }
-          ]
-        },
-        {
-          "commit": "ba9d3f7ba34d999fd57410d3e02c84c900b8ac70",
-          "consumers": [
-            "appendix-b",
-            "appendix-c"
-          ],
-          "resources": [
+              "path": "boundary_interfaces.schema.json",
+              "sha256": "7546c67a68408b6636f81508f0bdc30a0467c4498fc41723fe47787668aa0fd9",
+              "status": "draft",
+              "version": "1.0.0"
+            },
             {
               "consumers": [
                 "appendix-b"
@@ -663,6 +651,16 @@
               "path": "concrete-experimental-database-vocab/air_entrainment_types.json",
               "sha256": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
               "version": "1.0"
+            },
+            {
+              "consumers": [
+                "appendix-b",
+                "appendix-c"
+              ],
+              "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
+              "sha256": "a294c6f0c53a2f810fb1c19ae3d5443fecf0edeee83c489e8eb230a880a0c282",
+              "status": "draft",
+              "version": "1.0.0"
             },
             {
               "consumers": [
@@ -836,7 +834,7 @@
                 "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/test_types.json",
-              "sha256": "08a81a058a1b620d2df5b556bfbc61c5b82b3d6c17f653278141ecc10f1f71b1",
+              "sha256": "72ae80427319d443addcb41da5971421bf5dac996f318284045611a3774c36c2",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -873,10 +871,11 @@
             {
               "consumers": [
                 "appendix-b",
-                "appendix-c"
+                "appendix-c",
+                "figure:database-hierarchy"
               ],
               "path": "database_hierarchy.json",
-              "sha256": "1767889ee44c0eab34fe7a7ea07b2df1685c0592d24446d03bfbeac1f5bd324f",
+              "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -976,7 +975,7 @@
                 "appendix-c"
               ],
               "path": "tests.schema.json",
-              "sha256": "8935b44b698daf9e351b640b053b85493fd8d2fc64d6b1b18504d9f72e00389f",
+              "sha256": "492121c9b40dac1e00f3c2999b15dd063a0f510ec39574f48565f82e2fbe1537",
               "status": "draft",
               "version": "1.0.0"
             }

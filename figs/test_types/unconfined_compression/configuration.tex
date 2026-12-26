@@ -1,0 +1,164 @@
+% Unconfined compression, CIVITA candidate, illustrative configuration.
+% Geometry GLOB-GEO0003 (cylinder), coordinate system and projections
+% consistent with civita-schema main 92e94f07db167ffa8f2779a42e2611074d9aed20.
+% Build: pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode configuration.tex
+% Convert: pdftocairo -svg configuration.pdf configuration.svg
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\input{source/civita_geometry_style.tex}
+\input{source/civita_test_style_pilot.tex}
+\pdfmapfile{=lm.map}
+\pdfinfoomitdate=1
+% Illustrative construction dimensions only, not test requirements.
+\def\R{40}
+\def\H{160}
+\def\RP{56}
+\def\TP{12}
+\def\OS{.42}
+\def\IS{.47}
+\pgfmathsetmacro{\ir}{\R*\IS}
+\pgfmathsetmacro{\pr}{\RP*\IS}
+\pgfmathsetmacro{\ih}{\H*\IS*sqrt(2/3)}
+\pgfmathsetmacro{\ip}{\TP*\IS*sqrt(2/3)}
+\pgfmathsetmacro{\ie}{\ir/sqrt(3)}
+\pgfmathsetmacro{\pe}{\pr/sqrt(3)}
+\pgfmathsetmacro{\orad}{\R*\OS}
+\pgfmathsetmacro{\oprad}{\RP*\OS}
+\pgfmathsetmacro{\oh}{\H*\OS}
+\pgfmathsetmacro{\op}{\TP*\OS}
+% Isometric projected cylinder from screen-level b to t, horizontal
+% semi-axis r and vertical semi-axis e. The near arc is the lower half.
+\newcommand{\IsoSolid}[5]{%
+  \path[fill=#5] (-#3,#1) rectangle (#3,#2);
+  \path[fill=#5] (0,#1) ellipse[x radius=#3,y radius=#4];
+  \draw[civita/edge] (-#3,#1) arc[start angle=180,end angle=360,x radius=#3,y radius=#4];
+  \draw[civita/edge] (-#3,#1)--(-#3,#2) (#3,#1)--(#3,#2);
+  \path[fill=#5,civita/edge] (0,#2) ellipse[x radius=#3,y radius=#4];
+}
+% Illustrative axial and circumferential measurements; no confinement.
+\newcommand{\OrthoSide}[1]{%
+  \begin{scope}[shift={(75,34)}]
+    \draw[civita/edge] (-\orad,0) rectangle (\orad,\oh);
+    \path[civita/platen] (-\oprad,-\op) rectangle (\oprad,0);
+    \path[civita/platen] (-\oprad,\oh) rectangle (\oprad,{\oh+\op});
+    \draw[civita/centerline] (0,0)--(0,\oh);
+    \draw[civita/measurement] (-\orad,{\oh/2})--(\orad,{\oh/2});
+    % Fixed support hatch under bottom platen, with central opening for reaction.
+    \draw[civita/edge] (-\oprad,-\op)--(\oprad,-\op);
+    \foreach \x in {-21,-15,-9,9,15,21}{
+      \draw[civita/extension] (\x,-\op)--({\x-3},{-\op-4});}
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (29,0);
+    \coordinate (Z) at (0,21);
+    \coordinate (U) at (0,{\oh+\op});
+    \coordinate (B) at (0,-\op);
+    \coordinate (G) at (\orad,{\oh/2});
+    \coordinate (P) at (\oprad,{\oh+\op/2});
+    \coordinate (L) at (\oprad,-\op/2);
+  \end{scope}
+  \CivitaAxis{O}{A}{south}{#1}
+  \CivitaAxis{O}{Z}{west}{z}
+  \CivitaOrigin[xshift=-3pt,yshift=3pt]{O}{south east}
+  \draw[civita/action] ([yshift=13pt]U)--(U)
+    node[civita/action label,anchor=south east,pos=0] {$F$};
+  \draw[civita/reaction] ([yshift=-12pt]B)--(B)
+    node[civita/action label,anchor=east,pos=.4,xshift=-2pt] {$R$};
+}
+\begin{document}
+\begin{tikzpicture}[civita/figure]
+\CivitaCanvas
+\begin{CivitaPanel}{1}{1}{(a) 3D View}
+  % View (-1,-1,-1), screen horizontal (-x+y)/sqrt(2),
+  % vertical (-x-y+2z)/sqrt(6). All rings are projections of x-y circles.
+  \begin{scope}[shift={(76,31)}]
+    \IsoSolid{-\ip}{0}{\pr}{\pe}{CivitaPlaten}
+    \IsoSolid{0}{\ih}{\ir}{\ie}{CivitaSurface}
+    \draw[civita/measurement] (-\ir,{\ih/2})
+        arc[start angle=180,end angle=360,x radius=\ir,y radius=\ie];
+    \draw[civita/measurement hidden] (-\ir,{\ih/2})
+        arc[start angle=180,end angle=0,x radius=\ir,y radius=\ie];
+    \IsoSolid{\ih}{\ih+\ip}{\pr}{\pe}{CivitaPlaten}
+    \coordinate (Oa) at (0,0);
+    \coordinate (Xa) at ({-82*\IS/sqrt(2)},{-82*\IS/sqrt(6)});
+    \coordinate (Ya) at ({82*\IS/sqrt(2)},{-82*\IS/sqrt(6)});
+    \coordinate (Za) at (0,{28*\IS*sqrt(2/3)});
+    \coordinate (Ga) at (\ir,{\ih/2});
+    % Axial displacement gauge schematic on the visible +x flank.
+    \pgfmathsetmacro{\ax}{-\R*\IS/sqrt(2)}
+    \pgfmathsetmacro{\ay}{-\R*\IS/sqrt(6)}
+    \pgfmathsetmacro{\bx}{-(\R+15)*\IS/sqrt(2)}
+    \pgfmathsetmacro{\by}{-(\R+15)*\IS/sqrt(6)}
+    \coordinate (AxA) at (\bx,{.29*\ih+\by});
+    \coordinate (AxB) at (\bx,{.79*\ih+\by});
+    \draw[civita/measurement] (\ax,{.29*\ih+\ay})--(AxA)--(AxB)--(\ax,{.79*\ih+\ay});
+    \fill[CivitaMeasurement] (\ax,{.29*\ih+\ay}) circle[radius=1pt]
+      (\ax,{.79*\ih+\ay}) circle[radius=1pt];
+    \coordinate (AxMid) at (\bx,{.54*\ih+\by});
+    \coordinate (Pa) at (\pr,{\ih+\ip/2});
+    \coordinate (Ba) at (\pr,-\ip/2);
+    \coordinate (Ua) at (0,{\ih+\ip});
+  \end{scope}
+  \CivitaAxis{Oa}{Xa}{north east}{x}
+  \CivitaAxis{Oa}{Ya}{north west}{y}
+  \CivitaAxis{Oa}{Za}{west}{z}
+  \CivitaOrigin[xshift=-4pt,yshift=3pt]{Oa}{south east}
+  \draw[civita/action] ([yshift=23pt]Ua)--(Ua)
+     node[civita/action label,anchor=south east,pos=0] {$F$};
+  \draw[civita/leader] (Pa)--(117,103);
+  \node[civita/label,anchor=west,align=left] at (117,103) {Loading\\platen};
+  \draw[civita/leader] (Ga)--(115,65);
+  \draw[civita/leader] (57.2,35)--(45,41);
+  \node[civita/label,anchor=east] at (45,41) {Specimen};
+  \draw[civita/leader] (AxMid)--(43,64);
+  \node[civita/label,anchor=east,align=right] at (42,64) {Axial\\gauge};
+  \node[civita/label,anchor=west,align=left] at (115,65) {Circumferential\\gauge};
+  \draw[civita/leader] (Ba)--(115,24);
+  \node[civita/label,anchor=west,align=left] at (115,24) {Fixed\\platen};
+\end{CivitaPanel}
+\begin{CivitaPanel}{1}{2}{(b) x-y View}
+  % -z projection: upper platen conceals specimen, bottom platen and origin.
+  \begin{scope}[shift={(86,68)}]
+    \path[civita/platen] (0,0) circle[radius=\oprad];
+    \draw[civita/hidden] (0,0) circle[radius=\orad];
+    \coordinate (Ob) at (0,0);
+    \coordinate (Xb) at (30,0);
+    \coordinate (Yb) at (0,30);
+    \coordinate (Sb) at ({-\orad/sqrt(2)},{-\orad/sqrt(2)});
+  \end{scope}
+  \CivitaAxis{Ob}{Xb}{west}{x}
+  \CivitaAxis{Ob}{Yb}{south}{y}
+  \CivitaOrigin{Ob}{north east}
+  \draw[civita/leader] (Sb)--(48,34);
+  \node[civita/label,anchor=north] at (62,34) {Specimen (hidden)};
+  \node[civita/label,anchor=north] at (90,18) {$z$ normal to view; $O$ projected};
+\end{CivitaPanel}
+\begin{CivitaPanel}{2}{1}{(c) x-z View}
+  \OrthoSide{x}
+  \draw[civita/kinematic] ([xshift=11pt,yshift=13pt]U)--([xshift=11pt]U)
+     node[civita/kinematic label,anchor=south west,pos=0] {$u$};
+  \node[civita/label,anchor=west,align=left] at (104,113) {if prescribed};
+  \draw[civita/leader] (P)--(108,96);
+  \node[civita/label,anchor=west] at (108,96) {Loading platen};
+  % Axial gauge on +x side, shown in projection, separate from force/control.
+  \draw[civita/measurement] (91.8,53.5)--(98,53.5)--(98,87.1)--(91.8,87.1);
+  \fill[CivitaMeasurement] (91.8,53.5) circle[radius=1pt]
+    (91.8,87.1) circle[radius=1pt];
+  \draw[civita/leader] (98,76)--(108,78);
+  \node[civita/label,anchor=west] at (108,78) {Axial gauge};
+  \draw[civita/leader] (L)--(112,24);
+  \node[civita/label,anchor=west] at (112,24) {Fixed platen};
+  \draw[civita/leader] (75,19)--(89,10);
+  \node[civita/label,anchor=west] at (89,10) {\CivitaParameter{compression_axis = z}};
+\end{CivitaPanel}
+\begin{CivitaPanel}{2}{2}{(d) y-z View}
+  \OrthoSide{y}
+  \draw[civita/leader] (G)--(112,70);
+  \node[civita/label,anchor=west,align=left] at (112,70) {Circumferential\\gauge};
+  \node[civita/label,anchor=west,align=left] at (110,49) {Free lateral\\surface};
+  \draw[civita/leader] (92,52)--(108,49);
+  
+\end{CivitaPanel}
+\end{tikzpicture}
+\end{document}

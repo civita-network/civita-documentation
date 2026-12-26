@@ -37,6 +37,19 @@ source. After regenerating,
 update the declared source commit of the figure in `provenance/declarations.json`
 and run `python3 scripts/documentation_provenance.py generate`.
 
+## Test type illustrations
+
+Approved configuration illustrations of canonical test types are kept under
+`figs/test_types/<test type>/` with their TikZ source, vector PDF and SVG, style
+dependencies, attribution, and SHA-256 hashes (see, for example,
+[`figs/test_types/unconfined_compression/README.md`](figs/test_types/unconfined_compression/README.md)).
+They are scientific figures approved with the test type, included unchanged, and
+declared as manual figures in `provenance/declarations.json`; the manual
+includes the PDF and the CIVITA Browser shows the SVG. The scientific narrative
+of each test type is in Part III, Section "Experimental Tests"; its machine-readable
+definition stays in civita-experimental-database-schema and is documented in
+Appendices B and C.
+
 ## Geometry Library catalog (Appendix A)
 
 Appendix A is generated from the authoritative

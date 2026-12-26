@@ -533,6 +533,35 @@ class AuthoritativeSourceTests(unittest.TestCase):
                 if name in rows:
                     self.assertTrue(rows[name].startswith("Conditional"), f"{key}.{name}: {rows[name]}")
 
+    def test_test_type_definitions(self):
+        """Every approved test type is documented with its parameters and standards and their status."""
+        tests_schema = self.schema_dir / "tests.schema.json"
+        if not tests_schema.is_file():
+            self.skipTest("tests.schema.json is not in the checkout")
+        schema = json.loads(tests_schema.read_text())
+        definitions = schema["$defs"]["test_types"].get("$defs", {})
+        tex = self.outputs["schemas/tests.tex"].decode()
+        if not definitions:
+            self.assertNotIn(r"\subsection{Test Type Definitions}", tex)
+            return
+        self.assertIn(r"\subsection{Test Type Definitions}", tex)
+        catalogue = schema.get("x-civita-test-standards", {})
+        for name, definition in definitions.items():
+            heading = r"\subsubsection*{Test type " + gen.tt(name) + "}"
+            self.assertIn(heading, tex)
+            section = tex.split(heading, 1)[1]
+            section = re.split(r"\\subsubsection\*\{|\\subsection\{", section, maxsplit=1)[0]
+            parameters = definition["properties"]["parameters"]
+            rows = field_rows(section)
+            for parameter in parameters["properties"]:
+                self.assertIn(parameter, rows, f"{name}.{parameter}")
+                expected = "Required" if parameter in parameters.get("required", []) else None
+                if expected:
+                    self.assertEqual(rows[parameter], expected, f"{name}.{parameter}")
+            for designation in definition["properties"].get("test_standard", {}).get("enum", []):
+                status = catalogue[designation]["status"]
+                self.assertIn(f"\\item {designation} (\\texttt{{{status}}})", section, f"{name}: {designation}")
+
     def test_committed_output_is_current(self):
         manifest = json.loads((DOCS / gen.MANIFEST_FILE).read_text())
         if manifest["source"]["commit"] != self.commit:

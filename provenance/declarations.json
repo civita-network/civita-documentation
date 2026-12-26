@@ -100,10 +100,10 @@
       ],
       "source": {
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-        "commit": "4be59a0d7f2aee960867d50a806676590eef8ea8",
+        "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
         "path": "database_hierarchy.json"
       },
-      "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision."
+      "basis": "Schema baseline stated in README.md when the TikZ source was regenerated on December 16, 2026; the JSON SHA-256 embedded in the generated TikZ source is verified against this revision. On December 26, 2026 the TikZ source was regenerated from the JSON at the pinned revision, which changes only the description of boundary_interfaces (CIVITA-ADR-EDB-0014); the regenerated source differs only in the embedded JSON SHA-256 comment, so the figure content and the committed PDF, SVG and PNG are unchanged."
     },
     {
       "id": "openalex-publications",
@@ -120,6 +120,14 @@
       "label": "fig:civita-architecture",
       "category": "manual",
       "basis": "Manually maintained in this repository; inspected against CIVITA-ADR-0001. No machine-readable CIVITA source."
+    },
+    {
+      "id": "test-unconfined-compression-configuration",
+      "title": "Unconfined compression test type: illustrative configuration",
+      "category": "manual",
+      "path": "figs/test_types/unconfined_compression/configuration.pdf",
+      "label": "fig:test-unconfined-compression-configuration",
+      "basis": "Approved four-panel illustration of the test type unconfined_compression (CIVITA-ADR-EDB-0015, decision UC-13, 2026-12-26), included unchanged from the approved candidate cusatis_2026_12_26_3_unconfined_compression.zip (SHA-256 bc5ebddcf352db6b371e63649fd7f4286eecdc50cc6e8ac2fdfe4f80125fd6cd). The TikZ source, SVG, style dependencies, attribution and the SHA-256 of every file are recorded in figs/test_types/unconfined_compression/README.md. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema."
     }
   ],
   "acknowledged_divergences": []
