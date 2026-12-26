@@ -23,19 +23,19 @@ Its generated appendices and figures are derived from the authoritative machine-
 \toprule
 Content & Repository & Revision & Specification \\
 \midrule
-Chapter~\ref{chap:experimental-data-model}, Experimental Database entities & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{376f72f03c2d} & database hierarchy 1.0.0 (draft) \\
+Chapter~\ref{chap:experimental-data-model}, Experimental Database entities & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{8260b17711be} & database hierarchy 1.0.0 (draft) \\
 Appendix~\ref{app:geometry-library}, Geometry Library & \texttt{civita-\allowbreak schema} & \texttt{92e94f07db16} & geometry library 1.0.0 (draft) \\
 Appendix~\ref{app:reinforcement-library}, Reinforcement Library & \texttt{civita-\allowbreak schema} & \texttt{92e94f07db16} & reinforcement library 1.0.0 (draft); reinforcement figure design standard 1.0.0 (draft) \\
-Appendix~\ref{app:experimental-vocabularies}, Controlled vocabularies & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{376f72f03c2d} & per resource, in the appendix \\
+Appendix~\ref{app:experimental-vocabularies}, Controlled vocabularies & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{8260b17711be} & per resource, in the appendix \\
 Appendix~\ref{app:experimental-vocabularies}, Controlled vocabularies & \texttt{civita-\allowbreak schema} & \texttt{92e94f07db16} & per resource, in the appendix \\
-Appendix~\ref{app:test-types}, Experimental test types & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{376f72f03c2d} & tests.schema 1.0.0 (draft); test types 1.0.0 (draft) \\
+Appendix~\ref{app:test-types}, Experimental test types & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{8260b17711be} & tests.schema 1.0.0 (draft); test types 1.0.0 (draft) \\
 Appendix~\ref{app:benchmark-catalog}, Benchmark Catalog & \texttt{civita-\allowbreak benchmarking} & \texttt{15761e5aa84f} & per resource, in the appendix \\
 Figure~\ref{fig:database_hierarchy} & \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} & \texttt{376f72f03c2d} & generated from \texttt{database\_\allowbreak hierarchy.json} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-All content derived from \texttt{civita-\allowbreak benchmarking} uses a single revision. All content derived from \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} uses a single revision. All content derived from \texttt{civita-\allowbreak schema} uses a single revision.
+All content derived from \texttt{civita-\allowbreak benchmarking} uses a single revision. Content derived from \texttt{civita-\allowbreak experimental-\allowbreak database-\allowbreak schema} uses two independently pinned revisions (\texttt{376f72f03c2d} and \texttt{8260b17711be}). All content derived from \texttt{civita-\allowbreak schema} uses a single revision. The file \texttt{database\_hierarchy.json} is used by Figure~\ref{fig:database_hierarchy} at \texttt{376f72f03c2d}, and by Chapter~\ref{chap:experimental-data-model} and Appendix~\ref{app:experimental-vocabularies} at \texttt{8260b17711be}; its content is identical at these revisions.
 
 The reference figures of Appendix~\ref{app:geometry-library} and Appendix~\ref{app:reinforcement-library} are copies of figures generated in the source repositories, verified byte for byte against the pinned revisions. Figure~\ref{fig:database_hierarchy} is generated here from the pinned source JSON. Figures~\ref{fig:openalex-concrete-modeling}, \ref{fig:civita-architecture}, and \ref{fig:test-unconfined-compression-configuration} are maintained manually. The narrative chapters, the appendix introductions, and the manual figures are tracked only through the documentation source revision; they are neither generated from nor automatically verified against the machine-readable specifications.
 The bibliography (\texttt{references.bib}) is likewise authored in the documentation repository. It cites external peer-reviewed literature, which supports scientific statements of the narrative, and is distinct from the CIVITA specifications listed in Table~\ref{tab:scientific-provenance}, which define the CIVITA scientific objects.

@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "de39add010dd9a021d82956df6137e2d62cc59c9e3f2aaa941e5cf945f370f10",
+      "manifest_canonical_sha256": "34e2e16ab1b21631d448887581c7a96afcec53300ebfc256991708b2bb2a1948",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -165,9 +165,9 @@
       "appendix_source": "Appendix-C.tex",
       "category": "A",
       "counts": {
-        "empty_vocabulary_count": 2,
-        "term_count": 256,
-        "vocabulary_count": 18
+        "empty_vocabulary_count": 1,
+        "term_count": 270,
+        "vocabulary_count": 19
       },
       "generator": {
         "script": "scripts/generate_vocabulary_catalog.py",
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "dda3367dd64ce1901808295f41d39b41c7907d87f62e39ebd1a4c81d79db1f4c",
+      "manifest_canonical_sha256": "d44b5ad93749e9f39d26d97c6f557d22f1b13b4f1aefcafbfebb898d7e1fd7f4",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -184,6 +184,7 @@
         "vocabularies/boundary_interface_types.tex",
         "vocabularies/catalog.tex",
         "vocabularies/cement_types.tex",
+        "vocabularies/conditioning_purposes.tex",
         "vocabularies/conditioning_types.tex",
         "vocabularies/fiber_types.tex",
         "vocabularies/fly_ash_classes.tex",
@@ -202,7 +203,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -231,7 +232,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "5411f2dfa6a1d0510c2457c65970c91e874873b4fb5cf7c586708a01605050c0",
+      "manifest_canonical_sha256": "d1e97921d2b3a57bc40f1336a9aec19c7e8370c6d4fdc36dcfa65cca00b18fbe",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/unconfined_compression_parameters.tex",
@@ -252,7 +253,7 @@
       ],
       "sources": [
         {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -299,7 +300,30 @@
     }
   ],
   "consistency": {
-    "cross_revision_resources": [],
+    "cross_revision_resources": [
+      {
+        "path": "database_hierarchy.json",
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "revisions": [
+          {
+            "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+            "consumers": [
+              "figure:database-hierarchy"
+            ],
+            "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
+          },
+          {
+            "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+            "consumers": [
+              "appendix-c",
+              "chapter-8"
+            ],
+            "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
+          }
+        ],
+        "status": "identical"
+      }
+    ],
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
@@ -645,10 +669,24 @@
         {
           "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
           "consumers": [
+            "figure:database-hierarchy"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:database-hierarchy"
+              ],
+              "path": "database_hierarchy.json",
+              "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
+            }
+          ]
+        },
+        {
+          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+          "consumers": [
             "appendix-c",
             "appendix-d",
-            "chapter-8",
-            "figure:database-hierarchy"
+            "chapter-8"
           ],
           "resources": [
             {
@@ -724,8 +762,18 @@
                 "appendix-c",
                 "chapter-8"
               ],
+              "path": "concrete-experimental-database-vocab/conditioning_purposes.json",
+              "sha256": "d8dba4d541742bbf314e2384c2dda1ed968eaed5f1aa29db455e2b505309fe6a",
+              "status": "draft",
+              "version": "1.0.0"
+            },
+            {
+              "consumers": [
+                "appendix-c",
+                "chapter-8"
+              ],
               "path": "concrete-experimental-database-vocab/conditioning_types.json",
-              "sha256": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
+              "sha256": "77a854d7417a87d30fe36e9e9d316480d0cb9dd9cc5c0a1f1ce2627f9a900711",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -734,7 +782,7 @@
                 "appendix-c"
               ],
               "path": "concrete-experimental-database-vocab/curing_conditions.json",
-              "sha256": "b2c86d7ca1b390e2cc22ed01f1f3627ba89aaf39d415973fe6fa2a3fe6265f2b"
+              "sha256": "a534fe2ef866c23a7720f787b93eb3ee719c40c03431b3c7346e761e380ebfe3"
             },
             {
               "consumers": [
@@ -920,8 +968,7 @@
             {
               "consumers": [
                 "appendix-c",
-                "chapter-8",
-                "figure:database-hierarchy"
+                "chapter-8"
               ],
               "path": "database_hierarchy.json",
               "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492",
@@ -1025,7 +1072,7 @@
                 "chapter-8"
               ],
               "path": "tests.schema.json",
-              "sha256": "492121c9b40dac1e00f3c2999b15dd063a0f510ec39574f48565f82e2fbe1537",
+              "sha256": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e",
               "status": "draft",
               "version": "1.0.0"
             }

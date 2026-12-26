@@ -172,6 +172,12 @@ input checksums, every documented term, and the generated file checksums.
 scientifically complex vocabulary listed in `DEDICATED_CATALOGS` (at present
 Test Types) is still generated in `vocabularies/`, but is documented in its own
 appendix (Appendix D); Appendix C records only a reference to it.
+The enriched Conditioning Types vocabulary (CIVITA-ADR-EDB-0016) has its own
+renderer, selected by its metadata identifier: it documents the conventions,
+each type's criteria, aliases with ambiguity flags, type-specific parameters and
+admissible values, typical purposes, applicable conditioning standards and the
+conditioning standards catalogue within Appendix C, and stops on any field it
+does not recognize.
 
 A vocabulary is documented with its terms only when an implemented entity
 schema references it (`x-civita-vocabulary`, or for a global vocabulary a

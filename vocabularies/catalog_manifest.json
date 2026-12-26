@@ -6,7 +6,7 @@
   "sources": {
     "experimental_database": {
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "inputs": {
         "boundary_interfaces.schema.json": "7546c67a68408b6636f81508f0bdc30a0467c4498fc41723fe47787668aa0fd9",
         "concrete-experimental-database-vocab/OLD/devices_and_supports_parametrization_library-OLD.json": "9d24d8f8043cad782cbaeaa7e04dd3b5718edd2efd4e9a803cb5d49f25b1cfe8",
@@ -16,8 +16,9 @@
         "concrete-experimental-database-vocab/air_entrainment_types.json": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
         "concrete-experimental-database-vocab/boundary_interface_types.json": "a294c6f0c53a2f810fb1c19ae3d5443fecf0edeee83c489e8eb230a880a0c282",
         "concrete-experimental-database-vocab/cement_types.json": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee",
-        "concrete-experimental-database-vocab/conditioning_types.json": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
-        "concrete-experimental-database-vocab/curing_conditions.json": "b2c86d7ca1b390e2cc22ed01f1f3627ba89aaf39d415973fe6fa2a3fe6265f2b",
+        "concrete-experimental-database-vocab/conditioning_purposes.json": "d8dba4d541742bbf314e2384c2dda1ed968eaed5f1aa29db455e2b505309fe6a",
+        "concrete-experimental-database-vocab/conditioning_types.json": "77a854d7417a87d30fe36e9e9d316480d0cb9dd9cc5c0a1f1ce2627f9a900711",
+        "concrete-experimental-database-vocab/curing_conditions.json": "a534fe2ef866c23a7720f787b93eb3ee719c40c03431b3c7346e761e380ebfe3",
         "concrete-experimental-database-vocab/data_types.json": "73ac59110c4938569f7adfd9d6abe05a12007be2f4a233f133305c624f728d16",
         "concrete-experimental-database-vocab/devices_and_supports_library.json": "cd4990d20aa4d29382103eb5e0d0f62a063af631e60bbe49d156b298adefeea1",
         "concrete-experimental-database-vocab/extraction_method_types.json": "9dad11f29867f1bea7a87d7763e4e6b2bbd8be2f26d743ab5202364ce932a021",
@@ -50,7 +51,7 @@
         "reinforcement_layouts.schema.json": "6f42a885e32bc723b49ca50386e99c851ae23d50bf08ae6e966177fdf1437d71",
         "reinforcement_materials.schema.json": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
         "specimens.schema.json": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
-        "tests.schema.json": "492121c9b40dac1e00f3c2999b15dd063a0f510ec39574f48565f82e2fbe1537"
+        "tests.schema.json": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e"
       }
     },
     "global": {
@@ -64,12 +65,12 @@
       }
     }
   },
-  "input_fingerprint": "b47bbe73ce594b9a768d9b0875588ea01d7ac6e0f38331b5ce6f4abd51127d9e",
-  "vocabulary_count": 18,
-  "empty_vocabulary_count": 2,
-  "term_count": 256,
+  "input_fingerprint": "edb73c25c5d95d9e5a754f5fa07202a2edaf631e70f8aac836742fa7a00b4691",
+  "vocabulary_count": 19,
+  "empty_vocabulary_count": 1,
+  "term_count": 270,
   "catalog": "vocabularies/catalog.tex",
-  "catalog_sha256": "c512c2128bcc2ccc3a8535c9e2f9655da7873f12ebdfa33e9c69fff7dda781dd",
+  "catalog_sha256": "7efaeb15935fbb996efc166c267b78963c568d2bf98939b1da9a06c50f625139",
   "vocabularies": [
     {
       "key": "source_types",
@@ -77,7 +78,7 @@
       "scope": "experimental",
       "area": "literature-sources",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/source_types.json",
       "sha256": "ae292e49a1f6f821795089c17e1886436efff76b0c27ee1acd0fe14d9ebd6114",
       "metadata_id": "civita.experimental.source_types",
@@ -102,7 +103,7 @@
         }
       ],
       "latex": "vocabularies/source_types.tex",
-      "latex_sha256": "faae51495b1c38a0b65b53946c652a1a020db6fa6bb8865857250a402b736077",
+      "latex_sha256": "7e41413bd4c2d5c462d0d80a62e3a6f6cb0af160c4451fbb364969859ff8ae0b",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -111,7 +112,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/materials_class.json",
       "sha256": "4d446830350b221d34caf18372a59656880051687220febc2adbd2be26ecf2bf",
       "metadata_id": null,
@@ -139,7 +140,7 @@
         }
       ],
       "latex": "vocabularies/materials_class.tex",
-      "latex_sha256": "400854d91d98f38602075dca0833bdb8c2f3636b16ce666318eea9f3c82c4347",
+      "latex_sha256": "d0a35622e75eb06c4a03321b229606289866c81524f42027307e6e6ef97cafd0",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -148,7 +149,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/cement_types.json",
       "sha256": "0db0cfbaf0f65ddba410d982eb1534de7624bc03a7e9afd733f7133e4183a7ee",
       "metadata_id": null,
@@ -206,7 +207,7 @@
         }
       ],
       "latex": "vocabularies/cement_types.tex",
-      "latex_sha256": "095607a911554211712b2da4c4da6e866b0f2324babe73ac59f892784eda5000",
+      "latex_sha256": "fed78a188fd288ee17257113adbf67875998f8846b6e39a21bc03595b2052f6e",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -215,7 +216,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/fly_ash_classes.json",
       "sha256": "5fd177929af13c1c8d5b34b71ebbb08c9c6440975460fb20b636f4e0372cb729",
       "metadata_id": null,
@@ -239,7 +240,7 @@
         }
       ],
       "latex": "vocabularies/fly_ash_classes.tex",
-      "latex_sha256": "c7063ea92bde5005f836accbc430f6ca26b9dcee52da1bc9f1430869cb7539b1",
+      "latex_sha256": "17e1f74fed9642efb706fd86a2efcf81fc79bf3c9b34eb9852880d2a18c76980",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -248,7 +249,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/aggregate_types.json",
       "sha256": "32af9688ccaf49645d41fcbb7111c999e4ca0dc953a7ceb77aa4f94fcd9768b5",
       "metadata_id": null,
@@ -288,7 +289,7 @@
         }
       ],
       "latex": "vocabularies/aggregate_types.tex",
-      "latex_sha256": "82cc2df44114947a923697b3d4f04b94941db9821850d3e6627b333796bf8b2d",
+      "latex_sha256": "8f93dd8b641213dbdbd62e11db8ae51cd9df601f5d9664d54daccde91ba43d30",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -297,7 +298,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/superplasticizer_types.json",
       "sha256": "6273b6bc72442b2d2d6d0f61186b2ac22e03f1e535fd3f228ea5670ef9606361",
       "metadata_id": null,
@@ -322,7 +323,7 @@
         }
       ],
       "latex": "vocabularies/superplasticizer_types.tex",
-      "latex_sha256": "9000e7ae97f552233b146e5a50f8236793e502d2fb231f7a5b53c4c198c8eb7c",
+      "latex_sha256": "42e5d5ce4dab46e70b698d3cb746da02377bc5f04024cfc2e78ee5fc3ffa216f",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -331,7 +332,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/water_reducer_types.json",
       "sha256": "1460d42f6bae0c57f9cc3b3e19e56c3b6878324797d01ab873797a4f4c045e25",
       "metadata_id": null,
@@ -356,7 +357,7 @@
         }
       ],
       "latex": "vocabularies/water_reducer_types.tex",
-      "latex_sha256": "9d895c333ecda05303099053a2c1e92ba1eb2dec4634e6ecfcd09d01403e2aec",
+      "latex_sha256": "98ddc7865f05a5f2a6c80eb6a18fb876b654ec41f1d84f304be70c39bc4cbe1b",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -365,7 +366,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/air_entrainment_types.json",
       "sha256": "28475d5c182d872cf45c0f45d3bb8b0d874d9d8ffb0fc257adca8b897990be1a",
       "metadata_id": null,
@@ -391,7 +392,7 @@
         }
       ],
       "latex": "vocabularies/air_entrainment_types.tex",
-      "latex_sha256": "c85e005c0770520a1c645fd8044947073c86d8aebd58f82bd4feb69461d5279a",
+      "latex_sha256": "85711f2e6e08b4c0bda46e20770c473c5b3d83dae206a4e9c0abfbfea5b007e7",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -400,7 +401,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/rheology_modifier_types.json",
       "sha256": "632078e823eaf63ff9ef422213f4eae19ed6205a49118dd74dc277eedf6507da",
       "metadata_id": null,
@@ -431,7 +432,7 @@
         }
       ],
       "latex": "vocabularies/rheology_modifier_types.tex",
-      "latex_sha256": "4db65ed95a7a3ff71b98ecb6d56428680d0371ab1b3752326da027278116caa1",
+      "latex_sha256": "429edb1a375b80ff41cb27ef1c91f16b67c730b53776b52ed39cae94d7d46b68",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -440,7 +441,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/hydration_accelerator_types.json",
       "sha256": "70ac33d18ca7b9566192745482856eca2c597774834faba9c6b078157c6c7d33",
       "metadata_id": null,
@@ -472,7 +473,7 @@
         }
       ],
       "latex": "vocabularies/hydration_accelerator_types.tex",
-      "latex_sha256": "f02fbe3f4e914b5bea27a7700cdf54955476c993fb25d15cd110c7c7b78a97de",
+      "latex_sha256": "97ebaf0909fcb937d849e6853ed067c31f0d78350118f5e3368a43fcf4d799c5",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -481,7 +482,7 @@
       "scope": "experimental",
       "area": "materials",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/fiber_types.json",
       "sha256": "aa099330d4b69a2ea1b269a7dad866210de1ee3150d6a8ee31ba20e60472c5e9",
       "metadata_id": null,
@@ -513,7 +514,7 @@
         }
       ],
       "latex": "vocabularies/fiber_types.tex",
-      "latex_sha256": "b0cbeda7c45e9843fcd0d569d493d7afbc9829c766d829705bc088fec1365fe8",
+      "latex_sha256": "c7e0f4629a33256718d8ec4eb53c98348eea9af2e2777725202745daa74b3b3f",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -522,7 +523,7 @@
       "scope": "experimental",
       "area": "reinforcement",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/reinforcement_material_types.json",
       "sha256": "01dfd5c54f097580b142284d9dfe3491633a4ac6a9c9e282cc25fd0d9b363e1a",
       "metadata_id": "civita.experimental.reinforcement_material_types",
@@ -546,7 +547,7 @@
         }
       ],
       "latex": "vocabularies/reinforcement_material_types.tex",
-      "latex_sha256": "5a416a3af487355c6ae70c71829556a3e813f3655103a3fb938b1839a9570fe3",
+      "latex_sha256": "f6a752fbfb7121d7fbaa5622f730c4e0b3c88f19006ddadca21c687e1724990e",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -709,7 +710,7 @@
       "scope": "experimental",
       "area": "geometries-specimens",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/structural_form_types.json",
       "sha256": "2a994f32af62be0de408bfa66ac72e46941c97a4a4fb8c07a65edd925261615c",
       "metadata_id": "civita.experimental.structural_form_types",
@@ -736,7 +737,7 @@
         }
       ],
       "latex": "vocabularies/structural_form_types.tex",
-      "latex_sha256": "d76a4f4ea38a92089f3c8f01939282defe6a43cd722a207dac1bcdc019d768dd",
+      "latex_sha256": "a47a24126777ed9667bab2dbd656cb6504f61150d2525fd5a3df314f48be314f",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -745,7 +746,7 @@
       "scope": "experimental",
       "area": "tests-conditioning",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/test_types.json",
       "sha256": "72ae80427319d443addcb41da5971421bf5dac996f318284045611a3774c36c2",
       "metadata_id": "civita.experimental.test_types",
@@ -764,7 +765,7 @@
         }
       ],
       "latex": "vocabularies/test_types.tex",
-      "latex_sha256": "8c371417e6900f20e8679146d0f2605aff1115a63652e7b96acdd6bd0b8e142d",
+      "latex_sha256": "41a6fab6fbab5f14ff31bf08a2b90892f5dc40101cc9ce778b260b5ffbb6fee6",
       "documented_in": "app:test-types"
     },
     {
@@ -773,14 +774,20 @@
       "scope": "experimental",
       "area": "tests-conditioning",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/conditioning_types.json",
-      "sha256": "c59624cf8422cdd9381c776d7081084a4e49ecd09e3ae9b55b6f787b2bc968fe",
+      "sha256": "77a854d7417a87d30fe36e9e9d316480d0cb9dd9cc5c0a1f1ce2627f9a900711",
       "metadata_id": "civita.experimental.conditioning_types",
       "version": "1.0.0",
       "status": "draft",
-      "term_count": 0,
-      "terms": [],
+      "term_count": 5,
+      "terms": [
+        "air_exposure",
+        "sealed_storage",
+        "water_immersion",
+        "surface_wetting",
+        "unspecified"
+      ],
       "referenced_by": [
         {
           "entity": "tests",
@@ -790,7 +797,43 @@
         }
       ],
       "latex": "vocabularies/conditioning_types.tex",
-      "latex_sha256": "8f73ed8c1f5d8b4f4b59aed5c11a6cecc01dee98251dc41a01bed1ca95f8f4db",
+      "latex_sha256": "1caacc6161dc33b94eaa3650f2b79b9d829156548ef936d04da62d3868f75581",
+      "documented_in": "app:experimental-vocabularies"
+    },
+    {
+      "key": "conditioning_purposes",
+      "label": "vocab:conditioning_purposes",
+      "scope": "experimental",
+      "area": "tests-conditioning",
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+      "path": "concrete-experimental-database-vocab/conditioning_purposes.json",
+      "sha256": "d8dba4d541742bbf314e2384c2dda1ed968eaed5f1aa29db455e2b505309fe6a",
+      "metadata_id": "civita.experimental.conditioning_purposes",
+      "version": "1.0.0",
+      "status": "draft",
+      "term_count": 9,
+      "terms": [
+        "curing",
+        "drying",
+        "saturation",
+        "moisture_equilibration",
+        "thermal_equilibration",
+        "moisture_preservation",
+        "aging",
+        "accelerated_aging",
+        "material_degradation"
+      ],
+      "referenced_by": [
+        {
+          "entity": "tests",
+          "schema": "tests.schema.json",
+          "location": "conditioning_history[].conditioning_purpose[]",
+          "kind": "property"
+        }
+      ],
+      "latex": "vocabularies/conditioning_purposes.tex",
+      "latex_sha256": "166a5c71551cacfccd3b9598a8243996b85d56f1e988bc179a3b4076908ed416",
       "documented_in": "app:experimental-vocabularies"
     },
     {
@@ -799,7 +842,7 @@
       "scope": "experimental",
       "area": "boundary-interfaces",
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
       "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
       "sha256": "a294c6f0c53a2f810fb1c19ae3d5443fecf0edeee83c489e8eb230a880a0c282",
       "metadata_id": "civita.experimental.boundary_interface_types",
@@ -816,7 +859,7 @@
         }
       ],
       "latex": "vocabularies/boundary_interface_types.tex",
-      "latex_sha256": "de5764051812bcd6b7cfa8514c1d4d07c0edf4ffac9815cec5322b4bf20be686",
+      "latex_sha256": "e5f3d8cbc98404b13cc409d7b5003e0581fef5ef156ef54617286edc072b3944",
       "documented_in": "app:experimental-vocabularies"
     }
   ],
@@ -856,7 +899,7 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "class": "superseded",
       "entity": "tests",
-      "basis": "CIVITA-ADR-EDB-0012, TST-08 and TST-16"
+      "basis": "CIVITA-ADR-EDB-0012, TST-08 and TST-16; CIVITA-ADR-EDB-0016, CT-D29"
     },
     {
       "path": "concrete-experimental-database-vocab/data_types.json",

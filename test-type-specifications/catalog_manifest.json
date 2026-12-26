@@ -5,9 +5,9 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+    "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
     "schema_path": "tests.schema.json",
-    "schema_sha256": "492121c9b40dac1e00f3c2999b15dd063a0f510ec39574f48565f82e2fbe1537",
+    "schema_sha256": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e",
     "schema_version": "1.0.0",
     "schema_status": "draft",
     "vocabulary_path": "concrete-experimental-database-vocab/test_types.json",
@@ -15,13 +15,13 @@
     "vocabulary_version": "1.0.0",
     "vocabulary_status": "draft"
   },
-  "input_fingerprint": "a6018aea8d0490bc8e2d09041a46ab33b6b9085295d0f3173049344d6b4dcb29",
+  "input_fingerprint": "d7914d64f95555cd80881c4063f47c8c3392e002b2d654e196889b8526d71372",
   "appendix": "Appendix-D.tex",
   "appendix_label": "app:test-types",
   "test_type_count": 1,
   "standard_count": 17,
   "catalog": "test-type-specifications/catalog.tex",
-  "catalog_sha256": "9f83ef93e48a3002582bc4413aea9bc44f9609dfae7d39f3968fa45dabb526aa",
+  "catalog_sha256": "9566b9473aa4eaba1701cd3035431654985cd2a37b45789054839f16ae5e03cb",
   "test_types": [
     {
       "term": "unconfined_compression",
@@ -52,9 +52,9 @@
       "label": "sec:test-type-unconfined_compression",
       "entry": "test-types/unconfined_compression.tex",
       "parameters_latex": "test-type-specifications/unconfined_compression_parameters.tex",
-      "parameters_latex_sha256": "0f2c1357776de3159e6a48c338291d9fb78a074af4143e1f2e7165642ba76eb4",
+      "parameters_latex_sha256": "b3bc6108aa4088ec0e5db566d04396497a40a529f23b38a4f043f3b813544262",
       "standards_latex": "test-type-specifications/unconfined_compression_standards.tex",
-      "standards_latex_sha256": "c11fee7bcfe655af6e09f9aa6f8ac6d9339843b415b7af6b8a2f2b035b260444"
+      "standards_latex_sha256": "f947516e09b911355052e8e547c933b938e959793e28dfc45756b5cf5d826236"
     }
   ]
 }

@@ -1262,23 +1262,94 @@ Age zero is the initial contact between the cementitious binder and
 the mixing water, for cast and printed concrete alike, and all
 age-related properties share this origin (TST-08). The conditioning
 history is a chronological array of pretest conditioning stages;
-curing is a form of conditioning. Temperature and relative humidity
-are nominal conditions of a stage. Partial histories and unknown
+curing is a form of conditioning. Partial histories and unknown
 endpoints are admissible, gaps represent unreported information, and
 unknown conditions or ages are never imputed. Every stage must admit a
 strictly positive duration, and the complete sequence must admit a
 realization $0 \le s_1 < e_1 \le s_2 < e_2 \le \dots \le s_n < e_n$,
-bounded by the age at testing when it is known (TST-17). The
-conditioning types are taken from the Conditioning Types vocabulary,
-whose terms are subject to collective scientific approval; it contains
-no term at the documented schema revision, so no conditioning stage is
-currently admissible. CIVITA-ADR-EDB-0016 (December 26, 2026) has
-approved the scientific design of the Conditioning Types and
-Conditioning Purposes vocabularies and of a revised conditioning stage,
-superseding the original stage definition of TST-08. That design is not
-yet implemented in the schema or the vocabularies; it will be
-documented in this section and in Appendix~\ref{app:experimental-vocabularies}
-once it is implemented.
+bounded by the age at testing when it is known (TST-17). When no
+conditioning information is reported, the history is omitted.
+
+\paragraph{Pretest conditioning stages.}
+The structure of a conditioning stage is established by
+CIVITA-ADR-EDB-0016 (CT-D01 to CT-D31), which supersedes only the
+original five-property stage definition of TST-08. Conditioning
+comprises the processes imposed on the specimen after its formation,
+irrespective of demolding; processes intrinsic to manufacturing remain
+with their owning entities, and intentional mechanical loading belongs
+to tests and loading histories (CT-D13). Each stage is a closed object
+with ten properties, documented in the property tables above: the
+required \texttt{conditioning\_\allowbreak type}; the optional
+\texttt{conditioning\_\allowbreak purpose}, \texttt{start\_\allowbreak age\_\allowbreak days},
+\texttt{end\_\allowbreak age\_\allowbreak days}, \texttt{temperature\_degC},
+\texttt{relative\_\allowbreak humidity\_\allowbreak percent} and \texttt{parameters}; and the
+conditional \texttt{conditioning\_\allowbreak standard},
+\texttt{conditioning\_\allowbreak standard\_\allowbreak edition} and
+\texttt{conditioning\_\allowbreak standard\_\allowbreak compliance}.
+
+The conditioning type classifies the imposed physical or chemical
+process, independently of its purpose (CT-D01 and CT-D02). Five types
+are approved: \texttt{air\_\allowbreak exposure}, \texttt{sealed\_\allowbreak storage},
+\texttt{water\_\allowbreak immersion}, \texttt{surface\_\allowbreak wetting} and
+\texttt{unspecified}. Each stage has one primary type, stages do not
+overlap, and multistage histories are sequences of elementary stages
+(CT-D08). The type \texttt{unspecified} is reserved for an explicitly
+reported stage whose process cannot be identified; it is not a fallback
+for identifiable but unapproved processes, and it admits neither
+type-specific parameters nor a conditioning standard (CT-D11). Steam,
+autoclave, fog and cyclic exposures are not approved types (CT-D15 and
+CT-D18).
+
+The conditioning purpose states the intended evolution or preservation
+of the material state, as reported by the source; it is an optional,
+nonempty array of distinct terms from the Conditioning Purposes
+vocabulary, which approves nine terms (CT-D05 and CT-D19). Type and
+purpose are independent: any approved purpose may be reported for any
+type, purposes are never inferred, and a reported purpose does not
+establish that the intended state was achieved. The typical purposes
+recorded for each type are guidance only and impose no validation
+restriction or warning (CT-D20).
+
+Temperature and relative humidity are nominal conditions of the stage
+and are optional for every type (CT-D06 and CT-D23 to CT-D25). The
+temperature is the conditioning temperature in the environment defined
+by the type, namely the surrounding air, the storage environment, the
+immersion liquid or the surrounding conditioning environment, and not
+the internal specimen temperature. The relative humidity describes the
+conditioning atmosphere reported by the source, including for immersed
+specimens; exposure to water or sealing does not imply a relative
+humidity of 100~percent.
+
+The \texttt{parameters} object holds the type-specific parameters
+approved for the conditioning type. When present it must be nonempty
+and contain only the parameters of that type; it is prohibited for
+types without approved parameters (CT-D07, CT-D21 to CT-D24 and CT-D26).
+All approved parameters are optional, and no default value, liquid
+composition or other parameter is imputed. A stage may name one
+conditioning standard applicable to its type, with an optional reported
+edition and a compliance statement (\texttt{compliant},
+\texttt{modified} or \texttt{unknown}) required if and only if a
+standard is named, following the conventions of TST-06 (CT-D09). The
+designation, the reported edition, the external lifecycle status and
+the reported compliance are distinct, historical editions remain
+admissible, and CIVITA does not certify compliance. Five conditioning
+standards are approved (CT-D31).
+
+The definitions, inclusion and exclusion criteria, aliases and their
+ambiguity flags, type-specific parameters and admissible values,
+typical purposes, applicable conditioning standards and standard
+verification records are documented in the Conditioning Types and
+Conditioning Purposes entries of the General Controlled Vocabulary
+Catalog (Secs.~\ref{vocab:conditioning_types} and
+\ref{vocab:conditioning_purposes}) and are not repeated here. The
+enriched Conditioning Types vocabulary is the single source of these
+type-dependent constraints: the validation schema generated by the
+source repository derives the admissible parameters and standards of
+each type from it (CT-D12). Records contain canonical identifiers only;
+aliases, including the ambiguous \texttt{water\_\allowbreak curing},
+\texttt{wet\_\allowbreak curing}, \texttt{moist\_\allowbreak curing} and
+\texttt{standard\_\allowbreak moist\_\allowbreak curing}, are rejected and never normalize a
+record, assign a purpose or populate a parameter (CT-D10).
 
 \paragraph{Coordinate system.}
 All geometric positions, directions, and orientations of a test inherit
@@ -1297,7 +1368,8 @@ validation error, warning, or missing-information notification (TST-21).
 \paragraph{Local and dataset-level validation.}
 Local validation comprises the structural validation of the schema and
 the executable semantic validation of intrinsic parameter relationships
-and conditioning chronology (TST-13). Checks that require other records
+and conditioning chronology (TST-13), including the rejection of
+conditioning type aliases with an explicit diagnostic. Checks that require other records
 are dataset-level validation, which is not yet implemented: identifier
 uniqueness, reference resolution and same-source consistency, specimen
 applicability, consistency of the test parameters with the apparatus,
@@ -1311,7 +1383,10 @@ The common Tests infrastructure is implemented as a draft. At this
 revision one canonical test type, \texttt{unconfined\_compression}
 (CIVITA-ADR-EDB-0015), is approved and integrated; the other initial
 test definitions of TST-14 remain under separate scientific development,
-and their provisional identifiers are not vocabulary terms. Lifecycle
+and their provisional identifiers are not vocabulary terms. The
+Conditioning Types and Conditioning Purposes vocabularies and the
+ten-property conditioning stage of CIVITA-ADR-EDB-0016 are implemented
+as drafts. Lifecycle
 status and versioning of individual test definitions are not introduced
 (TST-15). The transition of the Tests entity is not complete.
 

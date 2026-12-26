@@ -621,6 +621,70 @@ class AuthoritativeSourceTests(unittest.TestCase):
                     self.assertIn(f"\\ref{{{entry['label']}}}", schema_tex)
         self.assertIn("\\ref{vocab:geometry_standards}", (DOCS / "schemas" / "geometries.tex").read_text())
 
+    def _conditioning_vocabulary(self, data):
+        return gen.Vocabulary("conditioning_types", "experimental", gen.EDB_REPOSITORY, self.edb_commit,
+                              gen.EDB_VOCAB_DIR + "/conditioning_types.json", data, b"")
+
+    def test_conditioning_vocabularies_rendered_completely(self):
+        # CIVITA-ADR-EDB-0016: every term, alias, parameter, admissible value, typical purpose,
+        # applicable standard and standard verification record appears in Appendix C.
+        data = json.loads((self.edb / gen.EDB_VOCAB_DIR / "conditioning_types.json").read_text())
+        tex = self.outputs["vocabularies/conditioning_types.tex"].decode()
+        self.assertEqual(self.by_key["conditioning_types"]["terms"],
+                         ["air_exposure", "sealed_storage", "water_immersion", "surface_wetting", "unspecified"])
+        for key in data["conventions"]:
+            self.assertIn(gen.escape(gen.sentence_case(key)) + ":", tex)
+        for entry in data["entries"]:
+            self.assertIn(f"\\label{{vocab:conditioning_types:{entry['term']}}}", tex)
+            self.assertIn(gen.prose(entry["temperature_interpretation"], "test"), tex)
+            for key in ("includes", "excludes", "interpretation"):
+                for item in entry[key]:
+                    self.assertIn(gen.prose(item, "test"), tex)
+            for alias in entry["aliases"]:
+                flag = "true" if alias["ambiguous"] else "false"
+                self.assertIn(gen.tt(alias["alias"]) + r" (\textit{ambiguous}: \texttt{" + flag + "})", tex)
+            for purpose in entry["typical_purposes"]:
+                self.assertIn(gen.tt(purpose), tex)
+            for param in entry["parameters"]:
+                self.assertIn(gen.tt(param["name"]), tex)
+                self.assertIn(gen.prose(param["description"], "test"), tex)
+                for value in param.get("values", []):
+                    self.assertIn(gen.tt(value["value"]) + ": " + gen.prose(value["definition"], "test"), tex)
+        for designation, standard in data["conditioning_standards"].items():
+            self.assertIn(r"\subparagraph{" + gen.escape(designation) + "}", tex)
+            for key in ("procedure_evidence", "verification_limitations", "notes"):
+                if key in standard:
+                    self.assertIn(gen.prose(standard[key], "test"), tex)
+        self.assertIn("parameters} is prohibited for this type", tex)
+        purposes = json.loads((self.edb / gen.EDB_VOCAB_DIR / "conditioning_purposes.json").read_text())
+        self.assertEqual(self.by_key["conditioning_purposes"]["terms"], [e["term"] for e in purposes["entries"]])
+        self.assertEqual(len(purposes["entries"]), 9)
+
+    def test_conditioning_types_format_fails_closed(self):
+        data = json.loads((self.edb / gen.EDB_VOCAB_DIR / "conditioning_types.json").read_text())
+        labels = set()
+        gen.render_conditioning_types(self._conditioning_vocabulary(copy.deepcopy(data)), labels)
+        mutations = {
+            "unknown top-level field": lambda d: d.update(extra="x"),
+            "unknown entry field": lambda d: d["entries"][0].update(extra="x"),
+            "unknown parameter field": lambda d: d["entries"][1]["parameters"][0].update(unit="x"),
+            "non-string parameter": lambda d: d["entries"][1]["parameters"][0].update(type="number"),
+            "values and min_length": lambda d: d["entries"][1]["parameters"][0].update(min_length=1),
+            "malformed value": lambda d: d["entries"][1]["parameters"][0]["values"][0].update(note="x"),
+            "unknown standard": lambda d: d["entries"][0]["applicable_standards"].append("SYNTHETIC-1"),
+            "unused standard": lambda d: d["conditioning_standards"].update(
+                {"SYNTHETIC-2": d["conditioning_standards"]["ASTM C511"]}),
+            "unknown standard field": lambda d: d["conditioning_standards"]["ASTM C511"].update(title="x"),
+            "missing standard status": lambda d: d["conditioning_standards"]["ASTM C511"].pop("status"),
+            "malformed alias": lambda d: d["entries"][0]["aliases"][0].pop("ambiguous"),
+            "duplicate term": lambda d: d["entries"][1].update(term=d["entries"][0]["term"]),
+        }
+        for name, mutate in mutations.items():
+            mutated = copy.deepcopy(data)
+            mutate(mutated)
+            with self.subTest(name), self.assertRaises(gen.GenerationError):
+                gen.render_conditioning_types(self._conditioning_vocabulary(mutated), labels)
+
     def test_committed_output_is_current(self):
         committed = json.loads((DOCS / gen.MANIFEST_FILE).read_text())
         if (committed["sources"]["experimental_database"]["commit"] != self.edb_commit

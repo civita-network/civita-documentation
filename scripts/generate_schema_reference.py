@@ -1282,7 +1282,7 @@ def render_entity(entity: Entity, hierarchy: Hierarchy, schemas: dict[str, dict]
         out += [r"\subsection{Conditional Requirements}", "",
                 "The following rules are stated by the schema expressions identified in parentheses. A property "
                 "marked conditional is required or prohibited only under the stated condition.", "",
-                r"\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt]"]
+                r"\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt, before=\raggedright]"]
         for rule in all_rules:
             out.append(rf"    \item[C{rule.number}.] {rule.text} (" + tt(rule.pointer or "/") + ")")
         out += [r"\end{description}", ""]
