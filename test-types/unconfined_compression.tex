@@ -86,37 +86,51 @@ canonical identifier is defined for them.
 requirement beyond the normative text of the other subsections.}
 
 Figure~\ref{fig:test-unconfined-compression-configuration}
-illustrates the configuration for a representative cylinder of
-the Geometry Library (\texttt{GLOB-GEO0003}) loaded along its
-local $z$ axis. The coordinate axes and the projected origin are
-those of the geometry. The platen dimensions, the axial and
-circumferential gauges, and the loading motion are illustrative
-and not prescribed by the test type; the circumferential gauge is
-a measurement instrument, not a confining ring, and a separate
-force transducer is omitted for clarity. $F$ and $R$ denote
-schematic actions; equal instantaneous magnitudes are not
-asserted.
+illustrates the test type according to the CIVITA Test Figure
+Design Standard, for a representative cylinder of the Geometry
+Library (\texttt{GLOB-GEO0003}) loaded along its local $z$ axis.
+The coordinate axes and the origin are those of the geometry; no
+independent test coordinate system is introduced. Panel~(d) shows
+a representative measurement arrangement: measuring axial and
+circumferential deformation is common in this test, but neither
+the quantities nor the instruments and their arrangement are
+required by the test type. The circumferential instrument measures
+deformation and applies no confinement.
 
 \begin{figure}[tb]
     \centering
     \includegraphics[width=0.96\linewidth]
-    {./figs/test_types/unconfined_compression/configuration.pdf}
+    {./figs/test_types/unconfined_compression.pdf}
     \caption{Illustrative configuration of the test type
     \texttt{unconfined\_compression} for a representative
     cylinder (\texttt{GLOB-GEO0003}) with
-    \texttt{compression\_axis}~$=z$: (a)~three-dimensional view;
-    (b)~projection on the $x$-$y$ plane; (c)~projection on the
-    $x$-$z$ plane, with the mandatory parameter linked to the
-    nominal loading line; (d)~projection on the $y$-$z$ plane.
-    Platens, gauges, and loading motion are illustrative, not
-    normative.}
+    \texttt{compression\_axis}~$=z$: (a)~specimen between a
+    loading platen and a fixed platen; (b)~coordinate system of
+    the geometry and the concentric nominal line of action
+    along~$z$; (c)~applied compressive force~$F$ or,
+    alternatively, prescribed axial displacement~$u$; fixed
+    support with reaction~$R$; specimen--platen interfaces; and
+    free lateral surface without applied confinement;
+    (d)~representative measurement of axial deformation over a
+    gauge length and of circumferential deformation. Not
+    prescribed: specimen geometry, platen form and dimensions,
+    interface type (for example direct contact, capping or
+    interlayer), loading-control mode, and instrumentation and
+    its arrangement. Equal instantaneous magnitudes of $F$
+    and~$R$ are not asserted. Symbols: $F$, compressive force;
+    $u$, axial displacement; $R$, support reaction; $O$, origin
+    of the geometry.}
     \label{fig:test-unconfined-compression-configuration}
 \end{figure}
 
-The source of the figure, its TikZ code, the SVG version, and the
-checksums of the approved files are recorded in
-\texttt{figs/\allowbreak test\_types/\allowbreak unconfined\_compression/\allowbreak README.md}
-of the documentation repository (CIVITA-ADR-EDB-0015, UC-13).
+The authoritative TikZ source of the figure, its SVG version, and
+the checksums of all files are maintained in
+\texttt{test-figures/} of the repository
+\texttt{civita-experimental-database-schema}, together with the
+CIVITA Test Figure Design Standard
+(\texttt{test\_figure\_design\_standard.json}); the PDF included
+here is a derived copy whose source revision and checksum are
+recorded in the documentation provenance.
 
 \subsection{Parametrization}
 \label{sec:test-type-unconfined_compression-parametrization}

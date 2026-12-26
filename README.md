@@ -39,13 +39,14 @@ and run `python3 scripts/documentation_provenance.py generate`.
 
 ## Test type illustrations
 
-Approved configuration illustrations of canonical test types are kept under
-`figs/test_types/<test type>/` with their TikZ source, vector PDF and SVG, style
-dependencies, attribution, and SHA-256 hashes (see, for example,
-[`figs/test_types/unconfined_compression/README.md`](figs/test_types/unconfined_compression/README.md)).
-They are scientific figures approved with the test type, included unchanged, and
-declared as manual figures in `provenance/declarations.json`; the manual
-includes the PDF and the CIVITA Browser shows the SVG. Each approved test type
+The illustrations of canonical test types follow the CIVITA Test Figure Design
+Standard. Their authoritative TikZ sources, PDF and SVG outputs, and SHA-256
+checksums are maintained in `test-figures/` of civita-experimental-database-schema.
+The manual includes a derived copy of each PDF at `figs/test_types/<test type>.pdf`,
+declared as a synchronized figure in `provenance/declarations.json` with its source
+revision; the provenance check verifies its checksum against
+`test-figures/integrity.json` at that revision. The CIVITA Browser shows the SVG
+directly from civita-experimental-database-schema. Each approved test type
 is documented by its authored catalog entry in Appendix D (Experimental Test
 Types Catalog, `test-types/<test type>.tex`); its machine-readable definition
 stays in civita-experimental-database-schema, from which the parameter and

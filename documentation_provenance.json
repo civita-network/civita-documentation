@@ -327,7 +327,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "b937aedd18b1fc55fe6c51dee769fe747b906e01093d37f924b231a1752f9172",
+    "canonical_sha256": "fdcfb50b38020a66db7db69996c59cd5c2937555d8280edeac05ec56ebe98b1a",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -586,13 +586,22 @@
       ]
     },
     {
-      "basis": "Approved four-panel illustration of the test type unconfined_compression (CIVITA-ADR-EDB-0015, decision UC-13, 2026-12-26), included unchanged from the approved candidate cusatis_2026_12_26_3_unconfined_compression.zip (SHA-256 bc5ebddcf352db6b371e63649fd7f4286eecdc50cc6e8ac2fdfe4f80125fd6cd). The TikZ source, SVG, style dependencies, attribution and the SHA-256 of every file are recorded in figs/test_types/unconfined_compression/README.md. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
-      "category": "manual",
+      "basis": "Derived copy of the illustration of the test type unconfined_compression, revised under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03, approved 2026-12-26; the revision replaces the illustration approved as CIVITA-ADR-EDB-0015 UC-13). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "category": "synchronized",
       "id": "test-unconfined-compression-configuration",
       "label": "fig:test-unconfined-compression-configuration",
-      "path": "figs/test_types/unconfined_compression/configuration.pdf",
+      "path": "figs/test_types/unconfined_compression.pdf",
       "provenance_record": "provenance/declarations.json",
-      "sha256": "0cac5393e2811838925b708ec59ff1f66c4377f8f124e573a7913b7f1abe467f",
+      "sha256": "077395636e3e776cfc0c1fa768c3de755e3a238e1f1679e7f39193964a9bbd4e",
+      "source": {
+        "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
+        "declared_by": "test-figures/integrity.json",
+        "integrity_key": "unconfined_compression",
+        "integrity_record": "test-figures/integrity.json",
+        "path": "test-figures/generated/unconfined_compression.pdf",
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "sha256": "077395636e3e776cfc0c1fa768c3de755e3a238e1f1679e7f39193964a9bbd4e"
+      },
       "title": "Unconfined compression test type: illustrative configuration",
       "used_in": [
         "test-types/unconfined_compression.tex"
@@ -616,8 +625,7 @@
     "category": "C",
     "figures": [
       "bibliometrics/concrete_modeling_search_record/plots/concrete_modeling_publications_per_year.png",
-      "figs/civita_scientific_architecture.png",
-      "figs/test_types/unconfined_compression/configuration.pdf"
+      "figs/civita_scientific_architecture.png"
     ],
     "tex": [
       "main.tex",
@@ -1075,6 +1083,21 @@
               "sha256": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e",
               "status": "draft",
               "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
+          "consumers": [
+            "figure:test-unconfined-compression-configuration"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:test-unconfined-compression-configuration"
+              ],
+              "path": "test-figures/generated/unconfined_compression.pdf",
+              "sha256": "077395636e3e776cfc0c1fa768c3de755e3a238e1f1679e7f39193964a9bbd4e"
             }
           ]
         }

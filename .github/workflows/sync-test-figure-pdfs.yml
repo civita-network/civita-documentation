@@ -1,0 +1,63 @@
+name: Report test figure PDF drift
+
+# Report-only drift check of the derived test type illustrations (T-03, TF-D14).
+#
+# The authoritative test type illustrations are maintained in test-figures/ of
+# civita-experimental-database-schema. The manual includes derived copies at
+# figs/test_types/<term>.pdf, declared as synchronized figures pinned to a
+# source revision in provenance/declarations.json. On demand, this workflow
+# reports which derived copies differ from, or are missing for, the PDFs
+# recorded in test-figures/integrity.json on civita-experimental-database-schema
+# main. It never pushes; an update is made as a reviewed change that copies the
+# PDF, updates the pinned revision and regenerates the provenance.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+          persist-credentials: false
+
+      - name: Check out CIVITA Experimental Database Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: main
+          path: edb
+          persist-credentials: false
+
+      - name: Report differences from the authoritative PDFs
+        working-directory: documentation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          record = json.loads(pathlib.Path("../edb/test-figures/integrity.json").read_text(encoding="utf-8"))
+          if not record:
+              raise SystemExit("No test type illustrations recorded in test-figures/integrity.json.")
+          differing = 0
+          for term, entry in sorted(record.items()):
+              copy = pathlib.Path(f"figs/test_types/{term}.pdf")
+              if not copy.is_file():
+                  print(f"::warning::{copy} is missing")
+                  differing += 1
+              elif hashlib.sha256(copy.read_bytes()).hexdigest() != entry["pdf_sha256"]:
+                  print(f"::warning::{copy} differs from civita-experimental-database-schema main")
+                  differing += 1
+          if differing:
+              print(f"{differing} test type PDF(s) differ or are missing. Propose a reviewed update.")
+          else:
+              print("All test type PDFs match civita-experimental-database-schema main.")
+          PY
