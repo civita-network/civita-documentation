@@ -26,12 +26,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "7060d558d2c5bcd7d0e1a221f9d42be7b8ad01f6c9057b2bd34728feb41b4ffa",
+      "canonical_sha256": "cae23015b0b016815d7af4ebc8940b6554b43f86b27327d0803d69d2f775fc87",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "af60494e14a9beb873c9155f7b1055e73e32092f",
-    "source_tree_digest": "ee041f9522d9bfb8fd7fff195243dcd959d89067b7071e8197a7a0a5b83f01a8",
+    "source_commit": "3ff8f5512b45f15f672e8c04d11a0a7f01c49963",
+    "source_tree_digest": "2684b7d18760aab2307e1930ed241cc7993e628f0ae001a88faaf5ef8243186b",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -40,14 +40,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52000708623"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52003145656"
   },
   "outputs": [
     {
       "bytes": 551883,
       "path": "reinforcement_catalog.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "509b66409aa0f6ce0b4e2c6acba95be2d59589afdc8b2d952bc722c9e6294e68"
+      "sha256": "4233bc1728478ae244f09df65a6e9120a2c1cbace7c2bc4a9c249b6d60454b23"
     }
   ],
   "publication": {
@@ -70,10 +70,16 @@
     {
       "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
       "consumers": [
+        "figure:database-hierarchy"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+      "consumers": [
         "appendix-c",
         "appendix-d",
-        "chapter-8",
-        "figure:database-hierarchy"
+        "chapter-8"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
