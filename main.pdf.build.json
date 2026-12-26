@@ -10,6 +10,7 @@
       "Appendix-B.tex",
       "Appendix-C.tex",
       "Appendix-D.tex",
+      "Appendix-E.tex",
       "Part-I.tex",
       "Part-II.tex",
       "Part-III.tex",
@@ -17,6 +18,7 @@
       "Part-V.tex",
       "Part-VI.tex",
       "Part-VII.tex",
+      "Reinforcement-Library-Catalog.tex",
       "benchmark-specifications/BCK0001-1.tex",
       "benchmark-specifications/catalog.tex",
       "benchmarks/BCK0001.tex",
@@ -31,6 +33,13 @@
       "figs/geometries/notched_cylinder.pdf",
       "figs/geometries/notched_prism.pdf",
       "figs/geometries/prism.pdf",
+      "figs/reinforcements/crosstie_set.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_bent_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_bend_layer.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_single_straight.pdf",
+      "figs/reinforcements/longitudinal_bar_layer_straight_layer.pdf",
+      "figs/reinforcements/stirrup_set_closed_rectangular.pdf",
+      "figs/reinforcements/stirrup_set_open_u.pdf",
       "figs/test_types/unconfined_compression/configuration.pdf",
       "geometries/catalog.tex",
       "geometries/cube.tex",
@@ -42,6 +51,10 @@
       "geometries/notched_prism.tex",
       "geometries/prism.tex",
       "main.tex",
+      "reinforcements/catalog.tex",
+      "reinforcements/crosstie_set.tex",
+      "reinforcements/longitudinal_bar_layer.tex",
+      "reinforcements/stirrup_set.tex",
       "schemas/boundary_interfaces.tex",
       "schemas/catalog.tex",
       "schemas/data.tex",
@@ -57,6 +70,10 @@
       "schemas/reinforcement_materials.tex",
       "schemas/specimens.tex",
       "schemas/tests.tex",
+      "test-type-specifications/catalog.tex",
+      "test-type-specifications/unconfined_compression_parameters.tex",
+      "test-type-specifications/unconfined_compression_standards.tex",
+      "test-types/unconfined_compression.tex",
       "vocabularies/aggregate_types.tex",
       "vocabularies/air_entrainment_types.tex",
       "vocabularies/bar_designations.tex",
@@ -86,12 +103,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "2dd8b570949893e4a0ddadddd2f1728947e2903ee5915d71485d30d7c134eaa2",
+      "canonical_sha256": "7060d558d2c5bcd7d0e1a221f9d42be7b8ad01f6c9057b2bd34728feb41b4ffa",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "5bda877c29448a420e3320879bf6eec34d1f8941",
-    "source_tree_digest": "907a899b7c53bbcad300875faa68b21031bea2edeb3cac6b2cf8fb81ff6384f5",
+    "source_commit": "af60494e14a9beb873c9155f7b1055e73e32092f",
+    "source_tree_digest": "ee041f9522d9bfb8fd7fff195243dcd959d89067b7071e8197a7a0a5b83f01a8",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -100,14 +117,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/51989227789"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52000708623"
   },
   "outputs": [
     {
-      "bytes": 2565903,
+      "bytes": 2839466,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "475ddcf9930d30fdd740fb2978859f90a928ec48b5f501fed1d6bb4ef07f41f1"
+      "sha256": "76371ffc1d516ccb70fbe9e992b2d36ab43c2a868933a8595904c72c9beb6e24"
     }
   ],
   "publication": {
@@ -123,15 +140,16 @@
     {
       "commit": "15761e5aa84f7df1016c6e635ddc70b9cd4395bd",
       "consumers": [
-        "appendix-d"
+        "appendix-e"
       ],
       "repository": "https://github.com/civita-network/civita-benchmarking"
     },
     {
       "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
       "consumers": [
-        "appendix-b",
         "appendix-c",
+        "appendix-d",
+        "chapter-8",
         "figure:database-hierarchy"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
@@ -141,7 +159,7 @@
       "consumers": [
         "appendix-a",
         "appendix-b",
-        "reinforcement-catalog"
+        "appendix-c"
       ],
       "repository": "https://github.com/civita-network/civita-schema"
     }
