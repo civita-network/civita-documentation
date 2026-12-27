@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "c8e3b7c74f014f32f3a3baf52ef22069e16f3a4cbfff3c9e4a066174969c9811",
+      "manifest_canonical_sha256": "0ec6f00b5daf4680f3b5e264e068f9e23cb18e392e2e7de8e369bdd65bc51c45",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "9c98241d30b96f431f864c3ff9712ef77cf8d136abba3e2568b3f8ee71524a63",
+      "manifest_canonical_sha256": "d5069906642e57e5e5be1dabbaa6990b71a23d702332b76125a3f9457fc64452",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -215,7 +215,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -244,7 +244,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "717d85f3b728a442ad5d10a8eafcd15cf43bcc46bcdac4769c281bd5beb1d352",
+      "manifest_canonical_sha256": "6603785e2dc5db2391177ef18e48923f946c7606f77aa5bdd9eb1334f56d7799",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -267,7 +267,7 @@
       ],
       "sources": [
         {
-          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -293,7 +293,7 @@
       "id": "appendix-f",
       "label": "app:temporal-parametrizations",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "9c98241d30b96f431f864c3ff9712ef77cf8d136abba3e2568b3f8ee71524a63",
+      "manifest_canonical_sha256": "d5069906642e57e5e5be1dabbaa6990b71a23d702332b76125a3f9457fc64452",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -332,7 +332,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -384,6 +384,29 @@
   ],
   "consistency": {
     "cross_revision_resources": [
+      {
+        "path": "database_hierarchy.json",
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "revisions": [
+          {
+            "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+            "consumers": [
+              "appendix-c",
+              "appendix-f",
+              "chapter-8"
+            ],
+            "sha256": "4386e405ce07046404d3325290d350d5a608e3f4ab8769cc685479b8acf57015"
+          },
+          {
+            "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+            "consumers": [
+              "figure:database-hierarchy"
+            ],
+            "sha256": "4386e405ce07046404d3325290d350d5a608e3f4ab8769cc685479b8acf57015"
+          }
+        ],
+        "status": "identical"
+      },
       {
         "path": "libraries/geometry/geometry_library.json",
         "repository": "https://github.com/civita-network/civita-schema",
@@ -813,43 +836,12 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
-          "consumers": [
-            "figure:test-splitting-tension-configuration"
-          ],
-          "resources": [
-            {
-              "consumers": [
-                "figure:test-splitting-tension-configuration"
-              ],
-              "path": "test-figures/generated/splitting_tension.pdf",
-              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
-            }
-          ]
-        },
-        {
-          "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
-          "consumers": [
-            "figure:test-unconfined-compression-configuration"
-          ],
-          "resources": [
-            {
-              "consumers": [
-                "figure:test-unconfined-compression-configuration"
-              ],
-              "path": "test-figures/generated/unconfined_compression.pdf",
-              "sha256": "077395636e3e776cfc0c1fa768c3de755e3a238e1f1679e7f39193964a9bbd4e"
-            }
-          ]
-        },
-        {
-          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
           "consumers": [
             "appendix-c",
             "appendix-d",
             "appendix-f",
-            "chapter-8",
-            "figure:database-hierarchy"
+            "chapter-8"
           ],
           "resources": [
             {
@@ -1123,7 +1115,7 @@
                 "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/loading_quantities.json",
-              "sha256": "e005224999f0bc9aba64292d52d4b9a2ec35b7891eef6f4a163f4f29c312b6c9",
+              "sha256": "d0c725de633b5194a579765afb5e4cb98da6b1357e8c563f1ae3b123b1a0a6f1",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -1232,7 +1224,7 @@
                 "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/temporal_parametrizations.json",
-              "sha256": "88b31453ae509cf7c7d7cb479743c2b0b1df4a442ff7741ab77b9f569c07edb4",
+              "sha256": "5eb805b649c036048d8607cf69758db96d75563191b8fa32eceff134a6939044",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -1297,8 +1289,7 @@
               "consumers": [
                 "appendix-c",
                 "appendix-f",
-                "chapter-8",
-                "figure:database-hierarchy"
+                "chapter-8"
               ],
               "path": "database_hierarchy.json",
               "sha256": "4386e405ce07046404d3325290d350d5a608e3f4ab8769cc685479b8acf57015",
@@ -1345,7 +1336,7 @@
                 "chapter-8"
               ],
               "path": "loading_histories.schema.json",
-              "sha256": "e80ec458dd454aa88f8c15cb3949d54bfd373c3fea86d0e70b26e2053ed45265",
+              "sha256": "b11d41d1c5d54a5302d91a9340a348efcb9d6c7525b92e759d683b321f8e9961",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -1426,6 +1417,51 @@
               "sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
               "status": "draft",
               "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "consumers": [
+            "figure:test-splitting-tension-configuration"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:test-splitting-tension-configuration"
+              ],
+              "path": "test-figures/generated/splitting_tension.pdf",
+              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
+            }
+          ]
+        },
+        {
+          "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
+          "consumers": [
+            "figure:test-unconfined-compression-configuration"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:test-unconfined-compression-configuration"
+              ],
+              "path": "test-figures/generated/unconfined_compression.pdf",
+              "sha256": "077395636e3e776cfc0c1fa768c3de755e3a238e1f1679e7f39193964a9bbd4e"
+            }
+          ]
+        },
+        {
+          "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+          "consumers": [
+            "figure:database-hierarchy"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:database-hierarchy"
+              ],
+              "path": "database_hierarchy.json",
+              "sha256": "4386e405ce07046404d3325290d350d5a608e3f4ab8769cc685479b8acf57015"
             }
           ]
         }

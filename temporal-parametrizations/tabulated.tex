@@ -33,7 +33,7 @@
 \addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(4,2.0)};
 \end{axis}
 \end{tikzpicture}
-\caption{Tabulated parametrization: (a) without interpolation only the tabulated values are established; (b) linear interpolation between consecutive rows; (c) right-continuous piecewise-constant (\texttt{previous}) interpolation. No value is extrapolated beyond the first and last rows.}
+\caption{Tabulated parametrization: (a) without interpolation only the tabulated values are established; (b) linear interpolation between consecutive rows; (c) right-continuous piecewise-constant (\texttt{previous}) interpolation, whose final tabulated observation $q(t_n)=q_n$ (filled marker) differs from its left limit (open marker). The first and last rows bound the domain; explicit stage times must coincide with them, and a single row defines a point domain. No value is extrapolated beyond the first and last rows.}
 \label{fig:tp-tabulated}
 \end{figure}
 

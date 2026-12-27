@@ -1618,9 +1618,14 @@ time. The scientific definitions of this section were approved by the
 project leader on December~27, 2026 (decisions LH-D01 to LH-D21) and
 are recorded in CIVITA-ADR-EDB-0021, together with a consolidated
 scientific specification and a decision traceability register in the
-project-management repository. The entity schema and its vocabularies
-are at version \texttt{1.0.0}, lifecycle status \texttt{draft}, under
-CIVITA-ADR-0004.
+project-management repository. Following an independent audit, the
+project leader approved the corrective decisions LH-R01 to LH-R08,
+including LH-R07a, on December~27, 2026; they are recorded in the
+corrective decision register of the workstream and as an amendment to
+CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
+corrective implementation awaits independent verification. The entity
+schema and its vocabularies are at version \texttt{1.0.0}, lifecycle
+status \texttt{draft}, under CIVITA-ADR-0004.
 
 Loading histories describe prescribed actions, experimental control
 protocols, and the external conditions under which a test is
@@ -1681,12 +1686,25 @@ its applicable application parameters, and its admissible Boundary
 Interface roles. Twenty additional control quantities, such as the crack
 mouth opening displacement, may be used only as control targets or
 termination quantities (Appendix~\ref{vocab:loading_quantities}).
+Following decision LH-R01, every one of the 61 quantities states its
+admissible value types and its SI reference unit, given as a Units
+Library identifier where one exists and otherwise as the preserved
+symbol of a recorded dependency. Stresses are scalar quantities in Pa,
+strains, relative humidity and the degree of saturation are scalar
+dimensionless quantities, displacement-type quantities are expressed in
+m (scalar, or also vector for the specimen and relative displacements,
+crack opening displacement and slip), curvature in
+m\textsuperscript{-1}, temperature in K, mass in kg, and electrical
+resistance in $\Omega$. A missing unit never implies an SI unit and a
+missing value type never implies a scalar value.
 
 Descriptive qualifiers (\texttt{constant}, \texttt{monotonic},
 \texttt{nonmonotonic}, \texttt{cyclic}, \texttt{periodic},
 \texttt{stepwise}, and \texttt{random}) summarize the character of the
 history and are checked for compatibility with the temporal evolution.
-They never replace it. The condition basis distinguishes
+They never replace it. Qualifiers describe the complete prescribed
+history of the fundamental external loading quantity
+(Section~\ref{sec:lh-validation}). The condition basis distinguishes
 \texttt{prescribed} histories, \texttt{measured} external conditions,
 and \texttt{reported\_condition} statements of the literature source.
 A measured history has no control configuration.
@@ -1707,27 +1725,79 @@ chemical species, pressure reference, and reference or radiation
 descriptors where they apply to the quantity. Vector values are
 expressed in the coordinate system of the specimen geometry. The
 approved Boundary Interface Types are not altered by this entity.
+When the loading quantity is omitted but the category is known, a role
+or application parameter that is incompatible with every quantity of
+the category is an error; for example, the role
+\texttt{positive\_terminal} is not admissible in the \texttt{thermal}
+category. The quantity itself is never inferred.
 
 \subsection{Control Configurations and Transformations}
 \label{sec:lh-control}
 
 The optional control configuration states whether the history is
 applied under \texttt{direct}, \texttt{derived}, or
-\texttt{feedback\_loop} control. Under direct control, or when no
-control is reported, the temporal values describe the loading quantity
-itself. Under derived control the loading quantity is obtained from a
-nominal target through one of five approved transformations
-(\texttt{nominal\_stress\_to\_force},
-\texttt{nominal\_strain\_to\_displacement},
-\texttt{nominal\_flexural\_stress\_to\_moment},
-\texttt{nominal\_flexural\_stress\_to\_force}, and
-\texttt{curvature\_to\_rotation}) with stated positive reference
-parameters. Under feedback-loop control the loading quantity is
-adjusted to follow a measured control target, such as the crack mouth
-opening displacement, recorded by the referenced Measurement Devices.
-In both cases the temporal values describe the control target. A stage
-may carry its own control configuration, which completely replaces the
-inherited one for that stage. Controller dynamics are not simulated.
+\texttt{feedback\_loop} control. Under direct control the temporal
+values describe the loading quantity itself; when no control is
+reported they also describe the loading quantity, but direct control is
+not inferred. Under derived control the loading quantity is obtained
+from a nominal target through one of five approved transformations,
+listed in Table~\ref{tab:lh-transformations}. Under feedback-loop
+control the loading quantity is adjusted to follow a measured control
+target, such as the crack mouth opening displacement, recorded by the
+referenced Measurement Devices. In both cases the temporal values
+describe the control target. Controller dynamics are not simulated.
+
+\begin{table}[htbp]
+\centering
+\caption{Approved derived-control transformations and their reference parameters (decision LH-R02).}
+\label{tab:lh-transformations}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Transformation & Relation & Reference parameter \\
+\midrule
+\texttt{nominal\_stress\_to\_force} & $F=A_0\sigma_n$ & $A_0>0$ \\
+\texttt{nominal\_strain\_to\_displacement} & $u=L_0e_n$ & $L_0>0$ \\
+\texttt{nominal\_flexural\_stress\_to\_moment} & $M=W_0\sigma_f$ & $W_0>0$ \\
+\texttt{nominal\_flexural\_stress\_to\_force} & $F=C_f\sigma_f$ & $C_f\neq 0$, signed \\
+\texttt{curvature\_to\_rotation} & $\theta=L_0\kappa$ & $L_0>0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The geometric reference parameters, namely the reference area
+\texttt{reference\_\allowbreak area}, the reference length
+\texttt{reference\_\allowbreak length}, and the reference section modulus
+\texttt{reference\_\allowbreak section\_\allowbreak modulus}, are
+strictly positive. The flexural conversion coefficient
+\texttt{flexural\_\allowbreak conversion\_\allowbreak coefficient} is
+nonzero and may be
+positive or negative, so that it can represent the sign conventions of
+the experimental force and nominal flexural stress; it is never
+replaced by its absolute value or corrected. Missing reference
+parameters remain admissible. A derived combination of target and
+loading quantity for which no approved transformation exists, such as a
+force derived from a nominal strain, is an error even when the
+transformation is omitted.
+
+\paragraph{Effective control metadata.} Control is inherited from the
+history, then from the stage or repeated sequence, and then from the
+repeated-sequence constituent. A control configuration supplied at a
+lower level completely replaces the inherited configuration; its
+properties are never merged. Every evaluated value therefore carries
+the quantity, unit, and representation of its own effective control:
+in a history with a direct force of 8~N followed by a CMOD feedback
+stage at 0.2~mm, the first value is a force in N and the second a CMOD
+in mm.
+
+\paragraph{Physical comparability.} Two effective temporal quantities
+are comparable only when they describe the same physical quantity in
+the same unit and representation. Equal numerical values or equal units
+alone do not establish comparability. An approved transformation of a
+derived control may relate a nominal target to the external loading
+quantity; the external quantity is never inferred from a feedback
+target. Values of incomparable quantities are never joined, either in
+continuity verification or in the illustrations of the CIVITA Browser.
 
 \subsection{Temporal Parametrization Architecture}
 \label{sec:lh-temporal}
@@ -1749,25 +1819,75 @@ The formulas are implemented once, in the module
 \texttt{tools/loading\_histories/temporal.mjs} of the Experimental
 Database schema repository, which is used both by the validator and by
 the CIVITA Browser, and are verified against an independent Python
-reference implementation. Values are right-continuous: at a shared
-boundary the incoming stage governs, and the value at a terminal
-boundary is the left limit, so that a completed final cycle never
-starts another cycle. Tabulated values are never interpolated,
-extrapolated, sorted, or smoothed unless an interpolation is stated.
+reference implementation. Values are right-continuous. Decision LH-R05
+distinguishes five boundary notions:
+\begin{itemize}
+\item the \emph{outgoing left limit} $q(t^-)$ of a stage at its end,
+used for continuity verification;
+\item the \emph{individual terminal value} of a stage, which is the
+left limit for the analytical parametrizations, so that a fractional or
+completed final cycle never starts another cycle, and the explicitly
+supplied \emph{final tabulated observation} for a tabulated stage,
+which may differ from its left limit;
+\item \emph{incoming ownership}: at a shared boundary the incoming
+stage governs; when its value is unknown the value is undefined, and
+the outgoing value is never used as a fallback;
+\item the \emph{internal repetition boundary} of a repeated sequence,
+which belongs to the incoming repetition; and
+\item the \emph{final sequence terminal convention}, under which the
+end of a repeated sequence takes the terminal convention of the final
+executed constituent, including fractional final repetitions.
+\end{itemize}
+The governing stage is identified independently of whether its value
+is established.
+
+\paragraph{Tabulated domains.} The first and last tabulated coordinates
+bound the domain of a tabulated stage. Explicit \texttt{begin\_time}
+and \texttt{end\_time} must coincide with them; a discrepancy is
+reported as a warning and neither value is silently selected. A single
+row defines a point domain. Tabulated values are never interpolated,
+extrapolated, sorted, or smoothed unless an interpolation is stated;
+with \texttt{previous} interpolation the value at the last coordinate
+$t_n$ is $q(t_n)=q_n$.
+
+\paragraph{Repeated sequences.} A repeated sequence repeats a reference
+sequence of constituent stages by translation with period $T$. The
+period is given by \texttt{period}, by \texttt{frequency} ($T=1/f$), by
+the intrinsic stage duration and the number of repetitions
+($T=(t_e-t_b)/N_c$), or by the constituent boundaries
+($T=t_{\mathrm{last},e}-t_{\mathrm{first},b}$) only when the optional
+property \texttt{reference\_extent\_complete} is \texttt{true}. Explicit
+\texttt{false} and omitted completeness are equivalent: the constituent
+times then never establish the period. The stage beginning is checked
+against the first constituent beginning, and event times never
+establish a period. For reference rows $[0,0]$ and $[2,8]$ with
+\texttt{previous} interpolation, a period of 2~s and two repetitions,
+the value at the internal repetition boundary $t=2$~s is 0 and the
+terminal value at $t=4$~s is 8, the final supplied observation. Large
+repetition counts are evaluated directly, without expanding the
+repetitions.
 
 \subsection{Multistage Loading Histories}
 \label{sec:lh-multistage}
 
-Consecutive stages must not overlap in time. Each stage after the
-first may state a transition: \texttt{continuous} requires the value at
-the end of the preceding stage to equal the value at the beginning of
-the following stage, whereas \texttt{discontinuous} admits a jump.
-Continuity is not assessed across an undocumented interval or across a
-change of temporal quantity, such as a change from direct force control
-to a derived stress target; an undocumented interval is never filled.
-A repeated sequence composes a reference sequence of constituent stages
-and repeats it by translation with a stated period, which is never
-inferred from the constituent times.
+Under decision LH-R06 only the transitions \texttt{continuous} and
+\texttt{discontinuous} exist, and an explicit transition establishes
+the adjacency of the stage with its predecessor. Adjacency may
+establish one missing shared boundary from the other, unless an event
+intervenes. A transition across a definite undocumented interval is an
+error, whereas an undocumented interval without a transition is
+admissible and is never filled. The first stage cannot carry a
+transition. Continuity compares the outgoing left limit of the
+preceding stage with the value of the incoming stage, only for
+comparable quantities and only where both values are established; a
+discrepancy is reported as a quantified warning. Stage beginnings that
+depend on events are admissible. An apparent nominal overlap is
+admissible only when the earlier stage may have terminated on an event
+after its own beginning; otherwise overlapping known interiors and a
+stage beginning before its predecessor are errors. Consecutive
+repetitions of a repeated sequence are adjacent by definition; a stated
+cycle transition is verified only when the boundary values are
+established.
 
 \subsection{Termination Criteria}
 \label{sec:lh-termination}
@@ -1778,9 +1898,22 @@ termination criteria of the types \texttt{specimen\_failure},
 \texttt{other}. A quantity threshold names the quantity, the
 comparison operator, the threshold value and unit, the vector component
 where applicable, its evaluation basis, and the Measurement Devices
-that observe it. A stage with an event-based end and no stated end
-time is established only at its beginning; the governing law is not
-extended into the unknown interval.
+that observe it. Several criteria are alternatives. A stated end time
+of an event-dependent stage is its intrinsic, prescribed end; the
+actual end, and therefore the chronology of the following stages, is
+not established.
+
+\paragraph{Conservative evaluation.} Under decisions LH-R07 and
+LH-R07a a stage with termination criteria, or with an unknown
+duration, is evaluated by default at its beginning only. On explicit
+request the prescribed law can be evaluated within its intrinsic domain,
+or within the mathematical domain of the parametrization when the end
+is unknown. A stage with an unknown beginning is not evaluated in
+absolute time. Evaluated values carry their quantity and unit. The
+CIVITA Browser shows only the initial point of such a stage, with a
+note that the prescribed law is available but the actual duration is
+not established. No event engine, threshold solving, or failure
+prediction is performed.
 
 \subsection{Environmental Conditions during Testing}
 \label{sec:lh-environment}
@@ -1803,11 +1936,12 @@ the scope of the conditioning properties of the Tests entity
 Units are identifiers of the CIVITA-wide Units Library
 (CIVITA-ADR-0017). Reported units are preserved and never converted;
 times are in seconds, and rates are implied by the unit per second.
-Nine SI reference units of the approved quantities have no Units
+Ten SI reference units of the approved quantities have no Units
 Library identifier at this revision (rad/s\textsuperscript{2},
 N/m\textsuperscript{3}, W/m\textsuperscript{3},
 mol/(m\textsuperscript{2}\,s), J/mol, V/m, A/m,
-1/(m\textsuperscript{2}\,s), and 1/m\textsuperscript{2}); the
+1/(m\textsuperscript{2}\,s), 1/m\textsuperscript{2}, and
+m\textsuperscript{-1} for the curvature); the
 dependency is registered under Workstream 08.09 (decision LH-D17), and
 no independent unit identifiers are defined by this entity. Because the
 Units Library does not yet define dimensions, the dimensional
@@ -1821,31 +1955,78 @@ Information that is not reported by the literature source is omitted,
 not estimated. An omitted property produces no diagnostic, and the
 validator never writes derived or default values into the record.
 Values derived from redundant parameters, such as a period derived from
-a frequency, are reported separately. Redundant parameters must agree
-within the computational tolerance
-$|a-b|\le 10^{-9}\max(|a|,|b|,s)$, which is not an approved reporting
-precision. The incomplete-information conventions of each
+a frequency, are reported separately.
+
+\paragraph{Computational tolerance and redundant parameters.} Decision
+LH-R03 sets the computational tolerance $\tau=10^{-9}$. Comparable
+quantities agree when $|a-b|\le\tau\max(|a|,|b|)$, and a residual
+equation $R=0$ is satisfied when $|R|\le\tau S$, where $S$ is the
+largest participating magnitude. The computational tolerance absorbs
+floating-point rounding only; it is not an experimental reporting
+precision, and independently rounded values reported by a publication
+may therefore disagree beyond it. Such a redundant discrepancy is a
+warning that quantifies the residual, the scale, and the relative
+discrepancy. The reported values are never recalculated, replaced, or
+averaged, and no undocumented precedence between them is chosen.
+Definite structural, domain, dimensional, and scientific contradictions
+remain errors; a load ratio discrepancy is a warning.
+
+\paragraph{Numerical reconstructibility.} A stage whose redundant
+parameters disagree, or whose tabulated endpoints are inconsistent, is
+not numerically reconstructed: it is neither evaluated nor drawn, and
+the validator reports the limitation separately from its errors and
+warnings. The incomplete-information conventions of each
 parametrization are stated in its catalog entry.
 
 \subsection{Scientific Validation and Representative Examples}
 \label{sec:lh-validation}
 
-Validation distinguishes four outcomes: structural errors against the
+Validation distinguishes five outcomes: structural errors against the
 generated JSON Schema; local scientific errors, such as a quantity that
-is not admissible in the category, an inconsistent redundant parameter,
-overlapping stages, or a violated continuous transition; nonblocking
-warnings, such as a transition stated across an undocumented interval;
-and unverified assumptions, such as dimensional compatibility.
-Dataset-level checks, including identifier uniqueness and the existence
-and consistency of the referenced Test, Boundary Interfaces, and
-Measurement Devices, and the downstream suitability of a record for
-Parameter Identification or Validation are not assessed at this
-revision.
+is not admissible in the category, overlapping stages, a transition
+across an undocumented interval, or a contradicted qualifier;
+nonblocking warnings, such as an inconsistent redundant parameter or a
+continuity discrepancy; reconstruction limitations; and unverified
+assumptions, such as dimensional compatibility. Dataset-level checks,
+including identifier uniqueness and the existence and consistency of
+the referenced Test, Boundary Interfaces, and Measurement Devices, and
+the downstream suitability of a record for Parameter Identification or
+Validation are not assessed at this revision.
+
+\paragraph{Qualifier semantics.} Under decision LH-R08 the qualifiers
+describe the complete prescribed history of the fundamental external
+loading quantity. \texttt{monotonic} admits plateaus, requires a change,
+and admits no reversal; \texttt{nonmonotonic} requires a reversal. The
+evidence is established analytically, never by graphical sampling or
+from the parametrization identifier: turning points follow from the
+phase and the partial cycles, so that a quarter cycle of a sinusoid
+beginning at its minimum is monotonic whereas a half cycle beginning at
+its midpoint reverses; discontinuities of rectangular waves, constituent
+and repetition boundaries of repeated sequences, and the values of
+successive stages also contribute. Multistage reversals are established
+from the values of chronologically ordered stages: individually
+constant stages with values 1, 3, and 2 reverse, even across
+undocumented intervals, whereas values 1, 2, and 3 separated by
+undocumented intervals leave the monotonicity undetermined, because
+the intervals may contain reversals. Each qualifier is classified as
+consistent, contradicted, or undetermined, and only a contradiction is
+an error. Under feedback control the external quantity may be
+unverifiable. The qualifiers \texttt{monotonic} and
+\texttt{nonmonotonic} do not apply to a complete vector history.
+
+\paragraph{Representation consistency.} The fundamental external
+loading quantity has one representation, scalar or vector, throughout
+the history, even when the root \texttt{value\_type} is omitted. Scalar
+and vector values are never converted into each other. A vector
+external quantity may be controlled through a scalar feedback target,
+whereas a vector external quantity cannot use one of the scalar
+approved transformations.
 
 Twenty-eight synthetic reference scenarios (LH-EX01 to LH-EX28) cover
 monotonic, cyclic, sustained, environmental, derived, feedback-loop,
-multistage, tabulated, and incompletely reported histories. They are
-kept as synthetic test fixtures of the schema repository under
+multistage, tabulated, and incompletely reported histories, and 130
+corrective regression cases cover the decisions LH-R01 to LH-R08. They
+are kept as synthetic test fixtures of the schema repository under
 CIVITA-ADR-EDB-0002, with expected values generated by the independent
 reference implementation, and are not experimental data. Each catalog
 entry of Appendix~\ref{app:temporal-parametrizations} gives a
@@ -1867,7 +2048,8 @@ the dataset-level and downstream checks remain subject to subsequent
 approval. Several implementation interpretations, such as the signed
 convention for rise and fall rates and the names of the derived-control
 reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
-independent review.
+independent review; interpretations superseded by the corrective
+decisions LH-R01 to LH-R08 are retained there as superseded.
 
 
 \section{Data}

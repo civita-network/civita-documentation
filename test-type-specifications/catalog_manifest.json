@@ -5,7 +5,7 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+    "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
     "schema_path": "tests.schema.json",
     "schema_sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
     "schema_version": "1.0.0",
@@ -15,13 +15,13 @@
     "vocabulary_version": "1.0.0",
     "vocabulary_status": "draft"
   },
-  "input_fingerprint": "bbba195658388148d6ac9803fb6e5acf128c1caefe3489641440a287e860a063",
+  "input_fingerprint": "c4a377aa1e760a4686eb82593ba10d2dd5dc593b82171e300f57ec36f0bad10e",
   "appendix": "Appendix-D.tex",
   "appendix_label": "app:test-types",
   "test_type_count": 2,
   "standard_count": 28,
   "catalog": "test-type-specifications/catalog.tex",
-  "catalog_sha256": "27168d197d85ca41ffdc77263da2c6413a2cb6b39a379c34ec9eafc9fdbc02dd",
+  "catalog_sha256": "55212f1e650d6b75e7969eac4fba2f6eb6ae19fcfabd3e3ea1e6c2949cc1e72f",
   "test_types": [
     {
       "term": "splitting_tension",
@@ -49,9 +49,9 @@
       "label": "sec:test-type-splitting_tension",
       "entry": "test-types/splitting_tension.tex",
       "parameters_latex": "test-type-specifications/splitting_tension_parameters.tex",
-      "parameters_latex_sha256": "d244c413ad6caafed60a7cefcf9a5fa45a5413d131daa9ce939705cff8ed3097",
+      "parameters_latex_sha256": "808b097f3285376e63d9b436952682ec176cd3364687ea8f38c68739a05e980e",
       "standards_latex": "test-type-specifications/splitting_tension_standards.tex",
-      "standards_latex_sha256": "2370ae2482a9f2eb5ebbe042c247830fc812f9995c33665aa8b41b2ad660b127"
+      "standards_latex_sha256": "2648d4ec087e43b0cecbb0b9671774b00e2fcb78ba870aeb10f530f3debcf878"
     },
     {
       "term": "unconfined_compression",
@@ -82,9 +82,9 @@
       "label": "sec:test-type-unconfined_compression",
       "entry": "test-types/unconfined_compression.tex",
       "parameters_latex": "test-type-specifications/unconfined_compression_parameters.tex",
-      "parameters_latex_sha256": "5996d9a384d41f6668c22b92cd9a3743c8b79e4e0613f54f727da714997c3835",
+      "parameters_latex_sha256": "de1985244abb9b853ce84563997652a37535d171e29c93ae9be0deb642178843",
       "standards_latex": "test-type-specifications/unconfined_compression_standards.tex",
-      "standards_latex_sha256": "78a9a0861b68efdf235a212aeb3e146e9d341dbb9582b4af04cbda60660cb7cc"
+      "standards_latex_sha256": "03af22bdf5308fc2a2ef303b5e9a5b5d10413b865df78fed58b42c6d93a8ea72"
     }
   ]
 }

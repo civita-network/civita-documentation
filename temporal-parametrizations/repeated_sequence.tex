@@ -20,8 +20,22 @@
 \draw[<->, gray, thin] (axis cs:3,3.35) -- node[above, font=\small, black] {$T$} (axis cs:6,3.35);
 \end{axis}
 \end{tikzpicture}
-\caption{Repeated sequence with $N = 2.5$: a reference sequence of a linear and a constant constituent followed by an undocumented interval (shaded reference domain $[t_b, t_b + T]$) is translated by $kT$. The undocumented intervals are not connected, and the final half repetition ends with the left limit of the constant constituent.}
+\caption{Repeated sequence with $N = 2.5$: a reference sequence of a linear and a constant constituent followed by an undocumented interval (shaded reference domain $[t_b, t_b + T]$) is translated by $kT$. The undocumented intervals are not connected, and the final half repetition ends with the terminal value of the final executed constituent, the constant constituent.}
 \label{fig:tp-repeated_sequence}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.6\linewidth, height=3.8cm,
+  xmin=0, xmax=4.6, ymin=-0.8, ymax=9.6, xtick={0,2,4}, xticklabels={$0$,$2$,$4$}, ytick={0,8}, yticklabels={$0$,$8$}]
+\addplot[thick] coordinates {(0,0) (4,0)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,0) (2,0) (4,8)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(2,8) (4,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Internal and terminal repetition boundaries (decision LH-R05): reference rows $[0,0]$ and $[2,8]$ with \texttt{previous} interpolation, $T = 2$~s and $N = 2$. At the internal repetition boundary $t = 2$~s the incoming repetition governs, $q(2) = 0$, and the final observation of the first repetition is not attained (open marker). At the terminal boundary the final executed constituent supplies its final tabulated observation, $q(4) = 8$, which differs from the left limit $q(4^-) = 0$ (open marker).}
+\label{fig:tp-repeated_sequence-boundaries}
 \end{figure}
 
 \paragraph{Representative example.} Ten repetitions of a loading to 100 and unloading to 0 (record unit \texttt{kN}), stored once as a reference sequence of two linear constituents.

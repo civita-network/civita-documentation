@@ -273,6 +273,10 @@ EXTRA_CHARACTERS = {
     "\u2099": r"\ensuremath{_{n}}", "\u03b1": r"\ensuremath{\alpha}", "\u03b8": r"\ensuremath{\theta}",
     "\u03ba": r"\ensuremath{\kappa}", "\u03be": r"\ensuremath{\xi}", "\u03c0": r"\ensuremath{\pi}",
     "\u03c3": r"\ensuremath{\sigma}", "\u03c4": r"\ensuremath{\tau}", "\u03c6": r"\ensuremath{\varphi}",
+    # SI reference units of the additional control quantities (decision LH-R01): m\u207b\u00b9 and \u03a9.
+    "\u00b9": r"\ensuremath{^{1}}", "\u03a9": r"\ensuremath{\Omega}",
+    # Corrective relations of the temporal parametrizations (decisions LH-R04, LH-R05).
+    "\u2264": r"\ensuremath{\leq}", "\u2265": r"\ensuremath{\geq}", "\u2212": r"\ensuremath{-}",
 }
 LATEX_SPECIALS = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
@@ -523,13 +527,16 @@ def keep_table_openings(text: str) -> str:
 
 def columns(*widths: str) -> str:
     """Build a longtable column specification of ragged-right paragraph
-    columns. One width may be '*', which takes the remaining line width."""
+    columns. Widths given as '*' share the remaining line width equally."""
     fixed = [w for w in widths if w != "*"]
     total = "+".join(fixed) if fixed else "0cm"
+    stars = sum(1 for w in widths if w == "*")
     specs = []
     for width in widths:
         if width == "*":
             width = rf"\dimexpr\linewidth-({total})-{2 * (len(widths) - 1)}\tabcolsep\relax"
+            if stars > 1:
+                width = rf"\dimexpr(\linewidth-({total})-{2 * (len(widths) - 1)}\tabcolsep)/{stars}\relax"
         specs.append(r">{\raggedright\arraybackslash}p{" + width + "}")
     return "@{}" + "".join(specs) + "@{}"
 
@@ -1674,7 +1681,7 @@ def render_temporal_parametrizations(vocab: Vocabulary, labels: set[str]) -> tup
                             if "admissible_values" in parameter else "")])
         if rows:
             out += [r"\noindent\textit{Parameters.}", ""]
-            out += table(columns("3.4cm", "1.3cm", "2.6cm", "*"), ["Parameter", "Symbol", "Dimension", "Definition"],
+            out += table(columns("3.4cm", "1.3cm", "3.1cm", "*"), ["Parameter", "Symbol", "Dimension", "Definition"],
                          rows, escape(entry["display_name"]))
             out.append("")
         for key, heading in (("relations", "Relations"), ("equivalent_parameter_combinations",

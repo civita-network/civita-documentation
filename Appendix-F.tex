@@ -36,14 +36,26 @@ governs.
 
 \paragraph{Time and domain.} All stages use the common experimental test time
 $t$ in seconds, zero at the beginning of the test. A stage occupies
-$[t_b, t_e]$. At a boundary shared by two stages the incoming stage governs
-(right-continuous convention). The value at the terminal boundary of a stage
-is its left limit, so a final complete or fractional cycle never starts an
-additional cycle. Undocumented intervals between stages are neither
-interpolated nor assumed to be zero, and no value is extrapolated beyond the
-established domain of a stage. A stage whose end is established only by an
-event-based termination criterion is known at its beginning; its prescribed
-law continues until the unknown termination.
+$[t_b, t_e]$. Values are right-continuous, and decision LH-R05 distinguishes
+five boundary notions. The \emph{outgoing left limit} $q(t_e^-)$ is the limit
+of a stage at its end and is the value compared in continuity verification.
+The \emph{individual terminal value} is the value a stage supplies at its own
+end: its left limit for the analytical parametrizations, so a final complete
+or fractional cycle never starts an additional cycle, and the explicitly
+supplied \emph{final tabulated observation} for a tabulated stage, which may
+differ from its left limit. Under \emph{incoming ownership} the incoming stage
+governs a boundary shared by two stages; when its value is unknown, the value
+remains undefined and the outgoing value is not substituted. Within a repeated
+sequence an \emph{internal repetition boundary} belongs to the incoming
+repetition, and the \emph{final sequence terminal convention} applies the
+terminal convention of the final executed constituent at the end of the
+sequence, including a fractional final repetition. Undocumented intervals
+between stages are neither interpolated nor assumed to be zero, and no value
+is extrapolated beyond the established domain of a stage. A stage with
+event-based termination criteria, or with an unknown duration, is evaluated by
+default at its beginning only (decision LH-R07a); its prescribed law is
+evaluated within its intrinsic or mathematical domain only on explicit
+request.
 
 \paragraph{Periodic conventions.} For the four periodic parametrizations,
 \begin{equation*}
@@ -59,11 +71,16 @@ histories the period, frequency, number of cycles and waveform shape are
 common to all components; amplitude, midpoint and phase may differ by
 component. The load ratio $R = q_{\min}/q_{\max}$ uses the signed extrema.
 
-\paragraph{Numerical consistency.} Redundant parameters must satisfy their
-relations within the computational tolerance
-$|a - b| \leq \tau_{\mathrm{rel}} \max(|a|, |b|, s)$ with
-$\tau_{\mathrm{rel}} = 10^{-9}$. This tolerance absorbs floating-point
-round-off only; it is not a reporting precision.
+\paragraph{Numerical consistency.} Redundant parameters are compared with
+the computational tolerance $\tau = 10^{-9}$ of decision LH-R03: comparable
+quantities agree when $|a - b| \leq \tau \max(|a|, |b|)$, and a residual
+equation $R = 0$ is satisfied when $|R| \leq \tau S$, with $S$ the largest
+participating magnitude. This tolerance absorbs floating-point round-off only;
+it is not an experimental reporting precision. A discrepancy beyond it is a
+warning that quantifies the discrepancy; the reported values are neither
+recalculated, replaced nor averaged, and the stage is not reconstructed.
+Definite contradictions, such as a nonpositive derived duration, remain
+errors.
 
 \paragraph{Illustrations.} The illustrations are concise mathematical sketches
 in grayscale with experimental test time on the horizontal axis and the
