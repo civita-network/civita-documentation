@@ -130,12 +130,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "73e3db3cf92e5d5d9cffadf589ca3a4f847d98a5db54e65f9098e5dbb318be16",
+      "canonical_sha256": "d32ded6b83c52f1f7940b65ae49f76ee08c27c893a3a1263b18c33d279cbd935",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "1a917d2f1ec4618d59bdd1302a750b3236139c54",
-    "source_tree_digest": "b7c953ce9d6853290b74ec584d95f7b2591d107c001f95293ab6a446db34e0df",
+    "source_commit": "3a19a99dcceb18cacd8bed5f37e711d106765309",
+    "source_tree_digest": "9c44ca8b8962bb68d2bb26a9ed2257a7f78ca8990de5b7e642d498b23e096473",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -144,14 +144,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52170765378"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52181081406"
   },
   "outputs": [
     {
-      "bytes": 3086566,
+      "bytes": 3109294,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "d9570050782e57861e365020570a905bad8bb55a16e34a8a049a8257cf442a42"
+      "sha256": "0290aecf938073d20dfa02373921ca653e313fb925c7cee29a0c0b943d8b132e"
     }
   ],
   "publication": {
@@ -172,6 +172,16 @@
       "repository": "https://github.com/civita-network/civita-benchmarking"
     },
     {
+      "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+      "consumers": [
+        "appendix-c",
+        "appendix-d",
+        "appendix-f",
+        "chapter-8"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
       "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
       "consumers": [
         "figure:test-splitting-tension-configuration"
@@ -188,10 +198,6 @@
     {
       "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
       "consumers": [
-        "appendix-c",
-        "appendix-d",
-        "appendix-f",
-        "chapter-8",
         "figure:database-hierarchy"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
