@@ -5,7 +5,7 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+    "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
     "schema_path": "tests.schema.json",
     "schema_sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
     "schema_version": "1.0.0",
@@ -21,7 +21,7 @@
   "test_type_count": 2,
   "standard_count": 28,
   "catalog": "test-type-specifications/catalog.tex",
-  "catalog_sha256": "55212f1e650d6b75e7969eac4fba2f6eb6ae19fcfabd3e3ea1e6c2949cc1e72f",
+  "catalog_sha256": "33d09862db803f907cf35e4890f3dd9524df4fbdd0cf0e14638470a06918ab8d",
   "test_types": [
     {
       "term": "splitting_tension",
@@ -49,9 +49,9 @@
       "label": "sec:test-type-splitting_tension",
       "entry": "test-types/splitting_tension.tex",
       "parameters_latex": "test-type-specifications/splitting_tension_parameters.tex",
-      "parameters_latex_sha256": "808b097f3285376e63d9b436952682ec176cd3364687ea8f38c68739a05e980e",
+      "parameters_latex_sha256": "b92a50cbc3722aff316fcce4a36e122e4ca6ced8b0848ff5eb63f36592b8efab",
       "standards_latex": "test-type-specifications/splitting_tension_standards.tex",
-      "standards_latex_sha256": "2648d4ec087e43b0cecbb0b9671774b00e2fcb78ba870aeb10f530f3debcf878"
+      "standards_latex_sha256": "69d1ba25c27ee22f3454cb5a0ba0cf5a1353dcc7f9be54667703e4b82f68ebc6"
     },
     {
       "term": "unconfined_compression",
@@ -82,9 +82,9 @@
       "label": "sec:test-type-unconfined_compression",
       "entry": "test-types/unconfined_compression.tex",
       "parameters_latex": "test-type-specifications/unconfined_compression_parameters.tex",
-      "parameters_latex_sha256": "de1985244abb9b853ce84563997652a37535d171e29c93ae9be0deb642178843",
+      "parameters_latex_sha256": "48553224f9138434ef6319158d6c00683854318554aca62c42f05cac2ab3e739",
       "standards_latex": "test-type-specifications/unconfined_compression_standards.tex",
-      "standards_latex_sha256": "03af22bdf5308fc2a2ef303b5e9a5b5d10413b865df78fed58b42c6d93a8ea72"
+      "standards_latex_sha256": "3503232b273f621b45bc3de9a70537e0e3f11632e5d3d45b896945760dd85dee"
     }
   ]
 }

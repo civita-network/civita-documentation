@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "0ec6f00b5daf4680f3b5e264e068f9e23cb18e392e2e7de8e369bdd65bc51c45",
+      "manifest_canonical_sha256": "a98b636cb82b9c078082844c10999ca6643f6e5c5d5c96b430a6f0fe08262f87",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "d5069906642e57e5e5be1dabbaa6990b71a23d702332b76125a3f9457fc64452",
+      "manifest_canonical_sha256": "fb6812bc71a9819193bd3d92c78177e03c4358a39c07721dab9a5b306f32e5d9",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -215,7 +215,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -244,7 +244,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "6603785e2dc5db2391177ef18e48923f946c7606f77aa5bdd9eb1334f56d7799",
+      "manifest_canonical_sha256": "2a23c91bec7ea29abda95ed7fcabeb3ea418ef595114e1c7dbda55a74b78c14b",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -267,7 +267,7 @@
       ],
       "sources": [
         {
-          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -293,7 +293,7 @@
       "id": "appendix-f",
       "label": "app:temporal-parametrizations",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "d5069906642e57e5e5be1dabbaa6990b71a23d702332b76125a3f9457fc64452",
+      "manifest_canonical_sha256": "fb6812bc71a9819193bd3d92c78177e03c4358a39c07721dab9a5b306f32e5d9",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -332,7 +332,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -389,7 +389,7 @@
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
         "revisions": [
           {
-            "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+            "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
             "consumers": [
               "appendix-c",
               "appendix-f",
@@ -836,7 +836,7 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
           "consumers": [
             "appendix-c",
             "appendix-d",
