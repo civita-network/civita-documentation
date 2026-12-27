@@ -11,6 +11,7 @@
       "Appendix-C.tex",
       "Appendix-D.tex",
       "Appendix-E.tex",
+      "Appendix-F.tex",
       "Part-I.tex",
       "Part-II.tex",
       "Part-III.tex",
@@ -71,6 +72,15 @@
       "schemas/reinforcement_materials.tex",
       "schemas/specimens.tex",
       "schemas/tests.tex",
+      "temporal-parametrizations/constant.tex",
+      "temporal-parametrizations/constant_with_initial_ramp.tex",
+      "temporal-parametrizations/linear.tex",
+      "temporal-parametrizations/rectangular.tex",
+      "temporal-parametrizations/repeated_sequence.tex",
+      "temporal-parametrizations/sinusoidal.tex",
+      "temporal-parametrizations/tabulated.tex",
+      "temporal-parametrizations/trapezoidal.tex",
+      "temporal-parametrizations/triangular.tex",
       "test-type-specifications/catalog.tex",
       "test-type-specifications/splitting_tension_parameters.tex",
       "test-type-specifications/splitting_tension_standards.tex",
@@ -81,21 +91,33 @@
       "vocabularies/aggregate_types.tex",
       "vocabularies/air_entrainment_types.tex",
       "vocabularies/bar_designations.tex",
+      "vocabularies/boundary_interface_roles.tex",
       "vocabularies/boundary_interface_types.tex",
       "vocabularies/catalog.tex",
       "vocabularies/cement_types.tex",
+      "vocabularies/chemical_species.tex",
+      "vocabularies/condition_bases.tex",
       "vocabularies/conditioning_purposes.tex",
       "vocabularies/conditioning_types.tex",
+      "vocabularies/control_modes.tex",
+      "vocabularies/control_transformations.tex",
+      "vocabularies/environmental_media.tex",
       "vocabularies/fiber_types.tex",
       "vocabularies/fly_ash_classes.tex",
       "vocabularies/geometry_standards.tex",
       "vocabularies/hydration_accelerator_types.tex",
+      "vocabularies/loading_categories.tex",
+      "vocabularies/loading_history_qualifiers.tex",
+      "vocabularies/loading_quantities.tex",
       "vocabularies/materials_class.tex",
+      "vocabularies/pressure_references.tex",
       "vocabularies/reinforcement_material_types.tex",
       "vocabularies/rheology_modifier_types.tex",
       "vocabularies/source_types.tex",
       "vocabularies/structural_form_types.tex",
       "vocabularies/superplasticizer_types.tex",
+      "vocabularies/temporal_parametrizations.tex",
+      "vocabularies/termination_criterion_types.tex",
       "vocabularies/test_types.tex",
       "vocabularies/water_reducer_types.tex",
       "working_group.tex"
@@ -108,12 +130,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "80aa02f13d7d66347df11bc9e8e8f7cdf662cb1c212b58860978c6d2858888fd",
+      "canonical_sha256": "73e3db3cf92e5d5d9cffadf589ca3a4f847d98a5db54e65f9098e5dbb318be16",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "5e3fb687bfbe329e77b6c842da01c8095ceac1e5",
-    "source_tree_digest": "213c90fc3fced54ae92435658e696c874dd441a513048cae6049797c22615c49",
+    "source_commit": "1a917d2f1ec4618d59bdd1302a750b3236139c54",
+    "source_tree_digest": "b7c953ce9d6853290b74ec584d95f7b2591d107c001f95293ab6a446db34e0df",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -122,14 +144,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52161285170"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52170765378"
   },
   "outputs": [
     {
-      "bytes": 2908655,
+      "bytes": 3086566,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "6fd2c077afcb5d54e275a32feab006ddc0b814b527be1924712bfe2f578d13f0"
+      "sha256": "d9570050782e57861e365020570a905bad8bb55a16e34a8a049a8257cf442a42"
     }
   ],
   "publication": {
@@ -150,22 +172,6 @@
       "repository": "https://github.com/civita-network/civita-benchmarking"
     },
     {
-      "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
-      "consumers": [
-        "appendix-c",
-        "appendix-d",
-        "chapter-8"
-      ],
-      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
-    },
-    {
-      "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
-      "consumers": [
-        "figure:database-hierarchy"
-      ],
-      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
-    },
-    {
       "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
       "consumers": [
         "figure:test-splitting-tension-configuration"
@@ -180,11 +186,29 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
     {
+      "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
+      "consumers": [
+        "appendix-c",
+        "appendix-d",
+        "appendix-f",
+        "chapter-8",
+        "figure:database-hierarchy"
+      ],
+      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+    },
+    {
+      "commit": "1c508a2da4687f05cbdbbdce1645eb113d9298d7",
+      "consumers": [
+        "appendix-c",
+        "appendix-f"
+      ],
+      "repository": "https://github.com/civita-network/civita-schema"
+    },
+    {
       "commit": "92e94f07db167ffa8f2779a42e2611074d9aed20",
       "consumers": [
         "appendix-a",
-        "appendix-b",
-        "appendix-c"
+        "appendix-b"
       ],
       "repository": "https://github.com/civita-network/civita-schema"
     }
