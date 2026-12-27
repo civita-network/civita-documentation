@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "34e2e16ab1b21631d448887581c7a96afcec53300ebfc256991708b2bb2a1948",
+      "manifest_canonical_sha256": "8c1540b14b29851507107f1bd149a0d8566b6b5780673df47e711dca19e03566",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -166,7 +166,7 @@
       "category": "A",
       "counts": {
         "empty_vocabulary_count": 1,
-        "term_count": 270,
+        "term_count": 271,
         "vocabulary_count": 19
       },
       "generator": {
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "d44b5ad93749e9f39d26d97c6f557d22f1b13b4f1aefcafbfebb898d7e1fd7f4",
+      "manifest_canonical_sha256": "6c3f9ecec916c5b8817d7018dcbddcafc3cc019892106cb2d4918b0929f8fc75",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -203,7 +203,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -222,8 +222,8 @@
       "appendix_source": "Appendix-D.tex",
       "category": "A",
       "counts": {
-        "standard_count": 17,
-        "test_type_count": 1
+        "standard_count": 28,
+        "test_type_count": 2
       },
       "generator": {
         "script": "scripts/generate_schema_reference.py",
@@ -232,9 +232,11 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "d1e97921d2b3a57bc40f1336a9aec19c7e8370c6d4fdc36dcfa65cca00b18fbe",
+      "manifest_canonical_sha256": "544f3c948af12cea4cff2f513471af52b8134cde2e081561d923f9875c3d39d6",
       "outputs": [
         "test-type-specifications/catalog.tex",
+        "test-type-specifications/splitting_tension_parameters.tex",
+        "test-type-specifications/splitting_tension_standards.tex",
         "test-type-specifications/unconfined_compression_parameters.tex",
         "test-type-specifications/unconfined_compression_standards.tex"
       ],
@@ -253,7 +255,7 @@
       ],
       "sources": [
         {
-          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -313,7 +315,7 @@
             "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
           },
           {
-            "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+            "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
             "consumers": [
               "appendix-c",
               "chapter-8"
@@ -327,7 +329,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "fdcfb50b38020a66db7db69996c59cd5c2937555d8280edeac05ec56ebe98b1a",
+    "canonical_sha256": "3731c91bb7e6e1d9486ea2fdfd3c8bd9badd2fa2758ef3862c79b651f7ea714a",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -362,7 +364,7 @@
     },
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation"
   },
-  "figure_inventory_size": 19,
+  "figure_inventory_size": 20,
   "figures": [
     {
       "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification.",
@@ -586,6 +588,28 @@
       ]
     },
     {
+      "basis": "Derived copy of the illustration of the test type splitting_tension, adopted under CIVITA-ADR-EDB-0019 (decisions ST-00 to ST-16, 2026-12-27) and drawn under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "category": "synchronized",
+      "id": "test-splitting-tension-configuration",
+      "label": "fig:test-splitting-tension-configuration",
+      "path": "figs/test_types/splitting_tension.pdf",
+      "provenance_record": "provenance/declarations.json",
+      "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444",
+      "source": {
+        "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+        "declared_by": "test-figures/integrity.json",
+        "integrity_key": "splitting_tension",
+        "integrity_record": "test-figures/integrity.json",
+        "path": "test-figures/generated/splitting_tension.pdf",
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
+      },
+      "title": "Splitting tension test type: illustrative configuration",
+      "used_in": [
+        "test-types/splitting_tension.tex"
+      ]
+    },
+    {
       "basis": "Derived copy of the illustration of the test type unconfined_compression, revised under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03, approved 2026-12-26; the revision replaces the illustration approved as CIVITA-ADR-EDB-0015 UC-13). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
       "category": "synchronized",
       "id": "test-unconfined-compression-configuration",
@@ -642,6 +666,7 @@
       "Reinforcement-Library-Catalog.tex",
       "Appendix-C.tex",
       "Appendix-D.tex",
+      "test-types/splitting_tension.tex",
       "test-types/unconfined_compression.tex",
       "Appendix-E.tex",
       "benchmarks/BCK0001.tex",
@@ -690,11 +715,12 @@
           ]
         },
         {
-          "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
           "consumers": [
             "appendix-c",
             "appendix-d",
-            "chapter-8"
+            "chapter-8",
+            "figure:test-splitting-tension-configuration"
           ],
           "resources": [
             {
@@ -939,7 +965,7 @@
                 "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/test_types.json",
-              "sha256": "72ae80427319d443addcb41da5971421bf5dac996f318284045611a3774c36c2",
+              "sha256": "217b9b4c64152f305fbe7323e33e5a99126c796fc4443b63c1d2dbd50e7afd20",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -1075,12 +1101,19 @@
             },
             {
               "consumers": [
+                "figure:test-splitting-tension-configuration"
+              ],
+              "path": "test-figures/generated/splitting_tension.pdf",
+              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
+            },
+            {
+              "consumers": [
                 "appendix-c",
                 "appendix-d",
                 "chapter-8"
               ],
               "path": "tests.schema.json",
-              "sha256": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e",
+              "sha256": "c74277adc5ed78eccadafdbe92a7c0bbbb73c15ad78515f57d7e5b0f791a12c6",
               "status": "draft",
               "version": "1.0.0"
             }

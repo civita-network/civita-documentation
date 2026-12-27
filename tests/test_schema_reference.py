@@ -426,6 +426,46 @@ class SyntheticTests(unittest.TestCase):
         with self.assertRaisesRegex(gen.GenerationError, "unsupported keyword 'contains'"):
             self.repo.build()
 
+    def test_supported_non_ascii_characters_render_and_others_fail(self):
+        # Approved titles: ASTM C469/C469M (U+2019, CIVITA-ADR-EDB-0015) and ABNT NBR 7222 (CIVITA-ADR-EDB-0019).
+        title = "Determinação da resistência à tração por compressão diametral de corpos de prova cilíndricos"
+        self.assertEqual(gen.escape(gen.check_text(title, "title")),
+                         r"Determina\c{c}\~{a}o da resist\^{e}ncia \`{a} tra\c{c}\~{a}o por compress\~{a}o diametral de "
+                         r"corpos de prova cil\'{i}ndricos")
+        self.assertEqual(gen.escape(gen.check_text("Poisson\u2019s Ratio", "title")), r"Poisson\textquoteright{}s Ratio")
+        for character in ("\u00f6", "\u00e9", "\u2013", "\u00b0"):
+            with self.assertRaisesRegex(gen.GenerationError, f"unsupported character U\\+{ord(character):04X}"):
+                gen.check_text(f"x{character}", "title")
+
+    def test_distinct_values_constraint(self):
+        # The negated equality of two enumerated parameters (splitting_tension, CIVITA-ADR-EDB-0019, ST-06) is the
+        # only supported negation; every other form fails closed.
+        def clause(value):
+            return {"type": "object", "properties": {"a": {"const": value}, "b": {"const": value}},
+                    "required": ["a", "b"]}
+
+        def parameters(negation):
+            return {"type": "object", "properties": {"a": {"type": "string", "enum": ["x", "y"]},
+                                                     "b": {"type": "string", "enum": ["x", "y"]}},
+                    "not": negation}
+
+        ctx = gen.SchemaContext("tests", {}, Path("."), "tests.schema.json")
+        self.assertIsNone(gen.distinct_values_constraint({"type": "object"}, ctx, "/p"))
+        self.assertEqual(gen.distinct_values_constraint(parameters({"anyOf": [clause("x"), clause("y")]}), ctx, "/p"),
+                         ("a", "b"))
+        unequal = clause("x")
+        unequal["properties"]["b"] = {"const": "y"}
+        extra = clause("y")
+        extra["additionalProperties"] = False
+        for negation in ({"anyOf": [clause("x")]},  # a value of the enum is not covered
+                         {"anyOf": [clause("x"), clause("y"), clause("z")]},  # a value outside the enum
+                         {"anyOf": [clause("x"), unequal]},
+                         {"anyOf": [clause("x"), extra]},
+                         {"anyOf": [clause("x"), clause("y")], "required": ["a"]},
+                         {"required": ["a"]}):
+            with self.assertRaisesRegex(gen.GenerationError, "unsupported not constraint"):
+                gen.distinct_values_constraint(parameters(negation), ctx, "/p")
+
     def test_unsupported_condition_fails(self):
         schema = beta_schema()
         schema["allOf"][0]["if"] = {"properties": {"mode": {"const": "first"}}}  # true when mode is absent
@@ -724,6 +764,8 @@ class AuthoritativeSourceTests(unittest.TestCase):
             parameters_tex = self.outputs[f"test-type-specifications/{name}_parameters.tex"].decode()
             parameters = definition["properties"]["parameters"]
             rows = field_rows(parameters_tex)
+            if "not" in parameters:
+                self.assertIn("must differ (negated equality constraint at", parameters_tex, name)
             for parameter in parameters["properties"]:
                 self.assertIn(parameter, rows, f"{name}.{parameter}")
                 if parameter in parameters.get("required", []):

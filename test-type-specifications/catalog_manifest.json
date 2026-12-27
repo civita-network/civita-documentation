@@ -5,24 +5,54 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "8260b17711be3a669f6f45046aeb07a9ca9bd35e",
+    "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
     "schema_path": "tests.schema.json",
-    "schema_sha256": "2c1368407612ad7be9e27edca4bb7f1cd1e548004115e9fc88152d313102fd2e",
+    "schema_sha256": "c74277adc5ed78eccadafdbe92a7c0bbbb73c15ad78515f57d7e5b0f791a12c6",
     "schema_version": "1.0.0",
     "schema_status": "draft",
     "vocabulary_path": "concrete-experimental-database-vocab/test_types.json",
-    "vocabulary_sha256": "72ae80427319d443addcb41da5971421bf5dac996f318284045611a3774c36c2",
+    "vocabulary_sha256": "217b9b4c64152f305fbe7323e33e5a99126c796fc4443b63c1d2dbd50e7afd20",
     "vocabulary_version": "1.0.0",
     "vocabulary_status": "draft"
   },
-  "input_fingerprint": "d7914d64f95555cd80881c4063f47c8c3392e002b2d654e196889b8526d71372",
+  "input_fingerprint": "da3a3d8e7e273ae202c34ca83ecfb1e161ef9c45bd653744bd8c5508bc28c631",
   "appendix": "Appendix-D.tex",
   "appendix_label": "app:test-types",
-  "test_type_count": 1,
-  "standard_count": 17,
+  "test_type_count": 2,
+  "standard_count": 28,
   "catalog": "test-type-specifications/catalog.tex",
-  "catalog_sha256": "9566b9473aa4eaba1701cd3035431654985cd2a37b45789054839f16ae5e03cb",
+  "catalog_sha256": "de5afd860936cc9ce46eb7d1ddd6711822fe744bc8de48e9a786b61fa7df4adc",
   "test_types": [
+    {
+      "term": "splitting_tension",
+      "definition_pointer": "tests.schema.json#/$defs/test_types/$defs/splitting_tension",
+      "definition_sha256": "27663fb0738a448cdc30102b5d082e126b85da76ca2ffe9e8dbe57563b40aeb9",
+      "required_parameters": [
+        "loading_axis",
+        "load_line_axis"
+      ],
+      "test_standards": [
+        "ASTM C496/C496M",
+        "ASTM C42/C42M",
+        "AASHTO T 198",
+        "AASHTO T 24M/T 24",
+        "EN 12390-6",
+        "BS 1881-117",
+        "ISO 1920-4",
+        "ISO 4108",
+        "JIS A 1113",
+        "AS 1012.10",
+        "IS 5816",
+        "IS 516 (Part 1/Sec 1)",
+        "ABNT NBR 7222"
+      ],
+      "label": "sec:test-type-splitting_tension",
+      "entry": "test-types/splitting_tension.tex",
+      "parameters_latex": "test-type-specifications/splitting_tension_parameters.tex",
+      "parameters_latex_sha256": "9c78b6ca4b6bd4dd33ff2ffc352030db3a60f53f51591fffd6cf68dc826019f2",
+      "standards_latex": "test-type-specifications/splitting_tension_standards.tex",
+      "standards_latex_sha256": "a43997dedad8a6950558492ab617b23e69c4118747de099b5f3da953f85f7e8e"
+    },
     {
       "term": "unconfined_compression",
       "definition_pointer": "tests.schema.json#/$defs/test_types/$defs/unconfined_compression",
@@ -52,9 +82,9 @@
       "label": "sec:test-type-unconfined_compression",
       "entry": "test-types/unconfined_compression.tex",
       "parameters_latex": "test-type-specifications/unconfined_compression_parameters.tex",
-      "parameters_latex_sha256": "b3bc6108aa4088ec0e5db566d04396497a40a529f23b38a4f043f3b813544262",
+      "parameters_latex_sha256": "e24714afc102478bc764912730cda511a1508e2e4b1aefa59456d247eecf3ae1",
       "standards_latex": "test-type-specifications/unconfined_compression_standards.tex",
-      "standards_latex_sha256": "f947516e09b911355052e8e547c933b938e959793e28dfc45756b5cf5d826236"
+      "standards_latex_sha256": "2e2bf476853f08aed24f0aaebedcb0742d792f9c2cf1ddc9eecf14eeff0fef15"
     }
   ]
 }

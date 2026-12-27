@@ -1,0 +1,375 @@
+%============================================================
+% Experimental Test Types Catalog (Appendix D): catalog entry of the canonical
+% test type splitting_tension.
+%
+% Approved scientific definition: CIVITA-ADR-EDB-0019 (ST-00 to ST-16),
+% 2026-12-27. Entry structure: CIVITA-ADR-DOC-0001, EDD-07. Manually written
+% from the approved scientific definition of the candidate
+% cusatis_2026_12_27_2_splitting_tension.zip. The parameter and standards tables
+% are generated from tests.schema.json (test-type-specifications/); the
+% vocabulary entry is generated from test_types.json
+% (vocabularies/test_types.tex). The schema and the vocabulary remain the single
+% machine-readable sources.
+%============================================================
+\section{Splitting Tension}
+\label{sec:test-type-splitting_tension}
+
+\subsection{Definition, Purpose, Scope, and Exclusions}
+
+The canonical test type \texttt{splitting\_tension} has an approved
+scientific definition (CIVITA-ADR-EDB-0019). Its vocabulary entry is
+listed in Section~\ref{vocab:test_types} and its validation definition,
+including the standards catalogue with titles and lifecycle statuses, in
+Section~\ref{sec:test-type-definitions} and in
+Sections~\ref{sec:test-type-splitting_tension-parametrization}
+and~\ref{sec:test-type-splitting_tension-standards} of this entry. The
+approved definition reads:
+characterization of the tensile behavior of concrete and other
+cementitious materials by indirect tension, in which two opposing
+compressive loads applied along narrow, parallel strips on opposite
+sides of a specimen are intended to induce tensile stress normal to the
+nominal splitting plane containing the strips and splitting along that
+plane, including elastic response, splitting tensile strength, cracking
+and post-cracking response, and cyclic, fatigue or high-rate response;
+specimens with an intentionally introduced notch or crack, wedge
+loading, punch loading, and tests intended to characterize bond at a
+predetermined interface between separately produced materials are
+excluded.
+
+\paragraph{Scientific purpose and scope.}
+The definition states why the test is conducted and its nominal
+configuration, not what is observed. Splitting tensile strength,
+force--deformation or force--crack-opening responses, and failure modes
+are outcomes recorded as experimental data. A record is admissible
+whether or not the specimen actually splits along the nominal plane:
+fatigue run-outs, tests stopped before failure, and secondary cracking
+or crushing near the strips are outcomes, not grounds for exclusion.
+The nominal splitting tensile strength is not the uniaxial tensile
+strength; it depends on the specimen size and on the relative width of
+the loaded strips~\cite{rocco_etal_1999,rocco_etal_2001}.
+One test type covers circular cylinders and discs, molded or cored,
+cubes and rectangular prisms; load transfer through bearing strips,
+packing, rods, loading pieces, curved jaws, or machined flats (flattened
+discs); any loading rate, monotonic, cyclic, fatigue, or high-rate (for
+example, in a split Hopkinson pressure bar); and any measured response.
+The material scope is concrete and other cementitious materials, for
+example mortar and fiber-reinforced or printed concrete; rock and
+non-cementitious materials are outside the scope.
+
+\paragraph{Exclusions.}
+Excluded are specimens with an intentionally introduced notch or crack
+(for example, the cracked Brazilian disc, whose purpose is
+fracture-mechanics characterization); wedge splitting; punch (double
+punch) loading; specimens with discrete structural reinforcement; and
+tests intended to characterize bond at a predetermined interface
+between separately produced materials (for example, a substrate and a
+repair layer, overlays, or joints between separately cast pours), which
+serve a distinct purpose~\cite{momayez_etal_2005}. Deriving fracture
+parameters by inverse analysis of an admissible test does not create a
+separate purpose. The test type is distinct from direct tension
+(uniaxial tensile loading of the specimen), flexure (bending), wedge
+splitting and cracked-disc tests (fracture parameters from an introduced
+crack), double punch tests (axial punches, radial multiple cracking),
+and \texttt{unconfined\_compression} (nominally uniaxial compression,
+Section~\ref{sec:test-type-unconfined_compression}).
+
+\paragraph{Specimen applicability.}
+The following requirements are mandatory:
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+    \item concrete or another cementitious material, with or without
+    dispersed fibers; fibers are mix-design constituents of the material
+    batch, not structural reinforcement;
+    \item no discrete structural reinforcement;
+    \item no intentionally introduced notch or precrack;
+    \item a solid specimen with two opposite boundary regions on which
+    narrow, parallel loaded strips lie in one plane through the
+    specimen: circular cylinders and discs on two diametrically opposite
+    generatrices, and cubes and rectangular prisms on the center lines of
+    two opposite faces; other shapes only where physically compatible;
+    \item a specimen made from a single material batch, as required by
+    the Specimens entity.
+\end{enumerate}
+Single-batch layered (printed) specimens are admissible, including
+their tensile behavior across the printed layers, even where a study
+frames it as interlayer adhesion~\cite{wolfs_bos_salet_2019}: the layers
+belong to one manufactured material, and the two axes record the
+orientation. Specimens of two or more separately produced cementitious
+materials are scientifically possible splitting configurations when the
+purpose is tensile behavior, but they are not admissible until a
+representation of several material batches and their layout is
+approved; dedicated interface-bond tests are excluded by purpose
+regardless. Molded cylinders, cores, discs, cubes, and prisms are
+typical, not mandatory, and all dimensions are geometry data without
+constraint. Standard-specific requirements, for example the minimum core
+diameter of EN~12390-6, the exclusion of cores by AS~1012.10, or the
+exclusion of reinforced cores for splitting by ASTM~C42/C42M, are not
+requirements of the test type.
+
+\subsection{Terminology, Identifier, Aliases, and Ambiguity}
+
+Records use the canonical identifier \texttt{splitting\_tension}, which
+names the mechanism and the purpose and applies to every admitted
+specimen shape. Four aliases are recorded, none ambiguous:
+\texttt{splitting\_tensile\_test} (title of ASTM~C496/C496M),
+\texttt{tensile\_splitting\_test} (title of EN~12390-6),
+\texttt{brazilian\_test} (after the independent proposals of the test by
+Carneiro and by Akazawa in 1943~\cite{fairbairn_ulm_2002}), and
+\texttt{split\_cylinder\_test}. Aliases serve search and disambiguation
+only and are not admissible as the test type of a record. The terms
+\emph{indirect tensile test} and \emph{indirect tension} are not
+aliases, because they designate a category that also covers flexural
+tests; \emph{diametral compression test} and \emph{Brazilian disc test}
+are not aliases, because they describe the configuration and are also
+used for cracked-disc fracture studies.
+
+\subsection{Reference Configuration and Illustration}
+
+\noindent\textit{This subsection is illustrative; it establishes no
+requirement beyond the normative text of the other subsections.}
+
+Figure~\ref{fig:test-splitting-tension-configuration} illustrates the
+test type according to the CIVITA Test Figure Design Standard, for a
+representative cube of the Geometry Library (\texttt{GLOB-GEO0002})
+with \texttt{loading\_axis}~$=z$ and \texttt{load\_line\_axis}~$=x$. The
+coordinate axes and the origin are those of the geometry; no
+independent test coordinate system is introduced. Panel~(d) shows an
+alternative configuration, a representative circular cylinder
+(\texttt{GLOB-GEO0003}) with \texttt{loading\_axis}~$=y$ and
+\texttt{load\_line\_axis}~$=z$: the definition admits both cylinders or
+discs and cubes or prisms, with a distinct compatibility rule for
+cylinders, and the cylinder is the reference specimen of most
+applicable standards and the classical Brazilian configuration. The
+choice of the cylinder is representative and not prescribed.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]
+    {./figs/test_types/splitting_tension.pdf}
+    \caption{Illustrative configuration of the test type
+    \texttt{splitting\_tension} for a representative cube
+    (\texttt{GLOB-GEO0002}) with \texttt{loading\_axis}~$=z$,
+    \texttt{load\_line\_axis}~$=x$ and the nominal loaded width
+    \texttt{loaded\_width\_mm} shown symbolically: (a)~specimen between
+    two load-transfer strips along the center lines of the faces normal
+    to~$z$; (b)~coordinate system of the geometry, the loaded plane
+    through the center of the specimen spanned by the loading axis and
+    the load line axis, and the nominal width of the loaded strip;
+    (c)~applied compressive line load~$F$ or, alternatively, prescribed
+    displacement~$u$ on the upper strip, fixed support with reaction~$R$
+    under the lower strip, strip--specimen interfaces and free lateral
+    surfaces; (d)~alternative configuration for a representative
+    cylinder (\texttt{GLOB-GEO0003}) with \texttt{loading\_axis}~$=y$
+    and \texttt{load\_line\_axis}~$=z$. Not prescribed: specimen geometry
+    and dimensions, the admissible axis combination, the form, material
+    and dimensions of the load-transfer elements (for example bearing
+    strips, packing, loading pieces, curved jaws or machined flats), the
+    testing machine, platens and jigs, the loading-control mode, and
+    instrumentation. Equal instantaneous magnitudes of $F$ and~$R$ are
+    not asserted. Symbols: $F$, resultant compressive line load; $u$,
+    displacement of the upper strip; $R$, support reaction; $O$, origin
+    of the geometry reference system; $x$, $y$ and~$z$, coordinate axes
+    of the geometry reference system; circle with dot, direction toward
+    the viewer.}
+    \label{fig:test-splitting-tension-configuration}
+\end{figure}
+
+The authoritative TikZ source of the figure, its SVG version, and the
+checksums of all files are maintained in \texttt{test-figures/} of the
+repository \texttt{civita-experimental-database-schema}, together with
+the CIVITA Test Figure Design Standard
+(\texttt{test\_figure\_design\_standard.json}); the PDF included here is
+a derived copy whose source revision and checksum are recorded in the
+documentation provenance.
+
+\subsection{Parametrization}
+\label{sec:test-type-splitting_tension-parametrization}
+
+\paragraph{Mandatory parametrization.}
+The parameters object is mandatory and closed. All positions and
+directions inherit the coordinate system of the geometry associated
+with the specimen; there is no test coordinate system. Two mandatory
+string parameters without default, with the admissible values
+\texttt{x}, \texttt{y}, and \texttt{z}, describe the orientation:
+\texttt{loading\_\allowbreak{}axis}, the unoriented axis of the two opposing
+nominal compressive line loads, and
+\texttt{load\_\allowbreak{}line\_\allowbreak{}axis}, the unoriented axis along
+which both loaded strips extend over the full specimen dimension. The
+two axes must differ. The loaded plane is spanned by the two axes and
+passes through the centroid of the specimen; the remaining axis is the
+derived nominal tensile axis, which is not a parameter. The definition
+is restricted to symmetric central loading, full-length strips, and
+axis-aligned directions; oblique or arbitrary loading vectors are not
+admissible. Signed directions are irrelevant because the loads oppose
+each other.
+
+\paragraph{Nominal loaded width.}
+The optional number \texttt{loaded\_\allowbreak{}width\_\allowbreak{}mm},
+strictly positive and in millimeters, is the nominal (as-specified,
+unloaded) width of each of the two loaded strips, measured along the
+axis perpendicular to both axes: the width of the bearing or packing
+strip, of the flat face of a loading piece, or of a machined flat. It is
+not the contact footprint that develops under load. It is reported only
+when both strips have the same nominal width. When the two nominal
+widths differ, or no nominal width is defined (for example, rods or
+curved jaws in direct contact), the parameter is omitted, the test
+remains admissible, and the details are recorded in the notes until
+boundary interface types can hold them. Omission means unknown or not
+applicable; the width is never inferred from a standard.
+
+\paragraph{Equivalent axes and incomplete information.}
+Where the geometry makes candidate axes equivalent and no reported
+physical direction distinguishes them (for example, $x$ and $y$ of a
+circular cylinder), either equivalent assignment is a complete and
+correct description. A record whose orientation cannot be established
+is not admissible, because both axes are mandatory. No legacy convention
+is defined.
+
+\paragraph{Not parameters.}
+Specimen dimensions belong to geometries; the material, thickness,
+stiffness, curvature, and friction of the load-transfer elements to
+boundary interfaces; rates, control modes, and cycles to loading
+histories; instrumentation to measurement devices; and results and
+failure modes to experimental data. The relative strip width is derived
+across entities and is not stored.
+
+\paragraph{Machine-readable parametrization.}
+The following definition is generated from the authoritative schema.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{test-type-specifications/splitting_tension_parameters}
+
+\subsection{Compatibility}
+
+\paragraph{Geometry compatibility.}
+For circular cylinders and discs (\texttt{GLOB-GEO0003}),
+\texttt{load\_line\_axis} is \texttt{z} and \texttt{loading\_axis} is
+\texttt{x} or \texttt{y} (diametral splitting). For cubes
+(\texttt{GLOB-GEO0002}) and rectangular prisms (\texttt{GLOB-GEO0001}),
+any two distinct axes are admissible, with the strips on the center
+lines of the faces normal to \texttt{loading\_axis}. Other geometry
+families require physical compatibility with the configuration. In
+addition, \texttt{loaded\_width\_mm} must be smaller than the specimen
+extent along the tensile axis. The orientation relative to casting or
+printing directions cannot yet be represented relative to the geometry
+axes; a reported orientation is preserved in the notes.
+
+\paragraph{Entity responsibilities.}
+The test record holds the canonical test type, the two axes, the
+loaded width, the optional standard with its edition and compliance
+statement, the age, the conditioning, the repetitions, the supporting
+files, and the notes. The load-transfer elements and their contact
+conditions are described by boundary interfaces; force, deformation,
+and crack-opening instrumentation by measurement devices; prescribed
+force or displacement histories, including crack-opening feedback,
+cyclic, fatigue, and impact loading, by loading histories; and peak
+force, splitting tensile strength, response curves, and observed failure
+modes by experimental data. The test type introduces no direct
+relationship with other entities.
+
+\subsection{Standards and Lifecycle Status}
+\label{sec:test-type-splitting_tension-standards}
+
+A record names at most one standard in \texttt{test\_standard}; the
+edition reported by the source is recorded separately, and the
+compliance statement is required if and only if a standard is named.
+Only the splitting tensile portions of multi-method standards apply
+(ISO~1920-4, Clause~6; IS~516 (Part~1/Sec~1), the split tensile method),
+and ASTM~C42/C42M and AASHTO~T~24M/T~24 apply to cores obtained for
+splitting tensile strength determinations; these two designations are
+shared with \texttt{unconfined\_compression}. No standard-specific
+apparatus, strip width, or geometry limit is imposed on the test type.
+Table~\ref{tab:test-splitting-tension-standards} lists the 13 approved
+designations with the edition evidence and the applicable scope; their
+official titles and lifecycle statuses are given in the generated table
+that follows it. Withdrawn designations (BS~1881-117, ISO~4108, and
+IS~5816) remain admissible for legacy data. The status of a designation
+is the external designation-level status, distinct from the currency of
+an edition: ASTM~C496/C496M is active, while its 2017 edition is listed
+as withdrawn and the designation is reissued as C496/C496M-26. The
+catalogue is intentionally non-exhaustive and rests on catalogue-level
+evidence, not on an inspection of the full normative texts; it does not
+certify current compliance. The active status of IS~516 (Part~1/Sec~1)
+is inferred from official records without an explicit in-force label,
+and that of ABNT~NBR~7222 rests on distributor records. No title is
+recorded for AS~1012.10, because the catalogues spell it inconsistently.
+An unlisted designation is omitted from \texttt{test\_standard} and
+documented in the notes until the vocabulary is extended after
+verification and authorization; this applies, among others, to rock
+methods (ASTM~D3967), which are outside the material scope.
+
+\begin{table}[tb]
+    \centering
+    \small
+    \caption{Standards associated with the test type
+    \texttt{splitting\_tension}: edition evidence and applicable
+    scope.}
+    \label{tab:test-splitting-tension-standards}
+    \begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.5\linewidth}@{}}
+        \toprule
+        Designation & Edition evidence & Applicable scope \\
+        \midrule
+        ASTM C496/C496M & 2026 & Molded cylinders and drilled cores \\
+        ASTM C42/C42M & 2020 & Cores for splitting tensile strength \\
+        AASHTO T 198 & 2022 & Molded cylinders and drilled cores \\
+        AASHTO T 24M/T 24 & 2022 & Cores for splitting tensile strength \\
+        EN 12390-6 & 2023 & Molded cylinders; cores; cubes and prisms (Annex~A) \\
+        BS 1881-117 & 1983 & Cylinders, cubes and prisms (withdrawn 2004) \\
+        ISO 1920-4 & 2020 & Clause~6 only: cubes, cylinders and prisms \\
+        ISO 4108 & 1980 & Tensile splitting strength (withdrawn) \\
+        JIS A 1113 & 2018 & Hardened concrete; shapes not verified \\
+        AS 1012.10 & 2000 (reconfirmed 2014) & Standard cylinders; cores excluded \\
+        IS 5816 & 1999 & Molded cubes and cylinders (withdrawn) \\
+        IS 516 (Part 1/Sec 1) & 2021 & Split tensile method only \\
+        ABNT NBR 7222 & 2011 & Cylinders and cores of concrete and mortar \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Machine-readable standards.}
+The following list is generated from the authoritative schema.
+
+% Generated by scripts/generate_schema_reference.py.
+\input{test-type-specifications/splitting_tension_standards}
+
+\subsection{Validation}
+
+Local validation of a test record is structural: the canonical
+identifier, the mandatory and closed parameters, the admissible axis
+values, the difference of the two axes, the strictly positive optional
+loaded width, and the optional standard from the approved catalogue,
+with its compliance statement. The axis difference is expressed in the
+definition itself, so no additional semantic validator is required.
+Alias values, a missing parameters object or axis, equal axes,
+additional parameters such as a tensile axis or strip properties, a
+nonpositive or nonnumerical loaded width, and unlisted standards are
+rejected. Checks that need other records are performed at the dataset
+level, which is not yet implemented: references to the same source,
+compatibility of the actual geometry with the axes, a loaded width
+smaller than the extent along the tensile axis, specimen applicability
+(single material batch, absence of discrete structural reinforcement
+and of an introduced notch), and consistency with boundary interface,
+measurement device, and loading history records. The equal-width
+convention of \texttt{loaded\_width\_mm} is a documented convention,
+not an executable rule.
+
+\subsection{Assumptions and Limitations}
+
+The evidence for the definition is mostly at abstract or catalogue
+level. Boundary interface types for the load-transfer elements,
+including unequal or undefined nominal widths, a flattened-disc
+geometry, the representation of manufacturing directions relative to
+the geometry axes and of several material batches with their layout in
+a specimen, the classification of dedicated interface-bond tests, and
+the verification of further standards are deferred requirements of
+other entities or later development. Dataset ingestion is not
+operational.
+
+\subsection{References}
+
+The approved scientific definition is recorded in
+CIVITA-ADR-EDB-0019 (decisions ST-00 to ST-16), within the Tests entity
+architecture of CIVITA-ADR-EDB-0012. The scientific literature cited in
+this entry
+is~\cite{rocco_etal_1999,rocco_etal_2001,momayez_etal_2005,wolfs_bos_salet_2019,fairbairn_ulm_2002};
+the standards are identified by their designations in
+Table~\ref{tab:test-splitting-tension-standards}.

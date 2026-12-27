@@ -184,7 +184,13 @@ def sha256(data: bytes) -> str:
 
 # Characters outside printable ASCII that the generator renders faithfully. U+2019 occurs in the
 # approved title of ASTM C469/C469M ("Poisson’s Ratio") in tests.schema.json (CIVITA-ADR-EDB-0015).
-EXTRA_CHARACTERS = {"\u2019": r"\textquoteright{}"}
+# U+00E0, U+00E3, U+00E7, U+00EA and U+00ED occur in the approved Portuguese title of ABNT NBR 7222
+# ("Determinação da resistência à tração ... cilíndricos", CIVITA-ADR-EDB-0019); the accent commands
+# select the precomposed T1 glyphs.
+EXTRA_CHARACTERS = {
+    "\u2019": r"\textquoteright{}",
+    "\u00e0": r"\`{a}", "\u00e3": r"\~{a}", "\u00e7": r"\c{c}", "\u00ea": r"\^{e}", "\u00ed": r"\'{i}",
+}
 LATEX_SPECIALS = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
     "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
@@ -1462,9 +1468,51 @@ def check_test_type_definition(term: str, definition, ctx: SchemaContext, at: st
     return parameters, designations
 
 
+def distinct_values_constraint(parameters: dict, ctx: SchemaContext, pointer: str) -> tuple[str, str] | None:
+    """Recognize the only supported negation on a parameters object: two enumerated parameters with the same
+    admissible values must not be equal (splitting_tension, CIVITA-ADR-EDB-0019, ST-06). The form is
+    not: {anyOf: [{type: object, properties: {a: {const: v}, b: {const: v}}, required: [a, b]}, ...]} with one
+    clause for each admissible value v, which is exactly equivalent to "a and b differ when both are present".
+    Any other negation fails closed."""
+    if "not" not in parameters:
+        return None
+    negation = parameters["not"]
+    error = GenerationError(f"{ctx.key}: unsupported not constraint at {pointer}/not; extend the generator "
+                            "before rendering")
+    if not isinstance(negation, dict) or set(negation) != {"anyOf"} or not isinstance(negation["anyOf"], list):
+        raise error
+    properties = parameters.get("properties", {})
+    names, values = None, []
+    for clause in negation["anyOf"]:
+        if not isinstance(clause, dict) or set(clause) != {"type", "properties", "required"} or clause["type"] != "object":
+            raise error
+        consts = clause["properties"]
+        if not isinstance(consts, dict) or len(consts) != 2 or sorted(clause["required"]) != sorted(consts):
+            raise error
+        if any(not isinstance(c, dict) or set(c) != {"const"} for c in consts.values()):
+            raise error
+        pair = tuple(consts)
+        if names is None:
+            names = pair
+        if set(pair) != set(names) or consts[names[0]]["const"] != consts[names[1]]["const"]:
+            raise error
+        values.append(consts[names[0]]["const"])
+    if names is None or any(name not in properties for name in names):
+        raise error
+    enums = [properties[name].get("enum") if isinstance(properties[name], dict) else None for name in names]
+    if (not isinstance(enums[0], list) or enums[0] != enums[1] or len(values) != len(set(map(json.dumps, values)))
+            or sorted(map(json.dumps, values)) != sorted(map(json.dumps, enums[0]))):
+        raise error
+    return names
+
+
 def render_test_type_parameters(term: str, definition: dict, ctx: SchemaContext, at: str,
                                 source_line: str) -> str:
     parameters, _ = check_test_type_definition(term, definition, ctx, at)
+    distinct = None
+    if isinstance(parameters, dict):
+        distinct = distinct_values_constraint(parameters, ctx, f"{at}/properties/parameters")
+        parameters = {key: value for key, value in parameters.items() if key != "not"}
     required = definition.get("required", []) == ["parameters"]
     lines = [GENERATED_MARKER, f"% Source: {source_line}, {ctx.file_name}#{at}",
              f"% Input by the catalog entry {TEST_TYPE_ENTRY_DIR}/{term}.tex.", ""]
@@ -1484,6 +1532,9 @@ def render_test_type_parameters(term: str, definition: dict, ctx: SchemaContext,
                   + (" and closed: no other parameter is admissible." if closed else "."), ""]
         lines += field_table(docs, tt(term) + " parameters")
         lines.append("")
+        if distinct:
+            lines += [f"\\noindent The values of {code(distinct[0])} and {code(distinct[1])} must differ "
+                      f"(negated equality constraint at {tt(f'{at}/properties/parameters/not')}).", ""]
     return "\n".join(lines)
 
 
