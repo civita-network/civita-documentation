@@ -70,6 +70,11 @@ except the rectangular waveform, which begins at its upper level. For vector
 histories the period, frequency, number of cycles and waveform shape are
 common to all components; amplitude, midpoint and phase may differ by
 component. The load ratio $R = q_{\min}/q_{\max}$ uses the signed extrema.
+Numerically, $t - t_b$ is first reduced to a position within the current
+cycle, and waveform breakpoints are compared in that local coordinate, so the
+comparison does not degrade with the number of elapsed cycles. Phase
+information already lost in the double-precision representation of a very
+large time cannot be recovered.
 
 \paragraph{Numerical consistency.} Redundant parameters are compared with
 the computational tolerance $\tau = 10^{-9}$ of decision LH-R03: comparable
