@@ -130,12 +130,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "d32ded6b83c52f1f7940b65ae49f76ee08c27c893a3a1263b18c33d279cbd935",
+      "canonical_sha256": "ef13cb8c02ccf4c45c98ee29307399b83ce79890f95f4aa66a19f8205a93bf18",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "3a19a99dcceb18cacd8bed5f37e711d106765309",
-    "source_tree_digest": "9c44ca8b8962bb68d2bb26a9ed2257a7f78ca8990de5b7e642d498b23e096473",
+    "source_commit": "f0c2b75eb512ec99223f757ac63471256636f52a",
+    "source_tree_digest": "77e1b23bae1cc89fcbc6b6eef2ee07a81ba50b4b01a2143666a6794df5ce7ef2",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -144,14 +144,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52181081406"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52182968575"
   },
   "outputs": [
     {
-      "bytes": 3109294,
+      "bytes": 3109274,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "0290aecf938073d20dfa02373921ca653e313fb925c7cee29a0c0b943d8b132e"
+      "sha256": "9237c68ab4fe56b924292ae9bc8bddd4338a124f836728a9d6570d04ef1f4c92"
     }
   ],
   "publication": {
@@ -172,7 +172,7 @@
       "repository": "https://github.com/civita-network/civita-benchmarking"
     },
     {
-      "commit": "0219d6f0dbd32f2777b178d4597a157511aaecf6",
+      "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
       "consumers": [
         "appendix-c",
         "appendix-d",
