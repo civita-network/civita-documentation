@@ -49,7 +49,7 @@
       "label": "sec:test-type-splitting_tension",
       "entry": "test-types/splitting_tension.tex",
       "parameters_latex": "test-type-specifications/splitting_tension_parameters.tex",
-      "parameters_latex_sha256": "376fd45e57d46fbf48f9947753a9f65d28a251a3098439ee71af658d50805b3b",
+      "parameters_latex_sha256": "a0e4fd76df9f77168a83fddf0b925e02471ffe50370e3f30af215fa50c9746e9",
       "standards_latex": "test-type-specifications/splitting_tension_standards.tex",
       "standards_latex_sha256": "e5d25c1acded2f3e949adf1251e46de5beb1b217d35c772ab96a3a5ac9504ce3"
     },
@@ -82,7 +82,7 @@
       "label": "sec:test-type-unconfined_compression",
       "entry": "test-types/unconfined_compression.tex",
       "parameters_latex": "test-type-specifications/unconfined_compression_parameters.tex",
-      "parameters_latex_sha256": "3f93519c620db0cef669fc681d7f93727950d7142372e025f70160caad6373b7",
+      "parameters_latex_sha256": "2eb74acfb2abdd6ec571ad0dedee4366477e154ec3c812a1de5f938188a48120",
       "standards_latex": "test-type-specifications/unconfined_compression_standards.tex",
       "standards_latex_sha256": "5f080c34e249f3f5aad1d74ad74009f115f4ef7a7debc21a3c971dc87af0ecd1"
     }

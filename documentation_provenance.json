@@ -232,7 +232,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "44b3327bb39bd3c55607c7f3134103d0f66791ea3b2af9e99f25f9441f5fdbdf",
+      "manifest_canonical_sha256": "1090e17d607466da09b18d7c763900ef5daaeb6f80ac20f7a9b462586071909b",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",

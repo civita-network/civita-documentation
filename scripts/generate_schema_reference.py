@@ -1516,11 +1516,13 @@ def render_test_type_parameters(term: str, definition: dict, ctx: SchemaContext,
     required = definition.get("required", []) == ["parameters"]
     lines = [GENERATED_MARKER, f"% Source: {source_line}, {ctx.file_name}#{at}",
              f"% Input by the catalog entry {TEST_TYPE_ENTRY_DIR}/{term}.tex.", ""]
-    intro = r"\noindent\textit{Machine-readable definition:} " + tt(f"{ctx.file_name}#{at}") + "."
+    # The long schema pointer follows a short prose label, so a justified line may have no acceptable break
+    # (A-07.08). Like the generated description lists, the paragraph is set ragged right locally.
+    intro = r"{\raggedright\noindent\textit{Machine-readable definition:} " + tt(f"{ctx.file_name}#{at}") + "."
     for key in ("description", "$comment"):
         if key in definition:
             intro += " " + prose(definition[key], f"{at}/{key}")
-    lines += [intro, ""]
+    lines += [intro + r"\par}", ""]
     if parameters is False:
         lines += ["Zero-parameter definition: records of this type omit \\texttt{parameters}.", ""]
     else:

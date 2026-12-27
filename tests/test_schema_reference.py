@@ -763,6 +763,10 @@ class AuthoritativeSourceTests(unittest.TestCase):
             self.assertIn(r"\label{sec:test-type-" + name + "}", entry)
             parameters_tex = self.outputs[f"test-type-specifications/{name}_parameters.tex"].decode()
             parameters = definition["properties"]["parameters"]
+            # The schema pointer paragraph is set ragged right locally, never justified (A-07.08).
+            self.assertIn(r"{\raggedright\noindent\textit{Machine-readable definition:} \texttt{tests.", parameters_tex,
+                          name)
+            self.assertIn(r"\par}", parameters_tex, name)
             rows = field_rows(parameters_tex)
             if "not" in parameters:
                 self.assertIn("must differ (negated equality constraint at", parameters_tex, name)
