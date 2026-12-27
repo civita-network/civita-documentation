@@ -1,0 +1,39 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.62\linewidth, height=4.0cm,
+  xmin=0, xmax=4.5, ymin=0, ymax=3.3, xtick={0,4}, xticklabels={$t_b$,$t_e$}, ytick={0.5,2.5}, yticklabels={$q_{\min}$,$q_{\max}$}]
+\addplot[thick] coordinates {(0,0.5) (0.5,2.5) (1.1,2.5) (1.5,0.5) (2,0.5) (2.5,2.5) (3.1,2.5) (3.5,0.5) (4,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(4,0.5)};
+\draw[<->, gray, thin] (axis cs:0,2.85) -- node[above, font=\small, black] {$t_r$} (axis cs:0.5,2.85);
+\draw[<->, gray, thin] (axis cs:0.5,2.85) -- node[above, font=\small, black] {$t_u$} (axis cs:1.1,2.85);
+\draw[<->, gray, thin] (axis cs:1.1,2.85) -- node[above, font=\small, black] {$t_f$} (axis cs:1.5,2.85);
+\draw[<->, gray, thin] (axis cs:1.5,2.85) -- node[above, font=\small, black] {$t_l$} (axis cs:2,2.85);
+\end{axis}
+\end{tikzpicture}
+\caption{Trapezoidal parametrization with $\varphi = 0$: rise $t_r$, upper dwell $t_u$, fall $t_f$ and lower dwell $t_l$, with $T = t_r + t_u + t_f + t_l$; the stage begins its rise at the minimum.}
+\label{fig:tp-trapezoidal}
+\end{figure}
+
+\paragraph{Representative example.} Seven daily irradiance cycles between 0 and 800 (record unit \texttt{W\_m2}) with six-hour rise, upper dwell, fall and lower dwell; the period is derived.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "trapezoidal",
+  "begin_time": 0,
+  "parameters": {
+    "minimum_value": 0,
+    "maximum_value": 800,
+    "rise_duration": 21600,
+    "upper_dwell_duration": 21600,
+    "fall_duration": 21600,
+    "lower_dwell_duration": 21600,
+    "phase": 0,
+    "number_of_cycles": 7
+  }
+}
+\end{lstlisting}

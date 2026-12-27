@@ -68,6 +68,7 @@ generated property reference `schemas/<entity key>.tex`. The appendices are:
 | C | General Controlled Vocabulary Catalog | `Appendix-C.tex`, `vocabularies/` (generated) |
 | D | Experimental Test Types Catalog | `Appendix-D.tex`, `test-types/` (authored entries), `test-type-specifications/` and `vocabularies/test_types.tex` (generated) |
 | E | Benchmark Catalog | `Appendix-E.tex`, `benchmarks/` (authored), `benchmark-specifications/` (generated) |
+| F | Temporal Parametrization Catalog (CIVITA-ADR-EDB-0021) | `Appendix-F.tex`, `temporal-parametrizations/` (authored illustrations and synthetic examples), `vocabularies/temporal_parametrizations.tex` (generated) |
 
 The former Experimental Database Schema Reference appendix was removed; its
 content is in the Chapter 8 entity sections and in Appendix D.
@@ -171,8 +172,21 @@ resource inventory, and the provenance manifest
 input checksums, every documented term, and the generated file checksums.
 `Appendix-C.tex` keeps the manually written introduction and conventions. A
 scientifically complex vocabulary listed in `DEDICATED_CATALOGS` (at present
-Test Types) is still generated in `vocabularies/`, but is documented in its own
-appendix (Appendix D); Appendix C records only a reference to it.
+Test Types and Temporal Parametrizations) is still generated in `vocabularies/`,
+but is documented in its own appendix (Appendix D or Appendix F); Appendix C
+records only a reference to it.
+The Loading Histories vocabularies (CIVITA-ADR-EDB-0021) have their own
+renderers. The Temporal Parametrization renderer documents, for each canonical
+parametrization, its definition, formulation, parameters with dimensions and
+admissible values, relations, equivalent parameter combinations, incomplete-
+information conventions and schema definition, and then inputs the authored
+entry `temporal-parametrizations/<term>.tex`. Each authored entry holds a
+grayscale pgfplots illustration (filled markers for values that belong to the
+curve, open markers for excluded endpoints, no curve across a discontinuity or
+an undocumented interval, discrete markers for tabulated values) and a
+synthetic JSON example that the Loading Histories validator accepts. The
+CIVITA-wide Units Library referenced by `x-civita-units-library` is not yet
+documented in Appendix C; that dependency is tracked under Workstream 08.09.
 The enriched Conditioning Types vocabulary (CIVITA-ADR-EDB-0016) has its own
 renderer, selected by its metadata identifier: it documents the conventions,
 each type's criteria, aliases with ambiguity flags, type-specific parameters and

@@ -1611,118 +1611,263 @@ hierarchy only.
 
 \subsection{Scientific Definition and Scope}
 
-The \texttt{loading\_histories}
-collection describes the
-prescribed loading protocols
-or loading time histories
-associated with experimental
-tests.
-At the current level of
-the hierarchy, each loading
-history record is associated
-with a test, which constitutes
-its sole scientific parent,
-in addition to its literature
-source. No direct relationship
-between loading histories and
-boundary interfaces or
-measurement devices is defined
-(CIVITA-ADR-EDB-0011, EDB-LIB-07).
-Feedback-controlled experiments
-illustrate why such an
-association cannot be reduced
-to a simple reference: a
-prescribed history may specify
-a measured control variable,
-such as the crack mouth
-opening displacement, while
-an actuator applies the
-corresponding physical action
-through a boundary interface.
+A Loading History record describes one external loading, one
+controlled condition, or one measured external environmental condition
+applied to the specimen of one experimental test, and its evolution in
+time. The scientific definitions of this section were approved by the
+project leader on December~27, 2026 (decisions LH-D01 to LH-D21) and
+are recorded in CIVITA-ADR-EDB-0021, together with a consolidated
+scientific specification and a decision traceability register in the
+project-management repository. The entity schema and its vocabularies
+are at version \texttt{1.0.0}, lifecycle status \texttt{draft}, under
+CIVITA-ADR-0004.
 
-Loading histories may
-describe force-controlled,
-displacement-controlled,
-deformation-controlled,
-or other experimental
-loading procedures.
-Depending on the test,
-the prescribed history
-may involve monotonic,
-cyclic, sustained,
-transient, or otherwise
-time-dependent actions,
-including prescribed
-environmental actions
-such as temperature,
-humidity, or chemical
-exposure.
-The loading history
-representation may include
-the controlled quantity,
-its units, the relevant
-independent variable,
-and numerical data
-describing the prescribed
-evolution.
-Additional descriptors
-may characterize loading
-rates, amplitudes,
-durations, or other
-parameters governing
-the experimental procedure.
+Loading histories describe prescribed actions, experimental control
+protocols, and the external conditions under which a test is
+performed. They are distinct from experimental data, which describe
+observed, measured, or reported specimen responses. A prescribed
+actuator displacement history is a loading history, whereas the
+corresponding measured reaction force is an experimental observation.
+A measured external environmental condition, such as the recorded
+ambient temperature of a creep test, is a loading history with the
+condition basis \texttt{measured}. When an applied history departs from
+its nominal prescription, the measured information may also be
+preserved as experimental data.
+
+A record with only its identifier, literature source, test, and loading
+category is admissible. Every other property is optional, so that
+incompletely reported experiments can be recorded without inventing
+information (Section~\ref{sec:lh-incomplete}).
+
+\subsection{Entity Relationships and Information Ownership}
+\label{sec:lh-relationships}
+
+The Test is the sole mandatory scientific parent of a Loading History,
+in addition to its literature source. Several Loading Histories of the
+same Test, such as an axial force and a confining pressure, are
+independent records; no dependency graph between Loading Histories is
+defined. The approved amendment EDB-LIB-07 of CIVITA-ADR-EDB-0021
+replaces the earlier statement that no relationship with Boundary
+Interfaces and Measurement Devices exists: a Loading History may
+reference Boundary Interfaces (Section~\ref{sec:entity-boundary_interfaces})
+through functional associations and Measurement Devices
+(Section~\ref{sec:entity-measurement_devices}) through the control
+configuration and termination criteria. These references are optional
+functional associations, not parent relationships.
+
+Information is owned by a single entity. The specimen geometry and its
+coordinate system belong to the Geometry and Specimens entities; the
+physical interface belongs to the Boundary Interface; instrumentation
+belongs to the Measurement Device; the observed response belongs to
+the Data entity. A Loading History records only the prescribed or
+reported external action and refers to the other entities by
+identifier. Identification of experimental repetitions is a downstream
+requirement that is not addressed by this entity; measured histories of
+repeated tests are separate records, related through their notes.
+
+\subsection{Physical Loading Categories and Quantities}
+\label{sec:lh-quantities}
+
+Each record states one of eight loading categories:
+\texttt{mechanical}, \texttt{thermal}, \texttt{hygral},
+\texttt{fluid\_transport}, \texttt{chemical}, \texttt{electrical},
+\texttt{magnetic}, and \texttt{radiative}
+(Appendix~\ref{vocab:loading_categories}). The loading quantity is
+selected from 41 fundamental external loading quantities, each
+admissible in one or more categories, with its admissible value types
+(\texttt{scalar} or a three-component \texttt{vector} in the Cartesian
+coordinate system inherited from the Geometry), its SI reference unit,
+its applicable application parameters, and its admissible Boundary
+Interface roles. Twenty additional control quantities, such as the crack
+mouth opening displacement, may be used only as control targets or
+termination quantities (Appendix~\ref{vocab:loading_quantities}).
+
+Descriptive qualifiers (\texttt{constant}, \texttt{monotonic},
+\texttt{nonmonotonic}, \texttt{cyclic}, \texttt{periodic},
+\texttt{stepwise}, and \texttt{random}) summarize the character of the
+history and are checked for compatibility with the temporal evolution.
+They never replace it. The condition basis distinguishes
+\texttt{prescribed} histories, \texttt{measured} external conditions,
+and \texttt{reported\_condition} statements of the literature source.
+A measured history has no control configuration.
+
+\subsection{Spatial Application and Boundary Interfaces}
+\label{sec:lh-spatial}
+
+The spatial distribution of a loading is described by reference to the
+Boundary Interfaces through which it acts, not by a spatial
+parametrization, which is excluded from this entity. Each association
+pairs a Boundary Interface identifier with one of eight roles
+(\texttt{application}, \texttt{reference},
+\texttt{positive\_terminal}, \texttt{negative\_terminal},
+\texttt{positive\_reference}, \texttt{negative\_reference},
+\texttt{inlet}, and \texttt{outlet}); each role must be admissible for
+the loading quantity. Application parameters describe the medium,
+chemical species, pressure reference, and reference or radiation
+descriptors where they apply to the quantity. Vector values are
+expressed in the coordinate system of the specimen geometry. The
+approved Boundary Interface Types are not altered by this entity.
+
+\subsection{Control Configurations and Transformations}
+\label{sec:lh-control}
+
+The optional control configuration states whether the history is
+applied under \texttt{direct}, \texttt{derived}, or
+\texttt{feedback\_loop} control. Under direct control, or when no
+control is reported, the temporal values describe the loading quantity
+itself. Under derived control the loading quantity is obtained from a
+nominal target through one of five approved transformations
+(\texttt{nominal\_stress\_to\_force},
+\texttt{nominal\_strain\_to\_displacement},
+\texttt{nominal\_flexural\_stress\_to\_moment},
+\texttt{nominal\_flexural\_stress\_to\_force}, and
+\texttt{curvature\_to\_rotation}) with stated positive reference
+parameters. Under feedback-loop control the loading quantity is
+adjusted to follow a measured control target, such as the crack mouth
+opening displacement, recorded by the referenced Measurement Devices.
+In both cases the temporal values describe the control target. A stage
+may carry its own control configuration, which completely replaces the
+inherited one for that stage. Controller dynamics are not simulated.
+
+\subsection{Temporal Parametrization Architecture}
+\label{sec:lh-temporal}
+
+The temporal evolution is an ordered list of stages. Each stage uses
+one of nine canonical temporal parametrizations: \texttt{constant},
+\texttt{linear}, \texttt{constant\_with\_initial\_ramp},
+\texttt{sinusoidal}, \texttt{triangular}, \texttt{rectangular},
+\texttt{trapezoidal}, \texttt{repeated\_sequence}, and
+\texttt{tabulated}. Their definitions, formulations, parameters,
+equivalent parameter combinations, validation requirements,
+incomplete-information conventions, illustrations, and representative
+examples are documented in the Temporal Parametrization Catalog,
+Appendix~\ref{app:temporal-parametrizations}, which is generated from
+the authoritative vocabulary \texttt{temporal\_parametrizations.json}.
+No expression language and no stochastic parametrization are admitted.
+
+The formulas are implemented once, in the module
+\texttt{tools/loading\_histories/temporal.mjs} of the Experimental
+Database schema repository, which is used both by the validator and by
+the CIVITA Browser, and are verified against an independent Python
+reference implementation. Values are right-continuous: at a shared
+boundary the incoming stage governs, and the value at a terminal
+boundary is the left limit, so that a completed final cycle never
+starts another cycle. Tabulated values are never interpolated,
+extrapolated, sorted, or smoothed unless an interpolation is stated.
+
+\subsection{Multistage Loading Histories}
+\label{sec:lh-multistage}
+
+Consecutive stages must not overlap in time. Each stage after the
+first may state a transition: \texttt{continuous} requires the value at
+the end of the preceding stage to equal the value at the beginning of
+the following stage, whereas \texttt{discontinuous} admits a jump.
+Continuity is not assessed across an undocumented interval or across a
+change of temporal quantity, such as a change from direct force control
+to a derived stress target; an undocumented interval is never filled.
+A repeated sequence composes a reference sequence of constituent stages
+and repeats it by translation with a stated period, which is never
+inferred from the constituent times.
+
+\subsection{Termination Criteria}
+\label{sec:lh-termination}
+
+A stage may end at a stated time or at an event described by
+termination criteria of the types \texttt{specimen\_failure},
+\texttt{quantity\_threshold}, \texttt{operator\_intervention}, and
+\texttt{other}. A quantity threshold names the quantity, the
+comparison operator, the threshold value and unit, the vector component
+where applicable, its evaluation basis, and the Measurement Devices
+that observe it. A stage with an event-based end and no stated end
+time is established only at its beginning; the governing law is not
+extended into the unknown interval.
+
+\subsection{Environmental Conditions during Testing}
+\label{sec:lh-environment}
+
+Thermal, hygral, fluid-transport, chemical, electrical, magnetic, and
+radiative actions are Loading Histories of the corresponding
+categories. Prescribed environmental conditions during testing, such as
+a constant relative humidity or a temperature cycle, are prescribed
+histories, while recorded ambient conditions are measured histories.
+The environmental medium (Appendix~\ref{vocab:environmental_media}),
+chemical species (Appendix~\ref{vocab:chemical_species}), and pressure
+reference (Appendix~\ref{vocab:pressure_references}) are stated as
+application parameters. Specimen conditioning before testing remains
+the scope of the conditioning properties of the Tests entity
+(Section~\ref{sec:entity-tests}).
+
+\subsection{Units and Dimensional Consistency}
+\label{sec:lh-units}
+
+Units are identifiers of the CIVITA-wide Units Library
+(CIVITA-ADR-0017). Reported units are preserved and never converted;
+times are in seconds, and rates are implied by the unit per second.
+Nine SI reference units of the approved quantities have no Units
+Library identifier at this revision (rad/s\textsuperscript{2},
+N/m\textsuperscript{3}, W/m\textsuperscript{3},
+mol/(m\textsuperscript{2}\,s), J/mol, V/m, A/m,
+1/(m\textsuperscript{2}\,s), and 1/m\textsuperscript{2}); the
+dependency is registered under Workstream 08.09 (decision LH-D17), and
+no independent unit identifiers are defined by this entity. Because the
+Units Library does not yet define dimensions, the dimensional
+compatibility of a unit with its quantity is reported as unverified,
+not as satisfied.
+
+\subsection{Incomplete Experimental Information}
+\label{sec:lh-incomplete}
+
+Information that is not reported by the literature source is omitted,
+not estimated. An omitted property produces no diagnostic, and the
+validator never writes derived or default values into the record.
+Values derived from redundant parameters, such as a period derived from
+a frequency, are reported separately. Redundant parameters must agree
+within the computational tolerance
+$|a-b|\le 10^{-9}\max(|a|,|b|,s)$, which is not an approved reporting
+precision. The incomplete-information conventions of each
+parametrization are stated in its catalog entry.
+
+\subsection{Scientific Validation and Representative Examples}
+\label{sec:lh-validation}
+
+Validation distinguishes four outcomes: structural errors against the
+generated JSON Schema; local scientific errors, such as a quantity that
+is not admissible in the category, an inconsistent redundant parameter,
+overlapping stages, or a violated continuous transition; nonblocking
+warnings, such as a transition stated across an undocumented interval;
+and unverified assumptions, such as dimensional compatibility.
+Dataset-level checks, including identifier uniqueness and the existence
+and consistency of the referenced Test, Boundary Interfaces, and
+Measurement Devices, and the downstream suitability of a record for
+Parameter Identification or Validation are not assessed at this
+revision.
+
+Twenty-eight synthetic reference scenarios (LH-EX01 to LH-EX28) cover
+monotonic, cyclic, sustained, environmental, derived, feedback-loop,
+multistage, tabulated, and incompletely reported histories. They are
+kept as synthetic test fixtures of the schema repository under
+CIVITA-ADR-EDB-0002, with expected values generated by the independent
+reference implementation, and are not experimental data. Each catalog
+entry of Appendix~\ref{app:temporal-parametrizations} gives a
+representative JSON example.
 
 % Generated by scripts/generate_schema_reference.py.
 \input{schemas/loading_histories}
 
 \subsection{Scientific Conventions and Limitations}
 
-The distinction between
-loading histories and
-experimental data is
-fundamental.
-Loading histories
-describe prescribed
-actions or experimental
-control protocols,
-whereas data records
-describe observed,
-measured, or reported
-responses.
-For example, a prescribed
-actuator displacement
-history is represented
-as a loading history,
-while the corresponding
-measured reaction force
-is represented as an
-experimental observation.
-When the actual applied
-history differs from
-its nominal prescription,
-the corresponding measured
-information may also
-be preserved as
-experimental data.
-This separation, together
-with the description of
-boundary interfaces,
-facilitates the
-reconstruction of
-experimental boundary
-conditions and the
-comparison of computational
-predictions with measured
-responses.
-The distinction between control
-and measurement quantities,
-the roles of actuators and
-interfaces, and the associated
-feedback relationships are
-reserved for the subsequent
-development of the relevant
-entities. No entity schema exists at this revision, and the entity
-is defined by the hierarchy only.
+The entity excludes an expression language, controller simulation, a
+dependency graph between Loading Histories, loading protocol and
+apparatus entities, spatial parametrizations, references to external
+numerical files, tensor histories, stochastic parametrizations, and
+unit conversion. The numerical contents of a legacy loading history
+file are represented inline as tabulated values. The Measurement Device
+and Data schemas, the identification of experimental repetitions, and
+the dataset-level and downstream checks remain subject to subsequent
+approval. Several implementation interpretations, such as the signed
+convention for rise and fall rates and the names of the derived-control
+reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
+independent review.
 
 
 \section{Data}

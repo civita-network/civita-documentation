@@ -169,10 +169,11 @@ RESOURCE_CLASSIFICATION = {
         "note": "Retained for review during the development of the Boundary Interfaces entity.",
     },
     "loading_mode_types.json": {
-        "class": "preliminary", "entity": "loading_histories",
-        "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-02; no implemented Loading Histories schema",
-        "note": ("Preliminary vocabulary of the collection workbook. The Loading Histories entity has no "
-                 "implemented schema, and its terms have not been reviewed under the approved architecture."),
+        "class": "superseded", "entity": "loading_histories",
+        "basis": "CIVITA-ADR-EDB-0021 (legacy dispositions, specification section 24)",
+        "note": ("Legacy loading modes of the collection workbook, superseded by the loading categories, "
+                 "qualifiers and temporal parametrizations of the Loading Histories entity and retained only for "
+                 "existing consumers. Its terms are not mapped automatically."),
     },
     "data_types.json": {
         "class": "preliminary", "entity": "data",
@@ -228,6 +229,7 @@ GLOBAL_ANNOTATIONS = ("x-civita-geometry-standards", "x-civita-geometry-library"
 # global library.
 DEDICATED_CATALOGS = {
     "test_types": {"label": "app:test-types", "title": "Experimental Test Types Catalog"},
+    "temporal_parametrizations": {"label": "app:temporal-parametrizations", "title": "Temporal Parametrization Catalog"},
 }
 
 DEFAULT_CONFIG = {"areas": AREAS, "classification": RESOURCE_CLASSIFICATION, "planned": PLANNED_VOCABULARIES,
@@ -263,7 +265,15 @@ def sha256(data: bytes) -> str:
 
 
 # Characters outside printable ASCII that the generator renders faithfully.
-EXTRA_CHARACTERS = {"\u2013": r"\textendash{}"}
+EXTRA_CHARACTERS = {
+    "\u2013": r"\textendash{}",
+    # Loading Histories vocabularies (CIVITA-ADR-EDB-0021): symbols in definitions, formulas and units.
+    "\u00b7": r"\ensuremath{\cdot}", "\u00b2": r"\textsuperscript{2}", "\u00b3": r"\textsuperscript{3}",
+    "\u207b": r"\ensuremath{^{-}}", "\u207a": r"\ensuremath{^{+}}", "\u2080": r"\ensuremath{_{0}}",
+    "\u2099": r"\ensuremath{_{n}}", "\u03b1": r"\ensuremath{\alpha}", "\u03b8": r"\ensuremath{\theta}",
+    "\u03ba": r"\ensuremath{\kappa}", "\u03be": r"\ensuremath{\xi}", "\u03c0": r"\ensuremath{\pi}",
+    "\u03c3": r"\ensuremath{\sigma}", "\u03c4": r"\ensuremath{\tau}", "\u03c6": r"\ensuremath{\varphi}",
+}
 LATEX_SPECIALS = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
     "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
@@ -424,7 +434,12 @@ def pointer_path(pointer: str) -> str:
     out = ""
     i = 0
     while i < len(parts):
-        if parts[i] == "properties" and i + 1 < len(parts):
+        if parts[i] == "$defs" and i + 1 < len(parts) and (not out or out.startswith("$defs/")) and \
+                "." not in out and "[]" not in out:
+            # A reusable definition (for example $defs/control of the Loading Histories schema).
+            out += ("/" if out else "") + "$defs/" + parts[i + 1]
+            i += 2
+        elif parts[i] == "properties" and i + 1 < len(parts):
             out += ("." if out else "") + parts[i + 1]
             i += 2
         elif parts[i] == "items" and out:
@@ -1470,6 +1485,216 @@ def render_conditioning_types(vocab: Vocabulary, labels: set[str]) -> tuple[str,
     return "\n".join(out) + "\n", terms
 
 
+# Loading Histories vocabularies (CIVITA-ADR-EDB-0021). Closed formats: every
+# top-level key and entry field is listed; anything else stops generation.
+LOADING_HISTORIES_IDS = {
+    "civita.experimental." + name for name in (
+        "loading_categories", "loading_quantities", "loading_history_qualifiers", "condition_bases",
+        "environmental_media", "chemical_species", "pressure_references", "boundary_interface_roles",
+        "control_modes", "control_transformations", "termination_criterion_types", "temporal_parametrizations")
+}
+TEMPORAL_PARAMETRIZATIONS_ID = "civita.experimental.temporal_parametrizations"
+TEMPORAL_ENTRY_DIR = "temporal-parametrizations"
+LH_TOP_KEYS = {"metadata", "vocabulary_name", "field_name", "naming_convention", "conventions", "entries"}
+LH_ENTRY_KEYS = {"term", "display_name", "definition", "aliases", "notes", "formula", "formula_latex",
+                 "quantity_class", "loading_categories", "value_types", "si_reference_unit",
+                 "application_parameters", "boundary_interface_roles", "admissible_quantities", "condition",
+                 "target_quantity", "loading_quantity", "reference_parameter", "required", "optional"}
+TP_ENTRY_KEYS = {"term", "display_name", "definition", "formulation_latex", "parameters", "relations",
+                 "equivalent_parameter_combinations", "incomplete_information", "schema", "notes"}
+TP_PARAMETER_KEYS = {"name", "symbol", "dimension", "representation", "admissible_values", "definition"}
+
+
+def latex_math(text, context: str) -> str:
+    """A LaTeX math expression taken verbatim from the vocabulary (ASCII only, balanced braces, no
+    dollar signs or commands that leave math mode)."""
+    check_text(text, context)
+    if "$" in text or text.count("{") != text.count("}") or re.search(r"\\(?:end|begin|input|include|def)\b", text):
+        raise GenerationError(f"{context}: unsupported LaTeX math expression {text!r}")
+    # Non-ASCII symbols (for example the phase symbol) are rendered with their math-mode commands.
+    text = "".join(EXTRA_CHARACTERS.get(ch, ch) for ch in text)
+    # Descriptive subscripts, such as t_{rise} or q_{ref}, are set upright.
+    return re.sub(r"_\{([A-Za-z]{3,})\}", r"_{\\mathrm{\1}}", text)
+
+
+def parameter_symbol(text, context: str) -> str:
+    """A parameter symbol in math mode; a multi-letter subscript, such as q_min, is set upright."""
+    return re.sub(r"_([A-Za-z]{2,})\b", r"_{\\mathrm{\1}}", latex_math(text, context))
+
+
+def identifier_list(values, context: str, empty: str = "none") -> str:
+    if not isinstance(values, list):
+        raise GenerationError(f"{context}: expected an array")
+    return ", ".join(tt(check_text(v, context)) for v in values) if values else empty
+
+
+def lh_attributes(entry: dict, context: str) -> list[str]:
+    parts = []
+    if "quantity_class" in entry:
+        parts.append(r"\textit{Class:} " + tt(check_text(entry["quantity_class"], context)))
+    if "loading_categories" in entry:
+        parts.append(r"\textit{Categories:} " + identifier_list(entry["loading_categories"], context,
+                                                                "none (control target or threshold only)"))
+    if "value_types" in entry:
+        values = entry["value_types"]
+        parts.append(r"\textit{Value types:} " + ("not fixed" if values is None else identifier_list(values, context)))
+    if "si_reference_unit" in entry:
+        unit = entry["si_reference_unit"]
+        if unit is None:
+            parts.append(r"\textit{SI reference unit:} not fixed")
+        else:
+            if not isinstance(unit, dict) or set(unit) != {"symbol", "units_library_term"}:
+                raise GenerationError(f"{context}: si_reference_unit must contain symbol and units_library_term")
+            term = unit["units_library_term"]
+            library = (r"Units Library identifier " + tt(check_text(term, context)) if term is not None else
+                       r"\textit{no Units Library identifier (Workstream 08.09 dependency)}")
+            parts.append(r"\textit{SI reference unit:} " + escape(check_text(unit["symbol"], context)) + "; " + library)
+    if "application_parameters" in entry:
+        parts.append(r"\textit{Application parameters:} " + identifier_list(entry["application_parameters"], context))
+    if "boundary_interface_roles" in entry:
+        parts.append(r"\textit{Boundary Interface roles:} " + identifier_list(entry["boundary_interface_roles"], context))
+    if "admissible_quantities" in entry:
+        admissible = entry["admissible_quantities"]
+        parts.append(r"\textit{Admissible quantities:} " + ("all loading quantities" if admissible == "all"
+                                                             else identifier_list(admissible, context)))
+    if "condition" in entry:
+        parts.append(r"\textit{Condition:} " + prose(entry["condition"], context))
+    if "formula_latex" in entry:
+        if "formula" not in entry:
+            raise GenerationError(f"{context}: formula_latex requires the plain-text formula")
+        check_text(entry["formula"], context)
+        parts.append(r"\textit{Formula:} $" + latex_math(entry["formula_latex"], context) + "$")
+    elif "formula" in entry:
+        parts.append(r"\textit{Formula:} " + escape(check_text(entry["formula"], context)))
+    if "target_quantity" in entry:
+        parts.append(r"\textit{Target quantity:} " + tt(check_text(entry["target_quantity"], context)))
+    if "loading_quantity" in entry:
+        parts.append(r"\textit{Loading quantity:} " + tt(check_text(entry["loading_quantity"], context)))
+    if "reference_parameter" in entry:
+        ref = entry["reference_parameter"]
+        if not isinstance(ref, dict) or set(ref) != {"name", "definition", "dimension"}:
+            raise GenerationError(f"{context}: reference_parameter must contain name, definition and dimension")
+        parts.append(r"\textit{Reference parameter:} " + tt(check_text(ref["name"], context)) + " ("
+                     + escape(check_text(ref["dimension"], context)) + "): " + prose(ref["definition"], context))
+    if "required" in entry:
+        parts.append(r"\textit{Required fields:} " + identifier_list(entry["required"], context))
+    if "optional" in entry:
+        parts.append(r"\textit{Optional fields:} " + identifier_list(entry["optional"], context))
+    if "aliases" in entry:
+        parts.append(r"\textit{Aliases:} " + identifier_list(entry["aliases"], context))
+    if "notes" in entry:
+        parts.append(r"\textit{Notes:} " + prose(entry["notes"], context))
+    return parts
+
+
+def lh_common(vocab: Vocabulary, labels: set[str], entry_keys: set[str]) -> tuple[list[str], list[dict]]:
+    data = vocab.data
+    unknown = set(data) - LH_TOP_KEYS
+    if unknown or not isinstance(data.get("entries"), list):
+        raise GenerationError(f"{vocab.path}: unsupported Loading Histories vocabulary format {sorted(data)}; "
+                              "extend the generator")
+    entries = data["entries"]
+    seen = set()
+    for index, entry in enumerate(entries):
+        context = f"{vocab.path} entries[{index}]"
+        if not isinstance(entry, dict) or set(entry) - entry_keys or not {"term", "definition"} <= set(entry):
+            raise GenerationError(f"{context}: unsupported entry fields {sorted(set(entry) - entry_keys)}; "
+                                  "extend the generator")
+        term = check_text(entry["term"], context)
+        if term in seen:
+            raise GenerationError(f"{context}: duplicate term {term!r}")
+        seen.add(term)
+    out = header(vocab, vocabulary_title(vocab)) + identification(vocab, labels, len(entries), [])
+    if "conventions" in data:
+        out += conventions_section(data["conventions"], vocab.path)
+    return out, entries
+
+
+def render_loading_histories(vocab: Vocabulary, labels: set[str]) -> tuple[str, list[str]]:
+    out, entries = lh_common(vocab, labels, LH_ENTRY_KEYS)
+    title = vocabulary_title(vocab)
+    out += [r"\paragraph{Terms.}", "",
+            f"The vocabulary defines {plural(len(entries), 'term')}, listed in the order of the vocabulary file. "
+            "The canonical term is the exact admissible value; the display name is shown below it.", ""]
+    has_attributes = any(set(e) - {"term", "display_name", "definition"} for e in entries)
+    rows = []
+    for index, entry in enumerate(entries):
+        context = f"{vocab.path} entries[{index}]"
+        cell = tt(entry["term"])
+        if "display_name" in entry:
+            cell += r"\par\textit{" + escape(check_text(entry["display_name"], context)) + "}"
+        row = [cell, prose(entry["definition"], context)]
+        if has_attributes:
+            row.append(r"\par ".join(lh_attributes(entry, context)) or "--")
+        rows.append(row)
+    if has_attributes:
+        out += table(columns("3.0cm", "*", "*"), ["Term", "Definition", "Attributes"], rows, escape(title))
+    else:
+        out += table(columns("3.6cm", "*"), ["Term", "Definition"], rows, escape(title))
+    out.append("")
+    return "\n".join(out) + "\n", [e["term"] for e in entries]
+
+
+def render_temporal_parametrizations(vocab: Vocabulary, labels: set[str]) -> tuple[str, list[str]]:
+    """Temporal Parametrization Catalog entries (Appendix F). Each entry inputs the authored
+    illustration and representative example temporal-parametrizations/<term>.tex."""
+    out, entries = lh_common(vocab, labels, TP_ENTRY_KEYS)
+    out += [r"\paragraph{Parametrizations.}", "",
+            f"The vocabulary defines {plural(len(entries), 'canonical parametrization')}. Each is documented "
+            "below with its formulation, parameters, relations, equivalent parameter combinations and "
+            "incomplete-information convention, all reproduced from the vocabulary, followed by the authored "
+            "illustration and representative example.", ""]
+    for index, entry in enumerate(entries):
+        context = f"{vocab.path} entries[{index}]"
+        term = entry["term"]
+        missing = TP_ENTRY_KEYS - {"notes"} - set(entry)
+        if missing:
+            raise GenerationError(f"{context}: missing fields {sorted(missing)}")
+        out += [r"\subsubsection{" + escape(check_text(entry["display_name"], context)) + " (" + tt(term) + ")}",
+                r"\label{tp:" + term + "}", "", prose(entry["definition"], context), ""]
+        formulation = entry["formulation_latex"]
+        if not isinstance(formulation, list) or not formulation:
+            raise GenerationError(f"{context}: formulation_latex must be a nonempty array")
+        out += [r"\paragraph{Formulation.}", r"\begin{gather*}",
+                " \\\\\n".join(latex_math(line, context) for line in formulation), r"\end{gather*}", ""]
+        rows = []
+        for j, parameter in enumerate(entry["parameters"]):
+            pctx = f"{context} parameters[{j}]"
+            if not isinstance(parameter, dict) or set(parameter) != TP_PARAMETER_KEYS - (
+                    {"symbol"} if "symbol" not in parameter else set()) - (
+                    {"admissible_values"} if "admissible_values" not in parameter else set()):
+                raise GenerationError(f"{pctx}: unsupported parameter fields {sorted(parameter)}")
+            symbol = parameter.get("symbol")
+            rows.append([tt(check_text(parameter["name"], pctx)),
+                         ("$" + parameter_symbol(symbol, pctx) + "$") if symbol else "--",
+                         escape(check_text(parameter["dimension"], pctx)) + r"\par\textit{"
+                         + escape(check_text(parameter["representation"], pctx)) + "}",
+                         prose(parameter["definition"], pctx)
+                         + ((r"\par\textit{Admissible:} " + prose(parameter["admissible_values"], pctx))
+                            if "admissible_values" in parameter else "")])
+        if rows:
+            out += [r"\noindent\textit{Parameters.}", ""]
+            out += table(columns("3.4cm", "1.3cm", "2.6cm", "*"), ["Parameter", "Symbol", "Dimension", "Definition"],
+                         rows, escape(entry["display_name"]))
+            out.append("")
+        for key, heading in (("relations", "Relations"), ("equivalent_parameter_combinations",
+                                                           "Equivalent parameter combinations")):
+            values = entry[key]
+            if not isinstance(values, list):
+                raise GenerationError(f"{context}: {key} must be an array")
+            if values:
+                out += [r"\paragraph{" + heading + ".}", r"\begin{itemize}[itemsep=0pt, topsep=2pt]"]
+                out += [r"    \item " + prose(v, f"{context} {key}") for v in values]
+                out += [r"\end{itemize}", ""]
+        out += [r"\paragraph{Incomplete information.} " + prose(entry["incomplete_information"], context), ""]
+        if "notes" in entry:
+            out += [r"\paragraph{Notes.} " + prose(entry["notes"], context), ""]
+        out += [r"\paragraph{Schema definition.} " + tt(check_text(entry["schema"], context)), "",
+                f"% Authored illustration and representative example ({TEMPORAL_ENTRY_DIR}/{term}.tex).",
+                r"\input{" + TEMPORAL_ENTRY_DIR + "/" + term + "}", ""]
+    return "\n".join(out) + "\n", [e["term"] for e in entries]
+
+
 def render_vocabulary(vocab: Vocabulary, labels: set[str], geometry_library: dict | None) -> tuple[str, list[str]]:
     check_metadata(vocab)
     vocab_id = vocab.metadata.get("id")
@@ -1485,6 +1710,10 @@ def render_vocabulary(vocab: Vocabulary, labels: set[str], geometry_library: dic
         raise GenerationError(f"{vocab.path}: a parametrization registry is not a controlled vocabulary")
     if vocab_id == CONDITIONING_TYPES_ID:
         return render_conditioning_types(vocab, labels)
+    if vocab_id == TEMPORAL_PARAMETRIZATIONS_ID:
+        return render_temporal_parametrizations(vocab, labels)
+    if vocab_id in LOADING_HISTORIES_IDS:
+        return render_loading_histories(vocab, labels)
     return render_simple(vocab, labels)
 
 

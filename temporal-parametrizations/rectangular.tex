@@ -1,0 +1,43 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.62\linewidth, height=4.0cm,
+  xmin=0, xmax=4.5, ymin=0, ymax=3.3, xtick={0,4}, xticklabels={$t_b$,$t_e$}, ytick={0.5,2.5}, yticklabels={$q_{\min}$,$q_{\max}$}]
+\addplot[thick] coordinates {(0,2.5) (0.8,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(0.8,2.5)};
+\addplot[thick] coordinates {(0.8,0.5) (2,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0.8,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(2,0.5)};
+\addplot[thick] coordinates {(2,2.5) (2.8,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(2,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(2.8,2.5)};
+\addplot[thick] coordinates {(2.8,0.5) (4,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(2.8,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(4,0.5)};
+\draw[<->, gray, thin] (axis cs:0,2.85) -- node[above, font=\small, black] {$d\,T$} (axis cs:0.8,2.85);
+\end{axis}
+\end{tikzpicture}
+\caption{Rectangular parametrization with duty cycle $d = 0.4$ and $\varphi = 0$: the stage begins at its upper level. Filled markers belong to the curve, open markers are excluded endpoints, and the terminal value at $t_e$ is the left limit (lower level).}
+\label{fig:tp-rectangular}
+\end{figure}
+
+\paragraph{Representative example.} Ten two-day wetting and drying cycles alternating between 95 and 50 (record unit \texttt{\%}) relative humidity, beginning at the upper level.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "rectangular",
+  "begin_time": 0,
+  "parameters": {
+    "minimum_value": 50,
+    "maximum_value": 95,
+    "period": 172800,
+    "duty_cycle": 0.5,
+    "phase": 0,
+    "number_of_cycles": 10
+  }
+}
+\end{lstlisting}

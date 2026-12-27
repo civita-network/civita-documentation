@@ -1,0 +1,92 @@
+%============================================================
+\chapter{Temporal Parametrization Catalog}
+\label{app:temporal-parametrizations}
+%============================================================
+% Appendix F (CIVITA-ADR-EDB-0021, LH-D21). The designation follows the five
+% fixed appendices of CIVITA-ADR-DOC-0001 (EDD-06); no existing appendix is
+% relettered. Entry data are generated from temporal_parametrizations.json by
+% scripts/generate_vocabulary_catalog.py (vocabularies/temporal_parametrizations.tex);
+% the illustrations and representative examples are authored, one file per
+% parametrization in temporal-parametrizations/.
+
+\section{Introduction and Conventions}
+\label{sec:temporal-parametrization-conventions}
+
+This catalog documents the nine canonical temporal parametrizations of the
+stages of a Loading History (Section~\ref{sec:entity-loading_histories}). A
+stage describes the evolution in time of one temporal quantity: the loading
+quantity under direct or unspecified control, or the control target under
+derived and feedback-loop control. A parametrization defines the closed set of
+numerical parameters of a stage and the mathematical law that relates them to
+the value of the temporal quantity at each experimental time.
+
+\paragraph{Authoritative sources.} The definitions, formulations, parameters,
+relations, equivalent parameter combinations and incomplete-information
+conventions are maintained in the Temporal Parametrizations vocabulary
+(\texttt{temporal\_parametrizations.json}), and the closed parameter objects in
+the Loading Histories record schema (\texttt{loading\_histories.schema.json},
+under \texttt{\$defs/temporal\_parametrizations/\$defs}), in the CIVITA
+Experimental Database Schema repository. The executable formulas are
+implemented once in \texttt{tools/loading\_histories/temporal.mjs} of the same
+repository, which the CIVITA Browser imports for its interactive
+visualization; an independent Python reference verifies them. The entry data
+below are generated from the vocabulary without manual transcription. In case
+of discrepancies, the identified revision of the authoritative JSON files
+governs.
+
+\paragraph{Time and domain.} All stages use the common experimental test time
+$t$ in seconds, zero at the beginning of the test. A stage occupies
+$[t_b, t_e]$. At a boundary shared by two stages the incoming stage governs
+(right-continuous convention). The value at the terminal boundary of a stage
+is its left limit, so a final complete or fractional cycle never starts an
+additional cycle. Undocumented intervals between stages are neither
+interpolated nor assumed to be zero, and no value is extrapolated beyond the
+established domain of a stage. A stage whose end is established only by an
+event-based termination criterion is known at its beginning; its prescribed
+law continues until the unknown termination.
+
+\paragraph{Periodic conventions.} For the four periodic parametrizations,
+\begin{equation*}
+  \xi = \frac{t - t_b}{T} + \frac{\varphi}{2\pi}, \qquad
+  u = \xi - \lfloor \xi \rfloor, \qquad
+  q(t) = q_m + A\, g(u),
+\end{equation*}
+where $T$ is the period, $\varphi$ the phase in radians, $q_m$ the midpoint
+value, $A \geq 0$ the amplitude and $g$ the normalized waveform with range
+$[-1, 1]$. With zero phase every periodic waveform begins at its minimum,
+except the rectangular waveform, which begins at its upper level. For vector
+histories the period, frequency, number of cycles and waveform shape are
+common to all components; amplitude, midpoint and phase may differ by
+component. The load ratio $R = q_{\min}/q_{\max}$ uses the signed extrema.
+
+\paragraph{Numerical consistency.} Redundant parameters must satisfy their
+relations within the computational tolerance
+$|a - b| \leq \tau_{\mathrm{rel}} \max(|a|, |b|, s)$ with
+$\tau_{\mathrm{rel}} = 10^{-9}$. This tolerance absorbs floating-point
+round-off only; it is not a reporting precision.
+
+\paragraph{Illustrations.} The illustrations are concise mathematical sketches
+in grayscale with experimental test time on the horizontal axis and the
+temporal quantity on the vertical axis. Filled markers denote values that
+belong to the curve and open markers excluded endpoints at discontinuities.
+No curve connects values across a discontinuity or an undocumented interval.
+Tabulated values are discrete markers, and interpolation is drawn only where
+it is specified. The parameter values are illustrative and not prescribed.
+
+\paragraph{Representative examples.} Each entry closes with a synthetic stage
+that illustrates the record structure. It is not a published experimental
+measurement.
+
+\section{Temporal Parametrizations}
+\label{sec:temporal-parametrizations}
+
+% Common style of the temporal illustrations (grayscale, axes with arrow tips,
+% only the annotated ticks).
+\pgfplotsset{civita temporal/.style={
+  axis lines=left, axis line style={-{Stealth[length=2mm]}},
+  xlabel={$t$}, ylabel={$q$}, xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+  ylabel style={rotate=-90, at={(ticklabel* cs:1)}, anchor=south east},
+  tick label style={font=\small}, tick style={draw=none}, clip=false, every axis plot/.append style={black}}}
+
+% Generated by scripts/generate_vocabulary_catalog.py.
+\input{vocabularies/temporal_parametrizations}

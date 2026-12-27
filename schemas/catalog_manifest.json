@@ -5,17 +5,17 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
+    "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
     "hierarchy_path": "database_hierarchy.json",
-    "hierarchy_sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492",
+    "hierarchy_sha256": "4386e405ce07046404d3325290d350d5a608e3f4ab8769cc685479b8acf57015",
     "hierarchy_version": "1.0.0",
     "hierarchy_status": "draft"
   },
-  "input_fingerprint": "ea40bbd9a82175fea1f9b47ca7a6667eba2e09babac0e08bc4a1696ad0454f0a",
+  "input_fingerprint": "bbba195658388148d6ac9803fb6e5acf128c1caefe3489641440a287e860a063",
   "entity_count": 14,
-  "implemented_schema_count": 11,
+  "implemented_schema_count": 12,
   "catalog": "schemas/catalog.tex",
-  "catalog_sha256": "bb7df598cfb3b568073ab264ebdb04eccfa065a154085d3676bc94608f7944e2",
+  "catalog_sha256": "4c10dca5bad7caf0735aea9b09fae12e7f2c6fefc857354a0416ccbf4f93790a",
   "entities": [
     {
       "entity": "literature_sources",
@@ -24,7 +24,7 @@
       "format": "SRC0001",
       "label": "sec:entity-literature_sources",
       "latex": "schemas/literature_sources.tex",
-      "latex_sha256": "88dbc9e54c3cadc71ec8bac9c9d108a162b9cc58afcbc8e00c320b6568badbde",
+      "latex_sha256": "3944eff93b9e4b0fbf1e46cdf3755aef6d9735952dc0d5f697f58c37be9a2d7c",
       "implementation": "schema",
       "schema_path": "literature_sources.schema.json",
       "schema_sha256": "e48031d569ed4192005b54c3efb9a4abd55469e7700397cc6a08db708bf9df8f",
@@ -66,7 +66,7 @@
       "format": null,
       "label": "sec:entity-keywords",
       "latex": "schemas/keywords.tex",
-      "latex_sha256": "0ce74ab8ab90dd93aa11cbfdebfa4d01c57568a2d376069ec288c5aea9cb4eb8",
+      "latex_sha256": "73aad621f2f2e84921becf609e9ed0fe6eed5e4052e7daddf4f0514f7ed58c6d",
       "implementation": "schema",
       "schema_path": "keywords.schema.json",
       "schema_sha256": "e5baed999db8e47ba5f231d10f4b2208f142b000df1b68547eafdff55899ef4b",
@@ -89,7 +89,7 @@
       "format": "BAT0001",
       "label": "sec:entity-material_batches",
       "latex": "schemas/material_batches.tex",
-      "latex_sha256": "532a04d4e3ddb648ad80826b02cd9b87841c298b222b39b974422befce0e9e88",
+      "latex_sha256": "bf6c67cf910caddc1161a7267e2e3afada959146e06c463ca3a632d132a34c28",
       "implementation": "schema",
       "schema_path": "material_batches.schema.json",
       "schema_sha256": "c344afcaa4e405f985ced4ce5120465a6d04c9c70eb844fc6cc7c8c7346b4b42",
@@ -189,7 +189,7 @@
       "format": "GEO0001",
       "label": "sec:entity-geometries",
       "latex": "schemas/geometries.tex",
-      "latex_sha256": "b0f43830e112590f7396266c109cfc92415b7b0ca0b35d8bc1e7236e5b31228b",
+      "latex_sha256": "6812b6be5e2ecbf0efcc867195a336dd26e4e3135c8a5ca52aa05f605c0b299f",
       "implementation": "schema",
       "schema_path": "geometries.schema.json",
       "schema_sha256": "59b78b26e37c387cb9e36bf5ed4f90526234e124d1ab10844119b6b6fe70b765",
@@ -223,7 +223,7 @@
       "format": "RFL0001",
       "label": "sec:entity-reinforcement_layouts",
       "latex": "schemas/reinforcement_layouts.tex",
-      "latex_sha256": "d02188a1e1fa4d97c9d61064cbd22a67f6258ef0721a5d782513ef78a09ce796",
+      "latex_sha256": "00284d1980947f2522ae748af07fb9c2d1394c77aff1069ec9b81f5180ebee1c",
       "implementation": "schema",
       "schema_path": "reinforcement_layouts.schema.json",
       "schema_sha256": "6f42a885e32bc723b49ca50386e99c851ae23d50bf08ae6e966177fdf1437d71",
@@ -251,7 +251,7 @@
       "format": "RMT0001",
       "label": "sec:entity-reinforcement_materials",
       "latex": "schemas/reinforcement_materials.tex",
-      "latex_sha256": "302f687b4e46dd9a37e5b590775b1ea65f8648490af980152f6d59c5fe0082ba",
+      "latex_sha256": "bfde663f2724b0265bf9cf9b2f59cbf32e06de8bd157561c7ed771e6bd9ffb79",
       "implementation": "schema",
       "schema_path": "reinforcement_materials.schema.json",
       "schema_sha256": "9befceccd91cde84b55c63de72ff4c6849d77e4045984767d01fd2ca7d670297",
@@ -290,7 +290,7 @@
       "format": "REF0001",
       "label": "sec:entity-reinforcement_components",
       "latex": "schemas/reinforcement_components.tex",
-      "latex_sha256": "7fcf21045ced75b5163f729cc7c097d34bed385c9d261352e1f74141eb235e83",
+      "latex_sha256": "3e76fb11a0d16af7a75de619705a52ba6d1adccace9bd063211c15bde6a24cd8",
       "implementation": "schema",
       "schema_path": "reinforcement_components.schema.json",
       "schema_sha256": "e65205dba40c373bed7a00f7b0a0d4cd31b71a86ca78c4b403fb709d0294bf6b",
@@ -324,7 +324,7 @@
       "format": "PRI0001",
       "label": "sec:entity-printing_variables",
       "latex": "schemas/printing_variables.tex",
-      "latex_sha256": "fc5783c77210c9c6a2566e5fe9ea05bfea3b588295e311f200dfeb4493b5b30e",
+      "latex_sha256": "9dfc7dae91b65fe3dc38b3952bcc6c8a1170dfcf79a27f8fed397bc74af656c6",
       "implementation": "schema",
       "schema_path": "printing_variables.schema.json",
       "schema_sha256": "0f2407dc71bc324adcec7c39645bf6ad2c273a3e28f2ef82e99c79de45e91d56",
@@ -364,7 +364,7 @@
       "format": "SPC0001",
       "label": "sec:entity-specimens",
       "latex": "schemas/specimens.tex",
-      "latex_sha256": "316caa1cadcf188d001949ca9e3e2cefb83a5d2a4a90b5a932ae39db121abc08",
+      "latex_sha256": "b431fead9471e866935408e86e80330393d11ad8d286ca1a48992fe44ad8bd35",
       "implementation": "schema",
       "schema_path": "specimens.schema.json",
       "schema_sha256": "befc3f39f2dcb265cd0a74a226766ca73a6925731ed321e3194a4e2c0ced72e9",
@@ -402,7 +402,7 @@
       "format": "TST0001",
       "label": "sec:entity-tests",
       "latex": "schemas/tests.tex",
-      "latex_sha256": "899c3b54096bf661343e1c5c9bc37075d1b2d9a3f5e3c67a70531b26f4173a13",
+      "latex_sha256": "6f8d9a235193fd5169dc0ed74ff66ffa9ec65c3dbf5a0674adf92e1917997c3c",
       "implementation": "schema",
       "schema_path": "tests.schema.json",
       "schema_sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
@@ -454,7 +454,7 @@
       "format": "BIN0001",
       "label": "sec:entity-boundary_interfaces",
       "latex": "schemas/boundary_interfaces.tex",
-      "latex_sha256": "cdd6e5aaebd507d614c1359cb2d6c3be0e6cdaba5b4dcc762d9011f40f8a1019",
+      "latex_sha256": "b2f28c6f92ae77b2812833894ce8c17dfa77e95f9f35f3074410a88967b4f1c6",
       "implementation": "schema",
       "schema_path": "boundary_interfaces.schema.json",
       "schema_sha256": "7546c67a68408b6636f81508f0bdc30a0467c4498fc41723fe47787668aa0fd9",
@@ -491,7 +491,7 @@
       "format": "DEV0001",
       "label": "sec:entity-measurement_devices",
       "latex": "schemas/measurement_devices.tex",
-      "latex_sha256": "6952b0afeacb95e7c96277df889e5ec14f7af472297d0b8e878e2f07b5e61086",
+      "latex_sha256": "ac18131baee4e18ea8593a72742caaf1778e833ca5e13e08e59e49c653af1881",
       "implementation": "hierarchy_only",
       "validators": []
     },
@@ -502,9 +502,86 @@
       "format": "LDG0001",
       "label": "sec:entity-loading_histories",
       "latex": "schemas/loading_histories.tex",
-      "latex_sha256": "8901482e2e06d68df8d1351794009a52868a3367475bfe7c21ee36f3b2de8c73",
-      "implementation": "hierarchy_only",
-      "validators": []
+      "latex_sha256": "83eeb543181a0f913dc7465ce73e28af536efe296f70b13f736feaae69aef43b",
+      "implementation": "schema",
+      "schema_path": "loading_histories.schema.json",
+      "schema_sha256": "e80ec458dd454aa88f8c15cb3949d54bfd373c3fea86d0e70b26e2053ed45265",
+      "schema_id": "https://civita.network/schemas/experimental/loading_histories.schema.json",
+      "metadata_id": "civita.experimental.loading_histories",
+      "schema_version": "1.0.0",
+      "schema_status": "draft",
+      "top_level_fields": [
+        "loading_id",
+        "source_id",
+        "test_id",
+        "loading_category",
+        "application_parameters",
+        "boundary_interface_associations",
+        "condition_basis",
+        "control",
+        "loading_quantity",
+        "notes",
+        "qualifiers",
+        "temporal_evolution",
+        "unit",
+        "value_type"
+      ],
+      "vocabularies": [
+        {
+          "path": "concrete-experimental-database-vocab/boundary_interface_roles.json",
+          "sha256": "bd4209a80f8301f8a3ff6ca1bfd85a83b948dcfe9b202b5a25300a584fc63dfc"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/chemical_species.json",
+          "sha256": "b64e270881de0b04a9e25691037c81be8c8742aa20a5f2d16f8887c6fcec1fea"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/condition_bases.json",
+          "sha256": "1955de15a335b262f567b99b6d451390549d6c6664e43497faf32997aff24ac9"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/control_modes.json",
+          "sha256": "345e3f9482c8d57cea98ef1fdb7bec6a65ff912b35ce3c97dd0bf781a92c329c"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/control_transformations.json",
+          "sha256": "f57b90a15589f14c17e9adc328655cb1f5495357270e823570815bd28eb89d58"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/environmental_media.json",
+          "sha256": "40fbfa958301b389604a5a92b92079338243672c0497572d5ec7b0a96de3cfec"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/loading_categories.json",
+          "sha256": "dfa305eaaa7af4b06d0d492d49ed9fe8f2a3f7282d772aa8350714fd4af35e98"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/loading_history_qualifiers.json",
+          "sha256": "3ec96d443598fc3809acdae7998b101409a15e89abf3467b304f7a3199476df0"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/loading_quantities.json",
+          "sha256": "e005224999f0bc9aba64292d52d4b9a2ec35b7891eef6f4a163f4f29c312b6c9"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/pressure_references.json",
+          "sha256": "889bc1766338b7dc513ac22e98348c4df5b470cf2182b756a40a76e294b961bb"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/temporal_parametrizations.json",
+          "sha256": "88b31453ae509cf7c7d7cb479743c2b0b1df4a442ff7741ab77b9f569c07edb4"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/termination_criterion_types.json",
+          "sha256": "76c313498ddd599851b6e9735619b593f3e3999dd2fa3c2fca63b5f497b70f44"
+        }
+      ],
+      "external_annotations": {},
+      "validators": [
+        "tools/validation/loading_histories.mjs",
+        "build_loading_histories_schema.mjs",
+        "tests/loading_histories.test.mjs"
+      ]
     },
     {
       "entity": "data",
@@ -513,7 +590,7 @@
       "format": "DAT0001",
       "label": "sec:entity-data",
       "latex": "schemas/data.tex",
-      "latex_sha256": "fac2398ecb52786e269bbd111badb4a160472931a3f623a763d9562a42f24cfb",
+      "latex_sha256": "221448e445871de09e4b5e91f388a413d1bda574e1cf1cdcdd53e9ac7e9851fc",
       "implementation": "hierarchy_only",
       "validators": []
     }

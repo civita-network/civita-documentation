@@ -1,0 +1,66 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.36\linewidth, height=3.6cm,
+  xmin=-0.3, xmax=4.4, ymin=0.5, ymax=2.6, xtick={0,4}, xticklabels={$t_1$,$t_n$}, ytick=\empty, title style={font=\small}, title={(a) no interpolation}]
+\addplot[only marks, mark=*, mark size=1.6pt] coordinates {(0,1.0) (1,1.8) (2.5,1.4) (3.5,2.2) (4,2.0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.36\linewidth, height=3.6cm,
+  xmin=-0.3, xmax=4.4, ymin=0.5, ymax=2.6, xtick={0,4}, xticklabels={$t_1$,$t_n$}, ytick=\empty, title style={font=\small}, title={(b) \texttt{linear}}]
+\addplot[thick, mark=*, mark size=1.6pt] coordinates {(0,1.0) (1,1.8) (2.5,1.4) (3.5,2.2) (4,2.0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.36\linewidth, height=3.6cm,
+  xmin=-0.3, xmax=4.4, ymin=0.5, ymax=2.6, xtick={0,4}, xticklabels={$t_1$,$t_n$}, ytick=\empty, title style={font=\small}, title={(c) \texttt{previous}}]
+\addplot[thick] coordinates {(0,1.0) (1,1.0)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,1.0)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(1,1.0)};
+\addplot[thick] coordinates {(1,1.8) (2.5,1.8)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(1,1.8)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(2.5,1.8)};
+\addplot[thick] coordinates {(2.5,1.4) (3.5,1.4)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(2.5,1.4)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(3.5,1.4)};
+\addplot[thick] coordinates {(3.5,2.2) (4,2.2)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(3.5,2.2)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=white, draw=black}] coordinates {(4,2.2)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(4,2.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Tabulated parametrization: (a) without interpolation only the tabulated values are established; (b) linear interpolation between consecutive rows; (c) right-continuous piecewise-constant (\texttt{previous}) interpolation. No value is extrapolated beyond the first and last rows.}
+\label{fig:tp-tabulated}
+\end{figure}
+
+\paragraph{Representative example.} Measured laboratory air temperature at hourly observation times (record unit \texttt{degC}); without interpolation only the four observations are established.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "tabulated",
+  "parameters": {
+    "values": [
+      [
+        0,
+        22.1
+      ],
+      [
+        3600,
+        22.8
+      ],
+      [
+        7200,
+        23.2
+      ],
+      [
+        10800,
+        22.9
+      ]
+    ]
+  }
+}
+\end{lstlisting}

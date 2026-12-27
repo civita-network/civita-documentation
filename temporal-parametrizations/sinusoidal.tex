@@ -1,0 +1,35 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.62\linewidth, height=4.0cm,
+  xmin=0, xmax=5, ymin=0, ymax=3.1, xtick={0,4.5}, xticklabels={$t_b$,$t_e$}, ytick={0.5,1.5,2.5}, yticklabels={$q_{\min}$,$q_m$,$q_{\max}$}]
+\addplot[thick, domain=0:4.5, samples=241] {1.5 - cos(deg(pi*x))};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(4.5,1.5)};
+\draw[gray, thin, dashed] (axis cs:0,1.5) -- (axis cs:4.8,1.5);
+\draw[<->, gray, thin] (axis cs:1,2.75) -- node[above, font=\small, black] {$T$} (axis cs:3,2.75);
+\end{axis}
+\end{tikzpicture}
+\caption{Sinusoidal parametrization with $\varphi = 0$ and $N = 2.25$ cycles: $g(u) = -\cos(2\pi u)$, so the stage begins at its minimum. The terminal value is the left limit at $t_e = t_b + N T$.}
+\label{fig:tp-sinusoidal}
+\end{figure}
+
+\paragraph{Representative example.} Compressive fatigue between $-400$ and $-40$ (record unit \texttt{kN}) at 5~Hz for two million cycles; the period, midpoint, amplitude and end time are derived, and the load ratio uses the signed extrema.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "sinusoidal",
+  "begin_time": 0,
+  "parameters": {
+    "minimum_value": -400,
+    "maximum_value": -40,
+    "frequency": 5,
+    "phase": 0,
+    "number_of_cycles": 2000000,
+    "load_ratio": 10
+  }
+}
+\end{lstlisting}

@@ -1,0 +1,62 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.7\linewidth, height=4.0cm,
+  xmin=0, xmax=8, ymin=0, ymax=3.9, xtick={0,7.5}, xticklabels={$t_b$,$t_e$}, ytick={0.5,2.5}, yticklabels={$q_1$,$q_2$}]
+\fill[gray!15] (axis cs:0,0) rectangle (axis cs:3,3.1);
+\node[font=\small] at (axis cs:2.2,1.3) {reference};
+\addplot[thick] coordinates {(0,0.5) (1,2.5) (2,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(0,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(2,2.5)};
+\addplot[thick] coordinates {(3,0.5) (4,2.5) (5,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(3,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(5,2.5)};
+\addplot[thick] coordinates {(6,0.5) (7,2.5) (7.5,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(6,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(7.5,2.5)};
+\draw[<->, gray, thin] (axis cs:3,3.35) -- node[above, font=\small, black] {$T$} (axis cs:6,3.35);
+\end{axis}
+\end{tikzpicture}
+\caption{Repeated sequence with $N = 2.5$: a reference sequence of a linear and a constant constituent followed by an undocumented interval (shaded reference domain $[t_b, t_b + T]$) is translated by $kT$. The undocumented intervals are not connected, and the final half repetition ends with the left limit of the constant constituent.}
+\label{fig:tp-repeated_sequence}
+\end{figure}
+
+\paragraph{Representative example.} Ten repetitions of a loading to 100 and unloading to 0 (record unit \texttt{kN}), stored once as a reference sequence of two linear constituents.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "repeated_sequence",
+  "begin_time": 0,
+  "parameters": {
+    "period": 100,
+    "number_of_cycles": 10,
+    "cycle_transition": "continuous",
+    "sequence": [
+      {
+        "type": "linear",
+        "begin_time": 0,
+        "end_time": 50,
+        "parameters": {
+          "initial_value": 0,
+          "final_value": 100,
+          "rate": 2
+        }
+      },
+      {
+        "type": "linear",
+        "begin_time": 50,
+        "end_time": 100,
+        "transition": "continuous",
+        "parameters": {
+          "initial_value": 100,
+          "final_value": 0,
+          "rate": -2
+        }
+      }
+    ]
+  }
+}
+\end{lstlisting}

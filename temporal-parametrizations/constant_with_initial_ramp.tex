@@ -1,0 +1,32 @@
+% Authored entry of the Temporal Parametrization Catalog (Appendix F): illustration and
+% representative synthetic example. Generated data are in vocabularies/temporal_parametrizations.tex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[civita temporal, width=0.62\linewidth, height=4.0cm,
+  xmin=0, xmax=7, ymin=0, ymax=3, xtick={1,2.5,6}, xticklabels={$t_b$,$t_b + t_r$,$t_e$}, ytick={0.5,2.5}, yticklabels={$q_b$,$q_c$}]
+\addplot[thick] coordinates {(1,0.5) (2.5,2.5) (6,2.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(1,0.5)};
+\addplot[only marks, mark=*, mark size=1.6pt, mark options={fill=black, draw=black}] coordinates {(6,2.5)};
+\draw[gray, dashed, thin] (axis cs:2.5,0) -- (axis cs:2.5,2.5);
+\end{axis}
+\end{tikzpicture}
+\caption{Constant with initial ramp: $q(t) = q_b + r_r\,(t - t_b)$ for $t - t_b < t_r$ and $q(t) = q_c$ afterwards, with $q_c - q_b = r_r t_r$.}
+\label{fig:tp-constant_with_initial_ramp}
+\end{figure}
+
+\paragraph{Representative example.} A sustained force of 300 (record unit \texttt{kN}) reached at 5 per second; the 60~s ramp duration is derived.
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single]
+{
+  "type": "constant_with_initial_ramp",
+  "begin_time": 0,
+  "end_time": 7776000,
+  "parameters": {
+    "initial_value": 0,
+    "constant_value": 300,
+    "ramp_rate": 5
+  }
+}
+\end{lstlisting}

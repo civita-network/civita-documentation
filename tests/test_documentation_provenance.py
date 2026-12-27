@@ -686,7 +686,8 @@ class RepositoryTests(unittest.TestCase):
         sources = {c["id"]: c.get("appendix_source") or c.get("chapter_source") for c in manifest["components"]}
         self.assertEqual(sources, {"chapter-8": "Part-III.tex", "appendix-a": "Appendix-A.tex",
                                    "appendix-b": "Appendix-B.tex", "appendix-c": "Appendix-C.tex",
-                                   "appendix-d": "Appendix-D.tex", "appendix-e": "Appendix-E.tex"})
+                                   "appendix-d": "Appendix-D.tex", "appendix-e": "Appendix-E.tex",
+                                   "appendix-f": "Appendix-F.tex"})
         reinforcement = next(c for c in manifest["components"] if c["id"] == "appendix-b")
         self.assertEqual(reinforcement["manifest"], "reinforcements/catalog_manifest.json")
         self.assertNotIn("document", reinforcement)

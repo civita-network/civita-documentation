@@ -545,11 +545,13 @@ class CommittedCatalogTests(unittest.TestCase):
         self.assertNotIn(r"\appendix", body)
 
     def test_appendix_organization(self):
-        """Appendix B includes the shared catalog source (CIVITA-ADR-DOC-0001, EDD-06)."""
+        """Appendix B includes the shared catalog source (CIVITA-ADR-DOC-0001, EDD-06). Appendix F, the
+        Temporal Parametrization Catalog, follows the fixed appendices A to E (CIVITA-ADR-EDB-0021)."""
         main = strip_comments((ROOT / "main.tex").read_text()).split(r"\end{document}")[0]
         appendix = main.split(r"\appendix", 1)[1]
         self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix),
-                         ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D", "Appendix-E"])
+                         ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D", "Appendix-E",
+                          "Appendix-F"])
         appendix_b = strip_comments((ROOT / "Appendix-B.tex").read_text())
         self.assertIn(r"\label{app:reinforcement-library}", appendix_b)
         self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix_b), ["Reinforcement-Library-Catalog"])
