@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "8c1540b14b29851507107f1bd149a0d8566b6b5780673df47e711dca19e03566",
+      "manifest_canonical_sha256": "b9162dbc6f63393da15e6b04e51b1ee01d21979ea09dc426ec422ab263ccbe52",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "6c3f9ecec916c5b8817d7018dcbddcafc3cc019892106cb2d4918b0929f8fc75",
+      "manifest_canonical_sha256": "364f6653b7810e22b61f007d812d8e39efddd196ffc4e86db0dce244a44199d9",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -203,7 +203,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -232,7 +232,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "544f3c948af12cea4cff2f513471af52b8134cde2e081561d923f9875c3d39d6",
+      "manifest_canonical_sha256": "44b3327bb39bd3c55607c7f3134103d0f66791ea3b2af9e99f25f9441f5fdbdf",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -255,7 +255,7 @@
       ],
       "sources": [
         {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -308,17 +308,17 @@
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
         "revisions": [
           {
-            "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+            "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
             "consumers": [
-              "figure:database-hierarchy"
+              "appendix-c",
+              "chapter-8"
             ],
             "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
           },
           {
-            "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+            "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
             "consumers": [
-              "appendix-c",
-              "chapter-8"
+              "figure:database-hierarchy"
             ],
             "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
           }
@@ -329,7 +329,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "3731c91bb7e6e1d9486ea2fdfd3c8bd9badd2fa2758ef3862c79b651f7ea714a",
+    "canonical_sha256": "fe16a6d0cf4eb4dc75a11d0d386b9ce0b0be0dd8bceee6f6c2bc347e44754226",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -588,7 +588,7 @@
       ]
     },
     {
-      "basis": "Derived copy of the illustration of the test type splitting_tension, adopted under CIVITA-ADR-EDB-0019 (decisions ST-00 to ST-16, 2026-12-27) and drawn under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "basis": "Derived copy of the illustration of the test type splitting_tension, adopted under CIVITA-ADR-EDB-0020 (decisions ST-00 to ST-16, 2026-12-27) and drawn under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
       "category": "synchronized",
       "id": "test-splitting-tension-configuration",
       "label": "fig:test-splitting-tension-configuration",
@@ -700,27 +700,11 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
-          "consumers": [
-            "figure:database-hierarchy"
-          ],
-          "resources": [
-            {
-              "consumers": [
-                "figure:database-hierarchy"
-              ],
-              "path": "database_hierarchy.json",
-              "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
-            }
-          ]
-        },
-        {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "commit": "361463ade1527d3a8dfca63d02836809862c6d00",
           "consumers": [
             "appendix-c",
             "appendix-d",
-            "chapter-8",
-            "figure:test-splitting-tension-configuration"
+            "chapter-8"
           ],
           "resources": [
             {
@@ -1101,21 +1085,44 @@
             },
             {
               "consumers": [
-                "figure:test-splitting-tension-configuration"
-              ],
-              "path": "test-figures/generated/splitting_tension.pdf",
-              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
-            },
-            {
-              "consumers": [
                 "appendix-c",
                 "appendix-d",
                 "chapter-8"
               ],
               "path": "tests.schema.json",
-              "sha256": "c74277adc5ed78eccadafdbe92a7c0bbbb73c15ad78515f57d7e5b0f791a12c6",
+              "sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
               "status": "draft",
               "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "commit": "376f72f03c2df7bcd3b6defcfb26a1ca17f2c5de",
+          "consumers": [
+            "figure:database-hierarchy"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:database-hierarchy"
+              ],
+              "path": "database_hierarchy.json",
+              "sha256": "7dd9bc71e31da66ec241095ed3ee87cd7c09f177580f26aab19aa78266c8f492"
+            }
+          ]
+        },
+        {
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "consumers": [
+            "figure:test-splitting-tension-configuration"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:test-splitting-tension-configuration"
+              ],
+              "path": "test-figures/generated/splitting_tension.pdf",
+              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
             }
           ]
         },

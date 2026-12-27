@@ -185,7 +185,7 @@ def sha256(data: bytes) -> str:
 # Characters outside printable ASCII that the generator renders faithfully. U+2019 occurs in the
 # approved title of ASTM C469/C469M ("Poisson’s Ratio") in tests.schema.json (CIVITA-ADR-EDB-0015).
 # U+00E0, U+00E3, U+00E7, U+00EA and U+00ED occur in the approved Portuguese title of ABNT NBR 7222
-# ("Determinação da resistência à tração ... cilíndricos", CIVITA-ADR-EDB-0019); the accent commands
+# ("Determinação da resistência à tração ... cilíndricos", CIVITA-ADR-EDB-0020); the accent commands
 # select the precomposed T1 glyphs.
 EXTRA_CHARACTERS = {
     "\u2019": r"\textquoteright{}",
@@ -1470,7 +1470,7 @@ def check_test_type_definition(term: str, definition, ctx: SchemaContext, at: st
 
 def distinct_values_constraint(parameters: dict, ctx: SchemaContext, pointer: str) -> tuple[str, str] | None:
     """Recognize the only supported negation on a parameters object: two enumerated parameters with the same
-    admissible values must not be equal (splitting_tension, CIVITA-ADR-EDB-0019, ST-06). The form is
+    admissible values must not be equal (splitting_tension, CIVITA-ADR-EDB-0020, ST-06). The form is
     not: {anyOf: [{type: object, properties: {a: {const: v}, b: {const: v}}, required: [a, b]}, ...]} with one
     clause for each admissible value v, which is exactly equivalent to "a and b differ when both are present".
     Any other negation fails closed."""

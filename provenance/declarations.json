@@ -152,7 +152,7 @@
       "category": "synchronized",
       "path": "figs/test_types/splitting_tension.pdf",
       "label": "fig:test-splitting-tension-configuration",
-      "basis": "Derived copy of the illustration of the test type splitting_tension, adopted under CIVITA-ADR-EDB-0019 (decisions ST-00 to ST-16, 2026-12-27) and drawn under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
+      "basis": "Derived copy of the illustration of the test type splitting_tension, adopted under CIVITA-ADR-EDB-0020 (decisions ST-00 to ST-16, 2026-12-27) and drawn under the CIVITA Test Figure Design Standard (decisions TF-D01 to TF-D16, T-03). The authoritative TikZ source, the SVG and the checksums are maintained in test-figures/ of civita-experimental-database-schema; the PDF is copied unchanged and its checksum is verified against test-figures/integrity.json at the pinned revision. Illustrative, not normative; the authoritative definition is in test_types.json and tests.schema.json of civita-experimental-database-schema.",
       "source": {
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
         "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",

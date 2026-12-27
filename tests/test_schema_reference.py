@@ -427,7 +427,7 @@ class SyntheticTests(unittest.TestCase):
             self.repo.build()
 
     def test_supported_non_ascii_characters_render_and_others_fail(self):
-        # Approved titles: ASTM C469/C469M (U+2019, CIVITA-ADR-EDB-0015) and ABNT NBR 7222 (CIVITA-ADR-EDB-0019).
+        # Approved titles: ASTM C469/C469M (U+2019, CIVITA-ADR-EDB-0015) and ABNT NBR 7222 (CIVITA-ADR-EDB-0020).
         title = "Determinação da resistência à tração por compressão diametral de corpos de prova cilíndricos"
         self.assertEqual(gen.escape(gen.check_text(title, "title")),
                          r"Determina\c{c}\~{a}o da resist\^{e}ncia \`{a} tra\c{c}\~{a}o por compress\~{a}o diametral de "
@@ -438,7 +438,7 @@ class SyntheticTests(unittest.TestCase):
                 gen.check_text(f"x{character}", "title")
 
     def test_distinct_values_constraint(self):
-        # The negated equality of two enumerated parameters (splitting_tension, CIVITA-ADR-EDB-0019, ST-06) is the
+        # The negated equality of two enumerated parameters (splitting_tension, CIVITA-ADR-EDB-0020, ST-06) is the
         # only supported negation; every other form fails closed.
         def clause(value):
             return {"type": "object", "properties": {"a": {"const": value}, "b": {"const": value}},
