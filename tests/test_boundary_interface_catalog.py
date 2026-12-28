@@ -1,4 +1,5 @@
-"""Regression tests of the Boundary Interface Types Catalog infrastructure (BI-T06, CIVITA-ADR-EDB-0018).
+"""Regression tests of the Boundary Interface Types Catalog (BI-T06 infrastructure, BI-T07 activation;
+CIVITA-ADR-EDB-0018).
 
 The tests need a clean checkout of civita-network/civita-experimental-database-schema named by
 CIVITA_EDB_SCHEMA_DIR; the vocabulary tests also need civita-network/civita-schema named by
@@ -10,8 +11,13 @@ repository (tests/fixtures/synthetic_boundary_interfaces_resources.json) and fro
 extension tests/fixtures/synthetic_boundary_interface_catalog.json of this repository. They are
 clearly synthetic (terms starting with synthetic_), are admitted only with the test-only
 allow_synthetic options, and are never written to an authoritative repository or to the manuscript.
-The platen candidate illustration of the source repository is used only to show that a candidate
-cannot be published. The verification identifiers BI-CV01 to BI-CV15 refer to the BI-T06 assignment.
+
+Since BI-T07 the catalog is active (Appendix G) and the platen is adopted. The synthetic scenarios start
+from a reconstructed pre-activation baseline of both copies (no approved type, no active catalog, the platen
+illustration registered as candidate_pending_adoption), so that the generic infrastructure keeps being
+exercised exactly as under BI-T06; the platen illustration then serves only to show that a candidate cannot
+be published. ProductionCatalogTests verify the real, activated catalog. The verification identifiers BI-CV01
+to BI-CV15 refer to the BI-T06 assignment; BI-F13 is the companion-reference convention of BI-T07.
 """
 
 from __future__ import annotations
@@ -52,7 +58,9 @@ EDB_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 SCHEMA_COMMIT = "89abcdef0123456789abcdef0123456789abcdef"
 REPOSITORY = sr.DEFAULT_REPOSITORY
 EXTENSION = json.loads((DOCS / "tests" / "fixtures" / "synthetic_boundary_interface_catalog.json").read_text())
-APPENDIX = "Appendix-SYNTHETIC-BI.tex"  # test-only name: the real designation is decided under BI-T07
+APPENDIX = "Appendix-SYNTHETIC-BI.tex"  # test-only name: the real catalog is Appendix-G.tex (BI-T07)
+PRODUCTION_APPENDIX = "Appendix-G.tex"
+PRODUCTION_TYPES = ("platen",)
 ALL_TYPES = ("synthetic_alpha", "synthetic_beta", "synthetic_gamma", "synthetic_delta")
 VOCAB_CONFIG = {**vc.DEFAULT_CONFIG, "allow_synthetic_boundary_interface_types": True}
 IGNORE = shutil.ignore_patterns(".git", "node_modules", "*.aux", "*.log", "*.fls", "*.fdb_latexmk", "*.out",
@@ -81,6 +89,7 @@ class Workspace(unittest.TestCase):
         shutil.copytree(DOCS, cls.base / "docs", ignore=IGNORE)
         shutil.copytree(Path(EDB_DIR), cls.base / "edb", ignore=IGNORE)
         cls.fixture = read_json(Path(EDB_DIR) / "tests" / "fixtures" / "synthetic_boundary_interfaces_resources.json")
+        deactivate(cls.base / "docs", cls.base / "edb")
 
     @classmethod
     def tearDownClass(cls):
@@ -121,23 +130,29 @@ class Workspace(unittest.TestCase):
         vocab["entries"] = selected
         write_json(vocab_path, vocab)
         referenced = {p for e in selected for p in e.get("documentation", []) + [i["file"] for i in e.get("illustrations", [])]}
-        for path, text in EXTENSION["companion_files"].items():
-            if path not in referenced:
-                continue
-            target = self.edb / "concrete-experimental-database-vocab" / path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
+        for path, text in self.fixture["companion_files"].items():  # BI-F13 repository-root-relative paths
+            if path in referenced:
+                self.write_source(path, text)
         if adopted:
             self.adopt("synthetic_alpha")
 
+    def write_source(self, path, text):
+        target = self.edb / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+
     def adopt(self, term, status="adopted", copy_to_docs=True):
-        figure = EXTENSION["adopted_illustration"]
-        pdf = self.edb / figure["pdf"].replace("synthetic_alpha", term)
-        pdf.write_bytes(figure["pdf_bytes"].encode())
+        """Register the synthetic illustration files and integrity record of the source fixture for term."""
+        record = copy.deepcopy(self.fixture["figure_integrity"]["illustrations"]["synthetic_alpha"])
+        for key in ("source", "pdf", "svg"):
+            text = self.fixture["companion_files"][record[key]]
+            record[key] = record[key].replace("synthetic_alpha", term)
+            self.write_source(record[key], text)
+        record["status"] = status
+        pdf = self.edb / record["pdf"]
         integrity_path = self.edb / sr.BI_FIGURE_INTEGRITY
         integrity = read_json(integrity_path)
-        integrity["illustrations"][term] = {"status": status, "pdf": pdf.relative_to(self.edb).as_posix(),
-                                            "pdf_sha256": sha(pdf.read_bytes())}
+        integrity["illustrations"][term] = record
         write_json(integrity_path, integrity)
         if copy_to_docs:
             target = self.docs / sr.BI_FIGURE_DIR / f"{term}.pdf"
@@ -208,13 +223,10 @@ class InactiveCatalogTests(Workspace):
 
     @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
     def test_empty_vocabulary_stays_in_appendix_c_unchanged(self):
-        # BI-CV01, BI-CV14: byte-identical to the committed Appendix C section.
+        # BI-CV01, BI-CV14: an empty vocabulary stays documented, without terms, in Appendix C (the state
+        # before BI-T07, reconstructed in the baseline copies).
         outputs, manifest = self.vocab_build(vc.DEFAULT_CONFIG)
-        committed = (DOCS / "vocabularies" / "boundary_interface_types.tex").read_bytes()
         rendered = outputs["vocabularies/boundary_interface_types.tex"]
-        pinned = read_json(DOCS / vc.MANIFEST_FILE)["sources"]["experimental_database"]["commit"]
-        self.assertEqual(rendered.replace(EDB_COMMIT.encode(), pinned.encode())
-                         .replace(EDB_COMMIT[:12].encode(), pinned[:12].encode()), committed)
         self.assertIn(b"None at this revision", rendered)
         entry = next(v for v in manifest["vocabularies"] if v["key"] == "boundary_interface_types")
         self.assertEqual(entry["documented_in"], vc.APPENDIX_LABEL)
@@ -254,18 +266,19 @@ class InactiveCatalogTests(Workspace):
 
     def test_populated_vocabulary_without_active_catalog_fails_closed(self):
         # BI-T06.1 routing: populated entries are neither omitted nor duplicated in Appendix C.
-        self.inject()
+        self.inject(illustrations=False)
         self.assertFails(r"Catalog \(app:boundary-interface-types\) is not active", self.schema_build)
         if SCHEMA_DIR:
             message = self.assertFails("not active in the manuscript", self.vocab_build)
             self.assertIn("neither omitted nor duplicated", message)
 
     def test_production_sources_unchanged_and_fail_closed(self):
-        # BI-CV15: the authoritative schema and vocabulary are untouched and admit no type.
+        # BI-CV15 after BI-T07: the authoritative schema admits exactly the approved platen through its
+        # generated validation schema; the source property stays fail closed and no shared subschema exists.
         schema = read_json(Path(EDB_DIR) / sr.BI_SCHEMA_FILE)
         vocab = read_json(Path(EDB_DIR) / sr.BI_TYPES_VOCABULARY)
-        self.assertEqual(vocab["entries"], [])
-        self.assertEqual(schema["$defs"]["boundary_interface_types"]["$defs"], {})
+        self.assertEqual([e["term"] for e in vocab["entries"]], list(PRODUCTION_TYPES))
+        self.assertEqual(list(schema["$defs"]["boundary_interface_types"]["$defs"]), list(PRODUCTION_TYPES))
         self.assertEqual(schema["properties"]["boundary_interface_type"]["not"], {})
         self.assertNotIn("shared", schema["$defs"])
 
@@ -376,7 +389,7 @@ class ActiveCatalogTests(Workspace):
         outputs, manifest = self.vocab_build()
         tex = outputs["vocabularies/boundary_interface_types.tex"].decode()
         for text in ("Synthetic scope statement.", "Synthetic limitations statement.",
-                     "Synthetic reference illustration.", "synthetic-{}\\allowbreak{}docs/", "(\\textit{ambiguous}: \\texttt{true})",
+                     "Synthetic reference illustration.", "boundary\\_\\allowbreak{}interface\\_\\allowbreak{}types/\\allowbreak{}synthetic\\_\\allowbreak{}alpha/", "(\\textit{ambiguous}: \\texttt{true})",
                      "(\\textit{ambiguous}: \\texttt{false})", r"\ref{sec:boundary-interface-type-synthetic_alpha}",
                      r"\textit{Definition in schema:} \texttt{boundary\_\allowbreak{}interfaces.\allowbreak{}schema.\allowbreak{}json\char35{}/"):
             self.assertIn(text, tex)
@@ -386,8 +399,9 @@ class ActiveCatalogTests(Workspace):
         entry = next(v for v in manifest["vocabularies"] if v["key"] == "boundary_interface_types")
         self.assertEqual(entry["documented_in"], sr.BI_APPENDIX_LABEL)
         self.assertEqual(entry["terms"], list(ALL_TYPES))
-        self.assertEqual(entry["companion_files"], ["concrete-experimental-database-vocab/synthetic-docs/synthetic_alpha.md",
-                                                    "concrete-experimental-database-vocab/synthetic-figures/synthetic_alpha.svg"])
+        self.assertEqual(entry["companion_files"], [
+            "concrete-experimental-database-vocab/boundary_interface_types/synthetic_alpha/synthetic_alpha.md",
+            "boundary-interface-figures/generated/synthetic_alpha.svg"])
         for path in entry["companion_files"]:
             self.assertEqual(manifest["sources"]["experimental_database"]["inputs"][path],
                              sha((self.edb / path).read_bytes()))
@@ -406,10 +420,10 @@ class ActiveCatalogTests(Workspace):
              "must be ambiguous in every occurrence"),
             (lambda v: v["entries"][0]["aliases"].append({"alias": "Synthetic Term", "ambiguous": False}),
              "not a canonical identifier"),
-            (lambda v: v["entries"][0]["documentation"].append("synthetic-docs/absent.md"),
+            (lambda v: v["entries"][0]["documentation"].append(DOC_DIR + "/synthetic_alpha/absent.md"),
              "companion file .*absent.md does not exist"),
             (lambda v: v["entries"][0].__setitem__("documentation", ["../escape.md"]),
-             "not a relative companion file path"),
+             "must not traverse to a parent directory"),
             (lambda v: v["entries"][0].__setitem__("definition", ""), "nonempty string"),
         ]
         for mutate, pattern in cases:
@@ -578,7 +592,7 @@ class IndependentReviewFindingTests(Workspace):
         self.inject(illustrations=False)
         self.activate()
         schema = read_json(self.edb / sr.BI_SCHEMA_FILE)
-        for keyword, value in (("minProperties", 2), ("maxProperties", 3), ("description", "x"), ("title", "x"),
+        for keyword, value in (("minProperties", 2), ("maxProperties", 3), ("title", "x"),
                                ("$comment", "x"), ("examples", [{}]), ("default", {})):
             changed = copy.deepcopy(schema)
             self.definition(changed, "synthetic_alpha")["properties"]["parameters"][keyword] = value
@@ -594,6 +608,13 @@ class IndependentReviewFindingTests(Workspace):
         self.definition(changed, "synthetic_alpha")["properties"]["parameters"].pop("else", None)
         write_json(self.edb / sr.BI_SCHEMA_FILE, changed)
         self.assertFails("must define its parameters", self.schema_build)
+        # BI-T07: a description of the parameters object is rendered with the parameters statement.
+        changed = copy.deepcopy(schema)
+        self.definition(changed, "synthetic_alpha")["properties"]["parameters"]["description"] = "Synthetic note."
+        write_json(self.edb / sr.BI_SCHEMA_FILE, changed)
+        outputs, _ = self.schema_build()
+        self.assertIn("no other parameter is admissible. Synthetic note.",
+                      outputs[f"{sr.BI_TYPE_DIR}/synthetic_alpha_parameters.tex"].decode())
 
     @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
     def test_vocabulary_generator_requires_a_real_activation(self):
@@ -619,8 +640,7 @@ class IndependentReviewFindingTests(Workspace):
         self.assertFails("(not active|defined outside)", self.schema_build)
         for name in (sr.BI_TYPES_VOCABULARY, sr.BI_SCHEMA_FILE):  # the same with the empty production sources
             shutil.copyfile(self.base / "edb" / name, self.edb / name)
-        for folder in ("synthetic-docs", "synthetic-figures"):
-            shutil.rmtree(self.edb / "concrete-experimental-database-vocab" / folder, ignore_errors=True)
+        shutil.rmtree(self.edb / DOC_DIR, ignore_errors=True)
         self.assertFails("not by a top-level appendix", self.vocab_build)
         self.assertFails("defined outside a LaTeX source", self.schema_build)
 
@@ -690,11 +710,19 @@ class ProvenanceGuardTests(unittest.TestCase):
             docs = Path(tmp) / "docs"
             shutil.copytree(DOCS, docs, ignore=IGNORE)
             declarations = read_json(docs / prov.DECLARATIONS_FILE)
-            declarations["figures"].append({"id": "platen", "title": "Platen", "category": "synchronized",
-                                            "path": "figs/boundary_interface_types/platen.pdf",
-                                            "label": "fig:platen", "basis": "candidate", "source": {}})
+            original = copy.deepcopy(declarations)
+            declarations["figures"].append({"id": "roller", "title": "Roller", "category": "synchronized",
+                                            "path": "figs/boundary_interface_types/synthetic_roller.pdf",
+                                            "label": "fig:roller", "basis": "candidate", "source": {}})
             write_json(docs / prov.DECLARATIONS_FILE, declarations)
             with self.assertRaisesRegex(prov.ProvenanceError, "governed only by the Boundary Interface Types"):
+                prov.build_manifest(docs)
+            # The adopted platen (BI-T07) is governed by the catalog manifest and cannot be declared again.
+            original["figures"].append({"id": "platen", "title": "Platen", "category": "synchronized",
+                                        "path": "figs/boundary_interface_types/platen.pdf",
+                                        "label": "fig:platen", "basis": "x", "source": {}})
+            write_json(docs / prov.DECLARATIONS_FILE, original)
+            with self.assertRaisesRegex(prov.ProvenanceError, "already governed by boundary-interface-specifications"):
                 prov.build_manifest(docs)
 
     def test_integrity_status_must_be_adopted(self):
@@ -737,7 +765,7 @@ class SourceAdmissibilityTests(Workspace):
         if not (Path(EDB_DIR) / "node_modules" / "ajv").is_dir():
             self.skipTest("ajv is not installed in the source checkout")
         shutil.copytree(Path(EDB_DIR) / "node_modules", self.edb / "node_modules")
-        self.inject()
+        self.inject(adopted=True)
         script = (
             "import { readFileSync } from 'node:fs';"
             "import { checkBoundaryInterfacesResources } from './tools/validation/boundary_interfaces.mjs';"
@@ -750,6 +778,151 @@ class SourceAdmissibilityTests(Workspace):
         result = subprocess.run(["node", "--input-type=module", "-e", script], cwd=self.edb,
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+DOC_DIR = "concrete-experimental-database-vocab/boundary_interface_types"
+
+
+def deactivate(docs: Path, edb: Path):
+    """Reconstruct the pre-activation state of BI-T06 in temporary copies: no approved type, no active
+    catalog, the platen illustration a candidate pending adoption. Generic infrastructure tests start
+    here; the real repositories are never modified."""
+    schema = read_json(edb / sr.BI_SCHEMA_FILE)
+    schema["$defs"]["boundary_interface_types"]["$defs"] = {}
+    write_json(edb / sr.BI_SCHEMA_FILE, schema)
+    vocab = read_json(edb / sr.BI_TYPES_VOCABULARY)
+    vocab["entries"] = []
+    write_json(edb / sr.BI_TYPES_VOCABULARY, vocab)
+    integrity = read_json(edb / sr.BI_FIGURE_INTEGRITY)
+    integrity["illustrations"]["platen"]["status"] = sr.BI_CANDIDATE
+    write_json(edb / sr.BI_FIGURE_INTEGRITY, integrity)
+    shutil.rmtree(edb / DOC_DIR, ignore_errors=True)
+    main = docs / "main.tex"
+    main.write_text(main.read_text(encoding="utf-8").replace("\\input{Appendix-G}\n", ""), encoding="utf-8")
+    (docs / PRODUCTION_APPENDIX).unlink()
+    for term in PRODUCTION_TYPES:
+        (docs / sr.BI_ENTRY_DIR / f"{term}.tex").unlink()
+    for folder in (sr.BI_FIGURE_DIR, sr.BI_TYPE_DIR):
+        shutil.rmtree(docs / folder, ignore_errors=True)
+    declarations = read_json(docs / prov.DECLARATIONS_FILE)
+    declarations["components"] = [c for c in declarations["components"] if c["id"] != "appendix-g"]
+    write_json(docs / prov.DECLARATIONS_FILE, declarations)
+
+
+@unittest.skipUnless(EDB_DIR, "CIVITA_EDB_SCHEMA_DIR is not set")
+class ProductionCatalogTests(unittest.TestCase):
+    """BI-T07: the real Boundary Interface Types Catalog, Appendix G, with the adopted platen."""
+
+    def test_committed_catalog_matches_the_pinned_sources(self):
+        manifest = read_json(DOCS / sr.BI_MANIFEST_FILE)
+        self.assertEqual(manifest["appendix"], PRODUCTION_APPENDIX)
+        self.assertEqual([t["term"] for t in manifest["boundary_interface_types"]], list(PRODUCTION_TYPES))
+        platen = manifest["boundary_interface_types"][0]
+        self.assertEqual(platen["figure_status"], sr.BI_ADOPTED)
+        self.assertEqual(platen["figure_pdf"], "figs/boundary_interface_types/platen.pdf")
+        self.assertEqual(platen["required_parameters"], ["normal_direction"])
+        self.assertEqual(manifest["illustration_count"], 1)
+
+    def test_published_pdf_is_the_accepted_illustration(self):
+        # The accepted platen PDF (BI-T02 closure; BI-T07 instructions), copied byte for byte.
+        accepted = "0af202d20e2226543385958d63249b6e3e65dd927059632c208f12be26e0f136"
+        self.assertEqual(sha((DOCS / sr.BI_FIGURE_DIR / "platen.pdf").read_bytes()), accepted)
+        record = read_json(Path(EDB_DIR) / sr.BI_FIGURE_INTEGRITY)["illustrations"]["platen"]
+        self.assertEqual(record["status"], sr.BI_ADOPTED)
+        self.assertEqual(record["pdf_sha256"], accepted)
+        self.assertEqual(sorted(p.name for p in (DOCS / sr.BI_FIGURE_DIR).iterdir()), ["platen.pdf"])
+
+    def test_appendix_g_structure(self):
+        appendix = (DOCS / PRODUCTION_APPENDIX).read_text(encoding="utf-8")
+        self.assertIn(r"\label{" + sr.BI_APPENDIX_LABEL + "}", appendix)
+        for target in (sr.BI_CATALOG_FILE[:-4], sr.BI_VOCABULARY_SECTION, f"{sr.BI_ENTRY_DIR}/platen"):
+            self.assertEqual(appendix.count(r"\input{" + target + "}"), 1, target)
+        main = (DOCS / "main.tex").read_text(encoding="utf-8")
+        self.assertIn("\\input{Appendix-F}\n\\input{Appendix-G}\n", main)  # no appendix is relettered
+        entry = (DOCS / sr.BI_ENTRY_DIR / "platen.tex").read_text(encoding="utf-8")
+        for target in ("platen_parameters", "platen_illustration"):
+            self.assertEqual(entry.count(r"\input{" + f"{sr.BI_TYPE_DIR}/{target}" + "}"), 1)
+
+    def test_caption_is_the_accepted_caption_with_rendered_markup(self):
+        vocab = read_json(Path(EDB_DIR) / sr.BI_TYPES_VOCABULARY)
+        caption = vocab["entries"][0]["illustrations"][0]["caption"]
+        self.assertEqual(sha(caption.encode()), "d60eb419e7d4749b1d4295751d61bdbf99b030260de6bcca0807000ad1c489a8")
+        figure = (DOCS / sr.BI_TYPE_DIR / "platen_illustration.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\textbf{c} = (c\textsubscript{x}, c\textsubscript{y}, c\textsubscript{z})", figure)
+        self.assertIn(r"Boundary Interface Type \texttt{platen}.", figure)
+        for raw in ("`", "**", "<sub>"):
+            self.assertNotIn(raw, figure.split(r"\caption{", 1)[1])
+
+    def test_appendix_c_points_to_the_catalog_without_duplication(self):
+        catalog = (DOCS / vc.CATALOG_FILE).read_text(encoding="utf-8")
+        self.assertNotIn(r"\input{vocabularies/boundary_interface_types}", catalog)
+        self.assertIn(r"Appendix~\ref{app:boundary-interface-types}", catalog)
+
+    def test_caption_markup_is_restricted(self):
+        self.assertEqual(sr.bi_caption("A `x_y` **c** c<sub>z</sub>.", "t"),
+                         r"A \texttt{x\_\allowbreak{}y} \textbf{c} c\textsubscript{z}.")
+        self.assertEqual(vc.caption_text("A `x` **c** c<sub>z</sub>.", "t"),
+                         r"A \texttt{x} \textbf{c} c\textsubscript{z}.")
+        for bad in ("a <b>x</b>", "a *x*", "a `x", "a > b"):
+            with self.assertRaises(sr.GenerationError):
+                sr.bi_caption(bad, "t")
+            with self.assertRaises(vc.GenerationError):
+                vc.caption_text(bad, "t")
+
+
+class CompanionReferenceTests(unittest.TestCase):
+    """BI-F13 in the documentation generators: the syntactic rule mirrors the source validator."""
+
+    def test_reference_rule(self):
+        doc = DOC_DIR + "/platen/platen.md"
+        svg = "boundary-interface-figures/generated/platen.svg"
+        self.assertIsNone(vc.companion_reference_issue("documentation", "platen", doc))
+        self.assertIsNone(vc.companion_reference_issue("illustrations", "platen", svg))
+        cases = [
+            ("documentation", "/" + doc, "absolute"), ("documentation", "https://example.org/x.md", "URL"),
+            ("documentation", "file:" + doc, "URL"), ("documentation", "//host/x.md", "URL"),
+            ("documentation", DOC_DIR + "\\platen\\platen.md", "separator"),
+            ("documentation", DOC_DIR + "/platen/../platen/platen.md", "parent"),
+            ("documentation", DOC_DIR + "/platen//platen.md", "empty"), ("documentation", DOC_DIR + "/./platen/platen.md", "empty"),
+            ("documentation", DOC_DIR + "/platen/plat en.md", "ASCII"), ("documentation", DOC_DIR + "/platen/plat\u00e9n.md", "ASCII"),
+            ("documentation", "concrete-experimental-database-vocab/platen.md", "authorized directory"),
+            ("documentation", DOC_DIR + "/roller/platen.md", "companion directory"),
+            ("documentation", DOC_DIR + "/platen/platen.txt", "Markdown"),
+            ("documentation", DOC_DIR + "/platen/sub/platen.md", "Markdown"),
+            ("illustrations", "boundary-interface-figures/generated/platen.pdf", "SVG"),
+            ("illustrations", "boundary-interface-figures/generated/roller.svg", "canonical identifier"),
+            ("illustrations", "boundary-interface-figures/tikz/platen.svg", "authorized directory"),
+            ("illustrations", "", "nonempty"), ("illustrations", None, "nonempty"),
+        ]
+        for kind, path, reason in cases:
+            issue = vc.companion_reference_issue(kind, "platen", path)
+            self.assertIsNotNone(issue, path)
+            self.assertIn(reason.lower(), issue.lower(), (path, issue))
+
+    def test_contained_reading_refuses_symlinks_and_escapes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            folder = root / DOC_DIR / "platen"
+            folder.mkdir(parents=True)
+            (folder / "platen.md").write_text("ok\n")
+            (Path(tmp) / "outside.md").write_text("outside\n")
+            self.assertEqual(vc.read_contained(root, DOC_DIR + "/platen/platen.md", DOC_DIR), b"ok\n")
+            (folder / "link.md").symlink_to(Path(tmp) / "outside.md")
+            for reader, error in ((vc.read_contained, vc.GenerationError), (sr.bi_read_contained, sr.GenerationError)):
+                with self.assertRaisesRegex(error, "symbolic link"):
+                    reader(root, DOC_DIR + "/platen/link.md", DOC_DIR)
+                with self.assertRaisesRegex(error, "(does not exist|not a regular file)"):
+                    reader(root, DOC_DIR + "/platen/absent.md", DOC_DIR)
+                with self.assertRaises(error):
+                    reader(root, "outside.md", DOC_DIR)
+            (folder / "dir.md").mkdir()
+            with self.assertRaisesRegex(vc.GenerationError, "not a regular file"):
+                vc.read_contained(root, DOC_DIR + "/platen/dir.md", DOC_DIR)
+            linked = root / "boundary-interface-figures"
+            linked.symlink_to(Path(tmp))
+            with self.assertRaisesRegex(sr.GenerationError, "symbolic link"):
+                sr.bi_read_contained(root, "boundary-interface-figures/generated/x.svg",
+                                     "boundary-interface-figures/generated")
 
 
 def read_json_bytes(data: bytes):

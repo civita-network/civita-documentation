@@ -1,0 +1,50 @@
+%============================================================
+\chapter{Boundary Interface Types Catalog}
+\label{app:boundary-interface-types}
+%============================================================
+% Appendix G (CIVITA-ADR-EDB-0018, BI-F12 and BI-T07). The designation follows
+% Appendices A to F; no existing appendix is relettered. The vocabulary section and
+% the type definitions are generated from civita-experimental-database-schema by
+% scripts/generate_vocabulary_catalog.py and scripts/generate_schema_reference.py;
+% the entries in boundary-interface-types/ are authored; adopted illustrations are
+% byte-identical copies of the authoritative PDFs (figs/boundary_interface_types/).
+
+\section{Introduction and Conventions}
+\label{sec:boundary-interface-type-conventions}
+
+This catalog documents the scientifically approved Boundary Interface Types
+of the Experimental Database. A Boundary Interface record
+(Section~\ref{sec:entity-boundary_interfaces}) names its type in
+\texttt{boundary\_interface\_type}, and the canonical identifier selects the
+type-specific definition that constrains the record property
+\texttt{parameters}. Only approved types are admissible; candidate
+definitions and illustrations are not documented here.
+
+\paragraph{Authoritative sources.} The definitions, scope, limitations,
+aliases and illustration captions are maintained in the Boundary Interface
+Types vocabulary (\texttt{boundary\_\allowbreak{}interface\_\allowbreak{}types.\allowbreak{}json}), and the
+parameter definitions in the Boundary Interfaces record schema
+(\texttt{boundary\_\allowbreak{}interfaces.\allowbreak{}schema.\allowbreak{}json}, under
+\texttt{\$defs/boundary\_interface\_types/\$defs}), in the CIVITA
+Experimental Database Schema repository. Companion documentation and
+illustrations are referenced from the vocabulary by repository-root-relative
+paths restricted to authorized directories (BI-F13). An illustration is
+published only after its adoption in the figure integrity register
+\texttt{boundary-\allowbreak{}interface-\allowbreak{}figures/\allowbreak{}integrity.\allowbreak{}json}; the PDF reproduced here is
+byte-identical to the adopted file. The generated content of this appendix
+records the source commit; in case of discrepancy, the authoritative JSON
+definitions prevail.
+
+\paragraph{Conventions.} Each entry gives the authored scientific
+description of the type, the generated documentation of its parameters
+(mandatory, optional and conditional parameters, units as CIVITA Units
+Library identifiers, constraints and prohibited combinations, exactly as the
+schema defines them) and, when adopted, its canonical illustration with the
+accepted caption. No default value or assumption is inferred from the
+documentation. Illustrations are explanatory: they prescribe no
+configuration beyond the scientific definition.
+
+\input{boundary-interface-specifications/catalog}
+\input{vocabularies/boundary_interface_types}
+
+\input{boundary-interface-types/platen}

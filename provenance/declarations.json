@@ -91,6 +91,16 @@
       "check_command": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check"
     },
     {
+      "id": "appendix-g",
+      "title": "Appendix G: Boundary Interface Types Catalog",
+      "short_title": "Boundary Interface Types",
+      "appendix_source": "Appendix-G.tex",
+      "label": "app:boundary-interface-types",
+      "manifest": "boundary-interface-specifications/catalog_manifest.json",
+      "workflow": ".github/workflows/schema-reference.yml",
+      "check_command": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check"
+    },
+    {
       "id": "appendix-e",
       "title": "Appendix E: Benchmark Catalog",
       "short_title": "Benchmark Catalog",

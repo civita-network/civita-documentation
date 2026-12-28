@@ -729,7 +729,8 @@ def discover(edb_dir: Path, schema_dir: Path, edb_commit: str, schema_commit: st
     for vocab in vocabularies.values():
         if vocab.scope == "experimental" and vocab.metadata.get("id") == BOUNDARY_INTERFACE_TYPES_ID:
             entries = boundary_interface_entries(vocab, config.get("allow_synthetic_boundary_interface_types") is True)
-            companion_files |= set(boundary_interface_companions(entries))
+            companion_files |= {path[len(EDB_VOCAB_DIR) + 1:] for path in boundary_interface_companions(entries)
+                                if path.startswith(EDB_VOCAB_DIR + "/")}
     for item in sorted(vocab_dir.iterdir(), key=lambda p: p.name):
         relative = f"{EDB_VOCAB_DIR}/{item.name}"
         if item.is_dir() and item.name not in EDB_ARCHIVE_DIRS:
@@ -1748,7 +1749,20 @@ BI_DEFINITION_POINTER = "#/$defs/boundary_interface_types/$defs/"
 BI_ENTRY_LABEL_PREFIX = "sec:boundary-interface-type-"
 SYNTHETIC_PREFIX = "synthetic_"
 CANONICAL_IDENTIFIER = re.compile(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*")
-COMPANION_PATH = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*")
+# BI-F13 (CIVITA-ADR-EDB-0018, Option B): companion references of Boundary Interface Types are paths relative to
+# the root of civita-experimental-database-schema, restricted to these authorized directories, with integrity
+# verification and no parent-directory traversal. The rule mirrors companionReferenceIssue() of the source
+# validator (tools/validation/boundary_interfaces.mjs) and applies to this vocabulary only.
+BI_DOCUMENTATION_DIR = "concrete-experimental-database-vocab/boundary_interface_types"
+BI_ILLUSTRATION_DIR = "boundary-interface-figures/generated"
+BI_FIGURE_DIR_SOURCE = "boundary-interface-figures"
+BI_FIGURE_INTEGRITY = "boundary-interface-figures/integrity.json"
+SAFE_SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+DOCUMENTATION_FILE_NAME = re.compile(r"[a-z0-9][a-z0-9_-]*\.md")
+# Restricted inline markup of accepted captions: code spans (schema identifiers), **bold** vector symbols and
+# <sub> subscripts. Any other markup character outside these constructs stops generation.
+CAPTION_MARKUP = re.compile(r"`([^`\n]+)`|\*\*([^*\n]+)\*\*|<sub>([^<>\n]+)</sub>")
+CAPTION_MARKUP_CHARACTERS = "`*<>"
 
 
 def boundary_interface_entries(vocab: Vocabulary, allow_synthetic: bool = False) -> list[dict]:
@@ -1815,7 +1829,7 @@ def boundary_interface_entries(vocab: Vocabulary, allow_synthetic: bool = False)
             if not isinstance(files, list) or not files or len(set(map(str, files))) != len(files):
                 raise GenerationError(f"{context}: documentation must be a nonempty array of distinct paths")
             for path in files:
-                companion_path(path, f"{context} documentation")
+                companion_path(path, f"{context} documentation", "documentation", term)
         if "illustrations" in entry:
             items = entry["illustrations"]
             if not isinstance(items, list) or not items:
@@ -1824,13 +1838,13 @@ def boundary_interface_entries(vocab: Vocabulary, allow_synthetic: bool = False)
             for item in items:
                 if not isinstance(item, dict) or set(item) != {"file", "caption"}:
                     raise GenerationError(f"{context}: an illustration must contain exactly file and caption")
-                companion_path(item["file"], f"{context} illustrations")
+                companion_path(item["file"], f"{context} illustrations", "illustrations", term)
                 if item["file"] in files:
                     raise GenerationError(f"{context}: repeated illustration {item['file']!r}")
                 files.add(item["file"])
                 if not isinstance(item["caption"], str) or not item["caption"].strip():
                     raise GenerationError(f"{context}: an illustration caption must be a nonempty string")
-                check_text(item["caption"], f"{context} caption")
+                caption_text(item["caption"], f"{context} caption")
         terms.append(term)
     canonical = set(terms)
     owners: dict[str, list[tuple[str, bool]]] = {}
@@ -1848,16 +1862,97 @@ def boundary_interface_entries(vocab: Vocabulary, allow_synthetic: bool = False)
     return entries
 
 
-def companion_path(path, context: str) -> str:
-    if not isinstance(path, str) or not COMPANION_PATH.fullmatch(path) or \
-            any(part.strip(".") == "" for part in path.split("/")):
-        raise GenerationError(f"{context}: {path!r} is not a relative companion file path within "
-                              f"{EDB_VOCAB_DIR}/")
+def companion_reference_issue(kind: str, term: str, path) -> str | None:
+    """BI-F13 syntactic check; None when the reference follows the convention, otherwise the reason."""
+    if not isinstance(path, str) or not path:
+        return "must be a nonempty repository-root-relative path"
+    if re.search(r"[^\x21-\x7e]", path):
+        return "must consist of printable ASCII characters without spaces"
+    if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", path) or path.startswith("//"):
+        return "must not be a URL"
+    if path.startswith("/"):
+        return "must not be an absolute path"
+    if "\\" in path:
+        return "must use / as the only path separator"
+    segments = path.split("/")
+    if ".." in segments:
+        return "must not traverse to a parent directory (..)"
+    if any(segment in ("", ".") for segment in segments):
+        return "must not contain empty or . segments"
+    if not all(SAFE_SEGMENT.fullmatch(segment) for segment in segments):
+        return "path segments must consist of letters, digits, dots, hyphens and underscores"
+    directory = BI_DOCUMENTATION_DIR if kind == "documentation" else BI_ILLUSTRATION_DIR
+    if not path.startswith(directory + "/"):
+        return f"must be in the authorized directory {directory}/"
+    if kind == "illustrations":
+        if not path.endswith(".svg"):
+            return "must reference the SVG format of the illustration (.svg)"
+        if path != f"{BI_ILLUSTRATION_DIR}/{term}.svg":
+            return f"must be {BI_ILLUSTRATION_DIR}/{term}.svg: the illustration file name is the canonical identifier"
+        return None
+    own = f"{directory}/{term}/"
+    if not path.startswith(own):
+        return f"must be in the companion directory of its canonical identifier, {own}"
+    if not DOCUMENTATION_FILE_NAME.fullmatch(path[len(own):]):
+        return f"must be a Markdown file (.md, lowercase name) directly in {own}"
+    return None
+
+
+def companion_path(path, context: str, kind: str, term: str) -> str:
+    problem = companion_reference_issue(kind, term, path)
+    if problem is not None:
+        raise GenerationError(f"{context}: {path!r} {problem} (BI-F13 repository-root-relative companion reference)")
     return path
 
 
+def read_contained(root: Path, path: str, directory: str) -> bytes:
+    """Read root/path when it is a regular file inside root/directory, with no symbolic link along the path
+    and a real path inside the real authorized directory (BI-F13)."""
+    if not path.startswith(directory + "/"):
+        raise GenerationError(f"{path} is outside the authorized directory {directory}/")
+    root_real = root.resolve()
+    current = root_real
+    for segment in path.split("/"):
+        current = current / segment
+        if current.is_symlink():
+            raise GenerationError(f"companion file {path} must not resolve through a symbolic link")
+        if not current.exists():
+            raise GenerationError(f"companion file {path} does not exist")
+    authorized = (root_real / directory).resolve()
+    real = current.resolve()
+    if authorized not in real.parents:
+        raise GenerationError(f"companion file {path} resolves outside the authorized directory {directory}/")
+    if not real.is_file():
+        raise GenerationError(f"companion file {path} is not a regular file")
+    return real.read_bytes()
+
+
+def caption_text(text, context: str) -> str:
+    """Render an accepted caption: prose with the restricted inline markup of CAPTION_MARKUP."""
+    check_text(text, context)
+
+    def plain(segment: str) -> str:
+        if any(ch in segment for ch in CAPTION_MARKUP_CHARACTERS):
+            raise GenerationError(f"{context}: unsupported caption markup in {segment!r}; only code spans, **bold** "
+                                  "and <sub> subscripts are rendered")
+        return prose(segment, context)
+    out, pos = [], 0
+    for match in CAPTION_MARKUP.finditer(text):
+        out.append(plain(text[pos:match.start()]))
+        code_span, bold, subscript = match.groups()
+        if code_span is not None:
+            out.append(tt(code_span))
+        elif bold is not None:
+            out.append(r"\textbf{" + escape(bold) + "}")
+        else:
+            out.append(r"\textsubscript{" + escape(subscript) + "}")
+        pos = match.end()
+    out.append(plain(text[pos:]))
+    return "".join(out)
+
+
 def boundary_interface_companions(entries: list[dict]) -> list[str]:
-    """Companion file paths of all entries, relative to the vocabulary directory, in entry order."""
+    """Companion file paths of all entries, relative to the source repository root (BI-F13), in entry order."""
     found = []
     for entry in entries:
         for path in entry.get("documentation", []) + [item["file"] for item in entry.get("illustrations", [])]:
@@ -1891,11 +1986,11 @@ def render_boundary_interface_types(vocab: Vocabulary, labels: set[str],
                 r"\textit{Definition in schema:} " + tt(entry["schema"])]
         if "documentation" in entry:
             cell.append(r"\textit{Companion documentation:} "
-                        + ", ".join(tt(f"{EDB_VOCAB_DIR}/{p}") for p in entry["documentation"]))
+                        + ", ".join(tt(p) for p in entry["documentation"]))
         if "illustrations" in entry:
             for item in entry["illustrations"]:
-                cell.append(r"\textit{Reference illustration:} " + tt(f"{EDB_VOCAB_DIR}/{item['file']}")
-                            + r"; \textit{caption:} " + prose(item["caption"], vocab.path))
+                cell.append(r"\textit{Reference illustration:} " + tt(item["file"])
+                            + r"; \textit{caption:} " + caption_text(item["caption"], vocab.path))
         label = BI_ENTRY_LABEL_PREFIX + term
         if label in labels:
             cell.append(rf"\textit{{Catalog entry:}} Sec.~\ref{{{label}}}")
@@ -2104,16 +2199,34 @@ def build(edb_dir: Path, schema_dir: Path, docs_dir: Path, edb_commit: str, sche
     companions: dict[str, list[str]] = {}
     for vocab in vocabularies.values():
         if vocab.scope == "experimental" and vocab.metadata.get("id") == BOUNDARY_INTERFACE_TYPES_ID:
-            # Companion documentation and illustrations are source resources: each must exist and is
-            # recorded with its checksum (BI-T06.3). A missing file is an inconsistency, not an omission.
-            files = boundary_interface_companions(boundary_interface_entries(vocab, allow_synthetic))
+            # Companion documentation and illustrations are source resources: each must exist inside its
+            # authorized directory and is recorded with its checksum (BI-T06.3, BI-F13). A missing file is an
+            # inconsistency, not an omission. An illustration must be adopted in the figure integrity register
+            # with a matching SVG checksum; candidate illustrations are refused.
+            entries = boundary_interface_entries(vocab, allow_synthetic)
+            files = boundary_interface_companions(entries)
+            illustrations = {item["file"]: entry["term"] for entry in entries for item in entry.get("illustrations", [])}
+            integrity = None
             for path in files:
-                relative = f"{EDB_VOCAB_DIR}/{path}"
-                target = edb_dir / relative
-                if not target.is_file():
-                    raise GenerationError(f"{vocab.path}: companion file {relative} does not exist")
-                inputs["edb"][relative] = sha256(target.read_bytes())
-            companions[vocab.key] = [f"{EDB_VOCAB_DIR}/{p}" for p in files]
+                directory = BI_ILLUSTRATION_DIR if path in illustrations else BI_DOCUMENTATION_DIR
+                try:
+                    data = read_contained(edb_dir, path, directory)
+                except GenerationError as error:
+                    raise GenerationError(f"{vocab.path}: {error}") from None
+                inputs["edb"][path] = sha256(data)
+                if path in illustrations:
+                    if integrity is None:
+                        integrity = json.loads(read_contained(edb_dir, BI_FIGURE_INTEGRITY, BI_FIGURE_DIR_SOURCE))
+                        inputs["edb"][BI_FIGURE_INTEGRITY] = sha256(read_contained(edb_dir, BI_FIGURE_INTEGRITY,
+                                                                                   BI_FIGURE_DIR_SOURCE))
+                    record = (integrity.get("illustrations") or {}).get(illustrations[path])
+                    if not isinstance(record, dict) or record.get("status") != "adopted":
+                        raise GenerationError(f"{vocab.path}: illustration {path} is not an adopted illustration in "
+                                              f"{BI_FIGURE_INTEGRITY}")
+                    if record.get("svg") != path or record.get("svg_sha256") != sha256(data):
+                        raise GenerationError(f"{vocab.path}: illustration {path} is inconsistent with "
+                                              f"{BI_FIGURE_INTEGRITY} (path or checksum)")
+            companions[vocab.key] = list(files)
 
     geometry_library = None
     if any(v.metadata.get("id") == GEOMETRY_STANDARDS_ID for v in vocabularies.values()):

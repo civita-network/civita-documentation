@@ -173,7 +173,7 @@ input checksums, every documented term, and the generated file checksums.
 `Appendix-C.tex` keeps the manually written introduction and conventions. A
 scientifically complex vocabulary listed in `DEDICATED_CATALOGS` (at present
 Test Types and Temporal Parametrizations) is still generated in `vocabularies/`,
-but is documented in its own appendix (Appendix D or Appendix F); Appendix C
+but is documented in its own appendix (Appendix D, F or G); Appendix C
 records only a reference to it.
 The Loading Histories vocabularies (CIVITA-ADR-EDB-0021) have their own
 renderers. The Temporal Parametrization renderer documents, for each canonical
@@ -227,30 +227,46 @@ proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
-## Boundary Interface Types catalog infrastructure (inactive)
+## Boundary Interface Types Catalog (Appendix G)
 
 BI-T06 (CIVITA-ADR-EDB-0018, decision BI-F12, Option A: infrastructure first)
 built the documentation infrastructure of the dedicated Boundary Interface Types
-Catalog without activating it. Nothing is published in the manual until BI-T07
-activates the appendix (Appendix G anticipated) and adopts the first type. The
-conventions, directories and entry template are in
+Catalog, and BI-T07 activated it as **Appendix G** (`Appendix-G.tex`, label
+`app:boundary-interface-types`) with the first approved type, the `platen`
+(PL-D01 to PL-D15) and its adopted illustration. Appendices A to F are not
+relettered; Appendix C points to Appendix G without duplicating the vocabulary.
+The conventions, directories and entry template are in
 [`boundary-interface-types/README.md`](boundary-interface-types/README.md).
+Publication is not a formal release (CIVITA-ADR-0004).
+
+- Companion documentation and illustration references in the vocabulary are
+  repository-root-relative paths restricted to authorized directories (BI-F13):
+  `concrete-experimental-database-vocab/boundary_interface_types/<term>/*.md`
+  and exactly `boundary-interface-figures/generated/<term>.svg`. Both
+  generators apply the rule of the source validator, read the files without
+  following symbolic links or leaving the authorized directory, and require an
+  adopted illustration with matching checksums in the figure integrity register.
+- Accepted captions use a restricted inline markup (code spans, `**bold**`,
+  `<sub>` subscripts), rendered as `\texttt`, `\textbf` and `\textsubscript`;
+  any other markup stops generation.
 
 - `scripts/generate_vocabulary_catalog.py` has a closed-format renderer for
   `boundary_interface_types.json` (canonical identifier, definition, scope,
   limitations, aliases with ambiguity, schema pointer, optional companion
   documentation and illustration references). Unknown or inconsistent content
-  stops generation. Companion files are hashed into the manifest. The empty
-  vocabulary is rendered unchanged in Appendix C. A populated vocabulary is
-  routed to the dedicated appendix only when it is active, and otherwise
-  stops generation, so it is neither omitted nor duplicated.
+  stops generation. Companion files are hashed into the manifest. An empty
+  vocabulary is rendered in Appendix C. A populated vocabulary is routed to the
+  dedicated appendix only when it is active, and otherwise stops generation, so
+  it is neither omitted nor duplicated.
 - `scripts/generate_schema_reference.py` documents each definition of
   `boundary_interfaces.schema.json#/$defs/boundary_interface_types/$defs`.
   It writes `boundary-interface-specifications/` with a manifest that records
   the source commit, the schema, vocabulary and figure-integrity checksums,
   and each definition, fragment and synchronized PDF checksum. It checks the
   correspondence between definitions, vocabulary terms, authored entries and
-  adopted illustrations.
+  adopted illustrations. Conditional consequences that fix a value (`const`,
+  `enum`) and the description and property cardinality of nested parameter
+  objects are rendered (BI-T07).
 - Only illustrations with status `adopted` in
   `boundary-interface-figures/integrity.json` may be copied to
   `figs/boundary_interface_types/`. Candidates are refused by the generator and
@@ -259,7 +275,9 @@ conventions, directories and entry template are in
   [drift report](.github/workflows/sync-boundary-interface-figure-pdfs.yml)
   covers adopted illustrations only.
 - Synthetic test content is refused by the generators and is confined to
-  `tests/fixtures/synthetic_boundary_interface_catalog.json`:
+  `tests/fixtures/synthetic_boundary_interface_catalog.json`. The synthetic
+  scenarios run in temporary copies reconstructed to the pre-activation state;
+  `ProductionCatalogTests` verify the published catalog:
 
 ```sh
 CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema CIVITA_SCHEMA_DIR=../civita-schema python3 -m unittest tests.test_boundary_interface_catalog -v
@@ -464,7 +482,7 @@ and the standalone `reinforcement_catalog.pdf`):
 
 | Category | Content | Provenance record |
 | --- | --- | --- |
-| A, generated | The Chapter 8 entity references; Appendices A, B and C; the generated test type data of Appendix D; the reference tables of Appendix E | their `*/catalog_manifest.json` |
+| A, generated | The Chapter 8 entity references; Appendices A, B and C; the generated test type data of Appendix D; the reference tables of Appendix E; the generated data of Appendix G | their `*/catalog_manifest.json` |
 | B, synchronized | Geometry reference figures | `geometries/catalog_manifest.json` |
 | B, synchronized | Reinforcement reference figures | `reinforcements/catalog_manifest.json` |
 | B, generated here | Experimental Database hierarchy figure | `provenance/declarations.json` |

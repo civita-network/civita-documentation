@@ -1,7 +1,7 @@
 {
   "metadata": {
     "synthetic": true,
-    "description": "SYNTHETIC documentation test fixture (BI-T06.4). It extends the synthetic Boundary Interfaces fixture of civita-experimental-database-schema (tests/fixtures/synthetic_boundary_interfaces_resources.json) with one more invented type that exercises nested objects, arrays of objects, dependentRequired and oneOf, and with invented companion and illustration files. Nothing here is a scientific definition; it does not represent the platen or any other candidate and is never placed in an authoritative resource or in the published manual."
+    "description": "SYNTHETIC documentation test fixture (BI-T06.4). It extends the synthetic Boundary Interfaces fixture of civita-experimental-database-schema (tests/fixtures/synthetic_boundary_interfaces_resources.json) with one more invented type that exercises nested objects, arrays of objects, dependentRequired and oneOf. The invented companion and illustration files, and their figure integrity record, are those of the source fixture, at their BI-F13 repository-root-relative paths. Nothing here is a scientific definition; it does not represent the platen or any other candidate and is never placed in an authoritative resource or in the published manual."
   },
   "additional_entries": [
     {
@@ -85,14 +85,5 @@
       },
       "required": ["parameters"]
     }
-  },
-  "companion_files": {
-    "synthetic-docs/synthetic_alpha.md": "Synthetic companion documentation (test only).\n",
-    "synthetic-figures/synthetic_alpha.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>\n"
-  },
-  "adopted_illustration": {
-    "term": "synthetic_alpha",
-    "pdf": "boundary-interface-figures/generated/synthetic_alpha.pdf",
-    "pdf_bytes": "%PDF-1.4\n% synthetic test-only placeholder, never published\n%%EOF\n"
   }
 }

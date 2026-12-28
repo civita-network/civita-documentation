@@ -4,16 +4,15 @@ This directory holds the authored catalog entries of the Boundary Interface
 Types Catalog, one file `<term>.tex` per approved Boundary Interface Type
 (CIVITA-ADR-EDB-0018, BI-T06 under decision BI-F12).
 
-**Status: infrastructure only, catalog inactive.** No Boundary Interface Type
-is approved or published yet. The production vocabulary
-`boundary_interface_types.json` of civita-experimental-database-schema is empty.
-The platen illustration is `candidate_pending_adoption` and is not part of the
-manual. While the catalog is inactive, `scripts/generate_schema_reference.py`
-refuses any `.tex` file here, any copy in `figs/boundary_interface_types/`, and
-any manuscript reference to these directories. Under BI-F12 the dedicated
-appendix is activated, and the platen is published, in the separate task
-BI-T07. Appendix G is the anticipated designation, which BI-T07 finalizes; no
-existing appendix is relettered.
+**Status: active, Appendix G (BI-T07).** `Appendix-G.tex` defines
+`\label{app:boundary-interface-types}`. The approved types are:
+
+| Entry | Type | Illustration | Scientific approval |
+| --- | --- | --- | --- |
+| `platen.tex` | `platen` | adopted, `figs/boundary_interface_types/platen.pdf` | PL-D01 to PL-D15 (2026-12-27; BI-T02), integrated under BI-T07 |
+
+No existing appendix was relettered. Candidate illustrations remain refused by
+`scripts/generate_schema_reference.py` and by the consolidated provenance.
 
 ## Directories
 
@@ -54,8 +53,11 @@ parameters, nested objects and arrays, shared subschemas, units, constraints,
 enumerations and prohibited combinations exactly as the schema defines them. A
 zero-parameter type (`"parameters": false`) is stated as such, without an empty
 table. No default or assumption is inferred. The generated illustration fragment
-takes its caption from the vocabulary `illustrations` item whose file stem is
-`<term>` and labels the figure `fig:boundary-interface-type-<term>`.
+takes its caption from the vocabulary `illustrations` item, which must reference
+exactly `boundary-interface-figures/generated/<term>.svg` (BI-F13), renders the
+restricted caption markup, and labels the figure
+`fig:boundary-interface-type-<term>`. The PDF copy must be byte-identical to the
+`pdf` of the adopted integrity record, `boundary-interface-figures/generated/<term>.pdf`.
 
 Template (scientific text to be written and approved with the type):
 

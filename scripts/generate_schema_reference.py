@@ -105,6 +105,11 @@ BI_DEFINITIONS = "boundary_interface_types"
 BI_SHARED = "shared"
 BI_ADOPTED = "adopted"
 BI_CANDIDATE = "candidate_pending_adoption"
+# BI-F13 (CIVITA-ADR-EDB-0018, Option B): an adopted illustration is referenced from the vocabulary by its
+# repository-root-relative SVG path, and its PDF and TikZ source are those of the integrity record.
+BI_FIGURE_SOURCE_DIR = "boundary-interface-figures"
+BI_FIGURE_GENERATED_DIR = "boundary-interface-figures/generated"
+BI_CAPTION_MARKUP = re.compile(r"`([^`\n]+)`|\*\*([^*\n]+)\*\*|<sub>([^<>\n]+)</sub>")
 SYNTHETIC_PREFIX = "synthetic_"
 MAIN_FILE = "main.tex"
 OUTPUT_DIRS = (OUTPUT_DIR, TEST_TYPE_DIR, BI_TYPE_DIR)
@@ -937,6 +942,16 @@ def consequence(schema, ctx: SchemaContext, pointer: str) -> tuple[list[str], se
                 text += (f", documented in the Temporal Parametrization Catalog, Appendix~"
                          f"\\ref{{{TEMPORAL_PARAMETRIZATION_APPENDIX_LABEL}}}, Sec.~\\ref{{{label}}}")
             parts.append(text)
+            subjects.add(name)
+        elif isinstance(sub, dict) and set(sub) == {"const"}:
+            # A value fixed by the condition, such as the shape of a platen whose shape-specific dimension
+            # is supplied (BI-T07).
+            parts.append(f"{code(name)} must be {inline_value(sub['const'])}")
+            subjects.add(name)
+        elif isinstance(sub, dict) and set(sub) == {"enum"} and isinstance(sub["enum"], list) and sub["enum"]:
+            values = [inline_value(value) for value in sub["enum"]]
+            parts.append(f"{code(name)} must be " + (values[0] if len(values) == 1 else
+                                                     "one of " + human_list(values, "or")))
             subjects.add(name)
         else:
             raise GenerationError(f"{ctx.key}: unsupported property constraint {name!r} at {pointer}/properties")
@@ -2212,7 +2227,7 @@ def build_test_types(info: dict, vocabulary, docs_dir: Path, labels: set[str], r
         types.append({
             "term": term,
             "definition_pointer": f"{info['file']}#{at}",
-            "definition_sha256": sha256(json.dumps(definitions[term], sort_keys=True,
+            "definition_sha256": sha256(json.dumps(definitions[term], sort_keys=True, default=json_number,
                                                    ensure_ascii=True).encode("utf-8")),
             "required_parameters": [] if parameters is False else list(parameters.get("required", [])),
             "test_standards": designations or [],
@@ -2323,7 +2338,10 @@ def bi_check_inactive(docs_dir: Path) -> None:
                                   "active; no entry or illustration is published before activation (BI-T07)")
 
 
-BI_PARAMETERS_KEYWORDS = {"type", "additionalProperties", "properties", "required"} | OBJECT_CONDITIONAL_KEYWORDS
+# description is rendered with the parameters statement of the catalog entry (BI-T07: the platen definition
+# annotates its parameters object).
+BI_PARAMETERS_KEYWORDS = {"type", "description", "additionalProperties", "properties", "required"} \
+    | OBJECT_CONDITIONAL_KEYWORDS
 
 
 def check_bi_definition(term: str, definition, ctx: SchemaContext, at: str) -> dict | bool:
@@ -2411,9 +2429,14 @@ def bi_figures(schema_dir: Path, docs_dir: Path, entries: list[dict]) -> tuple[d
     result = {}
     for entry in entries:
         term = entry["term"]
-        matching = [item for item in entry.get("illustrations", [])
-                    if isinstance(item, dict) and isinstance(item.get("file"), str)
-                    and Path(item["file"]).stem == term]
+        illustrations = [item for item in entry.get("illustrations", [])
+                         if isinstance(item, dict) and isinstance(item.get("file"), str)]
+        expected_svg = f"{BI_FIGURE_GENERATED_DIR}/{term}.svg"
+        for item in illustrations:
+            if item["file"] != expected_svg:
+                raise GenerationError(f"{BI_TYPES_VOCABULARY}: the illustration {item['file']!r} of {term} must be "
+                                      f"{expected_svg} (BI-F13 repository-root-relative reference)")
+        matching = illustrations
         record = records.get(term)
         status = record.get("status") if isinstance(record, dict) else None
         if record is not None and status not in (BI_ADOPTED, BI_CANDIDATE):
@@ -2424,9 +2447,18 @@ def bi_figures(schema_dir: Path, docs_dir: Path, entries: list[dict]) -> tuple[d
                                       f"vocabulary entry whose file is named {term} (the caption source); found "
                                       f"{len(matching)}")
             source_pdf = record.get("pdf")
-            if not isinstance(source_pdf, str) or not (schema_dir / source_pdf).is_file():
-                raise GenerationError(f"{BI_FIGURE_INTEGRITY}: the PDF of the adopted illustration {term} is missing")
-            source_sha = sha256((schema_dir / source_pdf).read_bytes())
+            expected_pdf = f"{BI_FIGURE_GENERATED_DIR}/{term}.pdf"
+            if source_pdf != expected_pdf or record.get("svg") != expected_svg:
+                raise GenerationError(f"{BI_FIGURE_INTEGRITY}: the adopted illustration {term} must register "
+                                      f"{expected_pdf} and {expected_svg}")
+            pdf_bytes = bi_read_contained(schema_dir, source_pdf, BI_FIGURE_GENERATED_DIR)
+            svg_bytes = bi_read_contained(schema_dir, expected_svg, BI_FIGURE_GENERATED_DIR)
+            if record.get("svg_sha256") != sha256(svg_bytes):
+                raise GenerationError(f"{BI_FIGURE_INTEGRITY}: the recorded checksum of {expected_svg} differs from "
+                                      "the file")
+            if not pdf_bytes.startswith(b"%PDF-"):
+                raise GenerationError(f"{source_pdf} is not a PDF file")
+            source_sha = sha256(pdf_bytes)
             if record.get("pdf_sha256") != source_sha:
                 raise GenerationError(f"{BI_FIGURE_INTEGRITY}: the recorded checksum of {source_pdf} differs from "
                                       "the file")
@@ -2457,6 +2489,46 @@ def bi_figures(schema_dir: Path, docs_dir: Path, entries: list[dict]) -> tuple[d
         raise GenerationError("only adopted canonical illustrations of approved types may be published; remove "
                               + ", ".join(detail))
     return result, integrity_sha
+
+
+def bi_read_contained(root: Path, path: str, directory: str) -> bytes:
+    """Read root/path as a regular file inside root/directory with no symbolic link along the path (BI-F13)."""
+    if not path.startswith(directory + "/") or ".." in path.split("/") or "\\" in path:
+        raise GenerationError(f"{path} is outside the authorized directory {directory}/")
+    root_real = root.resolve()
+    current = root_real
+    for segment in path.split("/"):
+        current = current / segment
+        if current.is_symlink():
+            raise GenerationError(f"{path} must not resolve through a symbolic link")
+        if not current.exists():
+            raise GenerationError(f"{path} does not exist")
+    real = current.resolve()
+    if (root_real / directory).resolve() not in real.parents or not real.is_file():
+        raise GenerationError(f"{path} is not a regular file inside {directory}/")
+    return real.read_bytes()
+
+
+def bi_caption(text: str, context: str) -> str:
+    """Accepted caption with its restricted inline markup: code spans, **bold** and <sub> subscripts."""
+    out, pos = [], 0
+
+    def plain(segment: str) -> str:
+        if any(ch in segment for ch in "`*<>"):
+            raise GenerationError(f"{context}: unsupported caption markup in {segment!r}")
+        return prose(segment, context) if segment else ""
+    for match in BI_CAPTION_MARKUP.finditer(text):
+        out.append(plain(text[pos:match.start()]))
+        code_span, bold, subscript = match.groups()
+        if code_span is not None:
+            out.append(tt(code_span))
+        elif bold is not None:
+            out.append(r"\textbf{" + escape(bold) + "}")
+        else:
+            out.append(r"\textsubscript{" + escape(subscript) + "}")
+        pos = match.end()
+    out.append(plain(text[pos:]))
+    return "".join(out)
 
 
 BI_CATALOG_PATHS = (BI_ENTRY_DIR, BI_TYPE_DIR, BI_FIGURE_DIR)
@@ -2564,6 +2636,14 @@ def check_bi_entries(docs_dir: Path, appendix: str, definitions: dict, figures: 
     return entries
 
 
+def json_number(value):
+    """JSON fingerprint of a number loaded as decimal.Decimal (the definitions keep exact decimals); a
+    non-integer bound such as a Poisson ratio limit is otherwise not serializable."""
+    if isinstance(value, decimal.Decimal):
+        return float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def render_bi_parameters(term: str, definition: dict, ctx: SchemaContext, at: str, source_line: str) -> str:
     parameters = check_bi_definition(term, definition, ctx, at)
     lines = [GENERATED_MARKER, f"% Source: {source_line}, {ctx.file_name}#{at}",
@@ -2585,7 +2665,9 @@ def render_bi_parameters(term: str, definition: dict, ctx: SchemaContext, at: st
                "has mandatory parameters, and" if required else
                "The \\texttt{parameters} object of the Boundary Interface record is optional, because the definition "
                "has no mandatory parameter: it is omitted when no parameter is supplied, and")
-              + " it is closed: no other parameter is admissible.", ""]
+              + " it is closed: no other parameter is admissible."
+              + (" " + prose(parameters["description"], f"{at}/properties/parameters/description")
+                 if "description" in parameters else ""), ""]
     lines += field_table(docs, tt(term) + " parameters")
     lines.append("")
     lines += bi_rules_and_nested(view, docs, ctx, term)
@@ -2607,6 +2689,13 @@ def bi_rules_and_nested(view: ObjectView, docs: list[FieldDoc], ctx: SchemaConte
         nested_docs = object_fields(nested, ctx, property_order(nested.schema, set()))
         additional = nested.schema.get("additionalProperties", True)
         closure = (" It is closed: no other property is admissible." if additional is False else "")
+        # Object-level annotations and cardinality of a nested parameter object are stated, not omitted
+        # (BI-T07: each platen intermediate layer supplies at least one property).
+        if "description" in nested.schema:
+            closure += " " + prose(nested.schema["description"], nested.pointer + "/description")
+        for keyword, phrase in (("minProperties", "At least"), ("maxProperties", "At most")):
+            if keyword in nested.schema:
+                closure += f" {phrase} {count_word(nested.schema[keyword])} of its properties must be supplied."
         lines += [r"\noindent\textit{Nested structure} " + code(nested.path) + "." + closure, ""]
         lines += field_table(nested_docs, tt(nested.path))
         lines.append("")
@@ -2620,7 +2709,7 @@ def bi_rules_and_nested(view: ObjectView, docs: list[FieldDoc], ctx: SchemaConte
 
 
 def render_bi_illustration(term: str, figure: dict, source_line: str) -> str:
-    caption = prose(figure["caption"], f"{BI_TYPES_VOCABULARY} {term} illustration caption")
+    caption = bi_caption(figure["caption"], f"{BI_TYPES_VOCABULARY} {term} illustration caption")
     return "\n".join([
         GENERATED_MARKER,
         f"% Source: {source_line}, {figure['source']} (copied unchanged to {figure['copy']}, SHA-256 "
@@ -2729,7 +2818,7 @@ def build_boundary_interface_types(info: dict, schema_dir: Path, docs_dir: Path,
         record = {
             "term": term,
             "definition_pointer": f"{info['file']}#{at}",
-            "definition_sha256": sha256(json.dumps(definitions[term], sort_keys=True,
+            "definition_sha256": sha256(json.dumps(definitions[term], sort_keys=True, default=json_number,
                                                    ensure_ascii=True).encode("utf-8")),
             "zero_parameter": parameters is False,
             "required_parameters": [] if parameters is False else list(parameters.get("required", [])),

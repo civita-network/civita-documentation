@@ -546,12 +546,13 @@ class CommittedCatalogTests(unittest.TestCase):
 
     def test_appendix_organization(self):
         """Appendix B includes the shared catalog source (CIVITA-ADR-DOC-0001, EDD-06). Appendix F, the
-        Temporal Parametrization Catalog, follows the fixed appendices A to E (CIVITA-ADR-EDB-0021)."""
+        Temporal Parametrization Catalog, follows the fixed appendices A to E (CIVITA-ADR-EDB-0021), and
+        Appendix G, the Boundary Interface Types Catalog, follows F (CIVITA-ADR-EDB-0018, BI-T07)."""
         main = strip_comments((ROOT / "main.tex").read_text()).split(r"\end{document}")[0]
         appendix = main.split(r"\appendix", 1)[1]
         self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix),
                          ["Appendix-A", "Appendix-B", "Appendix-C", "Appendix-D", "Appendix-E",
-                          "Appendix-F"])
+                          "Appendix-F", "Appendix-G"])
         appendix_b = strip_comments((ROOT / "Appendix-B.tex").read_text())
         self.assertIn(r"\label{app:reinforcement-library}", appendix_b)
         self.assertEqual(re.findall(r"\\input\{([^}]*)\}", appendix_b), ["Reinforcement-Library-Catalog"])

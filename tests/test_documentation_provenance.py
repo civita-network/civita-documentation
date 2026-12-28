@@ -681,13 +681,14 @@ class RepositoryTests(unittest.TestCase):
                          {"geometries/catalog_manifest.json", "vocabularies/catalog_manifest.json",
                           "schemas/catalog_manifest.json", "reinforcements/catalog_manifest.json",
                           "test-type-specifications/catalog_manifest.json",
-                          "benchmark-specifications/catalog_manifest.json"})
-        # CIVITA-ADR-DOC-0001: entity references in Chapter 8, Appendices A to E.
+                          "benchmark-specifications/catalog_manifest.json",
+                          "boundary-interface-specifications/catalog_manifest.json"})
+        # CIVITA-ADR-DOC-0001: entity references in Chapter 8, Appendices A to G (G: CIVITA-ADR-EDB-0018, BI-T07).
         sources = {c["id"]: c.get("appendix_source") or c.get("chapter_source") for c in manifest["components"]}
         self.assertEqual(sources, {"chapter-8": "Part-III.tex", "appendix-a": "Appendix-A.tex",
                                    "appendix-b": "Appendix-B.tex", "appendix-c": "Appendix-C.tex",
                                    "appendix-d": "Appendix-D.tex", "appendix-e": "Appendix-E.tex",
-                                   "appendix-f": "Appendix-F.tex"})
+                                   "appendix-f": "Appendix-F.tex", "appendix-g": "Appendix-G.tex"})
         reinforcement = next(c for c in manifest["components"] if c["id"] == "appendix-b")
         self.assertEqual(reinforcement["manifest"], "reinforcements/catalog_manifest.json")
         self.assertNotIn("document", reinforcement)

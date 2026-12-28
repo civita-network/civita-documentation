@@ -1,0 +1,98 @@
+% Boundary Interface Types Catalog entry: platen (CIVITA-ADR-EDB-0018, BI-T07).
+% Authored from the approved companion documentation
+% concrete-experimental-database-vocab/boundary_interface_types/platen/platen.md of
+% civita-experimental-database-schema. Scientific approval: PL-D01 to PL-D15, including
+% PL-D12a (2026-12-27; Workstream 01.09, BI-T02). The parameters and the illustration are
+% generated from the authoritative schema, vocabulary and adopted figure; they are not
+% duplicated here.
+
+\section{Platen}
+\label{sec:boundary-interface-type-platen}
+
+\paragraph{Definition.}
+A platen is a plate-like mechanical component with a nominally planar
+bearing surface through which mechanical interactions between a specimen
+and its external environment are established. The canonical identifier is
+\texttt{platen}; no aliases are approved.
+
+\paragraph{Scope.}
+The type encompasses loading and reaction platens independently of
+experimental function, including stationary and moving platens; circular
+and rectangular platens of uniform thickness; platens of differing
+materials and mechanical properties; full-area and partial-area specimen
+loading; direct, lubricated and bonded contact; capping materials and
+intermediate layers; and different physical mounting and seating
+arrangements. No assumption of material rigidity, uniform contact stress
+distribution, perfectly frictionless contact or idealized kinematic
+restraint is introduced. The record describes the reported physical
+experimental configuration, not a computational contact law or boundary
+condition. Each independently identifiable platen has a separate record. An
+intermediate layer forming part of the platen contact configuration is
+characterized within the platen record; this does not supersede BI-03 for
+independently identifiable boundary interfaces.
+
+\paragraph{Geometrical conventions.}
+All spatial quantities are expressed in the coordinate system of the
+Geometry of the Specimen associated with the parent Test. The position
+vector $\mathbf{c} = (c_x, c_y, c_z)$ specifies the geometric center $C$ of
+the specimen-facing bearing surface, even when an intermediate layer is
+present. The unit normal $\mathbf{n}$ points from that surface toward the
+platen body, along one of the six signed specimen coordinate-axis
+directions. The supported configurations are a circular plate of diameter
+$D$ and uniform thickness $h$, and a rectangular plate of length $L$, width
+$W$ and uniform thickness $h$; square platens are rectangular. Independently
+of the sign of the normal, the length and width of a rectangular platen are
+measured along $y$ and $z$ for a normal along $x$, along $z$ and $x$ for a
+normal along $y$, and along $x$ and $y$ for a normal along $z$. No
+independent in-plane rotation parameter is defined.
+
+\paragraph{Mounting and seating.}
+The optional \texttt{seating\_type} identifies the physical arrangement:
+\texttt{fixed} (mounting without an intentional articulating mechanism),
+\texttt{spherical} (spherical seat permitting angular adjustment) or
+\texttt{hinged} (hinge mechanism permitting rotation about an axis). These
+descriptions impose no computational kinematic constraint, and a fixed
+seating arrangement does not imply that the platen is stationary. No
+material property is inferred from a material designation.
+
+\paragraph{Derived geometrical quantities.}
+The nominal bearing-surface area is $A_p = \pi D^2/4$ for a circular platen
+and $A_p = LW$ for a rectangular platen, and the volume is $V_p = A_p h$.
+These quantities are derived when sufficient inputs are supplied and are
+not input parameters. The nominal bearing-surface area is distinct from the
+actual specimen--platen contact area, which depends on the specimen
+geometry, the relative spatial configuration and the contact conditions.
+
+\paragraph{Validation.}
+Structural and intrinsic validation uses the JSON Schema definition
+documented below; no additional intrinsic semantic validator is required
+(PL-D10). The common entity schema also applies. Omitting an optional
+parameter generates no validation warning, and the source dataset must not
+be altered or supplemented to satisfy validation. Future dataset-level
+checks include the platen position and its compatibility with the
+specimen, physical compatibility among distinct interfaces, consistency
+with the Test parameters, and compatibility of intermediate layers with the
+overall configuration; detailed algorithms, numerical tolerances and
+graphical reconstruction are deferred (BI-15).
+
+\paragraph{Limitations.}
+The parametrization does not explicitly represent nonplanar surfaces,
+shapes other than circular or rectangular, nonuniform thickness, normals
+not aligned with the specimen axes, arbitrary in-plane rotation of
+rectangular platens, detailed nonlinear constitutive properties,
+testing-machine stiffness and compliance, computational contact laws,
+loading histories or measurement configurations. Partially documented
+configurations are admissible when the mandatory requirements and all
+supplied constraints are satisfied; no defaults or inferred properties
+compensate for missing information. No platen-specific bibliography or
+experimental standard has been established; verified references may be
+added when scientifically justified.
+
+\paragraph{Provenance.}
+Scientific decisions PL-D01 to PL-D15, including PL-D12a (2026-12-27;
+Workstream 01.09, BI-T02, CIVITA-ADR-EDB-0018), canonically integrated
+under BI-T07. The schema records units as CIVITA Units Library identifiers.
+Publication in this manual is not a formal release (CIVITA-ADR-0004).
+
+\input{boundary-interface-specifications/platen_parameters}
+\input{boundary-interface-specifications/platen_illustration}

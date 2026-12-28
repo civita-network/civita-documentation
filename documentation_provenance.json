@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "d164f4738fbaa1630b88c25db2c504c1a18bfa4124fdb1b08dabf057fdba6752",
+      "manifest_canonical_sha256": "37884eec3d4ce361fa00f815ce3f7d843e6293fd1b7e87c724adb78604c9d4c4",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -165,8 +165,8 @@
       "appendix_source": "Appendix-C.tex",
       "category": "A",
       "counts": {
-        "empty_vocabulary_count": 1,
-        "term_count": 416,
+        "empty_vocabulary_count": 0,
+        "term_count": 417,
         "vocabulary_count": 31
       },
       "generator": {
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "9566f41b5efd9be858f20c3cb5a21bd3c3ecf19b8230e56f9e4dc9142e4188ac",
+      "manifest_canonical_sha256": "83d8b7785ba3167b2e1f260027eccd8c8f2a3c8cc2dfb3967d231ad0535f8fad",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -215,7 +215,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -244,7 +244,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "3306c0c4c961973a497922a48e21843bc682cd95814423d2ba2cb7419c9ccfd6",
+      "manifest_canonical_sha256": "c68bd161cf2970daa09219c83da0a3d86805222ae5851f9139004b0713bbce8c",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -267,7 +267,7 @@
       ],
       "sources": [
         {
-          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -282,8 +282,8 @@
       "appendix_source": "Appendix-F.tex",
       "category": "A",
       "counts": {
-        "empty_vocabulary_count": 1,
-        "term_count": 416,
+        "empty_vocabulary_count": 0,
+        "term_count": 417,
         "vocabulary_count": 31
       },
       "generator": {
@@ -293,7 +293,7 @@
       "id": "appendix-f",
       "label": "app:temporal-parametrizations",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "9566f41b5efd9be858f20c3cb5a21bd3c3ecf19b8230e56f9e4dc9142e4188ac",
+      "manifest_canonical_sha256": "83d8b7785ba3167b2e1f260027eccd8c8f2a3c8cc2dfb3967d231ad0535f8fad",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -332,7 +332,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -345,6 +345,54 @@
         "local": "python3 scripts/documentation_provenance.py check",
         "reproduction": "python3 scripts/generate_vocabulary_catalog.py --edb-dir {dir:civita-experimental-database-schema} --edb-commit {commit:civita-experimental-database-schema} --schema-dir {dir:civita-schema} --schema-commit {commit:civita-schema} --check",
         "workflow": ".github/workflows/vocabulary-catalog.yml"
+      }
+    },
+    {
+      "appendix_source": "Appendix-G.tex",
+      "category": "A",
+      "counts": {
+        "boundary_interface_type_count": 1,
+        "illustration_count": 1,
+        "shared_definition_count": 0
+      },
+      "generator": {
+        "script": "scripts/generate_schema_reference.py",
+        "version": "5"
+      },
+      "id": "appendix-g",
+      "label": "app:boundary-interface-types",
+      "manifest": "boundary-interface-specifications/catalog_manifest.json",
+      "manifest_canonical_sha256": "f5ae11a810953dd7272252614c39ff7b84e2a21c61397d6ff186b98d66eeab72",
+      "outputs": [
+        "boundary-interface-specifications/catalog.tex",
+        "boundary-interface-specifications/platen_illustration.tex",
+        "boundary-interface-specifications/platen_parameters.tex",
+        "figs/boundary_interface_types/platen.pdf"
+      ],
+      "short_title": "Boundary Interface Types",
+      "source_versions": [
+        {
+          "path": "boundary_interfaces.schema.json",
+          "status": "draft",
+          "version": "1.0.0"
+        },
+        {
+          "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
+          "status": "draft",
+          "version": "1.0.0"
+        }
+      ],
+      "sources": [
+        {
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
+          "repository": "https://github.com/civita-network/civita-experimental-database-schema"
+        }
+      ],
+      "title": "Appendix G: Boundary Interface Types Catalog",
+      "verification": {
+        "local": "python3 scripts/documentation_provenance.py check",
+        "reproduction": "python3 scripts/generate_schema_reference.py --schema-dir {dir:civita-experimental-database-schema} --source-commit {commit:civita-experimental-database-schema} --check",
+        "workflow": ".github/workflows/schema-reference.yml"
       }
     },
     {
@@ -389,7 +437,7 @@
         "repository": "https://github.com/civita-network/civita-experimental-database-schema",
         "revisions": [
           {
-            "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+            "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
             "consumers": [
               "appendix-c",
               "appendix-f",
@@ -455,7 +503,7 @@
     "statement": "Each consumer is pinned independently. A resource used at several revisions is compared by checksum; differences fail validation unless acknowledged."
   },
   "declarations": {
-    "canonical_sha256": "0ace14a57e8cec1ede4e426b99e795874343e195c28c6120fab60921180c321b",
+    "canonical_sha256": "300eac24c799dedef9c0cf2bffd54f1a288c80c8636bdaf943c39835b47466c3",
     "path": "provenance/declarations.json"
   },
   "documentation": {
@@ -490,7 +538,7 @@
     },
     "title": "CIVITA: Computational Infrastructure for Validation, Integration, Testing, and Assessment of Concrete Computational Frameworks. Documentation"
   },
-  "figure_inventory_size": 20,
+  "figure_inventory_size": 21,
   "figures": [
     {
       "basis": "Author-supplied figure of the archived OpenAlex search record (bibliometrics/concrete_modeling_search_record.zip, SHA-256 3d98868c1b768373b1a311269858c12e98ecadf879deb48ad9707d7510d1f3ec), included unchanged from the extracted package and checked against its SHA256SUMS.txt by tests/test_bibliometric_record.py. Title-and-abstract keyword search, article|review, 1990-2025, retrieved 10 December 2026; query, API requests, annual counts (CSV) and plotting script are in the package. The archived script reproduces the figure from the archived CSV. Absolute counts approved under A-06 R-4; search precision and recall not assessed (withdrawn under the superseding A-06 R-5 decision). Not a CIVITA scientific specification.",
@@ -756,6 +804,16 @@
       "used_in": [
         "test-types/unconfined_compression.tex"
       ]
+    },
+    {
+      "category": "synchronized",
+      "component": "appendix-g",
+      "path": "figs/boundary_interface_types/platen.pdf",
+      "provenance_record": "boundary-interface-specifications/catalog_manifest.json",
+      "sha256": "0af202d20e2226543385958d63249b6e3e65dd927059632c208f12be26e0f136",
+      "used_in": [
+        "boundary-interface-specifications/platen_illustration.tex"
+      ]
     }
   ],
   "generator": {
@@ -806,6 +864,8 @@
       "temporal-parametrizations/trapezoidal.tex",
       "temporal-parametrizations/repeated_sequence.tex",
       "temporal-parametrizations/tabulated.tex",
+      "Appendix-G.tex",
+      "boundary-interface-types/platen.tex",
       "reinforcement_catalog.tex"
     ],
     "tracking": "Manually authored. Tracked only through the documentation source revision; not generated from, or automatically verified against, machine-readable specifications."
@@ -836,22 +896,48 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "0e1b44319be2de2903c54f40a9bf05e01f338d81",
+          "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
           "consumers": [
             "appendix-c",
             "appendix-d",
             "appendix-f",
+            "appendix-g",
             "chapter-8"
           ],
           "resources": [
             {
               "consumers": [
+                "appendix-g"
+              ],
+              "path": "boundary-interface-figures/generated/platen.pdf",
+              "sha256": "0af202d20e2226543385958d63249b6e3e65dd927059632c208f12be26e0f136"
+            },
+            {
+              "consumers": [
+                "appendix-c",
+                "appendix-f"
+              ],
+              "path": "boundary-interface-figures/generated/platen.svg",
+              "sha256": "e0b6e871ce401c375b7f41178aa86b9b60429f009b63d418269316f0cc6d7152"
+            },
+            {
+              "consumers": [
                 "appendix-c",
                 "appendix-f",
+                "appendix-g"
+              ],
+              "path": "boundary-interface-figures/integrity.json",
+              "sha256": "fd114bbf4417bd1c84d858ecd390f231dcd2bb0a97dfba692b0eaf71750ccd92"
+            },
+            {
+              "consumers": [
+                "appendix-c",
+                "appendix-f",
+                "appendix-g",
                 "chapter-8"
               ],
               "path": "boundary_interfaces.schema.json",
-              "sha256": "7546c67a68408b6636f81508f0bdc30a0467c4498fc41723fe47787668aa0fd9",
+              "sha256": "a0ad29fbc1658dea8eafa4ff5fac0847c1c018b184f8a9abd16d3724192d7286",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -914,12 +1000,21 @@
               "consumers": [
                 "appendix-c",
                 "appendix-f",
+                "appendix-g",
                 "chapter-8"
               ],
               "path": "concrete-experimental-database-vocab/boundary_interface_types.json",
-              "sha256": "a294c6f0c53a2f810fb1c19ae3d5443fecf0edeee83c489e8eb230a880a0c282",
+              "sha256": "9b4f934788df5b55fa7735459113c0b4a381ea7dee0f778399bb7a5821bad5e7",
               "status": "draft",
               "version": "1.0.0"
+            },
+            {
+              "consumers": [
+                "appendix-c",
+                "appendix-f"
+              ],
+              "path": "concrete-experimental-database-vocab/boundary_interface_types/platen/platen.md",
+              "sha256": "2b349c6c036357b8057b5d0efba5a0bb62ebbac715e6645209155df597c4363b"
             },
             {
               "consumers": [
