@@ -1620,10 +1620,15 @@ are recorded in CIVITA-ADR-EDB-0021, together with a consolidated
 scientific specification and a decision traceability register in the
 project-management repository. Following an independent audit, the
 project leader approved the corrective decisions LH-R01 to LH-R08,
-including LH-R07a, on December~27, 2026; they are recorded in the
-corrective decision register of the workstream and as an amendment to
+including LH-R07a, on December~27, 2026, and the final scientific
+clarifications LH-R09 (terminal ownership at fractional repetition
+boundaries), LH-R10 (point-domain uniqueness and compatibility) and
+LH-R11 (conservative verification of the periodic, cyclic and stepwise
+qualifiers) on December~28, 2026; they are recorded in the corrective
+decision register of the workstream and as amendments to
 CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
-corrective implementation awaits independent verification. The entity
+corrective implementation awaits independent verification and
+project-leader acceptance. The entity
 schema and its vocabularies are at version \texttt{1.0.0}, lifecycle
 status \texttt{draft}, under CIVITA-ADR-0004.
 
@@ -1838,6 +1843,23 @@ which belongs to the incoming repetition; and
 end of a repeated sequence takes the terminal convention of the final
 executed constituent, including fractional final repetitions.
 \end{itemize}
+Under decision LH-R09 the incoming constituent governs every internal
+constituent and repetition boundary, and the final executed constituent
+governs the terminal boundary of the repeated sequence. A
+positive-duration constituent that would begin exactly at the terminal
+boundary is not activated, and no additional constituent or repetition
+is started. For constituents A (10~N on $[0,2]$~s) and B (20~N on
+$[2,4]$~s) with $T=4$~s and $N_c=1.5$, the sequence ends at 6~s and
+prescribes 10~N on $[0,2)$, 20~N on $[2,4)$, and 10~N on $[4,6]$; its
+terminal value is 10~N, not 20~N. A final reported tabulated value is
+preserved, and a single-point constituent explicitly included at the
+terminal reference coordinate governs the terminal boundary. A terminal
+boundary inside an undocumented interval of the reference sequence is
+unspecified, and no value is substituted from another constituent. This
+is the terminal value of the individual repeated sequence; in the
+assembled history a subsequent stage beginning at the same time governs
+it. Evaluation, qualifier verification, effective control, continuity
+verification, and the CIVITA Browser use the same convention.
 The governing stage is identified independently of whether its value
 is established.
 
@@ -1845,7 +1867,24 @@ is established.
 bound the domain of a tabulated stage. Explicit \texttt{begin\_time}
 and \texttt{end\_time} must coincide with them; a discrepancy is
 reported as a warning and neither value is silently selected. A single
-row defines a point domain. Tabulated values are never interpolated,
+row defines a point domain. Under decision LH-R10 point domains are
+unique within the assembled history and within a reference sequence:
+two point stages, or two point constituents, at the same time are a
+structural chronology error even when their values are equal or their
+effective controls differ, whereas independent Loading Histories may
+report point observations at the same time. A point strictly inside the
+interior of an established interval domain is an error; a point may
+coincide with the boundary of an interval. Incoming ownership applies at
+such a boundary, so a point preceding an incoming interval is preserved
+in the record but does not govern and contributes no qualifier
+evidence, whereas a terminal point governs the end of the preceding
+interval. Uniqueness within a reference sequence is checked before
+repetition, so translated points coinciding at internal repetition
+boundaries are not duplicates. Only definitive coincidences are errors;
+an apparent coincidence arising from an unresolved discrepancy remains
+a warning. No governing value is selected at a contradictory
+coordinate, and points are never deleted, merged, reordered, averaged,
+or perturbed. Tabulated values are never interpolated,
 extrapolated, sorted, or smoothed unless an interpolation is stated;
 with \texttt{previous} interpolation the value at the last coordinate
 $t_n$ is $q(t_n)=q_n$.
@@ -2026,12 +2065,35 @@ undocumented intervals leave the monotonicity undetermined, because
 the intervals may contain reversals. Only the executed history is evidence:
 the unexecuted part of a fractional final repetition contributes
 nothing, and a final tabulated observation is excluded where an
-incoming stage or repetition governs its time. A history that is
-definitively constant, for instance with zero amplitude in every stage,
-contradicts \texttt{periodic}; otherwise regular repetition is not
-verified. Each qualifier is classified as
-consistent, contradicted, or undetermined, and only a contradiction is
-an error. Under feedback control the external quantity may be
+incoming stage or repetition governs its time.
+
+Under decision LH-R11 the qualifiers \texttt{periodic},
+\texttt{cyclic}, and \texttt{stepwise} are verified conservatively
+from the executed, established history and the explicitly prescribed
+laws, without signal analysis, automatic cycle identification, cycle
+counting, or discovery of a fundamental period. A prescribed law is
+distinguished from its finite execution domain. \texttt{periodic} is
+consistent when the history is one explicitly prescribed nonconstant
+periodic stage, or one repeated sequence whose reference block is
+nonconstant over a complete executed cycle. It is contradicted when the
+established history is definitively constant, when it is definitively
+monotonic and no recurring law is prescribed, or when complete periodic
+blocks prescribe incompatible laws; a degenerate execution of a
+nonconstant periodic law, for instance a fraction of a cycle within a
+plateau, does not contradict it. \texttt{cyclic} is consistent when a
+nonconstant periodic stage or repeated sequence is prescribed, and is
+contradicted by a definitively constant history or by a definitively
+monotonic history without a recurring law. \texttt{stepwise} is
+consistent when the complete established history consists of constant
+or piecewise-constant levels with at least one change of level, and is
+contradicted by a definitively constant history or by an established
+continuously varying segment. Every other configuration, including
+incompletely established histories and incomparable or unverifiable
+quantities, is undetermined. Each qualifier is classified as
+consistent, contradicted, or undetermined; these classifications are
+internal and are not schema properties. Only a contradiction is an
+error, an undetermined classification produces no warning, and
+qualifiers are never assigned or removed automatically. Under feedback control the external quantity may be
 unverifiable. The qualifiers \texttt{monotonic} and
 \texttt{nonmonotonic} do not apply to a complete vector history.
 
@@ -2045,8 +2107,8 @@ approved transformations.
 
 Twenty-eight synthetic reference scenarios (LH-EX01 to LH-EX28) cover
 monotonic, cyclic, sustained, environmental, derived, feedback-loop,
-multistage, tabulated, and incompletely reported histories, and 190
-corrective regression cases cover the decisions LH-R01 to LH-R08 and
+multistage, tabulated, and incompletely reported histories, and 280
+corrective regression cases cover the decisions LH-R01 to LH-R11 and
 the corrections of the findings LH-F16 to LH-F22. They
 are kept as synthetic test fixtures of the schema repository under
 CIVITA-ADR-EDB-0002, with expected values generated by the independent
@@ -2071,7 +2133,7 @@ approval. Several implementation interpretations, such as the signed
 convention for rise and fall rates and the names of the derived-control
 reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
 independent review; interpretations superseded by the corrective
-decisions LH-R01 to LH-R08 are retained there as superseded.
+decisions LH-R01 to LH-R11 are retained there as superseded.
 
 
 \section{Data}

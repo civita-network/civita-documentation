@@ -49,7 +49,23 @@ remains undefined and the outgoing value is not substituted. Within a repeated
 sequence an \emph{internal repetition boundary} belongs to the incoming
 repetition, and the \emph{final sequence terminal convention} applies the
 terminal convention of the final executed constituent at the end of the
-sequence, including a fractional final repetition. Undocumented intervals
+sequence, including a fractional final repetition (decision LH-R09): a
+positive-duration constituent beginning exactly at the terminal time is not
+activated, and no additional constituent or repetition is started. For
+constituents A (10~N on $[0,2]$~s) and B (20~N on $[2,4]$~s) with $T=4$~s and
+$N=1.5$, the sequence ends at 6~s with 10~N on $[0,2)$, 20~N on $[2,4)$ and
+10~N on $[4,6]$; its terminal value is 10~N. A single-point constituent
+explicitly included at the terminal reference coordinate governs the terminal
+time, and a terminal time inside an undocumented interval of the reference
+sequence remains unspecified. In the assembled history a subsequent stage
+beginning at the terminal time governs that time. A single tabulated row is a
+\emph{point domain} (decision LH-R10): two point domains at the same time,
+within the assembled history or within a reference sequence, and a point
+strictly inside an interval domain are structural chronology errors, and no
+value is selected there; a point may coincide with an interval boundary, where
+incoming ownership applies. Translated points of a reference sequence that
+coincide at internal repetition boundaries are not duplicates. Points are never
+deleted, merged, reordered, averaged or perturbed. Undocumented intervals
 between stages are neither interpolated nor assumed to be zero, and no value
 is extrapolated beyond the established domain of a stage. A stage with
 event-based termination criteria, or with an unknown duration, is evaluated by
