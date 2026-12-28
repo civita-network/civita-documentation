@@ -1,0 +1,80 @@
+name: Report boundary interface figure PDF drift
+
+# Report-only drift check of the synchronized Boundary Interface Type
+# illustrations (BI-T06, CIVITA-ADR-EDB-0018 BI-F12; CIVITA-ADR-EDB-0019).
+#
+# The authoritative illustrations are maintained in boundary-interface-figures/
+# of civita-experimental-database-schema and recorded with their status in
+# boundary-interface-figures/integrity.json. Only illustrations with status
+# "adopted" belong in the manual; they are copied to
+# figs/boundary_interface_types/<term>.pdf and recorded in
+# boundary-interface-specifications/catalog_manifest.json by
+# scripts/generate_schema_reference.py. Candidate illustrations
+# (candidate_pending_adoption) are never reported as missing and must never be
+# copied. On demand, this workflow reports adopted illustrations whose copies
+# differ or are missing, and any copy without an adopted record. It never
+# pushes; an update is made as a reviewed change that regenerates the catalog
+# and the consolidated provenance at a pinned source revision.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: documentation
+          persist-credentials: false
+
+      - name: Check out CIVITA Experimental Database Schema
+        uses: actions/checkout@v6
+        with:
+          repository: civita-network/civita-experimental-database-schema
+          ref: main
+          path: edb
+          persist-credentials: false
+
+      - name: Report differences from the adopted authoritative PDFs
+        working-directory: documentation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          path = pathlib.Path("../edb/boundary-interface-figures/integrity.json")
+          if not path.is_file():
+              raise SystemExit("No boundary-interface-figures/integrity.json on civita-experimental-database-schema main.")
+          records = json.loads(path.read_text(encoding="utf-8")).get("illustrations", {})
+          adopted = {term: entry for term, entry in records.items() if entry.get("status") == "adopted"}
+          candidates = sorted(term for term in records if term not in adopted)
+          if candidates:
+              print("Not adopted, excluded from the manual: " + ", ".join(candidates))
+          differing = 0
+          for term, entry in sorted(adopted.items()):
+              copy = pathlib.Path(f"figs/boundary_interface_types/{term}.pdf")
+              if not copy.is_file():
+                  print(f"::warning::{copy} is missing for the adopted illustration {term}")
+                  differing += 1
+              elif hashlib.sha256(copy.read_bytes()).hexdigest() != entry["pdf_sha256"]:
+                  print(f"::warning::{copy} differs from civita-experimental-database-schema main")
+                  differing += 1
+          folder = pathlib.Path("figs/boundary_interface_types")
+          for copy in sorted(p for p in folder.rglob("*") if p.is_file()) if folder.is_dir() else []:
+              if copy.parent != folder or copy.suffix != ".pdf" or copy.stem not in adopted:
+                  print(f"::warning::{copy} has no adopted record on civita-experimental-database-schema main")
+                  differing += 1
+          if differing:
+              print(f"{differing} boundary interface PDF(s) differ, are missing or are not adopted. Propose a reviewed update.")
+          elif adopted:
+              print("All adopted boundary interface PDFs match civita-experimental-database-schema main.")
+          else:
+              print("No adopted boundary interface illustrations; nothing is synchronized.")
+          PY

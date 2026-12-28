@@ -227,6 +227,44 @@ proposal does not imply scientific approval of any term or classification. The
 former manual entries and their comparison with the JSON are kept in
 [`archive/manual-vocabulary-entries`](archive/manual-vocabulary-entries/README.md).
 
+## Boundary Interface Types catalog infrastructure (inactive)
+
+BI-T06 (CIVITA-ADR-EDB-0018, decision BI-F12, Option A: infrastructure first)
+built the documentation infrastructure of the dedicated Boundary Interface Types
+Catalog without activating it. Nothing is published in the manual until BI-T07
+activates the appendix (Appendix G anticipated) and adopts the first type. The
+conventions, directories and entry template are in
+[`boundary-interface-types/README.md`](boundary-interface-types/README.md).
+
+- `scripts/generate_vocabulary_catalog.py` has a closed-format renderer for
+  `boundary_interface_types.json` (canonical identifier, definition, scope,
+  limitations, aliases with ambiguity, schema pointer, optional companion
+  documentation and illustration references). Unknown or inconsistent content
+  stops generation. Companion files are hashed into the manifest. The empty
+  vocabulary is rendered unchanged in Appendix C. A populated vocabulary is
+  routed to the dedicated appendix only when it is active, and otherwise
+  stops generation, so it is neither omitted nor duplicated.
+- `scripts/generate_schema_reference.py` documents each definition of
+  `boundary_interfaces.schema.json#/$defs/boundary_interface_types/$defs`.
+  It writes `boundary-interface-specifications/` with a manifest that records
+  the source commit, the schema, vocabulary and figure-integrity checksums,
+  and each definition, fragment and synchronized PDF checksum. It checks the
+  correspondence between definitions, vocabulary terms, authored entries and
+  adopted illustrations.
+- Only illustrations with status `adopted` in
+  `boundary-interface-figures/integrity.json` may be copied to
+  `figs/boundary_interface_types/`. Candidates are refused by the generator and
+  by `scripts/documentation_provenance.py`, which also refuses declarations of
+  that directory outside the catalog manifest. The
+  [drift report](.github/workflows/sync-boundary-interface-figure-pdfs.yml)
+  covers adopted illustrations only.
+- Synthetic test content is refused by the generators and is confined to
+  `tests/fixtures/synthetic_boundary_interface_catalog.json`:
+
+```sh
+CIVITA_EDB_SCHEMA_DIR=../civita-experimental-database-schema CIVITA_SCHEMA_DIR=../civita-schema python3 -m unittest tests.test_boundary_interface_catalog -v
+```
+
 ## Benchmark Catalog (Appendix E)
 
 Appendix E documents the benchmark definitions of the CIVITA Benchmark Library.

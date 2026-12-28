@@ -9,12 +9,12 @@
       },
       "generator": {
         "script": "scripts/generate_schema_reference.py",
-        "version": "4"
+        "version": "5"
       },
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "a98b636cb82b9c078082844c10999ca6643f6e5c5d5c96b430a6f0fe08262f87",
+      "manifest_canonical_sha256": "d164f4738fbaa1630b88c25db2c504c1a18bfa4124fdb1b08dabf057fdba6752",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -171,12 +171,12 @@
       },
       "generator": {
         "script": "scripts/generate_vocabulary_catalog.py",
-        "version": "2"
+        "version": "3"
       },
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "fb6812bc71a9819193bd3d92c78177e03c4358a39c07721dab9a5b306f32e5d9",
+      "manifest_canonical_sha256": "9566f41b5efd9be858f20c3cb5a21bd3c3ecf19b8230e56f9e4dc9142e4188ac",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -239,12 +239,12 @@
       },
       "generator": {
         "script": "scripts/generate_schema_reference.py",
-        "version": "4"
+        "version": "5"
       },
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "2a23c91bec7ea29abda95ed7fcabeb3ea418ef595114e1c7dbda55a74b78c14b",
+      "manifest_canonical_sha256": "3306c0c4c961973a497922a48e21843bc682cd95814423d2ba2cb7419c9ccfd6",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -288,12 +288,12 @@
       },
       "generator": {
         "script": "scripts/generate_vocabulary_catalog.py",
-        "version": "2"
+        "version": "3"
       },
       "id": "appendix-f",
       "label": "app:temporal-parametrizations",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "fb6812bc71a9819193bd3d92c78177e03c4358a39c07721dab9a5b306f32e5d9",
+      "manifest_canonical_sha256": "9566f41b5efd9be858f20c3cb5a21bd3c3ecf19b8230e56f9e4dc9142e4188ac",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",

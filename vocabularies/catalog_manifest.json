@@ -1,7 +1,7 @@
 {
   "generator": {
     "script": "scripts/generate_vocabulary_catalog.py",
-    "version": "2"
+    "version": "3"
   },
   "sources": {
     "experimental_database": {
@@ -78,7 +78,7 @@
       }
     }
   },
-  "input_fingerprint": "510595e18f31b47e943e7ee0bcc217da8e2610bb23fbeb2209d82b967f9e9fcf",
+  "input_fingerprint": "def04f4dd4701009209dcf3bab6bc767b263c1ec315fad549fba7b358edc337e",
   "vocabulary_count": 31,
   "empty_vocabulary_count": 1,
   "term_count": 416,

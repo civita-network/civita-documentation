@@ -36,7 +36,12 @@ on:
       - test-type-specifications/**
       - scripts/generate_vocabulary_catalog.py
       - scripts/generate_schema_reference.py
+      - main.tex
+      - boundary-interface-types/**
+      - boundary-interface-specifications/**
       - tests/test_vocabulary_catalog.py
+      - tests/test_boundary_interface_catalog.py
+      - tests/fixtures/synthetic_boundary_interface_catalog.json
       - .github/workflows/vocabulary-catalog.yml
   pull_request:
     branches: [main]
@@ -48,7 +53,12 @@ on:
       - test-type-specifications/**
       - scripts/generate_vocabulary_catalog.py
       - scripts/generate_schema_reference.py
+      - main.tex
+      - boundary-interface-types/**
+      - boundary-interface-specifications/**
       - tests/test_vocabulary_catalog.py
+      - tests/test_boundary_interface_catalog.py
+      - tests/fixtures/synthetic_boundary_interface_catalog.json
       - .github/workflows/vocabulary-catalog.yml
   schedule:
     - cron: '29 */6 * * *'
@@ -132,7 +142,7 @@ jobs:
         env:
           CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
           CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
-        run: python3 -m unittest tests.test_vocabulary_catalog -v
+        run: python3 -m unittest tests.test_vocabulary_catalog tests.test_boundary_interface_catalog -v
 
       - name: Verify the committed vocabulary catalog
         working-directory: documentation
@@ -255,7 +265,7 @@ jobs:
           CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
           CIVITA_SCHEMA_DIR: ${{ github.workspace }}/schema
         run: |
-          python3 -m unittest tests.test_vocabulary_catalog -v
+          python3 -m unittest tests.test_vocabulary_catalog tests.test_boundary_interface_catalog -v
           python3 scripts/generate_vocabulary_catalog.py --edb-dir ../edb --schema-dir ../schema --check
           python3 scripts/generate_schema_reference.py --schema-dir ../edb-appendix-c --check
 

@@ -64,6 +64,14 @@ SHA1_RE = re.compile(r"[0-9a-f]{40}")
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 REPOSITORY_RE = re.compile(r"https://github\.com/civita-network/[A-Za-z0-9._-]+")
 FIGURE_CATEGORIES = {"generated", "synchronized", "manual"}
+# Canonical Boundary Interface illustrations (CIVITA-ADR-EDB-0019 BIF-D12; BI-T06.3) are governed only by the
+# Boundary Interface Types Catalog manifest, which admits adopted illustrations of approved types. They cannot
+# be declared here, so a candidate illustration cannot enter the manual through a manual declaration.
+# Lowercase prefixes, compared case-insensitively (case-insensitive file systems).
+CATALOG_GOVERNED_FIGURE_DIRS = ("figs/boundary_interface_types/",)
+# Status values of an integrity record that permit synchronization of a derived figure copy. Records without
+# a status (for example the test figures) are unaffected.
+SYNCHRONIZABLE_STATUSES = {"adopted"}
 # LaTeX by-products are excluded from the source tree digest. Some are tracked
 # for historical reasons; compilation rewrites them, so they are not sources.
 BY_PRODUCT_PATTERNS = ("*.aux", "*.log", "*.out", "*.toc", "*.lof", "*.lot", "*.fls",
@@ -581,6 +589,10 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
         if path in governed_figures:
             raise ProvenanceError(f"{DECLARATIONS_FILE}: figure {path} is already governed by "
                                   f"{governed_figures[path][1]}; do not declare it twice")
+        if path.lower().startswith(CATALOG_GOVERNED_FIGURE_DIRS):
+            raise ProvenanceError(f"{DECLARATIONS_FILE}: figure {path} is a canonical Boundary Interface "
+                                  "illustration; it is governed only by the Boundary Interface Types Catalog "
+                                  "manifest, which admits adopted illustrations only")
         declared[path] = fig
     graphics, labels = merged_graphics(inventories, doc["entry_point"])
     figures = []  # in document order, main document first, which is deterministic
@@ -589,6 +601,10 @@ def build_manifest(docs_dir: Path, report: Report | None = None) -> dict:
         if path in declared and not used_in:
             raise ProvenanceError(f"{DECLARATIONS_FILE}: declared figure {path} is not included in the "
                                   "compiled document; remove the stale declaration")
+        if path.lower().startswith(CATALOG_GOVERNED_FIGURE_DIRS) and path not in governed_figures:
+            raise ProvenanceError(f"figure {path} (included by {', '.join(used_in or [])}) is a canonical Boundary "
+                                  "Interface illustration not governed by the Boundary Interface Types Catalog "
+                                  "manifest; only adopted illustrations of approved types may be published")
         if path in governed_figures:
             cid, manifest_path, output = governed_figures[path]
             figures.append({"path": path, "sha256": output["sha256"],
@@ -1299,9 +1315,16 @@ def verify_sources(docs_dir: Path, manifest: dict, repo_dirs: dict[str, Path], r
             if library is None or not contains_value(json.loads(library), source["path"]):
                 report.error(f"figure {fig['id']}: {source['path']} is not declared by {source['declared_by']} "
                              f"at {short(commit)}")
-            if integrity is None or json.loads(integrity).get(source["integrity_key"], {}).get("pdf_sha256") != fig["sha256"]:
+            record = json.loads(integrity) if integrity is not None else None
+            for step in source["integrity_key"].split("/"):  # a key, or a path such as illustrations/<term>
+                record = record.get(step) if isinstance(record, dict) else None
+            if not isinstance(record, dict) or record.get("pdf_sha256") != fig["sha256"]:
                 report.error(f"figure {fig['id']}: the checksum is not the one recorded in "
                              f"{source['integrity_record']} at {short(commit)}")
+            elif "status" in record and record["status"] not in SYNCHRONIZABLE_STATUSES:
+                report.error(f"figure {fig['id']}: {source['integrity_record']} records the status "
+                             f"{record['status']!r} at {short(commit)}; only adopted illustrations may be "
+                             "synchronized into the manual")
 
     if not run_component_checks:
         return

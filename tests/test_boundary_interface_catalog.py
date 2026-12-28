@@ -1,0 +1,759 @@
+"""Regression tests of the Boundary Interface Types Catalog infrastructure (BI-T06, CIVITA-ADR-EDB-0018).
+
+The tests need a clean checkout of civita-network/civita-experimental-database-schema named by
+CIVITA_EDB_SCHEMA_DIR; the vocabulary tests also need civita-network/civita-schema named by
+CIVITA_SCHEMA_DIR. Without them the tests are skipped.
+
+Every populated scenario is built in temporary copies of the documentation repository and of the
+source repository. Its boundary interface types come from the synthetic fixture of the source
+repository (tests/fixtures/synthetic_boundary_interfaces_resources.json) and from the synthetic
+extension tests/fixtures/synthetic_boundary_interface_catalog.json of this repository. They are
+clearly synthetic (terms starting with synthetic_), are admitted only with the test-only
+allow_synthetic options, and are never written to an authoritative repository or to the manuscript.
+The platen candidate illustration of the source repository is used only to show that a candidate
+cannot be published. The verification identifiers BI-CV01 to BI-CV15 refer to the BI-T06 assignment.
+"""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import importlib.util
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parents[1]
+
+
+def load(name: str, file: str):
+    spec = importlib.util.spec_from_file_location(name, DOCS / "scripts" / file)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+sr = load("generate_schema_reference", "generate_schema_reference.py")
+vc = load("generate_vocabulary_catalog", "generate_vocabulary_catalog.py")
+prov = load("documentation_provenance", "documentation_provenance.py")
+
+EDB_DIR = os.environ.get("CIVITA_EDB_SCHEMA_DIR")
+SCHEMA_DIR = os.environ.get("CIVITA_SCHEMA_DIR")
+EDB_COMMIT = "0123456789abcdef0123456789abcdef01234567"
+SCHEMA_COMMIT = "89abcdef0123456789abcdef0123456789abcdef"
+REPOSITORY = sr.DEFAULT_REPOSITORY
+EXTENSION = json.loads((DOCS / "tests" / "fixtures" / "synthetic_boundary_interface_catalog.json").read_text())
+APPENDIX = "Appendix-SYNTHETIC-BI.tex"  # test-only name: the real designation is decided under BI-T07
+ALL_TYPES = ("synthetic_alpha", "synthetic_beta", "synthetic_gamma", "synthetic_delta")
+VOCAB_CONFIG = {**vc.DEFAULT_CONFIG, "allow_synthetic_boundary_interface_types": True}
+IGNORE = shutil.ignore_patterns(".git", "node_modules", "*.aux", "*.log", "*.fls", "*.fdb_latexmk", "*.out",
+                                "*.toc", "*.bbl", "*.blg", ".documentation_identity.json")
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, value):
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+@unittest.skipUnless(EDB_DIR, "CIVITA_EDB_SCHEMA_DIR is not set")
+class Workspace(unittest.TestCase):
+    """Temporary copies of the documentation and source repositories."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.base = Path(tempfile.mkdtemp(prefix="civita-bi-base-"))
+        shutil.copytree(DOCS, cls.base / "docs", ignore=IGNORE)
+        shutil.copytree(Path(EDB_DIR), cls.base / "edb", ignore=IGNORE)
+        cls.fixture = read_json(Path(EDB_DIR) / "tests" / "fixtures" / "synthetic_boundary_interfaces_resources.json")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.base, ignore_errors=True)
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="civita-bi-"))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.docs = self.tmp / "docs"
+        self.edb = self.tmp / "edb"
+        shutil.copytree(self.base / "docs", self.docs)
+        shutil.copytree(self.base / "edb", self.edb)
+        for directory in sr.OUTPUT_DIRS:  # start from the committed generated state
+            assert (self.docs / directory).is_dir() or directory == sr.BI_TYPE_DIR
+
+    # -- source preparation ------------------------------------------------------------------------------------
+
+    def inject(self, types=ALL_TYPES, illustrations=True, adopted=False):
+        """Add synthetic types to the copied authoritative resources (never to the real repository)."""
+        schema_path = self.edb / sr.BI_SCHEMA_FILE
+        schema = read_json(schema_path)
+        definitions = {**self.fixture["boundary_interface_type_definitions"], **EXTENSION["additional_definitions"]}
+        schema["$defs"]["boundary_interface_types"]["$defs"] = {t: copy.deepcopy(definitions[t]) for t in types}
+        if "synthetic_gamma" in types:
+            schema["$defs"]["shared"] = {"$defs": copy.deepcopy(self.fixture["shared_definitions"])}
+        write_json(schema_path, schema)
+        vocab_path = self.edb / sr.BI_TYPES_VOCABULARY
+        vocab = read_json(vocab_path)
+        entries = {e["term"]: copy.deepcopy(e) for e in
+                   self.fixture["boundary_interface_types"]["entries"] + EXTENSION["additional_entries"]}
+        selected = [entries[t] for t in types]
+        names = set(types)
+        for entry in selected:  # aliases of absent types are dropped, keeping shared aliases ambiguous
+            entry["aliases"] = [a for a in entry["aliases"]
+                                if a["alias"] != "synthetic_shared_term" or {"synthetic_alpha", "synthetic_beta"} <= names]
+            if not illustrations:
+                entry.pop("illustrations", None)
+        vocab["entries"] = selected
+        write_json(vocab_path, vocab)
+        referenced = {p for e in selected for p in e.get("documentation", []) + [i["file"] for i in e.get("illustrations", [])]}
+        for path, text in EXTENSION["companion_files"].items():
+            if path not in referenced:
+                continue
+            target = self.edb / "concrete-experimental-database-vocab" / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+        if adopted:
+            self.adopt("synthetic_alpha")
+
+    def adopt(self, term, status="adopted", copy_to_docs=True):
+        figure = EXTENSION["adopted_illustration"]
+        pdf = self.edb / figure["pdf"].replace("synthetic_alpha", term)
+        pdf.write_bytes(figure["pdf_bytes"].encode())
+        integrity_path = self.edb / sr.BI_FIGURE_INTEGRITY
+        integrity = read_json(integrity_path)
+        integrity["illustrations"][term] = {"status": status, "pdf": pdf.relative_to(self.edb).as_posix(),
+                                            "pdf_sha256": sha(pdf.read_bytes())}
+        write_json(integrity_path, integrity)
+        if copy_to_docs:
+            target = self.docs / sr.BI_FIGURE_DIR / f"{term}.pdf"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(pdf.read_bytes())
+
+    def activate(self, types=ALL_TYPES, figures=(), entries=True, vocabulary_section=True):
+        """Write a synthetic appendix that activates the catalog, and one entry per type."""
+        lines = [r"\chapter{Boundary Interface Types Catalog}", r"\label{" + sr.BI_APPENDIX_LABEL + "}", "",
+                 r"\section{Boundary Interface Types Vocabulary}", ""]
+        if vocabulary_section:
+            lines.append(r"\input{" + sr.BI_VOCABULARY_SECTION + "}")
+        lines.append(r"\input{" + sr.BI_CATALOG_FILE[:-4] + "}")
+        for term in sorted(types):
+            lines.append(r"\input{" + f"{sr.BI_ENTRY_DIR}/{term}" + "}")
+            if entries:
+                self.write_entry(term, illustration=term in figures)
+        (self.docs / APPENDIX).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        main = self.docs / "main.tex"
+        text = main.read_text(encoding="utf-8")
+        main.write_text(text.replace("\\input{Appendix-F}\n", "\\input{Appendix-F}\n\\input{" + APPENDIX[:-4] + "}\n"),
+                        encoding="utf-8")
+
+    def write_entry(self, term, illustration=False, extra=""):
+        folder = self.docs / sr.BI_ENTRY_DIR
+        folder.mkdir(exist_ok=True)
+        body = [r"\section{" + term.replace("_", r"\_") + "}", r"\label{" + sr.BI_LABEL_PREFIX + term + "}",
+                "Synthetic authored entry (test only).", r"\input{" + f"{sr.BI_TYPE_DIR}/{term}_parameters" + "}"]
+        if illustration:
+            body.append(r"\input{" + f"{sr.BI_TYPE_DIR}/{term}_illustration" + "}")
+        (folder / f"{term}.tex").write_text("\n".join(body) + extra + "\n", encoding="utf-8")
+
+    # -- generator runs ----------------------------------------------------------------------------------------
+
+    def schema_build(self, allow_synthetic=True):
+        return sr.build(self.edb, self.docs, EDB_COMMIT, REPOSITORY, allow_synthetic=allow_synthetic)
+
+    def vocab_build(self, config=None):
+        return vc.build(self.edb, Path(SCHEMA_DIR), self.docs, EDB_COMMIT, SCHEMA_COMMIT,
+                        config=config or VOCAB_CONFIG)
+
+    def write(self, outputs):
+        for path, data in outputs.items():
+            target = self.docs / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+    def assertFails(self, pattern, function, *args, **kwargs):
+        with self.assertRaises((sr.GenerationError, vc.GenerationError)) as context:
+            function(*args, **kwargs)
+        self.assertRegex(str(context.exception), pattern)
+        return str(context.exception)
+
+    def bi_outputs(self, outputs):
+        return {k: v for k, v in outputs.items() if k.startswith(sr.BI_TYPE_DIR + "/")}
+
+
+class InactiveCatalogTests(Workspace):
+    """BI-CV01, BI-CV02, BI-CV09 (inactive), BI-CV11, BI-CV15."""
+
+    def test_empty_production_vocabulary_generates_nothing(self):
+        # BI-CV01, BI-CV02: no catalog file, no manifest, no appendix reference.
+        outputs, _ = self.schema_build(allow_synthetic=False)
+        self.assertEqual(self.bi_outputs(outputs), {})
+        entity = outputs["schemas/boundary_interfaces.tex"].decode()
+        self.assertIn("It contains no definitions at this revision.", entity)
+        self.assertNotIn(sr.BI_APPENDIX_LABEL, entity)
+
+    @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
+    def test_empty_vocabulary_stays_in_appendix_c_unchanged(self):
+        # BI-CV01, BI-CV14: byte-identical to the committed Appendix C section.
+        outputs, manifest = self.vocab_build(vc.DEFAULT_CONFIG)
+        committed = (DOCS / "vocabularies" / "boundary_interface_types.tex").read_bytes()
+        rendered = outputs["vocabularies/boundary_interface_types.tex"]
+        pinned = read_json(DOCS / vc.MANIFEST_FILE)["sources"]["experimental_database"]["commit"]
+        self.assertEqual(rendered.replace(EDB_COMMIT.encode(), pinned.encode())
+                         .replace(EDB_COMMIT[:12].encode(), pinned[:12].encode()), committed)
+        self.assertIn(b"None at this revision", rendered)
+        entry = next(v for v in manifest["vocabularies"] if v["key"] == "boundary_interface_types")
+        self.assertEqual(entry["documented_in"], vc.APPENDIX_LABEL)
+        self.assertEqual(entry["term_count"], 0)
+        self.assertIn(rb"\input{vocabularies/boundary_interface_types}", outputs[vc.CATALOG_FILE])
+
+    def test_empty_appendix_is_refused(self):
+        # BI-CV02: an activated catalog without approved types is an error in both generators.
+        self.activate(types=())
+        self.assertFails("empty appendix is not published", self.schema_build)
+        if SCHEMA_DIR:
+            self.assertFails("empty dedicated appendix is not published", self.vocab_build)
+
+    def test_inactive_catalog_references_are_refused(self):
+        # BI-CV02: no unresolved reference, entry or input before activation.
+        part = self.docs / "Part-III.tex"
+        original = part.read_text(encoding="utf-8")
+        part.write_text(original + "\n\\input{boundary-interface-types/synthetic_alpha}\n", encoding="utf-8")
+        self.assertFails("refers to Boundary Interface Types Catalog resources", self.schema_build)
+        part.write_text(original, encoding="utf-8")
+        self.write_entry("synthetic_alpha")
+        self.assertFails(r"boundary-interface-types/synthetic_alpha\.tex (exist|refers)", self.schema_build)
+        (self.docs / sr.BI_ENTRY_DIR / "synthetic_alpha.tex").write_text("\\section{x}\n", encoding="utf-8")
+        self.assertFails(r"boundary-interface-types/synthetic_alpha\.tex exist", self.schema_build)
+
+    def test_candidate_figure_copy_is_refused_while_inactive(self):
+        # BI-CV09: the authoritative platen candidate cannot be copied into the manual.
+        record = read_json(self.edb / sr.BI_FIGURE_INTEGRITY)["illustrations"]["platen"]
+        self.assertEqual(record["status"], sr.BI_CANDIDATE)
+        target = self.docs / sr.BI_FIGURE_DIR / "platen.pdf"
+        target.parent.mkdir(parents=True)
+        shutil.copyfile(self.edb / record["pdf"], target)
+        self.assertFails(r"figs/boundary_interface_types/platen\.pdf is the illustration platen "
+                         r"\(candidate_pending_adoption\)", self.schema_build)
+        target.write_bytes(b"%PDF-1.4 synthetic placeholder, not a candidate\n")  # path-based guard as well
+        self.assertFails(r"figs/boundary_interface_types/platen\.pdf exist", self.schema_build)
+
+    def test_populated_vocabulary_without_active_catalog_fails_closed(self):
+        # BI-T06.1 routing: populated entries are neither omitted nor duplicated in Appendix C.
+        self.inject()
+        self.assertFails(r"Catalog \(app:boundary-interface-types\) is not active", self.schema_build)
+        if SCHEMA_DIR:
+            message = self.assertFails("not active in the manuscript", self.vocab_build)
+            self.assertIn("neither omitted nor duplicated", message)
+
+    def test_production_sources_unchanged_and_fail_closed(self):
+        # BI-CV15: the authoritative schema and vocabulary are untouched and admit no type.
+        schema = read_json(Path(EDB_DIR) / sr.BI_SCHEMA_FILE)
+        vocab = read_json(Path(EDB_DIR) / sr.BI_TYPES_VOCABULARY)
+        self.assertEqual(vocab["entries"], [])
+        self.assertEqual(schema["$defs"]["boundary_interface_types"]["$defs"], {})
+        self.assertEqual(schema["properties"]["boundary_interface_type"]["not"], {})
+        self.assertNotIn("shared", schema["$defs"])
+
+
+class ActiveCatalogTests(Workspace):
+    """BI-CV03 to BI-CV10 on synthetic, activated copies."""
+
+    def generate(self, types=ALL_TYPES, figures=(), **inject):
+        self.inject(types=types, **inject)
+        self.activate(types=types, figures=figures)
+        outputs, manifest = self.schema_build()
+        return outputs, manifest
+
+    def test_parameterized_definition(self):
+        # BI-CV03: mandatory, optional and conditional parameters, units, ranges, enumerations, prohibitions.
+        outputs, _ = self.generate(illustrations=False)
+        tex = outputs[f"{sr.BI_TYPE_DIR}/synthetic_alpha_parameters.tex"].decode()
+        self.assertIn("is required, because the definition has mandatory parameters", tex)
+        self.assertIn("closed: no other parameter is admissible", tex)
+        for name in ("width", "offset", "shape", "radius"):
+            self.assertIn(f"\\texttt{{synthetic\\_\\allowbreak{{}}{name}", tex)
+        self.assertRegex(tex, r"synthetic\\_\\allowbreak\{\}width\\_\\allowbreak\{\}mm\}.*Required")
+        self.assertIn(r"$(0,\ 1000]$", tex)
+        self.assertIn(r"\textit{Units:} \texttt{mm}", tex)
+        self.assertIn("shape\\_\\allowbreak{}a", tex)
+        radius = r"\texttt{synthetic\_\allowbreak{}radius\_\allowbreak{}mm}"
+        shape = r"\texttt{synthetic\_\allowbreak{}shape} is \texttt{shape\_\allowbreak{}b}"
+        self.assertIn(rf"\item[C1] When {shape}, {radius} is required.", tex)
+        self.assertIn(rf"\item[C2] Unless {shape}, {radius} is prohibited.", tex)
+        self.assertIn(radius + " & number & Conditional (C1, C2)", tex)
+        self.assertNotIn("default", tex.lower().replace("\\textit{default:}", ""))  # no inferred defaults
+
+    def test_zero_parameter_definition(self):
+        # BI-CV04: no table and no empty parameters object.
+        outputs, manifest = self.generate(illustrations=False)
+        tex = outputs[f"{sr.BI_TYPE_DIR}/synthetic_beta_parameters.tex"].decode()
+        self.assertIn("Zero-parameter definition", tex)
+        self.assertIn("records of this type omit \\texttt{parameters}", tex)
+        self.assertNotIn("longtable", tex)
+        bi = read_json_bytes(outputs[sr.BI_MANIFEST_FILE])
+        beta = next(t for t in bi["boundary_interface_types"] if t["term"] == "synthetic_beta")
+        self.assertTrue(beta["zero_parameter"])
+        self.assertEqual(beta["required_parameters"], [])
+        catalog = outputs[sr.BI_CATALOG_FILE].decode()
+        self.assertIn("none (zero-parameter definition)", catalog)
+
+    def test_optional_nested_shared_and_conditional_definitions(self):
+        # BI-CV05: optional-only, shared $ref, nested object, array of objects, dependentRequired, oneOf.
+        outputs, _ = self.generate(illustrations=False)
+        gamma = outputs[f"{sr.BI_TYPE_DIR}/synthetic_gamma_parameters.tex"].decode()
+        self.assertIn("is optional, because the definition has no mandatory parameter", gamma)
+        self.assertIn("Defined by \\texttt{\\char35{}/\\allowbreak{}\\char36{}defs/\\allowbreak{}shared", gamma)
+        self.assertIn("Synthetic shared positive thickness.", gamma)
+        self.assertNotIn("Required", gamma.split("\\endlastfoot", 1)[1])
+        delta = outputs[f"{sr.BI_TYPE_DIR}/synthetic_delta_parameters.tex"].decode()
+        self.assertIn(r"\textit{Nested structure} \texttt{parameters.\allowbreak{}synthetic\_\allowbreak{}center}", delta)
+        self.assertIn(r"\textit{Nested structure} \texttt{parameters.\allowbreak{}synthetic\_\allowbreak{}layers[\allowbreak{}]}", delta)
+        self.assertIn("Minimum number of items: 1.", delta)
+        self.assertIn(r"\item[C2] If \texttt{synthetic\_\allowbreak{}gap\_\allowbreak{}mm} is present, "
+                      r"\texttt{synthetic\_\allowbreak{}gap\_\allowbreak{}basis} is required.", delta)
+        self.assertIn(r"\item[C1] Exactly one of the branches requiring \texttt{synthetic\_\allowbreak{}width\_\allowbreak{}mm} "
+                      r"or \texttt{synthetic\_\allowbreak{}diameter\_\allowbreak{}mm} must be satisfied.", delta)
+        self.assertIn(r"Admissible values: \texttt{+x}, \texttt{-{}\allowbreak{}x}", delta)
+        self.assertIn(r"\texttt{synthetic\_\allowbreak{}count} & integer & Optional", delta)
+        catalog = outputs[sr.BI_CATALOG_FILE].decode()
+        self.assertIn("Shared technical subschemas", catalog)
+        self.assertRegex(catalog, r"synthetic\\_\\allowbreak\{\}positive.*\(\\texttt\{synthetic\\_\\allowbreak\{\}gamma\}\)")
+        entity = outputs["schemas/boundary_interfaces.tex"].decode()
+        self.assertIn("Boundary Interface Types Catalog", entity)
+        self.assertIn(r"\ref{sec:boundary-interface-type-synthetic_delta}", entity)
+
+    def test_definitions_with_and_without_illustrations(self):
+        # BI-CV06: an adopted illustration produces a figure fragment; other types have none.
+        outputs, _ = self.generate(figures=("synthetic_alpha",), adopted=True)
+        figure = outputs[f"{sr.BI_TYPE_DIR}/synthetic_alpha_illustration.tex"].decode()
+        self.assertIn(r"\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]"
+                      r"{figs/boundary_interface_types/synthetic_alpha.pdf}", figure)
+        self.assertIn("Synthetic reference illustration.", figure)  # caption from the vocabulary entry
+        self.assertIn(r"\label{fig:boundary-interface-type-synthetic_alpha}", figure)
+        for term in ("synthetic_beta", "synthetic_gamma", "synthetic_delta"):
+            self.assertNotIn(f"{sr.BI_TYPE_DIR}/{term}_illustration.tex", outputs)
+        bi = read_json_bytes(outputs[sr.BI_MANIFEST_FILE])
+        alpha = next(t for t in bi["boundary_interface_types"] if t["term"] == "synthetic_alpha")
+        self.assertEqual(alpha["figure_status"], "adopted")
+        self.assertEqual(alpha["figure_pdf_sha256"], sha((self.docs / alpha["figure_pdf"]).read_bytes()))
+        self.assertEqual(bi["illustration_count"], 1)
+
+    def test_identifiers_aliases_and_pointers_consistent(self):
+        # BI-CV07
+        outputs, _ = self.generate(illustrations=False)
+        bi = read_json_bytes(outputs[sr.BI_MANIFEST_FILE])
+        self.assertEqual([t["term"] for t in bi["boundary_interface_types"]], list(ALL_TYPES))
+        for item in bi["boundary_interface_types"]:
+            self.assertEqual(item["definition_pointer"],
+                             f"boundary_interfaces.schema.json#/$defs/boundary_interface_types/$defs/{item['term']}")
+            self.assertEqual(item["entry"], f"boundary-interface-types/{item['term']}.tex")
+            self.assertEqual(item["label"], f"sec:boundary-interface-type-{item['term']}")
+        vocab = read_json(self.edb / sr.BI_TYPES_VOCABULARY)
+        vocab["entries"][0]["schema"] = vocab["entries"][0]["schema"].replace("synthetic_alpha", "synthetic_beta")
+        write_json(self.edb / sr.BI_TYPES_VOCABULARY, vocab)
+        self.assertFails("schema must be", self.schema_build)
+
+    @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
+    def test_vocabulary_routed_to_dedicated_catalog_without_duplication(self):
+        # BI-T06.1 and BI-CV07: every field documented once, in the dedicated catalog only.
+        self.inject(adopted=True)
+        self.activate(figures=("synthetic_alpha",))
+        outputs, manifest = self.vocab_build()
+        tex = outputs["vocabularies/boundary_interface_types.tex"].decode()
+        for text in ("Synthetic scope statement.", "Synthetic limitations statement.",
+                     "Synthetic reference illustration.", "synthetic-{}\\allowbreak{}docs/", "(\\textit{ambiguous}: \\texttt{true})",
+                     "(\\textit{ambiguous}: \\texttt{false})", r"\ref{sec:boundary-interface-type-synthetic_alpha}",
+                     r"\textit{Definition in schema:} \texttt{boundary\_\allowbreak{}interfaces.\allowbreak{}schema.\allowbreak{}json\char35{}/"):
+            self.assertIn(text, tex)
+        catalog = outputs[vc.CATALOG_FILE].decode()
+        self.assertNotIn(r"\input{vocabularies/boundary_interface_types}", catalog)
+        self.assertIn(r"Appendix~\ref{app:boundary-interface-types}", catalog)
+        entry = next(v for v in manifest["vocabularies"] if v["key"] == "boundary_interface_types")
+        self.assertEqual(entry["documented_in"], sr.BI_APPENDIX_LABEL)
+        self.assertEqual(entry["terms"], list(ALL_TYPES))
+        self.assertEqual(entry["companion_files"], ["concrete-experimental-database-vocab/synthetic-docs/synthetic_alpha.md",
+                                                    "concrete-experimental-database-vocab/synthetic-figures/synthetic_alpha.svg"])
+        for path in entry["companion_files"]:
+            self.assertEqual(manifest["sources"]["experimental_database"]["inputs"][path],
+                             sha((self.edb / path).read_bytes()))
+
+    @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
+    def test_vocabulary_inconsistencies_detected(self):
+        # BI-CV08 (vocabulary): unknown field, missing field, unshared ambiguity, missing companion file.
+        self.inject(illustrations=False)
+        self.activate()
+        path = self.edb / sr.BI_TYPES_VOCABULARY
+        good = read_json(path)
+        cases = [
+            (lambda v: v["entries"][0].__setitem__("status", "approved"), "unsupported entry fields"),
+            (lambda v: v["entries"][0].pop("scope"), "missing required fields"),
+            (lambda v: v["entries"][2]["aliases"].append({"alias": "synthetic_shared_term", "ambiguous": False}),
+             "must be ambiguous in every occurrence"),
+            (lambda v: v["entries"][0]["aliases"].append({"alias": "Synthetic Term", "ambiguous": False}),
+             "not a canonical identifier"),
+            (lambda v: v["entries"][0]["documentation"].append("synthetic-docs/absent.md"),
+             "companion file .*absent.md does not exist"),
+            (lambda v: v["entries"][0].__setitem__("documentation", ["../escape.md"]),
+             "not a relative companion file path"),
+            (lambda v: v["entries"][0].__setitem__("definition", ""), "nonempty string"),
+        ]
+        for mutate, pattern in cases:
+            value = copy.deepcopy(good)
+            mutate(value)
+            write_json(path, value)
+            self.assertFails(pattern, self.vocab_build)
+        write_json(path, good)
+        self.vocab_build()
+
+    def test_catalog_inconsistencies_detected(self):
+        # BI-CV08 (catalog): missing or orphan entries, inputs, labels, definitions and fragments.
+        self.inject(illustrations=False)
+        self.activate()
+        self.schema_build()
+        entry = self.docs / sr.BI_ENTRY_DIR / "synthetic_beta.tex"
+        good = entry.read_text(encoding="utf-8")
+        entry.unlink()
+        self.assertFails("(has no catalog entry|catalog entry sec:boundary-interface-type-synthetic_beta .*does not exist)",
+                         self.schema_build)
+        entry.write_text(good.replace(r"\label{sec:boundary-interface-type-synthetic_beta}", ""), encoding="utf-8")
+        self.assertFails("(must define the label|does not exist in the manuscript)", self.schema_build)
+        entry.write_text(good.replace(r"\input{boundary-interface-specifications/synthetic_beta_parameters}", ""),
+                         encoding="utf-8")
+        self.assertFails("must input boundary-interface-specifications/synthetic_beta_parameters.tex exactly once",
+                         self.schema_build)
+        entry.write_text(good, encoding="utf-8")
+        (self.docs / sr.BI_ENTRY_DIR / "synthetic_omega.tex").write_text("orphan\n", encoding="utf-8")
+        self.assertFails("have no approved boundary interface type definition", self.schema_build)
+        (self.docs / sr.BI_ENTRY_DIR / "synthetic_omega.tex").unlink()
+        appendix = self.docs / APPENDIX
+        text = appendix.read_text(encoding="utf-8")
+        appendix.write_text(text.replace(r"\input{boundary-interface-types/synthetic_gamma}", ""), encoding="utf-8")
+        self.assertFails("must input the catalog entry", self.schema_build)
+        appendix.write_text(text.replace(r"\input{vocabularies/boundary_interface_types}", ""), encoding="utf-8")
+        self.assertFails("generated vocabulary section", self.schema_build)
+        appendix.write_text(text, encoding="utf-8")
+        schema = read_json(self.edb / sr.BI_SCHEMA_FILE)
+        extra = copy.deepcopy(schema)
+        extra["$defs"]["boundary_interface_types"]["$defs"]["synthetic_epsilon"] = {"type": "object", "properties": {"parameters": False}}
+        write_json(self.edb / sr.BI_SCHEMA_FILE, extra)
+        self.assertFails("(differ from the approved boundary interface type definitions|synthetic_epsilon.*does not exist)",
+                         self.schema_build)
+        unsupported = copy.deepcopy(schema)
+        unsupported["$defs"]["boundary_interface_types"]["$defs"]["synthetic_alpha"]["properties"]["parameters"]["not"] = {"required": ["synthetic_offset_mm"]}
+        write_json(self.edb / sr.BI_SCHEMA_FILE, unsupported)
+        self.assertFails(r"unsupported keywords \['not'\] on the parameters object", self.schema_build)
+        incomplete = copy.deepcopy(schema)
+        del incomplete["$defs"]["boundary_interface_types"]["$defs"]["synthetic_beta"]["properties"]
+        write_json(self.edb / sr.BI_SCHEMA_FILE, incomplete)
+        self.assertFails("must define exactly parameters", self.schema_build)
+        inconsistent = copy.deepcopy(schema)
+        inconsistent["$defs"]["boundary_interface_types"]["$defs"]["synthetic_gamma"]["required"] = ["parameters"]
+        write_json(self.edb / sr.BI_SCHEMA_FILE, inconsistent)
+        self.assertFails("inconsistent with the mandatory parameters", self.schema_build)
+
+    def test_illustration_inconsistencies_detected(self):
+        # BI-CV08 (figures): missing copy, altered copy, unregistered declared illustration.
+        self.inject(adopted=True)
+        self.activate(figures=("synthetic_alpha",))
+        self.schema_build()
+        copy_path = self.docs / sr.BI_FIGURE_DIR / "synthetic_alpha.pdf"
+        good = copy_path.read_bytes()
+        copy_path.write_bytes(good + b"\n")
+        self.assertFails("differs from the authoritative", self.schema_build)
+        copy_path.unlink()
+        self.assertFails("is not synchronized", self.schema_build)
+        copy_path.write_bytes(good)
+        entry = self.docs / sr.BI_ENTRY_DIR / "synthetic_alpha.tex"
+        entry.write_text(entry.read_text().replace(r"\input{boundary-interface-specifications/synthetic_alpha_illustration}", ""))
+        self.assertFails("synthetic_alpha_illustration.tex exactly once", self.schema_build)
+        integrity = read_json(self.edb / sr.BI_FIGURE_INTEGRITY)
+        del integrity["illustrations"]["synthetic_alpha"]
+        write_json(self.edb / sr.BI_FIGURE_INTEGRITY, integrity)
+        self.assertFails("not registered as adopted", self.schema_build)
+
+    def test_candidate_illustrations_cannot_be_published(self):
+        # BI-CV09: a candidate is never published, whether declared, copied or included.
+        self.inject()
+        self.adopt("synthetic_alpha", status=sr.BI_CANDIDATE)
+        self.activate(figures=("synthetic_alpha",))
+        self.assertFails(r"synthetic_alpha\.pdf is the illustration synthetic_alpha \(candidate_pending_adoption\)",
+                         self.schema_build)
+        (self.docs / sr.BI_FIGURE_DIR / "synthetic_alpha.pdf").unlink()
+        self.assertFails("candidate pending adoption", self.schema_build)  # declared in the vocabulary
+        self.inject(illustrations=False)
+        self.activate()
+        self.schema_build()
+        platen = read_json(self.edb / sr.BI_FIGURE_INTEGRITY)["illustrations"]["platen"]
+        shutil.copyfile(self.edb / platen["pdf"], self.docs / sr.BI_FIGURE_DIR / "platen.pdf")
+        self.assertFails(r"platen\.pdf is the illustration platen \(candidate_pending_adoption\)", self.schema_build)
+
+    def test_synthetic_resources_never_reach_the_manual(self):
+        # BI-T06.4 negative test: without the test-only option, synthetic content is refused.
+        self.inject(illustrations=False)
+        self.activate()
+        self.assertFails("synthetic term", self.schema_build, allow_synthetic=False)
+        if SCHEMA_DIR:
+            self.assertFails("synthetic term", self.vocab_build, vc.DEFAULT_CONFIG)
+        vocab = read_json(self.edb / sr.BI_TYPES_VOCABULARY)
+        vocab["metadata"]["synthetic"] = True
+        write_json(self.edb / sr.BI_TYPES_VOCABULARY, vocab)
+        self.assertFails("regression fixture", self.schema_build, allow_synthetic=False)
+        if SCHEMA_DIR:
+            self.assertFails("metadata has unsupported fields", self.vocab_build)
+
+    def test_deterministic_and_traceable(self):
+        # BI-CV10: identical inputs give identical bytes; revisions and checksums are recorded.
+        first, _ = self.generate(figures=("synthetic_alpha",), adopted=True)
+        second, _ = self.schema_build()
+        self.assertEqual(first, second)
+        bi = read_json_bytes(first[sr.BI_MANIFEST_FILE])
+        self.assertEqual(bi["source"]["commit"], EDB_COMMIT)
+        self.assertEqual(bi["source"]["schema_sha256"], sha((self.edb / sr.BI_SCHEMA_FILE).read_bytes()))
+        self.assertEqual(bi["source"]["vocabulary_sha256"], sha((self.edb / sr.BI_TYPES_VOCABULARY).read_bytes()))
+        self.assertEqual(bi["source"]["figure_integrity_sha256"], sha((self.edb / sr.BI_FIGURE_INTEGRITY).read_bytes()))
+        self.assertEqual(bi["appendix"], APPENDIX)
+        self.assertEqual(bi["catalog_sha256"], sha(first[sr.BI_CATALOG_FILE]))
+        for item in bi["boundary_interface_types"]:
+            self.assertEqual(item["parameters_latex_sha256"], sha(first[item["parameters_latex"]]))
+        for path, data in first.items():
+            if path.endswith(".tex"):
+                self.assertTrue(data.startswith(sr.GENERATED_MARKER.encode()), path)
+
+    @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
+    def test_consolidated_provenance_of_an_activated_catalog(self):
+        # BI-CV12 on an activated synthetic catalog: the manifest is registered and the figure is governed.
+        self.inject(adopted=True)
+        self.activate(figures=("synthetic_alpha",))
+        self.write(self.vocab_build()[0])
+        self.write(self.schema_build()[0])
+        declarations = read_json(self.docs / prov.DECLARATIONS_FILE)
+        declarations["components"].append({
+            "id": "appendix-synthetic-bi", "title": "Synthetic Boundary Interface Types Catalog (test)",
+            "short_title": "Synthetic boundary interface types", "appendix_source": APPENDIX,
+            "label": sr.BI_APPENDIX_LABEL, "manifest": sr.BI_MANIFEST_FILE,
+            "workflow": ".github/workflows/schema-reference.yml",
+            "check_command": "python3 scripts/generate_schema_reference.py --schema-dir "
+                             "{dir:civita-experimental-database-schema} --source-commit "
+                             "{commit:civita-experimental-database-schema} --check"})
+        write_json(self.docs / prov.DECLARATIONS_FILE, declarations)
+        manifest = prov.build_manifest(self.docs)
+        component = next(c for c in manifest["components"] if c["id"] == "appendix-synthetic-bi")
+        self.assertIn(f"{sr.BI_TYPE_DIR}/synthetic_alpha_parameters.tex", component["outputs"])
+        figure = next(f for f in manifest["figures"] if f["path"] == "figs/boundary_interface_types/synthetic_alpha.pdf")
+        self.assertEqual(figure["component"], "appendix-synthetic-bi")
+        self.assertEqual(figure["category"], "synchronized")
+        # A manual declaration of the same illustration is refused (BI-CV09).
+        declarations["figures"].append({"id": "x", "title": "x", "category": "synchronized",
+                                        "path": "figs/boundary_interface_types/synthetic_alpha.pdf",
+                                        "label": "fig:boundary-interface-type-synthetic_alpha", "basis": "x",
+                                        "source": {}})
+        write_json(self.docs / prov.DECLARATIONS_FILE, declarations)
+        with self.assertRaises(prov.ProvenanceError):
+            prov.build_manifest(self.docs)
+
+
+@unittest.skipUnless(EDB_DIR, "CIVITA_EDB_SCHEMA_DIR is not set")
+class IndependentReviewFindingTests(Workspace):
+    """Regression tests for the findings of the independent BI-T06 verification (fail closed, no silent omission)."""
+
+    def definition(self, schema, term):
+        return schema["$defs"]["boundary_interface_types"]["$defs"][term]
+
+    def test_unrenderable_keywords_on_the_parameters_object_are_refused(self):
+        self.inject(illustrations=False)
+        self.activate()
+        schema = read_json(self.edb / sr.BI_SCHEMA_FILE)
+        for keyword, value in (("minProperties", 2), ("maxProperties", 3), ("description", "x"), ("title", "x"),
+                               ("$comment", "x"), ("examples", [{}]), ("default", {})):
+            changed = copy.deepcopy(schema)
+            self.definition(changed, "synthetic_alpha")["properties"]["parameters"][keyword] = value
+            write_json(self.edb / sr.BI_SCHEMA_FILE, changed)
+            self.assertFails(rf"unsupported keywords \['{re.escape(keyword)}'\] on the parameters object",
+                             self.schema_build)
+        changed = copy.deepcopy(schema)
+        del self.definition(changed, "synthetic_alpha")["properties"]["parameters"]["properties"]
+        self.definition(changed, "synthetic_alpha")["properties"]["parameters"].pop("required", None)
+        self.definition(changed, "synthetic_alpha").pop("required", None)
+        self.definition(changed, "synthetic_alpha")["properties"]["parameters"].pop("if", None)
+        self.definition(changed, "synthetic_alpha")["properties"]["parameters"].pop("then", None)
+        self.definition(changed, "synthetic_alpha")["properties"]["parameters"].pop("else", None)
+        write_json(self.edb / sr.BI_SCHEMA_FILE, changed)
+        self.assertFails("must define its parameters", self.schema_build)
+
+    @unittest.skipUnless(SCHEMA_DIR, "CIVITA_SCHEMA_DIR is not set")
+    def test_vocabulary_generator_requires_a_real_activation(self):
+        self.inject(illustrations=False)
+        self.activate()
+        self.write(self.vocab_build()[0])
+        main = self.docs / "main.tex"
+        activated = main.read_text(encoding="utf-8")
+        main.write_text(activated.replace("\\input{" + APPENDIX[:-4] + "}\n", ""), encoding="utf-8")
+        self.assertFails("is not input by main.tex", self.vocab_build)
+        self.assertFails("is not input by main.tex", self.schema_build)
+        main.write_text(activated, encoding="utf-8")
+        appendix = self.docs / APPENDIX
+        text = appendix.read_text(encoding="utf-8")
+        appendix.write_text(text.replace("\\input{" + sr.BI_VOCABULARY_SECTION + "}", ""), encoding="utf-8")
+        self.assertFails("does not input vocabularies/boundary_interface_types.tex exactly once", self.vocab_build)
+        appendix.unlink()
+        main.write_text(activated.replace("\\input{" + APPENDIX[:-4] + "}\n", ""), encoding="utf-8")
+        part = self.docs / "Part-III.tex"
+        part.write_text(part.read_text(encoding="utf-8") + "\n\\iffalse\n\\label{" + sr.BI_APPENDIX_LABEL
+                        + "}\n\\fi\n", encoding="utf-8")
+        self.assertFails("not active in the manuscript", self.vocab_build)
+        self.assertFails("(not active|defined outside)", self.schema_build)
+        for name in (sr.BI_TYPES_VOCABULARY, sr.BI_SCHEMA_FILE):  # the same with the empty production sources
+            shutil.copyfile(self.base / "edb" / name, self.edb / name)
+        for folder in ("synthetic-docs", "synthetic-figures"):
+            shutil.rmtree(self.edb / "concrete-experimental-database-vocab" / folder, ignore_errors=True)
+        self.assertFails("not by a top-level appendix", self.vocab_build)
+        self.assertFails("defined outside a LaTeX source", self.schema_build)
+
+    def test_candidate_bytes_are_refused_anywhere_in_the_documentation(self):
+        platen = read_json(self.edb / sr.BI_FIGURE_INTEGRITY)["illustrations"]["platen"]
+        for target in ("figs/platen_plate.pdf", "figs/boundary_interface_types/sub/platen.pdf"):
+            path = self.docs / target
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.edb / platen["pdf"], path)
+            self.assertFails(re.escape(target) + r" is the illustration platen", self.schema_build)
+            path.unlink()
+        svg = self.docs / "figs" / "copy.svg"
+        shutil.copyfile(self.edb / platen["svg"], svg)
+        self.assertFails(r"figs/copy\.svg is the illustration platen", self.schema_build)
+        svg.unlink()
+        nested = self.docs / sr.BI_FIGURE_DIR / "sub" / "other.pdf"
+        nested.parent.mkdir(parents=True, exist_ok=True)
+        nested.write_bytes(b"%PDF-1.4 placeholder\n")
+        self.assertFails(r"figs/boundary_interface_types/sub/other\.pdf exist", self.schema_build)
+        shutil.rmtree(self.docs / sr.BI_FIGURE_DIR)
+        variant = self.docs / "figs" / "Boundary_Interface_Types" / "x.pdf"
+        variant.parent.mkdir(parents=True)
+        variant.write_bytes(b"%PDF-1.4 placeholder\n")
+        self.assertFails("only by letter case", self.schema_build)
+
+    def test_reference_spellings_and_encodings_are_checked(self):
+        part = self.docs / "Part-III.tex"
+        original = part.read_text(encoding="utf-8")
+        for spelling in ("figs/./boundary_interface_types/platen.pdf", "figs//boundary_interface_types/x",
+                         "Boundary-Interface-Types/platen"):
+            part.write_text(original + "\n\\input{" + spelling + "}\n", encoding="utf-8")
+            self.assertFails("refers to Boundary Interface Types Catalog resources", self.schema_build)
+        part.write_text(original, encoding="utf-8")
+        (self.docs / "latin.tex").write_bytes("% caf\u00e9\n".encode("latin-1"))
+        self.assertFails(r"latin\.tex is not UTF-8", self.schema_build)
+
+    def test_schema_generator_checks_the_closed_vocabulary_format_itself(self):
+        self.inject(illustrations=False)
+        self.activate()
+        vocab = read_json(self.edb / sr.BI_TYPES_VOCABULARY)
+        changed = copy.deepcopy(vocab)
+        changed["entries"][0]["note"] = "x"
+        write_json(self.edb / sr.BI_TYPES_VOCABULARY, changed)
+        self.assertFails("unsupported entry fields", self.schema_build)
+        changed = copy.deepcopy(vocab)
+        changed["entries"][0]["aliases"].append({"alias": "synthetic_beta", "ambiguous": False})
+        write_json(self.edb / sr.BI_TYPES_VOCABULARY, changed)
+        self.assertFails("synthetic_beta", self.schema_build)
+
+    def test_integrity_records_are_always_checked(self):
+        integrity_path = self.edb / sr.BI_FIGURE_INTEGRITY
+        original = read_json(integrity_path)
+        for status, pattern in (("bogus", "unsupported status 'bogus'"),
+                                (sr.BI_ADOPTED, "platen is adopted, but platen is not an approved")):
+            changed = copy.deepcopy(original)
+            changed["illustrations"]["platen"]["status"] = status
+            write_json(integrity_path, changed)
+            self.assertFails(pattern, self.schema_build)  # while inactive, with an empty vocabulary
+
+
+class ProvenanceGuardTests(unittest.TestCase):
+    """BI-CV09 at the level of the consolidated provenance."""
+
+    def test_uncatalogued_boundary_interface_figure_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "docs"
+            shutil.copytree(DOCS, docs, ignore=IGNORE)
+            declarations = read_json(docs / prov.DECLARATIONS_FILE)
+            declarations["figures"].append({"id": "platen", "title": "Platen", "category": "synchronized",
+                                            "path": "figs/boundary_interface_types/platen.pdf",
+                                            "label": "fig:platen", "basis": "candidate", "source": {}})
+            write_json(docs / prov.DECLARATIONS_FILE, declarations)
+            with self.assertRaisesRegex(prov.ProvenanceError, "governed only by the Boundary Interface Types"):
+                prov.build_manifest(docs)
+
+    def test_integrity_status_must_be_adopted(self):
+        # The source verification refuses a synchronized copy whose integrity record is not adopted.
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "source"
+            repo.mkdir()
+            pdf = b"%PDF-1.4 synthetic\n"
+            (repo / "figure.pdf").write_bytes(pdf)
+            for status, expected in (("candidate_pending_adoption", True), ("adopted", False)):
+                write_json(repo / "integrity.json", {"illustrations": {"synthetic_alpha": {
+                    "status": status, "pdf": "figure.pdf", "pdf_sha256": sha(pdf)}}})
+                env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+                       "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+                for command in (["init", "-q", "-b", "main"], ["add", "."], ["commit", "-q", "-m", status]):
+                    if command[0] == "init" and (repo / ".git").exists():
+                        continue
+                    subprocess.run(["git", "-C", str(repo), *command], check=True, env=env)
+                commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], check=True,
+                                        capture_output=True, text=True).stdout.strip()
+                manifest = {"source_repositories": [], "figures": [{
+                    "id": "synthetic", "category": "synchronized", "sha256": sha(pdf),
+                    "source": {"repository": "https://example.invalid/source", "commit": commit,
+                               "path": "figure.pdf", "declared_by": "integrity.json",
+                               "integrity_record": "integrity.json",
+                               "integrity_key": "illustrations/synthetic_alpha"}}]}
+                report = prov.Report()
+                with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    prov.verify_sources(DOCS, manifest, {"https://example.invalid/source": repo}, report, False)
+                messages = " ".join(report.errors)
+                self.assertEqual("only adopted illustrations may be synchronized" in messages, expected, messages)
+
+
+@unittest.skipUnless(EDB_DIR and shutil.which("node"), "the source checkout or Node.js is not available")
+class SourceAdmissibilityTests(Workspace):
+    """The synthetic extension is admissible to the source repository's own resource checks, so the
+    generator is exercised on content the authoritative infrastructure would accept (BI-CV05)."""
+
+    def test_extension_passes_the_source_resource_check(self):
+        if not (Path(EDB_DIR) / "node_modules" / "ajv").is_dir():
+            self.skipTest("ajv is not installed in the source checkout")
+        shutil.copytree(Path(EDB_DIR) / "node_modules", self.edb / "node_modules")
+        self.inject()
+        script = (
+            "import { readFileSync } from 'node:fs';"
+            "import { checkBoundaryInterfacesResources } from './tools/validation/boundary_interfaces.mjs';"
+            "const schema = JSON.parse(readFileSync('boundary_interfaces.schema.json', 'utf8'));"
+            "const vocabulary = JSON.parse(readFileSync('concrete-experimental-database-vocab/boundary_interface_types.json', 'utf8'));"
+            "vocabulary.metadata.synthetic = true;"
+            "const issues = checkBoundaryInterfacesResources({ schema, boundaryInterfaceTypes: vocabulary },"
+            " { syntheticTestFixture: true });"
+            "console.log(JSON.stringify(issues)); process.exit(issues.length ? 1 : 0);")
+        result = subprocess.run(["node", "--input-type=module", "-e", script], cwd=self.edb,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+def read_json_bytes(data: bytes):
+    return json.loads(data.decode("utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

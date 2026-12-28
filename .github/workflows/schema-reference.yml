@@ -17,7 +17,16 @@ name: Schema reference
 #   does not imply scientific approval of the underlying schema change.
 #
 # The entity references cite the vocabulary labels of Appendices C and D, so
-# changes to vocabularies/ also trigger the check. The Geometry catalog
+# changes to vocabularies/ also trigger the check.
+#
+# The Boundary Interface Types catalog (BI-T06, CIVITA-ADR-EDB-0018 BI-F12) is
+# built by the same generator from boundary_interfaces.schema.json, the
+# boundary_interface_types vocabulary and boundary-interface-figures/
+# integrity.json. While the catalog is inactive (no appendix defining
+# app:boundary-interface-types is input by main.tex) and the vocabulary is
+# empty, nothing is generated. A populated vocabulary before activation fails
+# closed, so a sync proposal cannot publish a type outside the catalog; the
+# catalog is activated under BI-T07. The Geometry catalog
 # workflow and the Vocabulary catalog workflow remain independent.
 
 on:
@@ -31,7 +40,13 @@ on:
       - test-types/**
       - vocabularies/**
       - scripts/generate_schema_reference.py
+      - boundary-interface-types/**
+      - boundary-interface-specifications/**
+      - figs/boundary_interface_types/**
+      - main.tex
       - tests/test_schema_reference.py
+      - tests/test_boundary_interface_catalog.py
+      - tests/fixtures/synthetic_boundary_interface_catalog.json
       - .github/workflows/schema-reference.yml
   pull_request:
     branches: [main]
@@ -43,7 +58,13 @@ on:
       - test-types/**
       - vocabularies/**
       - scripts/generate_schema_reference.py
+      - boundary-interface-types/**
+      - boundary-interface-specifications/**
+      - figs/boundary_interface_types/**
+      - main.tex
       - tests/test_schema_reference.py
+      - tests/test_boundary_interface_catalog.py
+      - tests/fixtures/synthetic_boundary_interface_catalog.json
       - .github/workflows/schema-reference.yml
   schedule:
     - cron: '17 */6 * * *'
@@ -107,7 +128,7 @@ jobs:
         working-directory: documentation
         env:
           CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
-        run: python3 -m unittest tests.test_schema_reference -v
+        run: python3 -m unittest tests.test_schema_reference tests.test_boundary_interface_catalog -v
 
       - name: Verify the committed schema reference
         working-directory: documentation
@@ -200,7 +221,7 @@ jobs:
         env:
           CIVITA_EDB_SCHEMA_DIR: ${{ github.workspace }}/edb
         run: |
-          python3 -m unittest tests.test_schema_reference -v
+          python3 -m unittest tests.test_schema_reference tests.test_boundary_interface_catalog -v
           python3 scripts/generate_schema_reference.py --schema-dir ../edb --check
 
       - name: Update the consolidated provenance

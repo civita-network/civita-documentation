@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "description": "SYNTHETIC documentation test fixture (BI-T06.4). It extends the synthetic Boundary Interfaces fixture of civita-experimental-database-schema (tests/fixtures/synthetic_boundary_interfaces_resources.json) with one more invented type that exercises nested objects, arrays of objects, dependentRequired and oneOf, and with invented companion and illustration files. Nothing here is a scientific definition; it does not represent the platen or any other candidate and is never placed in an authoritative resource or in the published manual."
+  },
+  "additional_entries": [
+    {
+      "term": "synthetic_delta",
+      "definition": "Synthetic interface type with nested and array-valued parameters.",
+      "scope": "Synthetic scope statement.",
+      "limitations": "Synthetic limitations statement.",
+      "aliases": [],
+      "schema": "boundary_interfaces.schema.json#/$defs/boundary_interface_types/$defs/synthetic_delta"
+    }
+  ],
+  "additional_definitions": {
+    "synthetic_delta": {
+      "type": "object",
+      "description": "Synthetic definition with nested objects, arrays and conditional requirements.",
+      "properties": {
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["synthetic_orientation"],
+          "properties": {
+            "synthetic_orientation": {
+              "type": "string",
+              "description": "Synthetic signed axis.",
+              "enum": ["+x", "-x", "+y", "-y", "+z", "-z"]
+            },
+            "synthetic_center": {
+              "type": "object",
+              "description": "Synthetic nested position.",
+              "additionalProperties": false,
+              "required": ["synthetic_x_mm", "synthetic_y_mm"],
+              "properties": {
+                "synthetic_x_mm": { "type": "number", "description": "Synthetic x coordinate.", "x-civita-unit": "mm" },
+                "synthetic_y_mm": { "type": "number", "description": "Synthetic y coordinate.", "x-civita-unit": "mm" }
+              }
+            },
+            "synthetic_layers": {
+              "type": "array",
+              "description": "Synthetic ordered layers.",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["synthetic_material"],
+                "properties": {
+                  "synthetic_material": { "type": "string", "description": "Synthetic layer material.", "minLength": 1 },
+                  "synthetic_count": { "type": "integer", "description": "Synthetic number of plies.", "minimum": 1, "x-civita-unit": "1" }
+                }
+              }
+            },
+            "synthetic_gap_mm": {
+              "type": "number",
+              "description": "Synthetic gap.",
+              "minimum": 0,
+              "x-civita-unit": "mm"
+            },
+            "synthetic_gap_basis": {
+              "type": "string",
+              "description": "Synthetic basis of the gap.",
+              "enum": ["measured", "nominal"]
+            },
+            "synthetic_width_mm": {
+              "type": "number",
+              "description": "Synthetic width alternative.",
+              "exclusiveMinimum": 0,
+              "x-civita-unit": "mm"
+            },
+            "synthetic_diameter_mm": {
+              "type": "number",
+              "description": "Synthetic diameter alternative.",
+              "exclusiveMinimum": 0,
+              "x-civita-unit": "mm"
+            }
+          },
+          "dependentRequired": { "synthetic_gap_mm": ["synthetic_gap_basis"] },
+          "oneOf": [
+            { "required": ["synthetic_width_mm"] },
+            { "required": ["synthetic_diameter_mm"] }
+          ]
+        }
+      },
+      "required": ["parameters"]
+    }
+  },
+  "companion_files": {
+    "synthetic-docs/synthetic_alpha.md": "Synthetic companion documentation (test only).\n",
+    "synthetic-figures/synthetic_alpha.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>\n"
+  },
+  "adopted_illustration": {
+    "term": "synthetic_alpha",
+    "pdf": "boundary-interface-figures/generated/synthetic_alpha.pdf",
+    "pdf_bytes": "%PDF-1.4\n% synthetic test-only placeholder, never published\n%%EOF\n"
+  }
+}
