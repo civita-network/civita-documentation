@@ -1965,7 +1965,8 @@ def dedicated_appendix(docs_dir: Path, key: str, value: dict) -> str | None:
     applies the same rule to the catalog entries)."""
     def clean(text: str) -> str:
         text = "\n".join(re.split(r"(?<!\\)%", line, maxsplit=1)[0] for line in text.splitlines())
-        return re.sub(r"\\iffalse\b.*?\\fi\b", "", text, flags=re.S)
+        text = re.sub(r"\\iffalse\b.*?\\fi\b", "", text, flags=re.S)
+        return re.sub(r"\\begin\{comment\}.*?\\end\{comment\}", "", text, flags=re.S)
     label = r"\label{" + value["label"] + "}"
     defining = []
     for path in sorted(docs_dir.rglob("*.tex")):

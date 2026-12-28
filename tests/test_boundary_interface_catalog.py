@@ -626,7 +626,8 @@ class IndependentReviewFindingTests(Workspace):
 
     def test_candidate_bytes_are_refused_anywhere_in_the_documentation(self):
         platen = read_json(self.edb / sr.BI_FIGURE_INTEGRITY)["illustrations"]["platen"]
-        for target in ("figs/platen_plate.pdf", "figs/boundary_interface_types/sub/platen.pdf"):
+        for target in ("figs/platen_plate.pdf", "figs/boundary_interface_types/sub/platen.pdf", "archive/plate.pdf",
+                       "node_modules/plate.pdf"):
             path = self.docs / target
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.edb / platen["pdf"], path)

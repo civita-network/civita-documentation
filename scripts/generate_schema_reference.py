@@ -2260,8 +2260,9 @@ def build_test_types(info: dict, vocabulary, docs_dir: Path, labels: set[str], r
 # --------------------------------------------------------------------------
 
 def bi_strip(text: str) -> str:
-    """Comments and \\iffalse ... \\fi blocks removed: neither reaches the compiled manual."""
-    return re.sub(r"\\iffalse\b.*?\\fi\b", "", strip_comments(text), flags=re.S)
+    """Comments, \\iffalse ... \\fi and comment environments removed: neither reaches the compiled manual."""
+    text = re.sub(r"\\iffalse\b.*?\\fi\b", "", strip_comments(text), flags=re.S)
+    return re.sub(r"\\begin\{comment\}.*?\\end\{comment\}", "", text, flags=re.S)
 
 
 def bi_manuscript_tex(docs_dir: Path) -> list[tuple[str, str]]:
@@ -2459,7 +2460,7 @@ def bi_figures(schema_dir: Path, docs_dir: Path, entries: list[dict]) -> tuple[d
 
 
 BI_CATALOG_PATHS = (BI_ENTRY_DIR, BI_TYPE_DIR, BI_FIGURE_DIR)
-BI_SKIPPED_TREES = (".git", "archive", "node_modules")
+BI_SKIPPED_TREES = (".git",)  # archive/ and node_modules/ are scanned too: a file there can still be included
 
 
 def bi_documentation_files(docs_dir: Path) -> list[Path]:
