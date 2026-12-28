@@ -2419,8 +2419,14 @@ def bi_figures(schema_dir: Path, docs_dir: Path, entries: list[dict]) -> tuple[d
     the derived PDF in figs/boundary_interface_types/ is byte-identical to the authoritative PDF."""
     integrity_path = schema_dir / BI_FIGURE_INTEGRITY
     records, integrity_sha = {}, None
-    if integrity_path.is_file():
-        data, raw = load_json(integrity_path, BI_FIGURE_INTEGRITY)
+    if integrity_path.exists() or integrity_path.is_symlink():
+        # Contained read (BI-F13): a symbolic link along the path or outside the figure directory is refused.
+        raw = bi_read_contained(schema_dir, BI_FIGURE_INTEGRITY, BI_FIGURE_INTEGRITY.split("/")[0])
+        try:
+            data = json.loads(raw.decode("utf-8"), parse_float=decimal.Decimal,
+                              object_pairs_hook=_no_duplicates)
+        except (UnicodeDecodeError, json.JSONDecodeError, GenerationError) as error:
+            raise GenerationError(f"cannot parse {BI_FIGURE_INTEGRITY}: {error}") from error
         integrity_sha = sha256(raw)
         records = data.get("illustrations", {}) if isinstance(data, dict) else None
         if not isinstance(records, dict):

@@ -834,6 +834,10 @@ class ProductionCatalogTests(unittest.TestCase):
 
     def test_appendix_g_structure(self):
         appendix = (DOCS / PRODUCTION_APPENDIX).read_text(encoding="utf-8")
+        general = (DOCS / "Appendix-C.tex").read_text(encoding="utf-8")
+        # Appendix C refers to Appendix G and carries no stale empty-vocabulary statement (BI-T07.5 NB1).
+        self.assertIn(r"Boundary Interface Types Catalog, Appendix~\ref{" + sr.BI_APPENDIX_LABEL + "}", general)
+        self.assertNotIn("contains no approved term", general)
         self.assertIn(r"\label{" + sr.BI_APPENDIX_LABEL + "}", appendix)
         for target in (sr.BI_CATALOG_FILE[:-4], sr.BI_VOCABULARY_SECTION, f"{sr.BI_ENTRY_DIR}/platen"):
             self.assertEqual(appendix.count(r"\input{" + target + "}"), 1, target)
@@ -923,6 +927,17 @@ class CompanionReferenceTests(unittest.TestCase):
             with self.assertRaisesRegex(sr.GenerationError, "symbolic link"):
                 sr.bi_read_contained(root, "boundary-interface-figures/generated/x.svg",
                                      "boundary-interface-figures/generated")
+
+    def test_symlinked_figure_integrity_register_is_refused(self):
+        # BI-T07.5 observation O3: the integrity register is read through the contained reader.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            (root / "boundary-interface-figures").mkdir(parents=True)
+            outside = Path(tmp) / "integrity.json"
+            outside.write_text('{"illustrations": {}}\n')
+            (root / sr.BI_FIGURE_INTEGRITY).symlink_to(outside)
+            with self.assertRaisesRegex(sr.GenerationError, "symbolic link"):
+                sr.bi_figures(root, DOCS, [])
 
 
 def read_json_bytes(data: bytes):
