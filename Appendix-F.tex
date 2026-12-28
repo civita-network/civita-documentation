@@ -58,13 +58,21 @@ $N=1.5$, the sequence ends at 6~s with 10~N on $[0,2)$, 20~N on $[2,4)$ and
 explicitly included at the terminal reference coordinate governs the terminal
 time, and a terminal time inside an undocumented interval of the reference
 sequence remains unspecified. In the assembled history a subsequent stage
-beginning at the terminal time governs that time. A single tabulated row is a
+beginning at the terminal time governs that time. A time computationally
+equivalent to an explicit or derived terminal coordinate, under the relative
+tolerance $10^{-9}$ in the local scale of the final executed cycle, repetition
+or stage, is evaluated at that coordinate (decision LH-R15). In the
+illustrations a filled marker is a value that governs the assembled history,
+and an open marker an excluded endpoint: at a boundary shared by two stages the
+incoming value is filled and the overridden outgoing endpoint is open. A single tabulated row is a
 \emph{point domain} (decision LH-R10): two point domains at the same time,
 within the assembled history or within a reference sequence, and a point
 strictly inside an interval domain are structural chronology errors, and no
 value is selected there; a point may coincide with an interval boundary, where
 incoming ownership applies. Translated points of a reference sequence that
-coincide at internal repetition boundaries are not duplicates. Points are never
+coincide at internal repetition boundaries are not duplicates, whereas an
+executed point constituent of a repeated sequence that coincides with another
+point domain of the history is a duplicate (decision LH-R12). Points are never
 deleted, merged, reordered, averaged or perturbed. Undocumented intervals
 between stages are neither interpolated nor assumed to be zero, and no value
 is extrapolated beyond the established domain of a stage. A stage with
