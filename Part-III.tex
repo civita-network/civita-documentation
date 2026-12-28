@@ -1625,11 +1625,16 @@ including LH-R07a, on December~27, 2026, and the final scientific
 clarifications LH-R09 (terminal ownership at fractional repetition
 boundaries), LH-R10 (point-domain uniqueness and compatibility) and
 LH-R11 (conservative verification of the periodic, cyclic and stepwise
-qualifiers) on December~28, 2026; they are recorded in the corrective
-decision register of the workstream and as amendments to
-CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
-corrective implementation awaits independent verification and
-project-leader acceptance. The entity
+qualifiers) on December~28, 2026. After the independent verification
+of that implementation, the project leader approved the corrective
+decisions LH-R12 (point-domain uniqueness across the executed temporal
+hierarchy), LH-R13 (cyclicity), LH-R14 (global periodicity), LH-R15
+(terminal-coordinate tolerance) and LH-R16 (mathematical equivalence of
+temporal parametrizations) on December~28, 2026. All are recorded in
+the corrective decision register of the workstream and as amendments
+to CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
+targeted corrective implementation of LH-R12 to LH-R16 awaits
+independent verification and project-leader acceptance. The entity
 schema and its vocabularies are at version \texttt{1.0.0}, lifecycle
 status \texttt{draft}, under CIVITA-ADR-0004.
 
@@ -1862,7 +1867,22 @@ assembled history a subsequent stage beginning at the same time governs
 it. Evaluation, qualifier verification, effective control, continuity
 verification, and the CIVITA Browser use the same convention.
 The governing stage is identified independently of whether its value
-is established.
+is established. Under decision LH-R15 a time that is computationally
+equivalent to the established terminal coordinate of a stage, whether
+that coordinate is explicit or derived, is evaluated at that coordinate
+with terminal ownership. The comparison is the relative comparison of
+decision LH-R03 with tolerance $10^{-9}$, taken in the local scale of the
+final executed cycle or repetition, or of the stage duration, and never
+in the absolute time or the number of repetitions. For a period of
+0.7~s and three repetitions, the derived end $0.7\times 3$ evaluates in
+double precision to 2.0999999999999996~s; a query at 2.1~s is
+equivalent to it and receives the terminal value of the final executed
+constituent, without starting a fourth repetition. At a shared boundary
+whose coordinates are computationally equivalent, the incoming stage or
+constituent governs. Times definitively outside the domain remain
+unspecified, and no value is extrapolated. The tolerance is
+computational; it is not a physical, reporting, or acceptance
+tolerance.
 
 \paragraph{Tabulated domains.} The first and last tabulated coordinates
 bound the domain of a tabulated stage. Explicit \texttt{begin\_time}
@@ -1881,7 +1901,15 @@ in the record but does not govern and contributes no qualifier
 evidence, whereas a terminal point governs the end of the preceding
 interval. Uniqueness within a reference sequence is checked before
 repetition, so translated points coinciding at internal repetition
-boundaries are not duplicates. Only definitive coincidences are errors;
+boundaries are not duplicates. Under decision LH-R12 uniqueness applies
+across the complete temporal hierarchy of a Loading History: an executed
+point-domain constituent of a repeated sequence may not coincide with a
+top-level point-domain stage, or with an executed point-domain
+constituent of another repeated sequence. Only executed constituents
+take part: a point within the executed duration, or a point exactly at
+the terminal coordinate of the final executed repetition. The executed
+coordinates $t_b+kT+o$ are identified without expanding the
+repetitions. Only definitive coincidences are errors;
 an apparent coincidence arising from an unresolved discrepancy remains
 a warning. No governing value is selected at a contradictory
 coordinate, and points are never deleted, merged, reordered, averaged,
@@ -2073,18 +2101,42 @@ Under decision LH-R11 the qualifiers \texttt{periodic},
 from the executed, established history and the explicitly prescribed
 laws, without signal analysis, automatic cycle identification, cycle
 counting, or discovery of a fundamental period. A prescribed law is
-distinguished from its finite execution domain. \texttt{periodic} is
+distinguished from its finite execution domain. Under decision LH-R14
+\texttt{periodic} describes the complete prescribed history, and local
+periodicity of every stage neither establishes nor excludes it. It is
 consistent when the history is one explicitly prescribed nonconstant
-periodic stage, or one repeated sequence whose reference block is
-nonconstant over a complete executed cycle. It is contradicted when the
-established history is definitively constant, when it is definitively
-monotonic and no recurring law is prescribed, or when complete periodic
-blocks prescribe incompatible laws; a degenerate execution of a
-nonconstant periodic law, for instance a fraction of a cycle within a
-plateau, does not contradict it. \texttt{cyclic} is consistent when a
-nonconstant periodic stage or repeated sequence is prescribed, and is
-contradicted by a definitively constant history or by a definitively
-monotonic history without a recurring law. \texttt{stepwise} is
+periodic stage, one repeated sequence whose reference block is
+nonconstant over a complete executed cycle, or successive blocks of one
+common periodic law, each placed as the continuation of the first. It
+is contradicted when the established history is definitively constant,
+or definitively monotonic with no recurring law. It is also contradicted
+by an established violation of the governing periodic prescription,
+where the common law resumes with an incompatible placement after
+complete cycles, and by explicitly nonrepeating cycle evolution, such as
+blocks of increasing amplitude. Different amplitudes, frequencies,
+means, or waveforms of two blocks do not by themselves exclude an
+enclosing pattern, so such histories are undetermined. A degenerate
+execution of a nonconstant periodic law, for instance a fraction of a
+cycle within a plateau, does not contradict it. Under decision LH-R13
+\texttt{cyclic} describes identifiable loading-cycle structure, which
+may vary in amplitude, mean, duration, or waveform. It is consistent
+when a nonconstant periodic law is prescribed, when a repeated sequence
+contains or executes an established reversal of direction (including a
+reset between repetitions of a unidirectional ramp), or when a scalar
+history shows repeated established reversals. A periodic or
+repeated-sequence parametrization alone, or a single repetition, is
+insufficient. It is contradicted by a definitively constant history, or
+by a complete monotonic scalar history that is not a partial execution
+of an established cyclic prescription. No unloading is assumed in an
+undocumented interval, a reversal between incomparable control targets
+is not evidence, and componentwise scalar reversal does not establish
+the cyclicity of a vector. Under decision LH-R16 temporal
+parametrizations are compared through their mathematical laws rather
+than their identifiers: a triangular waveform is equivalent to a
+trapezoidal waveform without dwell, phases differing by a whole number
+of cycles are equivalent, and piecewise-linear laws are compared
+exactly at their breakpoints, terminal values included. An undetermined
+comparison is never itself a diagnostic. \texttt{stepwise} is
 consistent when the complete established history consists of constant
 or piecewise-constant levels with at least one change of level, and is
 contradicted by a definitively constant history or by an established
@@ -2108,9 +2160,11 @@ approved transformations.
 
 Twenty-eight synthetic reference scenarios (LH-EX01 to LH-EX28) cover
 monotonic, cyclic, sustained, environmental, derived, feedback-loop,
-multistage, tabulated, and incompletely reported histories, and 280
+multistage, tabulated, and incompletely reported histories, 280
 corrective regression cases cover the decisions LH-R01 to LH-R11 and
-the corrections of the findings LH-F16 to LH-F22. They
+the corrections of the findings LH-F16 to LH-F22, and the 76 mandatory
+configurations of the decisions LH-R12 to LH-R16 cover the corrections
+of the findings LH-F24 to LH-F28. They
 are kept as synthetic test fixtures of the schema repository under
 CIVITA-ADR-EDB-0002, with expected values generated by the independent
 reference implementation, and are not experimental data. Each catalog
@@ -2134,7 +2188,7 @@ approval. Several implementation interpretations, such as the signed
 convention for rise and fall rates and the names of the derived-control
 reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
 independent review; interpretations superseded by the corrective
-decisions LH-R01 to LH-R11 are retained there as superseded.
+decisions LH-R01 to LH-R16 are retained there as superseded.
 
 
 \section{Data}
