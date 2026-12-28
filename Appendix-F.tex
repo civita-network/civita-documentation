@@ -61,7 +61,11 @@ sequence remains unspecified. In the assembled history a subsequent stage
 beginning at the terminal time governs that time. A time computationally
 equivalent to an explicit or derived terminal coordinate, under the relative
 tolerance $10^{-9}$ in the local scale of the final executed cycle, repetition
-or stage, is evaluated at that coordinate (decision LH-R15). In the
+or stage, is evaluated at that coordinate (decision LH-R15). Every temporal
+boundary comparison uses this tolerance in the local scale of the domains that
+meet at the boundary, never in the absolute time, the total duration or the
+number of repetitions, and a comparison that double precision cannot resolve
+establishes neither coincidence nor ownership (decision LH-R17). In the
 illustrations a filled marker is a value that governs the assembled history,
 and an open marker an excluded endpoint: at a boundary shared by two stages the
 incoming value is filled and the overridden outgoing endpoint is open. A single tabulated row is a
@@ -70,7 +74,11 @@ within the assembled history or within a reference sequence, and a point
 strictly inside an interval domain are structural chronology errors, and no
 value is selected there; a point may coincide with an interval boundary, where
 incoming ownership applies. Translated points of a reference sequence that
-coincide at internal repetition boundaries are not duplicates, whereas an
+coincide at internal repetition boundaries are not duplicates. In every
+repetition, a point constituent at a boundary where an interval constituent
+begins is overridden by that interval and drawn with an open marker, while a
+point constituent where no interval begins, such as at the truncation of a
+fractional final repetition, governs its time. An
 executed point constituent of a repeated sequence that coincides with another
 point domain of the history is a duplicate (decision LH-R12). Points are never
 deleted, merged, reordered, averaged or perturbed. Undocumented intervals

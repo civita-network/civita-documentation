@@ -1630,10 +1630,15 @@ of that implementation, the project leader approved the corrective
 decisions LH-R12 (point-domain uniqueness across the executed temporal
 hierarchy), LH-R13 (cyclicity), LH-R14 (global periodicity), LH-R15
 (terminal-coordinate tolerance) and LH-R16 (mathematical equivalence of
-temporal parametrizations) on December~28, 2026. All are recorded in
+temporal parametrizations) on December~28, 2026. After a further
+independent verification, the project leader approved the decisions
+LH-R17 (local temporal comparison and numerical resolution), LH-R18
+(representation-independent identification of loading-unloading
+cycles) and LH-R19 (evidence of nonmonotonicity and cyclicity across
+undocumented intervals) on December~28, 2026. All are recorded in
 the corrective decision register of the workstream and as amendments
 to CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
-targeted corrective implementation of LH-R12 to LH-R16 awaits
+targeted corrective implementation of LH-R12 to LH-R19 awaits
 independent verification and project-leader acceptance. The entity
 schema and its vocabularies are at version \texttt{1.0.0}, lifecycle
 status \texttt{draft}, under CIVITA-ADR-0004.
@@ -1877,7 +1882,25 @@ in the absolute time or the number of repetitions. For a period of
 0.7~s and three repetitions, the derived end $0.7\times 3$ evaluates in
 double precision to 2.0999999999999996~s; a query at 2.1~s is
 equivalent to it and receives the terminal value of the final executed
-constituent, without starting a fourth repetition. At a shared boundary
+constituent, without starting a fourth repetition. Under decision
+LH-R17 every temporal boundary comparison, in validation, evaluation,
+sampling, continuity, effective control, qualifier verification and the
+Browser, uses the same tolerance in a local temporal scale: the
+smallest established extent among the domains that meet at the
+boundary, so that neither the absolute time, nor the total duration,
+nor the number of repetitions widens it. A point domain takes the scale
+of the positive-duration domains it adjoins. Two point domains 1~ms
+apart therefore remain distinct at $10^{9}$~s, and a short interval
+within a long history is preserved. Where double precision cannot
+resolve a comparison, for instance a boundary that is not representable
+at a large absolute time, no coincidence, ownership or contradiction is
+established and no value is selected. In every repetition of a
+repeated sequence, a point constituent located at a boundary where an
+interval constituent begins is overridden by that incoming interval,
+which governs the boundary, and the left limit is the outgoing value;
+a point constituent governs its coordinate only where no interval
+begins there, such as at the truncation of a fractional final
+repetition. At a shared boundary
 whose coordinates are computationally equivalent, the incoming stage or
 constituent governs. Times definitively outside the domain remain
 unspecified, and no value is extrapolated. The tolerance is
@@ -2117,20 +2140,34 @@ blocks of increasing amplitude. Different amplitudes, frequencies,
 means, or waveforms of two blocks do not by themselves exclude an
 enclosing pattern, so such histories are undetermined. A degenerate
 execution of a nonconstant periodic law, for instance a fraction of a
-cycle within a plateau, does not contradict it. Under decision LH-R13
-\texttt{cyclic} describes identifiable loading-cycle structure, which
-may vary in amplitude, mean, duration, or waveform. It is consistent
-when a nonconstant periodic law is prescribed, when a repeated sequence
-contains or executes an established reversal of direction (including a
-reset between repetitions of a unidirectional ramp), or when a scalar
-history shows repeated established reversals. A periodic or
-repeated-sequence parametrization alone, or a single repetition, is
-insufficient. It is contradicted by a definitively constant history, or
-by a complete monotonic scalar history that is not a partial execution
-of an established cyclic prescription. No unloading is assumed in an
-undocumented interval, a reversal between incomparable control targets
-is not evidence, and componentwise scalar reversal does not establish
-the cyclicity of a vector. Under decision LH-R16 temporal
+cycle within a plateau, does not contradict it. Under decisions LH-R13
+and LH-R18 \texttt{cyclic} describes an identifiable loading-unloading
+cycle structure of the fundamental external quantity, independent of
+the temporal parametrization and of the segmentation into stages or
+constituents, which may vary in amplitude, mean, duration, frequency or
+waveform without sign reversal or exact recovery of the initial value.
+A single loading-unloading excursion does not establish cyclicity: one
+triangular or trapezoidal cycle, two linear stages up and down, the
+equivalent tabulated history and a repeated sequence executed once are
+undetermined. The qualifier is consistent when at least two
+loading-unloading excursions are established along contiguous
+established evidence, or when an explicitly established cyclic
+prescription is executed, possibly partially or until an event: a
+nonconstant periodic law prescribing at least two cycles, or a repeated
+sequence whose reference cycle reverses and which prescribes at least
+two repetitions. It is contradicted by a definitively constant history
+and by a complete monotonic scalar history without an established
+cyclic prescription, such as a ramp or a quarter of a sinusoidal cycle.
+Under decision LH-R19 established values on opposite sides of an
+undocumented interval are compared when their order and comparability
+are established: a decrease or an increase across the gap is evidence
+against monotonicity and can establish nonmonotonicity, but it never
+establishes the evolution within the gap, a loading or unloading branch,
+a reversal count, cyclicity, periodicity or stepwise behaviour. No
+unloading is assumed in an undocumented interval, a reversal between
+incomparable control targets is not evidence, overridden point values
+and unexecuted constituents contribute nothing, and componentwise scalar
+reversal does not establish the cyclicity of a vector. Under decision LH-R16 temporal
 parametrizations are compared through their mathematical laws rather
 than their identifiers: a triangular waveform is equivalent to a
 trapezoidal waveform without dwell, phases differing by a whole number
@@ -2164,7 +2201,9 @@ multistage, tabulated, and incompletely reported histories, 280
 corrective regression cases cover the decisions LH-R01 to LH-R11 and
 the corrections of the findings LH-F16 to LH-F22, and the 76 mandatory
 configurations of the decisions LH-R12 to LH-R16 cover the corrections
-of the findings LH-F24 to LH-F28. They
+of the findings LH-F24 to LH-F28, and the 64 mandatory configurations of
+the decisions LH-R17 to LH-R19 cover the corrections of the findings
+LH-F29 to LH-F33. They
 are kept as synthetic test fixtures of the schema repository under
 CIVITA-ADR-EDB-0002, with expected values generated by the independent
 reference implementation, and are not experimental data. Each catalog
@@ -2188,7 +2227,7 @@ approval. Several implementation interpretations, such as the signed
 convention for rise and fall rates and the names of the derived-control
 reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
 independent review; interpretations superseded by the corrective
-decisions LH-R01 to LH-R16 are retained there as superseded.
+decisions LH-R01 to LH-R19 are retained there as superseded.
 
 
 \section{Data}
