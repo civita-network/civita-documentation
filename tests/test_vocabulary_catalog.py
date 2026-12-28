@@ -558,9 +558,16 @@ class AuthoritativeSourceTests(unittest.TestCase):
         classes = {Path(o["path"]).name: o["class"] for o in self.manifest["other_resources"]}
         self.assertEqual(classes["test_types_library.json"], "superseded")
         self.assertEqual(classes["curing_conditions.json"], "superseded")
-        self.assertEqual(classes["devices_and_supports_library.json"], "legacy")
+        # BI-F14 (CIVITA-ADR-EDB-0018): the three legacy interface resources are superseded and nonauthoritative.
+        for name in ("devices_and_supports_library.json", "thermal_boundary_conditions.json",
+                     "hygral_boundary_conditions.json"):
+            self.assertEqual(classes[name], "superseded", name)
+            self.assertIn("BI-F14", gen.RESOURCE_CLASSIFICATION[name]["basis"])
+            self.assertIn("nonauthoritative under BI-F14", gen.RESOURCE_CLASSIFICATION[name]["note"])
+            self.assertNotIn("review during the development", gen.RESOURCE_CLASSIFICATION[name]["note"])
         catalog = self.outputs["vocabularies/catalog.tex"].decode()
         self.assertNotIn("Devices and Supports Vocabularies", catalog)
+        self.assertNotIn("Retained for review during the development of the Boundary Interfaces entity", catalog)
 
     def test_tests_vocabularies_follow_the_source(self):
         for key in ("test_types", "conditioning_types"):

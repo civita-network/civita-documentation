@@ -146,11 +146,12 @@ RESOURCE_CLASSIFICATION = {
                  "dispositions are approved in CT-D29, and no record is migrated automatically."),
     },
     "devices_and_supports_library.json": {
-        "class": "legacy", "entity": "boundary_interfaces",
-        "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-04",
-        "note": ("Combined devices and supports registry of the legacy architecture, retained as preliminary "
-                 "development and legacy compatibility material. The approved architecture replaces the combined "
-                 "entity with Boundary Interfaces and Measurement Devices and their separate vocabularies."),
+        "class": "superseded", "entity": "boundary_interfaces",
+        "basis": "CIVITA-ADR-EDB-0011, EDB-LIB-04; CIVITA-ADR-EDB-0018, BI-F14",
+        "note": ("Combined devices and supports registry of the legacy architecture, superseded and "
+                 "nonauthoritative under BI-F14. Retained unchanged only for existing consumers, without canonical "
+                 "admissibility; its entries are not classified, reconciled, mapped or migrated. Removal is deferred "
+                 "until consumer dependencies are eliminated."),
     },
     "observed_mechanisms.json": {
         "class": "retained_for_review", "entity": "data",
@@ -159,14 +160,20 @@ RESOURCE_CLASSIFICATION = {
                  "are assigned. No implemented entity schema references it."),
     },
     "thermal_boundary_conditions.json": {
-        "class": "retained_for_review", "entity": "boundary_interfaces",
-        "basis": "CIVITA-ADR-EDB-0012, TST-16",
-        "note": "Retained for review during the development of the Boundary Interfaces entity.",
+        "class": "superseded", "entity": "boundary_interfaces",
+        "basis": "CIVITA-ADR-EDB-0012, TST-16; CIVITA-ADR-EDB-0014, BI-13; CIVITA-ADR-EDB-0018, BI-F14",
+        "note": ("Legacy thermal boundary condition vocabulary, superseded and nonauthoritative under BI-F14. "
+                 "Retained unchanged only for existing consumers, without canonical admissibility; its terms are "
+                 "not classified, reconciled, mapped or migrated. Removal is deferred until consumer dependencies "
+                 "are eliminated."),
     },
     "hygral_boundary_conditions.json": {
-        "class": "retained_for_review", "entity": "boundary_interfaces",
-        "basis": "CIVITA-ADR-EDB-0012, TST-16",
-        "note": "Retained for review during the development of the Boundary Interfaces entity.",
+        "class": "superseded", "entity": "boundary_interfaces",
+        "basis": "CIVITA-ADR-EDB-0012, TST-16; CIVITA-ADR-EDB-0014, BI-13; CIVITA-ADR-EDB-0018, BI-F14",
+        "note": ("Legacy hygral boundary condition vocabulary, superseded and nonauthoritative under BI-F14. "
+                 "Retained unchanged only for existing consumers, without canonical admissibility; its terms are "
+                 "not classified, reconciled, mapped or migrated. Removal is deferred until consumer dependencies "
+                 "are eliminated."),
     },
     "loading_mode_types.json": {
         "class": "superseded", "entity": "loading_histories",
