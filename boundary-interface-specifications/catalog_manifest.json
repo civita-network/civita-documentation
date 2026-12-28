@@ -5,7 +5,7 @@
   },
   "source": {
     "repository": "https://github.com/civita-network/civita-experimental-database-schema",
-    "commit": "27aee1203f61e01c17d1ffe9bb6818e5316b08b1",
+    "commit": "695f189e3d1fca2e33b3ad6c76f42558aae061d8",
     "schema_path": "boundary_interfaces.schema.json",
     "schema_sha256": "a0ad29fbc1658dea8eafa4ff5fac0847c1c018b184f8a9abd16d3724192d7286",
     "schema_version": "1.0.0",
@@ -17,14 +17,14 @@
     "figure_integrity_path": "boundary-interface-figures/integrity.json",
     "figure_integrity_sha256": "fd114bbf4417bd1c84d858ecd390f231dcd2bb0a97dfba692b0eaf71750ccd92"
   },
-  "input_fingerprint": "17418b924e46c0e866f0d1fff16794728e17e9311065203aaf31d677cb3daa1c",
+  "input_fingerprint": "90807a71564d31c1f5079a819d02773ca093a31be39511ee2344cf547f0d9c11",
   "appendix": "Appendix-G.tex",
   "appendix_label": "app:boundary-interface-types",
   "boundary_interface_type_count": 1,
   "illustration_count": 1,
   "shared_definition_count": 0,
   "catalog": "boundary-interface-specifications/catalog.tex",
-  "catalog_sha256": "30f284499916624b8d567d357f815430b26a07da366088484b848573827103b8",
+  "catalog_sha256": "e4ade09ce529f3299da23f632fde138067eb4cfca667ba3c3c79a3c68e7ac28d",
   "boundary_interface_types": [
     {
       "term": "platen",
@@ -37,9 +37,9 @@
       "label": "sec:boundary-interface-type-platen",
       "entry": "boundary-interface-types/platen.tex",
       "parameters_latex": "boundary-interface-specifications/platen_parameters.tex",
-      "parameters_latex_sha256": "476ec4209d7c47a76528287c3be8b8a480b07f4a72d808c815a4d6f888b6d785",
+      "parameters_latex_sha256": "05b0e473706cc5d9446f3ae98d5e8e417a7cbf47d89ed6d575ce0dea7c91a9e6",
       "illustration_latex": "boundary-interface-specifications/platen_illustration.tex",
-      "illustration_latex_sha256": "8cb697e3a2ce6919fe3943966b6d7c25c11c658ba00c5e0fa82204753797bdc6",
+      "illustration_latex_sha256": "97a00af518929fec54fd4025d0af0220376ee85d2356265d9a91bd7d7a676db9",
       "figure_status": "adopted",
       "figure_label": "fig:boundary-interface-type-platen",
       "figure_pdf_source": "boundary-interface-figures/generated/platen.pdf",

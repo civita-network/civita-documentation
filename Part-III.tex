@@ -1635,11 +1635,15 @@ independent verification, the project leader approved the decisions
 LH-R17 (local temporal comparison and numerical resolution), LH-R18
 (representation-independent identification of loading-unloading
 cycles) and LH-R19 (evidence of nonmonotonicity and cyclicity across
-undocumented intervals) on December~28, 2026. All are recorded in
+undocumented intervals) on December~28, 2026, and the final
+dispositions LH-R20 on the same date. All are recorded in
 the corrective decision register of the workstream and as amendments
 to CIVITA-ADR-EDB-0021, and are reflected throughout this section. The
 targeted corrective implementation of LH-R12 to LH-R19 awaits
-independent verification and project-leader acceptance. The entity
+focused independent verification and project-leader acceptance. Under
+LH-R20 the scientific and functional scope of the entity is frozen:
+future extensions are to be motivated by demonstrated needs of actual
+experimental datasets. The entity
 schema and its vocabularies are at version \texttt{1.0.0}, lifecycle
 status \texttt{draft}, under CIVITA-ADR-0004.
 
@@ -2146,6 +2150,11 @@ cycle structure of the fundamental external quantity, independent of
 the temporal parametrization and of the segmentation into stages or
 constituents, which may vary in amplitude, mean, duration, frequency or
 waveform without sign reversal or exact recovery of the initial value.
+Under decision LH-R20 the vocabulary defines \texttt{cyclic} as a
+loading history characterized by identifiable loading-unloading
+cycles, which may vary in amplitude, mean value, duration and waveform;
+a single excursion may be classified as cyclic when its membership in
+an established cyclic loading protocol is identifiable.
 A single loading-unloading excursion does not establish cyclicity: one
 triangular or trapezoidal cycle, two linear stages up and down, the
 equivalent tabulated history and a repeated sequence executed once are
@@ -2155,7 +2164,11 @@ established evidence, or when an explicitly established cyclic
 prescription is executed, possibly partially or until an event: a
 nonconstant periodic law prescribing at least two cycles, or a repeated
 sequence whose reference cycle reverses and which prescribes at least
-two repetitions. It is contradicted by a definitively constant history
+two repetitions. The schema does not record the executed extent of a stage
+terminated by an event, so an established execution of exactly one
+excursion of a longer cyclic prescription is represented by that
+prescription with its terminating event (decision LH-R20); this is a
+representational limitation, not an extension. It is contradicted by a definitively constant history
 and by a complete monotonic scalar history without an established
 cyclic prescription, such as a ramp or a quarter of a sinusoidal cycle.
 Under decision LH-R19 established values on opposite sides of an
