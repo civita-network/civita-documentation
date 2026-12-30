@@ -116,6 +116,7 @@
       "vocabularies/loading_history_qualifiers.tex",
       "vocabularies/loading_quantities.tex",
       "vocabularies/materials_class.tex",
+      "vocabularies/measurement_device_types.tex",
       "vocabularies/pressure_references.tex",
       "vocabularies/reinforcement_material_types.tex",
       "vocabularies/rheology_modifier_types.tex",
@@ -136,12 +137,12 @@
   },
   "documentation": {
     "provenance_manifest": {
-      "canonical_sha256": "2865dc58159722a717aaca9fddd166de2c66261adf4653c2995a9506e0c10fb2",
+      "canonical_sha256": "1bfab96ffcdf3c9579e4fe3e37bed846adc1a1054475fda00b4115a99e5c072e",
       "path": "documentation_provenance.json"
     },
     "repository": "https://github.com/civita-network/civita-documentation",
-    "source_commit": "0397b5a9ab48ad5f578743f2e717f1bb43e7ec50",
-    "source_tree_digest": "2757253a1b5966888fea0426a4c241ae8890f9dbef059b7dff9d0fba6d648d0c",
+    "source_commit": "f4eaf84a76072aa4bd19a6779c99f24798100a66",
+    "source_tree_digest": "bd758eeb837cc26b80ae231828bae36a917adf990330bd921ae294c1ffd04322",
     "source_tree_digest_definition": "SHA-256 of the lines '<SHA-256 of file bytes>  <path>' (sha256sum format, one per line, sorted by path) for every Git-tracked file except the publication outputs, provenance/build_identity.tex, and LaTeX by-products (*.aux, *.log, *.out, *.toc, *.lof, *.lot, *.fls, *.fdb_latexmk, *.synctex.gz, *.synctex(busy), *.bbl, *.blg, *.bcf, *.run.xml, *.nav, *.snm, *.vrb).",
     "worktree_clean": true
   },
@@ -150,14 +151,14 @@
     "version": "3"
   },
   "non_reproducible_build_metadata": {
-    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52370514444"
+    "workflow_run": "https://github.com/civita-network/civita-documentation/actions/runs/52760379425"
   },
   "outputs": [
     {
-      "bytes": 3182063,
+      "bytes": 3202682,
       "path": "main.pdf",
       "pdf_producer": "pdfTeX-1.40.28",
-      "sha256": "49efb088ca1667160058d01d7cd560889ca7a9685c392ff57380777835c74616"
+      "sha256": "9665a334f33c6d56f081968deeac17d5b2a50bccd1b268f21a52eae5e0215a29"
     }
   ],
   "publication": {
@@ -185,13 +186,14 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
     {
-      "commit": "695f189e3d1fca2e33b3ad6c76f42558aae061d8",
+      "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
       "consumers": [
         "appendix-c",
         "appendix-d",
         "appendix-f",
         "appendix-g",
-        "chapter-8"
+        "chapter-8",
+        "figure:database-hierarchy"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
@@ -199,13 +201,6 @@
       "commit": "a5759d10f240b341e3929b8f106307bcbb650687",
       "consumers": [
         "figure:test-unconfined-compression-configuration"
-      ],
-      "repository": "https://github.com/civita-network/civita-experimental-database-schema"
-    },
-    {
-      "commit": "c05600aca0807a27a29d219aea595b2622b8ff89",
-      "consumers": [
-        "figure:database-hierarchy"
       ],
       "repository": "https://github.com/civita-network/civita-experimental-database-schema"
     },
