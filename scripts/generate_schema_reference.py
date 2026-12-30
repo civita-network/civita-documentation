@@ -1521,6 +1521,7 @@ def definitions_section(defs: dict, ctx: SchemaContext, labels: set[str]) -> lis
              "The schema declares the following definitions under \\texttt{\\$defs} that are not referenced by "
              "the record properties. Chapter~8 documents the common record; the individual types are documented "
              "in the catalogs identified below.", "", r"\begin{description}[itemsep=2pt, topsep=3pt, parsep=0pt]"]
+    after: list[str] = []  # material rendered after the description list (measurement device type table)
     for name in unreferenced:
         definition = defs[name]
         pointer = f"/$defs/{name}"
@@ -1563,6 +1564,10 @@ def definitions_section(defs: dict, ctx: SchemaContext, labels: set[str]) -> lis
                          f"Catalog, Appendix~\\ref{{{BI_APPENDIX_LABEL}}}: " + human_list(refs) + ".")
                 lines.append(rf"    \item[{tt(name)}] {text}")
                 continue
+            if inner and ctx.key == "measurement_devices" and name == MD_DEFINITIONS:
+                lines.append(rf"    \item[{tt(name)}] {text} They are documented in Table~\ref{{{MD_TABLE_LABEL}}} below.")
+                after += render_measurement_device_types(inner, ctx, pointer)
+                continue
             if inner and name != TEST_TYPE_DEFINITIONS:
                 raise GenerationError(f"{ctx.key}: nested definitions under {pointer} exist; extend the generator "
                                       "to document approved definitions before rendering")
@@ -1582,8 +1587,81 @@ def definitions_section(defs: dict, ctx: SchemaContext, labels: set[str]) -> lis
             lines.append(rf"    \item[{tt(name)}] {text}")
         else:
             raise GenerationError(f"{ctx.key}: unreferenced schema definition {pointer} is not supported")
-    lines += [r"\end{description}", ""]
+    lines += [r"\end{description}", ""] + after
     return lines
+
+
+# Approved measurement device type definitions (CIVITA-ADR-EDB-0022, MD-04 and MD-08). The generated validation schema
+# dispatches each canonical type to $defs/measurement_device_types/$defs/<term>. Each definition constrains parameters
+# only: either parameters: false (no approved parameter) or a closed object of optional, strictly positive numbers with
+# a physical dimension (x-civita-dimension) and a canonical unit (x-civita-unit). They are few and simple, so they are
+# documented in the Chapter 8 entity section itself; no separate catalog appendix exists (MD-01). Anything else fails
+# closed so that a future parametrization is reviewed before it is documented.
+MD_DEFINITIONS = "measurement_device_types"
+MD_TABLE_LABEL = "tab:measurement-device-type-parameters"
+MD_DIMENSIONS = {"force": "Force", "length": "Length", "pressure": "Pressure"}
+
+
+def render_measurement_device_types(inner: dict, ctx: SchemaContext, pointer: str) -> list[str]:
+    rows = []
+    for term in inner:
+        at = f"{pointer}/$defs/{term}"
+        definition = inner[term]
+        if (not isinstance(definition, dict) or set(definition) - {"type", "description", "properties"}
+                or definition.get("type") != "object" or not isinstance(definition.get("properties"), dict)
+                or set(definition["properties"]) != {"parameters"}):
+            raise GenerationError(f"{ctx.key}: unsupported measurement device type definition at {at}")
+        check_text(definition.get("description"), f"{ctx.key} {at} description")
+        parameters = definition["properties"]["parameters"]
+        if parameters is False:
+            rows.append(f"{tt(term)} & \\textit{{None approved}} & & & \\\\")
+            continue
+        if (not isinstance(parameters, dict) or parameters.get("type") != "object"
+                or parameters.get("additionalProperties") is not False or "required" in parameters
+                or set(parameters) - {"type", "description", "additionalProperties", "properties"}
+                or not isinstance(parameters.get("properties"), dict) or not parameters["properties"]):
+            raise GenerationError(f"{ctx.key}: unsupported parameters of {term!r} at {at}")
+        for name, parameter in parameters["properties"].items():
+            p = f"{at}/properties/parameters/properties/{name}"
+            if (not isinstance(parameter, dict) or set(parameter) != {"type", "description", "x-civita-dimension",
+                                                                      "x-civita-unit", "exclusiveMinimum"}
+                    or parameter["type"] != "number" or parameter["exclusiveMinimum"] != 0
+                    or parameter["x-civita-dimension"] not in MD_DIMENSIONS):
+                raise GenerationError(f"{ctx.key}: unsupported measurement device parameter at {p}")
+            unit = check_text(parameter["x-civita-unit"], f"{ctx.key} {p} x-civita-unit")
+            description = prose(parameter["description"], p)
+            rows.append(f"{tt(term)} & {tt(name)} & {MD_DIMENSIONS[parameter['x-civita-dimension']]} & {tt(unit)} "
+                        f"& {description} \\\\")
+    parametrized = sum(1 for d in inner.values() if d["properties"]["parameters"] is not False)
+    return [
+        r"\civitaneedspace{12\baselineskip}",
+        r"\paragraph{Measurement device type definitions.}",
+        f"The schema defines {plural(len(inner), 'approved measurement device type')}, in vocabulary order. "
+        f"{count_word(parametrized).capitalize()} of them admit one optional type-specific parameter; the others "
+        "reject \\texttt{parameters}. Every parameter is a strictly positive number "
+        "(\\texttt{exclusiveMinimum} 0) in the canonical unit shown, an identifier of the CIVITA-wide Units Library, "
+        "with its physical dimension declared by \\texttt{x-civita-dimension}. Undefined parameters are rejected.",
+        "",
+        r"{\small",
+        r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.9cm}"
+        r">{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.1cm}"
+        r">{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.9cm-8\tabcolsep\relax}@{}}",
+        rf"\caption{{Approved measurement device types and type-specific parameters ({tt('measurement_devices.schema.json')}, {tt('$defs/measurement_device_types/$defs')}).}}\label{{{MD_TABLE_LABEL}}}\\",
+        r"\toprule",
+        r"Type & Parameter & Dimension & Unit & Definition \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"Type & Parameter & Dimension & Unit & Definition \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endlastfoot",
+        *rows,
+        r"\end{longtable}",
+        r"}",
+        "",
+    ]
 
 
 # Approved test type definitions (CIVITA-ADR-EDB-0012 TST-03, TST-06; first entry CIVITA-ADR-EDB-0015). The
