@@ -1675,9 +1675,10 @@ canonical unit of the CIVITA-wide Units Library: N for force, mm for
 length, and MPa for pressure, which form a coherent system. The other
 thirteen types have no approved parameter, and undefined parameters are
 rejected. The canonical units, the declaration of physical dimensions,
-and the numerical conventions below are implementation conventions of
-the specification (IC-01 to IC-05), reported for confirmation at the
-independent verification of the entity.
+and the coordinate and identifier conventions are implementation
+conventions IC-01, IC-02, IC-03, IC-05, and IC-06 of the specification,
+formally approved at the acceptance of the entity (MD-T04); the
+measurement direction tolerance is the scientific decision MD-09.
 
 \paragraph{Spatial characterization.}
 The optional \texttt{measurement\_points} are an ordered, nonempty
@@ -1688,11 +1689,17 @@ location of the measurement, not the extent or location of the
 instrumentation hardware, and may lie inside, on, or outside the
 specimen geometry. The optional \texttt{measurement\_direction} is a
 dimensionless three-component unit vector defining the positive
-measurement direction in the same coordinate system. Its Euclidean norm
-$n$ must satisfy $|n-1|\le\tau$ with $\tau=10^{-9}$, the CIVITA
-computational tolerance of the Loading Histories entity (LH-R03); a
-non-axis direction therefore requires about ten significant digits, and
-submitted vectors are never normalized. No separate instrumentation
+measurement direction in the same coordinate system; all three
+components must be finite. Under decision MD-09, which supersedes
+implementation convention IC-04, the direction is admissible when its
+Euclidean norm $n$ satisfies $|n-1|\le 10^{-3}$. The tolerance
+accommodates numerical rounding of the reported components and does not
+represent an angular measurement uncertainty; a $45^\circ$
+direction reported as $[0.707, 0.707, 0]$ is therefore admissible.
+Validation never normalizes, rounds, or otherwise modifies the
+submitted components. A future computational measurement operator may
+normalize the direction explicitly without modifying the authoritative
+experimental record. No separate instrumentation
 coordinate system is introduced, and explicit measurement surfaces,
 volumes, distributed sensing paths, and device-specific spatial
 cardinalities are deferred.
@@ -2249,10 +2256,12 @@ is not admissible in the category, overlapping stages, a transition
 across an undocumented interval, or a contradicted qualifier;
 nonblocking warnings, such as an inconsistent redundant parameter or a
 continuity discrepancy; reconstruction limitations; and unverified
-assumptions, such as dimensional compatibility. Dataset-level checks,
-including identifier uniqueness and the existence and consistency of
-the referenced Test, Boundary Interfaces, and Measurement Devices, and
-the downstream suitability of a record for Parameter Identification or
+assumptions, such as dimensional compatibility. Measurement Device
+references are resolved at dataset level by the Measurement Devices
+validator: each must identify a device of the same Test and literature
+source. The other dataset-level checks, including identifier uniqueness
+and the existence and consistency of the referenced Test and Boundary
+Interfaces, and the downstream suitability of a record for Parameter Identification or
 Validation are not assessed at this revision.
 
 \paragraph{Qualifier semantics.} Under decision LH-R08 the qualifiers
@@ -2385,10 +2394,13 @@ dependency graph between Loading Histories, loading protocol and
 apparatus entities, spatial parametrizations, references to external
 numerical files, tensor histories, stochastic parametrizations, and
 unit conversion. The numerical contents of a legacy loading history
-file are represented inline as tabulated values. The Measurement Device
-and Data schemas, the identification of experimental repetitions, and
-the dataset-level and downstream checks remain subject to subsequent
-approval. Several implementation interpretations, such as the signed
+file are represented inline as tabulated values. The Measurement
+Devices entity (Section~\ref{sec:entity-measurement_devices},
+CIVITA-ADR-EDB-0022) is implemented, and Measurement Device references
+of Loading Histories are resolved within the same Test and literature
+source. The Data schema, the identification of experimental
+repetitions, and the remaining dataset-level and downstream checks
+remain subject to subsequent approval. Several implementation interpretations, such as the signed
 convention for rise and fall rates and the names of the derived-control
 reference parameters, are recorded in CIVITA-ADR-EDB-0021 for
 independent review; interpretations superseded by the corrective

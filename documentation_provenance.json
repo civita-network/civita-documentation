@@ -14,7 +14,7 @@
       "id": "chapter-8",
       "label": "chap:experimental-data-model",
       "manifest": "schemas/catalog_manifest.json",
-      "manifest_canonical_sha256": "dadbb47d45bf7c2144cad5aff245f30d2b91a98d87a0539e8610a132efdd5f93",
+      "manifest_canonical_sha256": "77ff588abcac6bd5af4b758b89a0c985e00d1226b6b77dba20a70482d7fc5c00",
       "outputs": [
         "schemas/boundary_interfaces.tex",
         "schemas/catalog.tex",
@@ -42,7 +42,7 @@
       ],
       "sources": [
         {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -176,7 +176,7 @@
       "id": "appendix-c",
       "label": "app:experimental-vocabularies",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "0521fc064f4c4083eb08daad4e9b43c245efa7f9b753a75b94dc137ce3bd5057",
+      "manifest_canonical_sha256": "1acf531212efa139bcc6c82a01e8ce65e05b635fc80c695e4f94ae23d5ab6b22",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -216,7 +216,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -245,7 +245,7 @@
       "id": "appendix-d",
       "label": "app:test-types",
       "manifest": "test-type-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "c60a3dda8492b49094899e107e2fc2829d5f6371acca91dd06b7282f5343673b",
+      "manifest_canonical_sha256": "59d1929d3717f452d0d35920e11b9181d0b5250ec0a086ce9a9fc14871968479",
       "outputs": [
         "test-type-specifications/catalog.tex",
         "test-type-specifications/splitting_tension_parameters.tex",
@@ -268,7 +268,7 @@
       ],
       "sources": [
         {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -294,7 +294,7 @@
       "id": "appendix-f",
       "label": "app:temporal-parametrizations",
       "manifest": "vocabularies/catalog_manifest.json",
-      "manifest_canonical_sha256": "0521fc064f4c4083eb08daad4e9b43c245efa7f9b753a75b94dc137ce3bd5057",
+      "manifest_canonical_sha256": "1acf531212efa139bcc6c82a01e8ce65e05b635fc80c695e4f94ae23d5ab6b22",
       "outputs": [
         "vocabularies/aggregate_types.tex",
         "vocabularies/air_entrainment_types.tex",
@@ -334,7 +334,7 @@
       "source_versions": [],
       "sources": [
         {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         },
         {
@@ -364,7 +364,7 @@
       "id": "appendix-g",
       "label": "app:boundary-interface-types",
       "manifest": "boundary-interface-specifications/catalog_manifest.json",
-      "manifest_canonical_sha256": "d58474b88b71ddec10bad6bcd826417f9d7f2d462c0a0bb310e605fd971b4026",
+      "manifest_canonical_sha256": "dc91646086a79c71ad749e72846ded6911bee217c670c9a6f9c5bbee86b1d8f0",
       "outputs": [
         "boundary-interface-specifications/catalog.tex",
         "boundary-interface-specifications/platen_illustration.tex",
@@ -386,7 +386,7 @@
       ],
       "sources": [
         {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "repository": "https://github.com/civita-network/civita-experimental-database-schema"
         }
       ],
@@ -434,6 +434,29 @@
   ],
   "consistency": {
     "cross_revision_resources": [
+      {
+        "path": "database_hierarchy.json",
+        "repository": "https://github.com/civita-network/civita-experimental-database-schema",
+        "revisions": [
+          {
+            "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
+            "consumers": [
+              "appendix-c",
+              "appendix-f",
+              "chapter-8"
+            ],
+            "sha256": "c0df0d0c33bb986da354ac9c1f86503ed950fed6b9d9cf0b51baa0473520cd81"
+          },
+          {
+            "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+            "consumers": [
+              "figure:database-hierarchy"
+            ],
+            "sha256": "c0df0d0c33bb986da354ac9c1f86503ed950fed6b9d9cf0b51baa0473520cd81"
+          }
+        ],
+        "status": "identical"
+      },
       {
         "path": "libraries/geometry/geometry_library.json",
         "repository": "https://github.com/civita-network/civita-schema",
@@ -875,29 +898,13 @@
       "repository": "https://github.com/civita-network/civita-experimental-database-schema",
       "revisions": [
         {
-          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
-          "consumers": [
-            "figure:test-splitting-tension-configuration"
-          ],
-          "resources": [
-            {
-              "consumers": [
-                "figure:test-splitting-tension-configuration"
-              ],
-              "path": "test-figures/generated/splitting_tension.pdf",
-              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
-            }
-          ]
-        },
-        {
-          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "commit": "07227893c860bd4629d7ed68c598058c80d1064d",
           "consumers": [
             "appendix-c",
             "appendix-d",
             "appendix-f",
             "appendix-g",
-            "chapter-8",
-            "figure:database-hierarchy"
+            "chapter-8"
           ],
           "resources": [
             {
@@ -1390,8 +1397,7 @@
               "consumers": [
                 "appendix-c",
                 "appendix-f",
-                "chapter-8",
-                "figure:database-hierarchy"
+                "chapter-8"
               ],
               "path": "database_hierarchy.json",
               "sha256": "c0df0d0c33bb986da354ac9c1f86503ed950fed6b9d9cf0b51baa0473520cd81",
@@ -1460,7 +1466,7 @@
                 "chapter-8"
               ],
               "path": "measurement_devices.schema.json",
-              "sha256": "dbf07b16c703b0e7afef8e826a43d4bfce124516f848de2bf0ecfbf063785e73",
+              "sha256": "b6209dc7e08ee7e0437497fbc6b1eb6b93a066698f851d9d462dcccfbe3aa375",
               "status": "draft",
               "version": "1.0.0"
             },
@@ -1530,6 +1536,36 @@
               "sha256": "d19ddf4af771f5bf772862998d44631314321dce34468b071f17901e00da3677",
               "status": "draft",
               "version": "1.0.0"
+            }
+          ]
+        },
+        {
+          "commit": "3e86abdd0039592fe1e20ee1fe24cc9eca50cb97",
+          "consumers": [
+            "figure:test-splitting-tension-configuration"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:test-splitting-tension-configuration"
+              ],
+              "path": "test-figures/generated/splitting_tension.pdf",
+              "sha256": "260ec95bc53384d2f8388abb75df63aa0f056b1de78819eb40c241b637002444"
+            }
+          ]
+        },
+        {
+          "commit": "62378fc8645c6735dd20f69743d576b18a039a3a",
+          "consumers": [
+            "figure:database-hierarchy"
+          ],
+          "resources": [
+            {
+              "consumers": [
+                "figure:database-hierarchy"
+              ],
+              "path": "database_hierarchy.json",
+              "sha256": "c0df0d0c33bb986da354ac9c1f86503ed950fed6b9d9cf0b51baa0473520cd81"
             }
           ]
         },
