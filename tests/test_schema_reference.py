@@ -231,13 +231,14 @@ OUTPUT = gen.OUTPUT_DIR
 
 
 def field_rows(tex: str) -> dict[str, str]:
-    """Map rendered field names in field tables to their requirement cell."""
+    """Map rendered field names in field tables to their requirement cell. The record table is rendered first, so a
+    nested property sharing a top-level name (for example the name of a Data column) does not replace it."""
     rows = {}
     for line in tex.splitlines():
         match = re.match(r"\\texttt\{(.+?)\} & (.+?) & (Required|Optional|Conditional \([^)]*\)) & ", line)
         if match:
             name = match.group(1).replace(r"\_\allowbreak{}", "_").replace(r"\allowbreak{}", "")
-            rows[name] = match.group(3)
+            rows.setdefault(name, match.group(3))
     return rows
 
 
