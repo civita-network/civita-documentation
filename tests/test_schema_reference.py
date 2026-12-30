@@ -419,6 +419,18 @@ class SyntheticTests(unittest.TestCase):
         with self.assertRaisesRegex(gen.GenerationError, "do not correspond to hierarchy entities"):
             self.repo.build()
 
+    def test_physical_quantities_library_annotation(self):
+        schema = beta_schema()
+        schema["properties"]["tags"]["items"] = {"type": "string",
+                                                 "x-civita-physical-quantities-library": gen.PHYSICAL_QUANTITIES_LIBRARY_PATH}
+        self.repo.write("beta_items.schema.json", schema)
+        tex = self.repo.build()[0]["schemas/beta_items.tex"].decode()
+        self.assertIn("Physical Quantities Library", tex)
+        schema["properties"]["tags"]["items"]["x-civita-physical-quantities-library"] = "other.json"
+        self.repo.write("beta_items.schema.json", schema)
+        with self.assertRaisesRegex(gen.GenerationError, "unsupported x-civita-physical-quantities-library"):
+            self.repo.build()
+
     def test_unsupported_construct_fails(self):
         schema = beta_schema()
         schema["properties"]["tags"]["contains"] = {"const": "x"}

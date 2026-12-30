@@ -59,8 +59,6 @@ ROUTES = {
         "many_to_one", "(tests.south) -- (340,48) -| (loading_histories.north)"),
     ("tests", "data"): (
         "many_to_one", "(tests.south) -- (340,48) -| (data.north)"),
-    ("measurement_devices", "data"): (
-        "many_to_one_optional", "(measurement_devices.east) -- (data.west)"),
 }
 STYLES = {
     "many_to_one": "required",

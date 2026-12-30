@@ -148,9 +148,11 @@ LIBRARY_ANNOTATIONS = {
     },
 }
 SCHEMA_LEVEL_EXTENSIONS = set(LIBRARY_ANNOTATIONS) | {"x-civita-test-standards", "x-civita-field-groups"}
-PROPERTY_EXTENSIONS = {"x-civita-vocabulary", "x-civita-unit", "x-civita-vocabulary-subset", "x-civita-units-library"}
+PROPERTY_EXTENSIONS = {"x-civita-vocabulary", "x-civita-unit", "x-civita-vocabulary-subset", "x-civita-units-library",
+                       "x-civita-physical-quantities-library"}
 # The CIVITA-wide Units Library (CIVITA-ADR-0017), referenced by Loading Histories unit properties.
 UNITS_LIBRARY_PATH = "libraries/units/units_types.json"
+PHYSICAL_QUANTITIES_LIBRARY_PATH = "libraries/physical_quantities/physical_quantities.json"
 
 RELATIONSHIPS = {
     "many_to_one": "many-to-one, mandatory",
@@ -768,6 +770,13 @@ def value_constraints(schema, ctx: SchemaContext, pointer: str, nested: list[Obj
         items.append("Identifier of the CIVITA-wide Units Library " + code(UNITS_LIBRARY_PATH) + " in "
                      "\\texttt{civita-schema} (annotation \\texttt{x-civita-units-library}). Reported units are "
                      "preserved; dimensional compatibility is not verified.")
+    if "x-civita-physical-quantities-library" in schema:
+        if schema["x-civita-physical-quantities-library"] != PHYSICAL_QUANTITIES_LIBRARY_PATH:
+            raise GenerationError(f"{ctx.key}: unsupported x-civita-physical-quantities-library at {pointer}")
+        items.append("Identifier of the CIVITA-wide Physical Quantities Library "
+                     + code(PHYSICAL_QUANTITIES_LIBRARY_PATH) + " in \\texttt{civita-schema} (annotation "
+                     "\\texttt{x-civita-physical-quantities-library}). Membership is verified by the semantic "
+                     "validator, not by the schema.")
     if "const" in schema:
         items.append(f"Value: {inline_value(schema['const'])}.")
     if "enum" in schema:

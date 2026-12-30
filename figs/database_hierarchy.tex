@@ -1,5 +1,5 @@
 % Generated from database_hierarchy.json; do not edit directly.
-% JSON SHA-256: c0df0d0c33bb986da354ac9c1f86503ed950fed6b9d9cf0b51baa0473520cd81
+% JSON SHA-256: d60d83d220a89fd9bad65bc89f09ba486367f3b37d09b955b90d469afc3d542e
 \documentclass[border=3pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -60,7 +60,6 @@
 \draw[required] (tests.south) -- (340,48) -| (measurement_devices.north);
 \draw[required] (tests.south) -- (340,48) -| (loading_histories.north);
 \draw[required] (tests.south) -- (340,48) -| (data.north);
-\draw[optional] (measurement_devices.east) -- (data.west);
 % The arrow points from referenced parent to referencing child.
 \draw[required] (10,-30) -- (40,-30);
 \node[legend] at (44,-30) {Required (one parent per child)};

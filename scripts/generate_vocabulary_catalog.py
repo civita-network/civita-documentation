@@ -1677,6 +1677,39 @@ def render_loading_histories(vocab: Vocabulary, labels: set[str]) -> tuple[str, 
     return "\n".join(out) + "\n", [e["term"] for e in entries]
 
 
+# Data vocabularies with attributes (CIVITA-ADR-EDB-0023). The other Data vocabularies contain only terms and
+# definitions and use the simple format. Closed formats: anything else stops generation.
+DATA_ATTRIBUTE_VOCABULARY_IDS = {"civita.experimental.statistical_descriptors",
+                                 "civita.experimental.data_column_roles"}
+DATA_ENTRY_KEYS = {"term", "definition", "effective_dimension", "parameters", "data_type"}
+
+
+def data_attributes(entry: dict, context: str) -> list[str]:
+    parts = []
+    if "effective_dimension" in entry:
+        parts.append(r"\textit{Effective dimension:} " + tt(check_text(entry["effective_dimension"], context)))
+    if "parameters" in entry:
+        parts.append(r"\textit{Parameters:} " + identifier_list(entry["parameters"], context))
+    if "data_type" in entry:
+        parts.append(r"\textit{Computational type:} " + tt(check_text(entry["data_type"], context)))
+    return parts
+
+
+def render_data_vocabulary(vocab: Vocabulary, labels: set[str]) -> tuple[str, list[str]]:
+    out, entries = lh_common(vocab, labels, DATA_ENTRY_KEYS)
+    out += [r"\paragraph{Terms.}", "",
+            f"The vocabulary defines {plural(len(entries), 'term')}, listed in the order of the vocabulary file.", ""]
+    rows = []
+    for index, entry in enumerate(entries):
+        context = f"{vocab.path} entries[{index}]"
+        rows.append([tt(entry["term"]), prose(entry["definition"], context),
+                     r"\par ".join(data_attributes(entry, context)) or "--"])
+    out += table(columns("3.0cm", "*", "*"), ["Term", "Definition", "Attributes"], rows,
+                 escape(vocabulary_title(vocab)))
+    out.append("")
+    return "\n".join(out) + "\n", [e["term"] for e in entries]
+
+
 def render_temporal_parametrizations(vocab: Vocabulary, labels: set[str]) -> tuple[str, list[str]]:
     """Temporal Parametrization Catalog entries (Appendix F). Each entry inputs the authored
     illustration and representative example temporal-parametrizations/<term>.tex."""
@@ -2035,6 +2068,8 @@ def render_vocabulary(vocab: Vocabulary, labels: set[str], geometry_library: dic
         return render_temporal_parametrizations(vocab, labels)
     if vocab_id in LOADING_HISTORIES_IDS:
         return render_loading_histories(vocab, labels)
+    if vocab_id in DATA_ATTRIBUTE_VOCABULARY_IDS:
+        return render_data_vocabulary(vocab, labels)
     return render_simple(vocab, labels)
 
 
